@@ -1405,11 +1405,24 @@ if (process.argv[2] === '--selftest') {
     [true, 'iPhone 17 Pro Max 512GB Silver Esim'], [true, 'E-Sim'],
     [false, '1 Սիմ քարտ + Esim'], [false, 'iphone-17-pro-max-512gb-sim-deep-blue'],
     [false, 'Nano-SIM'], [false, 'Dual SIM'],
+    [true, 'Dual eSIM'], [false, 'Nano SIM + eSIM'], [false, '1 SIM card + eSIM'],
     [undefined, 'iPhone 17 Pro Max 512GB'], [undefined, 'www.pixel.am/am/product/iphone-17-pro-max'],
   ];
   for (const [want, txt] of buildCases) {
     const got = simBuild(txt);
     if (got !== want) { bad++; console.log(`FAIL  simBuild=${got} want=${want}  <- ${txt}`); }
+  }
+
+  for (const [brand, id, shop, supplied, want] of [
+    ['Google', 'google-pixel-11', 'vlv', undefined, undefined],
+    ['Google', 'google-pixel-11', 'pixel', true, true],
+    ['Samsung', 'samsung-galaxy-s26', 'smartbox', undefined, false],
+    ['Xiaomi', 'xiaomi-17t', 'allsell', undefined, false],
+    ['Apple', 'apple-iphone-16e', 'redstore', undefined, false],
+    ['Apple', 'apple-iphone-17', 'redstore', undefined, undefined],
+  ]) {
+    const got = shopSimRule({ shop, esim: supplied }, { brand, id, category: 'phone' });
+    if (got !== want) { bad++; console.log(`FAIL SIM fallback for ${id} at ${shop}: ${got}, expected ${want}`); }
   }
 
   // a capacity with no unit at all, and the model numbers that must not be read as one
@@ -3708,17 +3721,10 @@ for (const [id, list] of Object.entries(offers)) {
 }
 for (const [id, list] of Object.entries(offers)) for (const o of list)
   if (!o.color && COLPINS.has(o.url) && (phoneById[id]?.colors || []).includes(COLPINS.get(o.url))) o.color = COLPINS.get(o.url);
-const NANO_ONLY = new Set(['zigzag', 'eldorado', 'ucom', 'telecom', 'ispace',
-  'viva', 'istore', 'vega', 'redstore', 'istyle', 'asbc']);
-// Only where a SIM build means anything. A laptop has no tray to charge more for, and stamping
-// one on it would put a nano-SIM badge on a MacBook.
-const HAS_SIM = new Set(phones.filter(p => p.category === 'phone').map(p => p.id));
+// Assign SIM builds from confirmed evidence before applying catalogue fallbacks.
 for (const [id, list] of Object.entries(offers)) {
   for (const o of list) {
-    // The shop's own words first, the shop's import channel only where it said nothing. This
-    // rule exists because those shops never state a build, so it has no business overruling one
-    // that did: REDstore titles 27 of its iPhones "... eSim" and every one of them was being
-    // published as Nano-SIM, which is the opposite of what the shop wrote on its own page.
+    // Prefer the exact hardware and the shop variant evidence to any model fallback.
     const said = simBuild(`${o.title || ''} ${o.url || ''}`);
     // A build the ADAPTER read out of the shop's own variant data is not a guess and is not
     // re-derived here. pixel gives all eight builds of a phone the same title, so re-reading
@@ -3727,9 +3733,7 @@ for (const [id, list] of Object.entries(offers)) {
     const b = hardware !== undefined ? hardware
       : o.simFromPage && o.esim !== undefined ? o.esim
       : SIMPINS.has(o.url) ? SIMPINS.get(o.url)
-      : said !== undefined ? said
-      : (NANO_ONLY.has(o.shop) && HAS_SIM.has(id)) ? false
-      : undefined;
+      : said;
     if (b === undefined) delete o.esim; else o.esim = b;
   }
 }
@@ -3817,11 +3821,12 @@ for (const [id, list] of Object.entries(offers)) {
 // Nano-SIM build unless its title says eSIM (simBuild already turns "eSIM" into true).
 function shopSimRule(o, phone) {
   if (o.esim !== undefined || !phone || phone.category !== 'phone') return o.esim;
+  if (phone.brand === 'Google') return undefined;
   if (phone.brand === 'Samsung' || o.shop === 'vlv') return false;
   // Owner, 2026-11-28: Android phones sold here all have a SIM tray. Google Pixels can be US eSIM-only builds, so they stay unlabelled.
-  if (phone.brand !== 'Apple' && phone.brand !== 'Google') return false;
+  if (phone.brand !== 'Apple') return false;
   // Owner, 2026-11-28: iPhone 16 and older pages that name no build are the Nano-SIM build here.
-  if (phone.brand === 'Apple' && /^apple-iphone-(1[0-6]|se)\b/.test(phone.id)) return false;
+  if (phone.brand === 'Apple' && /^apple-iphone-(1[0-6]e?|se)\b/.test(phone.id)) return false;
   return undefined;
 }
 for (const list of Object.values(offers)) for (const o of list) { const e = shopSimRule(o, phoneById[o.id]); if (e !== undefined) o.esim = e; }

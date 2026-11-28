@@ -5,13 +5,13 @@ import {modelEsimOnly} from './sim-hardware.mjs';
 const read=file=>fs.readFileSync(file,'utf8');
 const scrape=read('scrape.mjs'),actual=fs.readFileSync('scrape.mjs','utf8');
 const parse=actual.slice(actual.indexOf('const TRAY ='),actual.indexOf('// A shop states BOTH figures'));
-const block=scrape.slice(scrape.indexOf('const NANO_ONLY ='),scrape.indexOf('// The physical nano tray ALWAYS'));
+const block=scrape.slice(scrape.indexOf('// Assign SIM builds from confirmed evidence'),scrape.indexOf('// The physical nano tray ALWAYS'));
 const run=new Function('phones','offers','SIMPINS','modelEsimOnly',parse+block+'\nreturn offers;');
 const ids=['apple-iphone-duo','apple-iphone-17-pro','apple-iphone-18-pro','samsung-galaxy-s26'];
 const phones=ids.map(id=>({id,category:'phone'}));
 const make=()=>Object.fromEntries(ids.map(id=>[id,[{shop:'telecom',url:'https://s/'+id+'/default',price:123000,title:'Product'}, {shop:'pixel',url:'https://s/'+id+'/page',price:124000,title:'Product',simFromPage:true,esim:false}, {shop:'pixel',url:'https://s/'+id+'/pinned',price:125000,title:'Product'}, {shop:'other',url:'https://s/'+id+'/e',price:126000,title:'Product dual eSIM'}, {shop:'other',url:'https://s/'+id+'/n',price:127000,title:'Product Nano SIM'}, {shop:'other',url:'https://s/'+id+'/unknown',price:128000,title:'Product'}]]));
 const pins=new Map(ids.map(id=>['https://s/'+id+'/pinned',false]));
-const baseline=make();for(const id of ids){const expected=[false,false,false,true,false,undefined];baseline[id].forEach((o,i)=>{if(expected[i]===undefined)delete o.esim;else o.esim=expected[i]});}
+const baseline=make();for(const id of ids){const expected=[undefined,false,false,true,false,undefined];baseline[id].forEach((o,i)=>{if(expected[i]===undefined)delete o.esim;else o.esim=expected[i]});}
 const offers=run(phones,make(),pins,modelEsimOnly);let n=0,bad=0;const check=(label,f)=>{n++;try{f()}catch(e){bad++;console.error('FAIL '+label+': '+e.message.slice(0,200));}};
 check('iBolit Black 256GB SIM uses physical tray',()=>{
   const url='https://ibolit.mobi/product/apple-iphone-18-pro-256gb-sim-black/';
