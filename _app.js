@@ -187,7 +187,7 @@ const X = {
 // old one, so it is READ when the new key is empty and never written again. Renaming it without
 // that would have reset everyone's language and emptied their compare list on the next visit.
 const LS = 'better.v2';
-const D = { lang: 'hy', theme: 'auto', cat: '', q: '', scrmin: 0, touch: 0, brands: [], shops: [], pmin: 0, pmax: 0, bounds: null, ram: 0, stor: 0, weight: 0, scrs: [], batt: 0, hz: 0, cam: 0, life: 0, cpus: [], gpus: [], waters: [], hforms: [], hconns: [], hplugs: [], spks: [], reses: [], atypes: [], apower: 0, avol: 0, aload: 0, abtu: 0, asets: 0, g5: false, nfc: false, chg: 0, wless: false, sd: false, gstyles: [], glenses: [], kinds: [], anc: 0, gaming: false, sort: 'popular', page: 1, cmp: [] };
+const D = { lang: 'hy', theme: 'auto', cat: '', q: '', scrmin: 0, touch: 0, brands: [], forms: [], shops: [], pmin: 0, pmax: 0, bounds: null, ram: 0, stor: 0, weight: 0, scrs: [], batt: 0, hz: 0, cam: 0, life: 0, cpus: [], gpus: [], waters: [], hforms: [], hconns: [], hplugs: [], spks: [], reses: [], atypes: [], apower: 0, avol: 0, aload: 0, abtu: 0, asets: 0, g5: false, nfc: false, chg: 0, wless: false, sd: false, gstyles: [], glenses: [], kinds: [], anc: 0, gaming: false, sort: 'popular', page: 1, cmp: [] };
 let st = { ...D };
 try { Object.assign(st, JSON.parse(localStorage.getItem(LS) || localStorage.getItem('mycatalog.v2') || '{}')); } catch (e) { }
 // The language a page's URL implies (/p/x/ is Armenian, /en/ is English) is that page's language,
@@ -196,7 +196,7 @@ try { Object.assign(st, JSON.parse(localStorage.getItem(LS) || localStorage.getI
 let PREF_LANG = null; try { const sv = JSON.parse(localStorage.getItem(LS) || 'null'); if (sv && sv.lang) PREF_LANG = sv.lang; } catch (e) { }
 // Saved state is user-editable and outlives releases: a language we dropped, a sort that no longer
 // exists, or an array that came back as a string would all render as a broken page.
-for (const k of ['brands', 'cmp', 'cpus', 'gpus', 'shops', 'hforms', 'hconns', 'hplugs', 'spks', 'reses', 'atypes', 'gstyles', 'glenses', 'kinds']) if (!Array.isArray(st[k])) st[k] = [];
+for (const k of ['forms', 'brands', 'cmp', 'cpus', 'gpus', 'shops', 'hforms', 'hconns', 'hplugs', 'spks', 'reses', 'atypes', 'gstyles', 'glenses', 'kinds']) if (!Array.isArray(st[k])) st[k] = [];
 if (!Array.isArray(st.bounds) || st.bounds.length !== 2) st.bounds = null;
 if (!st.cmpConfigs || typeof st.cmpConfigs !== 'object' || Array.isArray(st.cmpConfigs)) st.cmpConfigs = {};
 // ?lang=ru from the Russian/English static pages opens the app in that language
@@ -932,8 +932,13 @@ function bandLabel(v) {
 // One table for every filter. 'min' is a "this much or more" radio, 'set' is a tick list where
 // any chosen value qualifies, 'flag' is a yes/no button. The bar, the option counts, the chips,
 // the reset and the pruning all read this, so a new filter is one entry and not six edits.
+// owner 28 Nov: foldables (Fold, Flip, iPhone Duo, Razr, Magic V...) get their own tag and filter
+const isFold = p => (p.category || 'phone') === 'phone' && /\b(fold\d*|flip\d*|duo|razr|magic ?v\d|find n\d|mix (fold|flip))\b/i.test(`${p.id} ${p.name}`);
+const FOLD_L = { hy: ['Ծալովի', 'Սովորական', 'Տեսակ'], ru: ['Складной', 'Обычный', 'Тип'], en: ['Foldable', 'Regular', 'Type'] };
+const foldL = i => (FOLD_L[st.lang] || FOLD_L.en)[i];
 const FILT = {
   brand: { kind: 'set', arr: 'brands', label: () => t('filter.brand'), of: p => p.brand, fmt: v => v },
+  form:  { kind: 'set', arr: 'forms', label: () => foldL(2), of: p => (p.category || 'phone') === 'phone' ? (isFold(p) ? 'foldable' : 'bar') : null, fmt: v => foldL(v === 'foldable' ? 0 : 1), vals: () => ['foldable', 'bar'] },
   shop:  { kind: 'set', arr: 'shops', label: () => x('shopLbl'), of: null, fmt: v => shopName(v) },
   // 'of' answers "does this product qualify" (its biggest variant), 'all' supplies the options
   // (every variant), so 256 GB can be offered even where no product stops there.
@@ -1053,7 +1058,7 @@ const osOf = p => { const v = String(p.os || '').replace(/\bwin ?1[01]\b/i, 'Win
 // varying is not the same as meaning something. A filter listed here still has to prove the
 // items in view differ on it before it is drawn.
 const ASK = {
-  phone:      ['ram', 'stor', 'batt', 'chg', 'hz', 'scr', 'weight', 'cam', 'water', 'g5', 'nfc', 'wless', 'sd', 'panel', 'os', 'year'],
+  phone:      ['form', 'ram', 'stor', 'batt', 'chg', 'hz', 'scr', 'weight', 'cam', 'water', 'g5', 'nfc', 'wless', 'sd', 'panel', 'os', 'year'],
   tablet:     ['ram', 'stor', 'batt', 'hz', 'scr', 'weight', 'g5', 'touch', 'panel', 'os', 'year'],
   laptop:     ['ram', 'stor', 'cpu', 'gpu', 'scr', 'res', 'hz', 'touch', 'weight', 'panel', 'os', 'year'],
   desktop:    ['ram', 'stor', 'cpu', 'gpu', 'scr', 'touch', 'panel', 'os', 'year'],
@@ -2612,7 +2617,7 @@ function detailView(p) {
   const nSpecs = PDP2 ? GROUPS.reduce((n, [, rs]) => n + rs.filter(([k, get]) => specAllowed(k, p) && specVal(get, selectedProduct(p, SEL)) != null).length, 0) : 0;
   const top = rows[0];
   return `<div class="shell product-page${PDP2 ? ' pdp2' : ''}">
-    <div class="navrow">${backLink('#/', t('nav.catalog'))}<span class="pbrand">${esc(p.brand)}${tierLabel(p) ? ' / ' + esc(tierLabel(p)) : ''}${isNew(p) ? ' / ' + esc(x('newBadge')) : ''}</span>
+    <div class="navrow">${backLink('#/', t('nav.catalog'))}<span class="pbrand">${esc(p.brand)}${tierLabel(p) ? ' / ' + esc(tierLabel(p)) : ''}${isFold(p) ? ' / ' + esc(foldL(0)) : ''}${isNew(p) ? ' / ' + esc(x('newBadge')) : ''}</span>
       ${PDP2 ? `<a class="p2-cmp" href="#/compare" aria-label="${esc(t('nav.compare') || 'Compare')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/></svg><b>${st.cmp.length || ''}</b></a>` : ''}</div>
 
     <div class="pstage">
@@ -2654,9 +2659,9 @@ function detailView(p) {
           <div class="pcta">
             ${offs.length ? `<a class="btn" href="#/offers/${esc(p.id)}">${esc(x('allOffers'))} (${offersFor(p).length})</a>` : ''}
             <button class="btn${offs.length ? ' ghost' : ''}" data-cmp-btn="${esc(p.id)}">${esc(inC ? t('detail.in_compare') : t('detail.add_compare'))}</button>
+            ${offs.length ? `<p class="pnote">${esc(x('priceSrc'))} · ${esc(x('updated'))} ${esc(updatedOn())}</p>` : ''}
           </div>
         </div>
-        ${offs.length ? `<p class="pnote">${esc(x('priceSrc'))} · ${esc(x('updated'))} ${esc(updatedOn())}</p>` : ''}
       </div>
     </div>
 

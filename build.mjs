@@ -843,9 +843,8 @@ User-agent: Google-Extended
 Allow: /
 Content-Signal: ai-input=yes,ai-train=yes
 
-# All other automated crawlers must stay out.
-User-agent: *
-Disallow: /
+# Every other crawler: Cloudflare's managed rules in front of this file already say
+# search=yes, ai-train=no for User-agent: * - a second '*' group here contradicted them (SEO audit 28 Nov).
 
 Sitemap: ${SITE}sitemap-index.xml
 `);

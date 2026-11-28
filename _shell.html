@@ -2033,8 +2033,8 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 .pbrand{font-size:13px;color:var(--muted)}
 .pcta{flex-wrap:wrap;align-items:center}
 .pnote{font-size:12px;color:var(--muted);margin:8px 0 0}
-@media(min-width:801px){.product-page .pgrid{grid-template-rows:1fr auto}.product-page .pshotwrap{grid-row:1;grid-column:1}.product-page .pside{grid-row:1/span 2;grid-column:2}.product-page .pnote{grid-row:2;grid-column:1;align-self:end;margin:0;position:relative;top:-15px}} /* price source far left, level with the All offers button */
-@media(max-width:800px){.product-page .pnote{order:99;margin:12px 0 0}} /* phones: price source at the end of the block */
+@media(min-width:801px){.product-page .pgrid{position:relative}.product-page .pside,.product-page .pcta{position:static}.product-page .pcta{display:flex;align-items:center}.product-page .pnote{position:absolute;left:0;margin:0;display:flex;align-items:center;height:var(--pcta-h,48px)}} /* price source far left, on the All offers row whatever the column heights */
+@media(max-width:800px){.product-page .pnote{flex-basis:100%;margin:12px 0 0}} /* phones: price source at the end of the block */
 
 /* owner 28 Nov: desktop header slims down once the page scrolls, like on phones */
 @media(min-width:801px){
