@@ -244,47 +244,6 @@
     ]
   },
   {
-    "id": "acer-aspire-3-a325-45",
-    "category": "laptop",
-    "brand": "Acer",
-    "name": "Aspire 3 A325-45",
-    "tier": "budget",
-    "priceAmd": 229000,
-    "priceAmdMax": 229000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "TN",
-      "resolution": "1366x768",
-      "refresh": 60,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core i3-1305U"
-    },
-    "graphics": {
-      "name": "Intel UHD Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1500
-    },
-    "released": "2024",
-    "summaryEn": "A 15-inch laptop with Intel Core i3-1305U.",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 512,
-        "priceAmd": 229000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ]
-  },
-  {
     "id": "acer-aspire-a16-51gm-71yf",
     "category": "laptop",
     "brand": "Acer",
@@ -463,48 +422,6 @@
     ],
     "colors": [
       "Gray"
-    ]
-  },
-  {
-    "id": "acer-aspire-go-15-ag15-51p-510u",
-    "category": "laptop",
-    "brand": "Acer",
-    "name": "Aspire GO 15 AG15-51P-510U",
-    "tier": "budget",
-    "priceAmd": 229000,
-    "priceAmdMax": 229000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "IPS",
-      "resolution": "1920x1200",
-      "refresh": 60,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core i5-1334U"
-    },
-    "graphics": {
-      "name": "Intel UHD Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1710
-    },
-    "os": "Windows 11",
-    "released": "2025",
-    "summaryEn": "A 15-inch laptop with Intel Core i5-1334U.",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 256,
-        "priceAmd": 249000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
     ]
   },
   {
@@ -961,53 +878,6 @@
     ]
   },
   {
-    "id": "acer-nitro-anv15-51-76er",
-    "category": "laptop",
-    "brand": "Acer",
-    "name": "Nitro ANV15-51-76ER",
-    "tier": "mid",
-    "priceAmd": 459000,
-    "priceAmdMax": 459000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "IPS",
-      "resolution": "1920x1080",
-      "refresh": 144,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core i7-13620H"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 4050 6GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2100
-    },
-    "os": "DOS",
-    "released": "2023",
-    "summaryEn": "A 15-inch laptop with Intel Core i7-13620H and Nvidia Geforce RTX 4050 6GB.",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 459000
-      }
-    ],
-    "battery": {
-      "capacity": 57
-    },
-    "unsure": [
-      "popularity"
-    ],
-    "sources": [
-      "https://www.notebookcheck.net/"
-    ]
-  },
-  {
     "id": "acer-nitro-anv16-71-760q",
     "category": "laptop",
     "brand": "Acer",
@@ -1094,53 +964,6 @@
     ],
     "colors": [
       "Black"
-    ]
-  },
-  {
-    "id": "acer-nitro-v15-anv15-52-57bb",
-    "category": "laptop",
-    "brand": "Acer",
-    "name": "Nitro V15 ANV15-52-57BB",
-    "tier": "mid",
-    "priceAmd": 429000,
-    "priceAmdMax": 429000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "IPS",
-      "resolution": "1920x1080",
-      "refresh": 144,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core i5-13420H"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 5050 8GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2100
-    },
-    "os": "DOS",
-    "released": "2025",
-    "summaryEn": "A 15-inch laptop with Intel Core i5-13420H and Nvidia Geforce RTX 5050 8GB.",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 429000
-      }
-    ],
-    "battery": {
-      "capacity": 57
-    },
-    "unsure": [
-      "popularity"
-    ],
-    "sources": [
-      "https://www.notebookcheck.net/"
     ]
   },
   {
@@ -8932,48 +8755,6 @@
     ]
   },
   {
-    "id": "asus-rog-strix-g16-g615lm-ds96",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "Rog Strix G16 G615LM-DS96",
-    "tier": "upper-mid",
-    "priceAmd": 899000,
-    "priceAmdMax": 899000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 16,
-      "type": "IPS",
-      "resolution": "2560x1600",
-      "refresh": 240,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core Ultra 9-275HX"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 5060 8GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2660
-    },
-    "os": "Windows 11",
-    "released": "2025",
-    "summaryEn": "A 16-inch laptop with Intel Core Ultra 9-275HX and Nvidia Geforce RTX 5060 8GB.",
-    "variants": [
-      {
-        "ram": 32,
-        "storage": 1024,
-        "priceAmd": 899000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ]
-  },
-  {
     "id": "asus-rog-strix-g18-g814ph-es94",
     "category": "laptop",
     "brand": "ASUS",
@@ -9223,47 +9004,6 @@
     ]
   },
   {
-    "id": "asus-rog-strix-g615lr-ms97",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "Rog Strix G615LR-MS97",
-    "tier": "flagship",
-    "priceAmd": 1299000,
-    "priceAmdMax": 1299000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 16,
-      "type": "IPS",
-      "resolution": "2560x1600",
-      "refresh": 240,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core Ultra 9-275HX"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 5070 TI 12GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2650
-    },
-    "released": "2025",
-    "summaryEn": "A 16-inch laptop with Intel Core Ultra 9-275HX and Nvidia Geforce RTX 5070 TI 12GB.",
-    "variants": [
-      {
-        "ram": 32,
-        "storage": 2048,
-        "priceAmd": 1299000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ]
-  },
-  {
     "id": "asus-rog-strix-g815lm-is96-rtx5060",
     "category": "laptop",
     "brand": "ASUS",
@@ -9314,51 +9054,6 @@
     ],
     "colors": [
       "Black"
-    ]
-  },
-  {
-    "id": "asus-rog-strix-g815lp-is96-rtx5070",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "Rog Strix G815LP-IS96(RTX5070)",
-    "tier": "flagship",
-    "priceAmd": 1139000,
-    "priceAmdMax": 1139000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 18,
-      "type": "IPS",
-      "resolution": "2560x1600",
-      "refresh": 240,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core Ultra 9-275HX"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 5070 8GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 3100
-    },
-    "os": "Windows 11",
-    "released": "2025",
-    "summaryEn": "A 18-inch laptop with Intel Core Ultra 9-275HX and Nvidia Geforce RTX 5070 8GB.",
-    "variants": [
-      {
-        "ram": 32,
-        "storage": 1024,
-        "priceAmd": 1139000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ],
-    "aliases": [
-      "Asus Rog Strix G815LP-IS96RTX5070"
     ]
   },
   {
@@ -9728,88 +9423,6 @@
     ]
   },
   {
-    "id": "asus-tuf-fa506nfr-hn129",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "TUF FA506NFR-HN129",
-    "tier": "mid",
-    "priceAmd": 359000,
-    "priceAmdMax": 359000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "IPS",
-      "resolution": "1920x1080",
-      "refresh": 144,
-      "touch": false
-    },
-    "chipset": {
-      "name": "AMD Ryzen 7 7435HS"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 2050 4GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2300
-    },
-    "released": "2023",
-    "summaryEn": "A 15-inch laptop with AMD Ryzen 7 7435HS and Nvidia Geforce RTX 2050 4GB.",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 512,
-        "priceAmd": 359000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ]
-  },
-  {
-    "id": "asus-tuf-fa507nv-eh53",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "TUF FA507NV-EH53",
-    "tier": "mid",
-    "priceAmd": 499000,
-    "priceAmdMax": 499000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "IPS",
-      "resolution": "1920x1080",
-      "refresh": 144,
-      "touch": false
-    },
-    "chipset": {
-      "name": "AMD Ryzen 5 7535HS"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 4060 8GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2200
-    },
-    "released": "2023",
-    "summaryEn": "A 15-inch laptop with AMD Ryzen 5 7535HS and Nvidia Geforce RTX 4060 8GB.",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 499000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ]
-  },
-  {
     "id": "asus-tuf-fa707nug-hx154",
     "category": "laptop",
     "brand": "ASUS",
@@ -9857,53 +9470,6 @@
     ],
     "colors": [
       "Black"
-    ]
-  },
-  {
-    "id": "asus-tuf-fx607vu-ds73",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "TUF FX607VU-DS73",
-    "tier": "upper-mid",
-    "priceAmd": 599000,
-    "priceAmdMax": 599000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 16,
-      "type": "IPS",
-      "resolution": "1920x1200",
-      "refresh": 144,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core i7-13620H"
-    },
-    "graphics": {
-      "name": "Nvidia RTX 5050 8GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2300
-    },
-    "os": "DOS",
-    "released": "2024",
-    "summaryEn": "A 16-inch laptop with Intel Core i7-13620H and Nvidia RTX 5050 8GB.",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 599000
-      }
-    ],
-    "battery": {
-      "capacity": 56
-    },
-    "unsure": [
-      "popularity"
-    ],
-    "sources": [
-      "https://www.notebookcheck.net/"
     ]
   },
   {
@@ -10696,48 +10262,6 @@
     "os": "Windows 11"
   },
   {
-    "id": "asus-vivobook-15-f1504vap-bs54t",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "VivoBook 15 F1504VAP-BS54T",
-    "tier": "mid",
-    "priceAmd": 289000,
-    "priceAmdMax": 289000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "IPS",
-      "resolution": "1920x1080",
-      "refresh": 60,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core 5-120U"
-    },
-    "graphics": {
-      "name": "Intel Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1710
-    },
-    "os": "Windows 11",
-    "released": "2025",
-    "summaryEn": "A 15-inch laptop with Intel Core 5-120U.",
-    "variants": [
-      {
-        "ram": 12,
-        "storage": 512,
-        "priceAmd": 289000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ]
-  },
-  {
     "id": "asus-vivobook-15-m1502n",
     "category": "laptop",
     "brand": "ASUS",
@@ -10880,62 +10404,6 @@
       "e-catalog",
       "https://www.asus.com/"
     ]
-  },
-  {
-    "category": "laptop",
-    "os": "Windows 11",
-    "id": "asus-vivobook-15x-m1503-oled",
-    "brand": "ASUS",
-    "name": "Vivobook 15X M1503 OLED",
-    "tier": "budget",
-    "released": "2022-08",
-    "priceAmd": 214900,
-    "priceAmdMax": 214900,
-    "popularity": 34,
-    "accent": "#585D64",
-    "display": {
-      "size": 15.6,
-      "type": "2.8K OLED",
-      "refresh": 120,
-      "touch": false,
-      "resolution": "1920x1080"
-    },
-    "chipset": {
-      "name": "AMD Ryzen 5 4600H"
-    },
-    "graphics": {
-      "name": "AMD Radeon Graphics",
-      "type": "integrated"
-    },
-    "battery": {
-      "capacity": 70
-    },
-    "connectivity": {
-      "wifi": "Wi-Fi 6"
-    },
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 512,
-        "priceAmd": 214900
-      }
-    ],
-    "colors": [
-      "Quiet Blue"
-    ],
-    "summaryEn": "The cheapest OLED in the catalogue, at 1.7 kg.",
-    "unsure": [
-      "popularity",
-      "colors"
-    ],
-    "aliases": [
-      "ASUS Vivobook 15X OLED",
-      "ASUS Vivobook 15X OLED M1503",
-      "Vivobook 15X OLED M1503"
-    ],
-    "body": {
-      "weight": 1700
-    }
   },
   {
     "id": "asus-vivobook-16-amd-ryzen-7-7730u-90nb10r1-m00ch0-w11",
@@ -11130,59 +10598,6 @@
     "os": "Windows 11"
   },
   {
-    "category": "laptop",
-    "os": "Windows 11",
-    "id": "asus-vivobook-16-ultra7-oled",
-    "brand": "ASUS",
-    "name": "Vivobook 16 OLED (Core Ultra 7)",
-    "tier": "mid",
-    "released": "2025-03",
-    "priceAmd": 458000,
-    "priceAmdMax": 458000,
-    "popularity": 46,
-    "accent": "#53565C",
-    "display": {
-      "size": 16,
-      "touch": false,
-      "resolution": "2880x1800"
-    },
-    "chipset": {
-      "name": "Intel Core Ultra 7 255H"
-    },
-    "graphics": {
-      "name": "Intel Arc Graphics",
-      "type": "integrated"
-    },
-    "battery": {},
-    "connectivity": {},
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 1024,
-        "priceAmd": 458000
-      }
-    ],
-    "colors": [
-      "Matte Gray"
-    ],
-    "summaryEn": "Sixteen inches of OLED and a terabyte of storage, without an ultrabook's price.",
-    "unsure": [
-      "popularity"
-    ],
-    "aliases": [
-      "Asus Vivobook 16 OLED",
-      "ASUS Vivobook 16 OLED M3604",
-      "Vivobook 16 OLED Ultra 7-255H",
-      "Vivobook 16X OLED M3604"
-    ],
-    "body": {
-      "weight": 1760
-    },
-    "sources": [
-      "https://www.zigzag.am/en/asus-vivobook-16-oled-ultra-7-255h-16gb-1tb-matte-gray-90nb16i2-m00640.html"
-    ]
-  },
-  {
     "id": "asus-vivobook-17-x1704vap",
     "category": "laptop",
     "brand": "ASUS",
@@ -11273,47 +10688,6 @@
     ],
     "colors": [
       "Black"
-    ]
-  },
-  {
-    "id": "asus-vivobook-e1404ga-nk006w",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "VivoBook E1404GA-NK006W",
-    "tier": "budget",
-    "priceAmd": 209000,
-    "priceAmdMax": 209000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 14,
-      "resolution": "1920x1080",
-      "refresh": 60,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core i3-N305"
-    },
-    "graphics": {
-      "name": "Intel UHD Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1380
-    },
-    "os": "Windows 11",
-    "released": "2023",
-    "summaryEn": "A 14-inch laptop with Intel Core i3-N305.",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 512,
-        "priceAmd": 209000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
     ]
   },
   {
@@ -11535,47 +10909,6 @@
     ],
     "colors": [
       "Black"
-    ]
-  },
-  {
-    "id": "asus-vivobook-flip-14-tp3407sa-ds74t",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "VivoBook Flip 14-TP3407SA-DS74T",
-    "tier": "mid",
-    "priceAmd": 389000,
-    "priceAmdMax": 389000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 14,
-      "type": "OLED",
-      "resolution": "1920x1200",
-      "refresh": 60,
-      "touch": true
-    },
-    "chipset": {
-      "name": "Intel Core Ultra 7-256V"
-    },
-    "graphics": {
-      "name": "Intel Arc Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1570
-    },
-    "released": "2025",
-    "summaryEn": "A 14-inch laptop with Intel Core Ultra 7-256V.",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 1024,
-        "priceAmd": 389000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
     ]
   },
   {
@@ -15451,52 +14784,6 @@
     ]
   },
   {
-    "id": "dell-alienware-16x-aurora-ac16251-rtx-5060",
-    "category": "laptop",
-    "brand": "Dell",
-    "name": "Alienware 16X Aurora-AC16251(RTX 5060)",
-    "tier": "upper-mid",
-    "priceAmd": 779000,
-    "priceAmdMax": 779000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 16,
-      "type": "IPS",
-      "resolution": "2560x1600",
-      "refresh": 240,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core Ultra 9-275HX"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 5060 8GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2610
-    },
-    "os": "DOS",
-    "released": "2025",
-    "summaryEn": "A 16-inch laptop with Intel Core Ultra 9-275HX and Nvidia Geforce RTX 5060 8GB.",
-    "variants": [
-      {
-        "ram": 32,
-        "storage": 1024,
-        "priceAmd": 779000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ],
-    "aliases": [
-      "Dell Alienware 16X Aurora-AC16251RTX 5060"
-    ],
-    "year": 2025
-  },
-  {
     "id": "dell-alienware-18-area-51-32gb-rtx-5080",
     "category": "laptop",
     "brand": "Dell",
@@ -15701,48 +14988,6 @@
     "colors": [
       "Gray"
     ]
-  },
-  {
-    "id": "dell-g5-15-5535",
-    "category": "laptop",
-    "brand": "Dell",
-    "name": "G5 15 5535",
-    "tier": "upper-mid",
-    "priceAmd": 529000,
-    "priceAmdMax": 529000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "IPS",
-      "resolution": "1920x1080",
-      "refresh": 165,
-      "touch": false
-    },
-    "chipset": {
-      "name": "AMD Ryzen 7 7840HS"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 4060 8GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2810
-    },
-    "released": "2023",
-    "summaryEn": "A 15-inch laptop with AMD Ryzen 7 7840HS and Nvidia Geforce RTX 4060 8GB.",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 529000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ],
-    "year": 2023
   },
   {
     "id": "dell-inspiron-16",
@@ -16444,40 +15689,6 @@
     ]
   },
   {
-    "id": "dell-pro-e2425hm",
-    "category": "monitor",
-    "brand": "Dell",
-    "name": "Pro E2425HM",
-    "tier": "budget",
-    "priceAmd": 55000,
-    "priceAmdMax": 55000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 23.8,
-      "type": "IPS",
-      "resolution": "1920 x 1080",
-      "refresh": 100,
-      "brightness": 250,
-      "touch": false
-    },
-    "connectivity": {
-      "ports": "DisplayPort, HDMI, VGA"
-    },
-    "summaryEn": "A 23.8-inch IPS monitor at 100 Hz.",
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 55000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ]
-  },
-  {
     "id": "dell-se2425hm",
     "category": "monitor",
     "brand": "Dell",
@@ -17000,57 +16211,6 @@
     ],
     "colors": [
       "Silver"
-    ],
-    "year": 2024,
-    "sources": [
-      "https://www.notebookcheck.net/"
-    ]
-  },
-  {
-    "id": "dell-xps-9350-ultra-9",
-    "category": "laptop",
-    "brand": "Dell",
-    "name": "XPS 9350(Ultra 9)",
-    "tier": "flagship",
-    "priceAmd": 969000,
-    "priceAmdMax": 969000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 13,
-      "type": "IPS",
-      "resolution": "1920x1200",
-      "refresh": 120,
-      "touch": true
-    },
-    "chipset": {
-      "name": "Intel Core Ultra 9-288V"
-    },
-    "graphics": {
-      "name": "Intel Arc Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1190
-    },
-    "os": "Windows 11",
-    "released": "2024",
-    "summaryEn": "A 13-inch laptop with Intel Core Ultra 9-288V.",
-    "variants": [
-      {
-        "ram": 32,
-        "storage": 1024,
-        "priceAmd": 969000
-      }
-    ],
-    "battery": {
-      "capacity": 55
-    },
-    "unsure": [
-      "popularity"
-    ],
-    "aliases": [
-      "Dell XPS 9350Ultra 9"
     ],
     "year": 2024,
     "sources": [
@@ -18286,49 +17446,6 @@
     ],
     "sources": [
       "https://www.dyson.com/ (official product images 389922-01, 111952-01)"
-    ]
-  },
-  {
-    "id": "dyson-r-dh17",
-    "category": "haircare",
-    "brand": "Dyson",
-    "name": "Supersonic r HD17",
-    "aliases": [
-      "Dyson Supersonic r™ DH17",
-      "Dyson Supersonic r DH17",
-      "Supersonic r DH17",
-      "Dyson Supersonic r HD17"
-    ],
-    "tier": "mid",
-    "priceAmd": 229000,
-    "priceAmdMax": 229000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 229000
-      }
-    ],
-    "display": {},
-    "battery": {},
-    "summaryEn": "Dyson r™ DH17.",
-    "unsure": [
-      "popularity"
-    ],
-    "appliance": {
-      "type": "hair_dryer",
-      "power": 1700,
-      "airflow": "12.4 L/s",
-      "noise": "80.1 dBA"
-    },
-    "body": {
-      "weight": 325
-    },
-    "sources": [
-      "https://www.dyson.com.sg/spare-parts/hair-care/hair-dryers",
-      "https://www.dyson.co.uk/hair-care/hair-dryers/supersonic-r/straight-wavy-ceramic-pink-rose-gold"
     ]
   },
   {
@@ -24741,76 +23858,6 @@
     ]
   },
   {
-    "id": "honor-magic7",
-    "category": "phone",
-    "brand": "Honor",
-    "name": "Magic7",
-    "aliases": [],
-    "tier": "mid",
-    "priceAmd": 299000,
-    "priceAmdMax": 299000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 299000
-      }
-    ],
-    "display": {
-      "size": 6.78,
-      "resolution": "1264x2800",
-      "refresh": 120,
-      "ppi": 453,
-      "brightness": 5000,
-      "type": "OLED"
-    },
-    "battery": {
-      "capacity": 5650,
-      "wired": 100,
-      "wireless": 80
-    },
-    "summaryEn": "Honor Magic7.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Android, MagicOS",
-    "year": 2024,
-    "chipset": {
-      "name": "Qualcomm Snapdragon 8 Elite",
-      "process": "3 nm",
-      "gpu": "Adreno 830",
-      "cpu": "Octa-core (2x4.32 GHz Oryon V2 Phoenix L + 6x3.53 GHz Oryon V2 Phoenix M)"
-    },
-    "body": {
-      "weight": 199,
-      "height": 162.1,
-      "width": 75.8,
-      "thickness": 7.9,
-      "materials": "Plastic",
-      "ip": "IP68"
-    },
-    "connectivity": {
-      "network": "5G",
-      "bluetooth": "5.4",
-      "wifi": "Wi-Fi 7",
-      "nfc": true,
-      "sim": "Dual SIM"
-    },
-    "cardSlot": false,
-    "camera": {
-      "modules": 3,
-      "main": "48 MP, f/1.9",
-      "front": "50 MP",
-      "video": "4K"
-    },
-    "released": "2024-10",
-    "sources": [
-      "kimovil"
-    ]
-  },
-  {
     "id": "honor-magicbook-pro-16-ultra-5-125h-24-1-w11h-5301ajjg",
     "category": "laptop",
     "brand": "Honor",
@@ -25162,71 +24209,6 @@
     ]
   },
   {
-    "id": "honor-pad-9-5g",
-    "category": "tablet",
-    "brand": "Honor",
-    "name": "Pad 9 5G",
-    "aliases": [
-      "Պլանշետ Honor Pad 9 5G"
-    ],
-    "tier": "mid",
-    "priceAmd": 134900,
-    "priceAmdMax": 134900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 128,
-        "priceAmd": 134900
-      }
-    ],
-    "display": {
-      "size": 12.1,
-      "resolution": "2590x1600",
-      "refresh": 120,
-      "ppi": 252,
-      "type": "TFT LCD (IPS)"
-    },
-    "battery": {
-      "capacity": 8300,
-      "wired": 35
-    },
-    "summaryEn": "Honor Pad 9 5G.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Android, MagicOS",
-    "chipset": {
-      "name": "Qualcomm Snapdragon 6 Gen1",
-      "process": "4 nm",
-      "gpu": "Adreno 710"
-    },
-    "body": {
-      "weight": 555,
-      "height": 278.3,
-      "width": 180.1,
-      "thickness": 7,
-      "materials": "Glass",
-      "ip": "IP53"
-    },
-    "connectivity": {
-      "bluetooth": "5.1",
-      "wifi": "Wi-Fi 6",
-      "nfc": false
-    },
-    "cardSlot": true,
-    "camera": {
-      "main": "13 MP, f/2.0",
-      "front": "8 MP",
-      "video": "4K"
-    },
-    "released": "2023-12",
-    "sources": [
-      "kimovil"
-    ]
-  },
-  {
     "id": "honor-pad-x7-jms-w09",
     "category": "tablet",
     "brand": "Honor",
@@ -25551,71 +24533,6 @@
     ]
   },
   {
-    "id": "honor-x5b-plus",
-    "category": "phone",
-    "brand": "Honor",
-    "name": "X5b Plus",
-    "aliases": [],
-    "tier": "budget",
-    "priceAmd": 39900,
-    "priceAmdMax": 39900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 4,
-        "storage": null,
-        "priceAmd": 39900
-      }
-    ],
-    "display": {
-      "size": 6.56,
-      "resolution": "720x1612",
-      "refresh": 90,
-      "ppi": 269,
-      "type": "TFT LCD (IPS)"
-    },
-    "battery": {
-      "capacity": 5200,
-      "wired": 10
-    },
-    "summaryEn": "Honor X5b Plus.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Android, MagicOS",
-    "year": 2024,
-    "chipset": {
-      "name": "MediaTek Helio G36",
-      "process": "12 nm",
-      "gpu": "IMG PowerVR GE8320 680 MHz"
-    },
-    "body": {
-      "weight": 194,
-      "height": 163.8,
-      "width": 75.7,
-      "thickness": 8.7,
-      "materials": "Plastic"
-    },
-    "connectivity": {
-      "network": "4G",
-      "bluetooth": "5.1",
-      "wifi": "Wi-Fi 5",
-      "nfc": true,
-      "sim": "Dual SIM"
-    },
-    "cardSlot": true,
-    "camera": {
-      "modules": 2,
-      "main": "50 MP, f/1.8",
-      "front": "5 MP"
-    },
-    "released": "2024-10",
-    "sources": [
-      "kimovil"
-    ]
-  },
-  {
     "id": "honor-x6c",
     "category": "phone",
     "brand": "Honor",
@@ -25682,72 +24599,6 @@
     "sources": [
       "kimovil",
       "https://www.gsmarena.com/a-13938.php"
-    ]
-  },
-  {
-    "id": "honor-x7b",
-    "category": "phone",
-    "brand": "Honor",
-    "name": "X7b",
-    "aliases": [],
-    "tier": "budget",
-    "priceAmd": 64900,
-    "priceAmdMax": 64900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 128,
-        "priceAmd": 64900
-      }
-    ],
-    "display": {
-      "size": 6.8,
-      "resolution": "1080x2412",
-      "ppi": 389,
-      "type": "LCD IPS"
-    },
-    "battery": {
-      "capacity": 5330,
-      "wired": 35
-    },
-    "summaryEn": "Honor X7b.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Android, MagicOS",
-    "year": 2023,
-    "chipset": {
-      "name": "Qualcomm Snapdragon 680 (SM6225)",
-      "process": "6 nm",
-      "gpu": "Adreno 610",
-      "cpu": "Octa-core (4x2.4 GHz Kryo 265 Gold & 4x1.9 GHz Kryo 265 Silver)"
-    },
-    "body": {
-      "weight": 196,
-      "height": 166.8,
-      "width": 76.5,
-      "thickness": 8.2,
-      "materials": "Plastic",
-      "ip": "IP54"
-    },
-    "connectivity": {
-      "network": "4G",
-      "bluetooth": "5.1",
-      "wifi": "Wi-Fi 6",
-      "nfc": true,
-      "sim": "Dual SIM"
-    },
-    "cardSlot": true,
-    "camera": {
-      "modules": 4,
-      "main": "108 MP, f/1.8",
-      "front": "8 MP"
-    },
-    "released": "2023-12",
-    "sources": [
-      "kimovil"
     ]
   },
   {
@@ -26938,47 +25789,6 @@
     ]
   },
   {
-    "id": "hp-15-fd0123dx",
-    "category": "laptop",
-    "brand": "HP",
-    "name": "15-FD0123DX",
-    "tier": "budget",
-    "priceAmd": 219000,
-    "priceAmdMax": 219000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "resolution": "1366x768",
-      "refresh": 60,
-      "touch": true
-    },
-    "chipset": {
-      "name": "Intel Core i3-1315U"
-    },
-    "graphics": {
-      "name": "Intel UHD Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1590
-    },
-    "os": "Windows 11",
-    "released": "2023",
-    "summaryEn": "A 15-inch laptop with Intel Core i3-1315U.",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 256,
-        "priceAmd": 219000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ]
-  },
-  {
     "id": "hp-15-fd0133wm",
     "category": "laptop",
     "brand": "HP",
@@ -27364,48 +26174,6 @@
     ]
   },
   {
-    "id": "hp-15-fd1899nr",
-    "category": "laptop",
-    "brand": "HP",
-    "name": "15-FD1899NR",
-    "tier": "mid",
-    "priceAmd": 318000,
-    "priceAmdMax": 318000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "IPS",
-      "resolution": "1920x1080",
-      "refresh": 60,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core 7-150U"
-    },
-    "graphics": {
-      "name": "Intel UHD Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1590
-    },
-    "os": "Windows 11",
-    "released": "2024",
-    "summaryEn": "A 15-inch laptop with Intel Core 7-150U.",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 318000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ]
-  },
-  {
     "id": "hp-15-fd2050wm",
     "category": "laptop",
     "brand": "HP",
@@ -27550,50 +26318,6 @@
     ],
     "colors": [
       "Silver"
-    ]
-  },
-  {
-    "id": "hp-15t-fd100-ultra-5",
-    "category": "laptop",
-    "brand": "HP",
-    "name": "15T-FD100(Ultra 5)",
-    "tier": "mid",
-    "priceAmd": 329000,
-    "priceAmdMax": 329000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "IPS",
-      "resolution": "1920x1080",
-      "refresh": 60,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core Ultra 5-125H"
-    },
-    "graphics": {
-      "name": "Intel Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1650
-    },
-    "released": "2024",
-    "summaryEn": "A 15-inch laptop with Intel Core Ultra 5-125H.",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 256,
-        "priceAmd": 329000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ],
-    "aliases": [
-      "HP 15T-FD100Ultra 5"
     ]
   },
   {
@@ -28361,50 +27085,6 @@
     ],
     "colors": [
       "Black"
-    ]
-  },
-  {
-    "id": "hp-omen-16t-wf100-rtx-4070",
-    "category": "laptop",
-    "brand": "HP",
-    "name": "Omen 16T-WF100(RTX 4070)",
-    "tier": "upper-mid",
-    "priceAmd": 699000,
-    "priceAmdMax": 699000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 16,
-      "type": "IPS",
-      "resolution": "1920x1080",
-      "refresh": 165,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core i7-14700HX"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 4070 8GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2390
-    },
-    "released": "2024",
-    "summaryEn": "A 16-inch laptop with Intel Core i7-14700HX and Nvidia Geforce RTX 4070 8GB.",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 699000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ],
-    "aliases": [
-      "HP Omen 16T-WF100RTX 4070"
     ]
   },
   {
@@ -29619,53 +28299,6 @@
     ],
     "colors": [
       "Gray"
-    ]
-  },
-  {
-    "id": "hp-victus-15-fa2317tx",
-    "category": "laptop",
-    "brand": "HP",
-    "name": "Victus 15-FA2317TX",
-    "tier": "mid",
-    "priceAmd": 479000,
-    "priceAmdMax": 479000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 16,
-      "type": "IPS",
-      "resolution": "1920x1080",
-      "refresh": 144,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core i7-13620H"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 4050 6GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2450
-    },
-    "os": "Windows 11",
-    "released": "2025",
-    "summaryEn": "A 16-inch laptop with Intel Core i7-13620H and Nvidia Geforce RTX 4050 6GB.",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 479000
-      }
-    ],
-    "battery": {
-      "capacity": 70
-    },
-    "unsure": [
-      "popularity"
-    ],
-    "sources": [
-      "https://www.notebookcheck.net/"
     ]
   },
   {
@@ -32504,54 +31137,6 @@
     ]
   },
   {
-    "id": "lenovo-ideapad-1-15amn7",
-    "category": "laptop",
-    "brand": "Lenovo",
-    "name": "IdeaPad 1 15AMN7",
-    "tier": "budget",
-    "priceAmd": 229000,
-    "priceAmdMax": 229000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "IPS",
-      "resolution": "1920x1080",
-      "refresh": 60,
-      "touch": false
-    },
-    "chipset": {
-      "name": "AMD Ryzen 5 7520U"
-    },
-    "graphics": {
-      "name": "AMD Radeon 610M Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1590
-    },
-    "os": "Windows 11",
-    "released": "2022",
-    "summaryEn": "A 15-inch laptop with AMD Ryzen 5 7520U.",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 256,
-        "priceAmd": 229000
-      }
-    ],
-    "battery": {
-      "capacity": 42
-    },
-    "unsure": [
-      "popularity"
-    ],
-    "year": 2022,
-    "sources": [
-      "https://www.notebookcheck.net/"
-    ]
-  },
-  {
     "id": "lenovo-ideapad-1-15iru7",
     "category": "laptop",
     "brand": "Lenovo",
@@ -32606,49 +31191,6 @@
     "sources": [
       "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_1_15IRU7"
     ]
-  },
-  {
-    "id": "lenovo-ideapad-3-15itl6",
-    "category": "laptop",
-    "brand": "Lenovo",
-    "name": "IdeaPad 3 15ITL6",
-    "tier": "mid",
-    "priceAmd": 329000,
-    "priceAmdMax": 329000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "TN",
-      "resolution": "1920x1080",
-      "refresh": 60,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core i7-1165G7"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce MX450 2GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 1650
-    },
-    "os": "DOS",
-    "released": "2021",
-    "summaryEn": "A 15-inch laptop with Intel Core i7-1165G7 and Nvidia Geforce MX450 2GB.",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 1024,
-        "priceAmd": 329000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ],
-    "year": 2021
   },
   {
     "id": "lenovo-ideapad-5-14ial10",
@@ -32751,49 +31293,6 @@
     "colors": [
       "Gray"
     ]
-  },
-  {
-    "id": "lenovo-ideapad-5-16iru9",
-    "category": "laptop",
-    "brand": "Lenovo",
-    "name": "IdeaPad 5 16IRU9",
-    "tier": "mid",
-    "priceAmd": 335000,
-    "priceAmdMax": 335000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 16,
-      "type": "IPS",
-      "resolution": "1920x1200",
-      "refresh": 60,
-      "touch": true
-    },
-    "chipset": {
-      "name": "Intel Core 5-120U"
-    },
-    "graphics": {
-      "name": "Intel Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 2000
-    },
-    "os": "DOS",
-    "released": "2024",
-    "summaryEn": "A 16-inch laptop with Intel Core 5-120U.",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 335000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ],
-    "year": 2024
   },
   {
     "id": "lenovo-ideapad-5-2-in-1-14iru9",
@@ -38800,53 +37299,6 @@
     ]
   },
   {
-    "id": "msi-katana-15-hx-b14wgk-016us",
-    "category": "laptop",
-    "brand": "MSI",
-    "name": "Katana 15 HX B14WGK-016US",
-    "tier": "upper-mid",
-    "priceAmd": 849000,
-    "priceAmdMax": 849000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 15,
-      "type": "IPS",
-      "resolution": "2560x1440",
-      "refresh": 165,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core i9-14900HX"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 5070 8GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2400
-    },
-    "os": "DOS",
-    "released": "2025",
-    "summaryEn": "A 15-inch laptop with Intel Core i9-14900HX and Nvidia Geforce RTX 5070 8GB.",
-    "variants": [
-      {
-        "ram": 32,
-        "storage": 1024,
-        "priceAmd": 849000
-      }
-    ],
-    "battery": {
-      "capacity": 75
-    },
-    "unsure": [
-      "popularity"
-    ],
-    "sources": [
-      "https://www.notebookcheck.net/"
-    ]
-  },
-  {
     "id": "msi-katana-15-hx-b14wgk-293us",
     "category": "laptop",
     "brand": "MSI",
@@ -41559,87 +40011,6 @@
     "body": {
       "weight": 34
     }
-  },
-  {
-    "id": "samsung-galaxy-a06",
-    "brand": "Samsung",
-    "name": "Galaxy A06",
-    "tier": "budget",
-    "released": "2024-08",
-    "priceAmd": 47000,
-    "priceAmdMax": 58000,
-    "popularity": 58,
-    "accent": "#a9c6dd",
-    "display": {
-      "size": 6.7,
-      "type": "PLS LCD",
-      "resolution": "720x1600",
-      "refresh": 60,
-      "ppi": 262
-    },
-    "chipset": {
-      "name": "MediaTek Helio G85",
-      "process": "12 nm",
-      "cpu": "Octa-core (2x2.0 GHz Cortex-A75 & 6x1.8 GHz Cortex-A55)",
-      "gpu": "Mali-G52 MC2"
-    },
-    "variants": [
-      {
-        "ram": 4,
-        "storage": 64,
-        "priceAmd": 47000
-      },
-      {
-        "ram": 4,
-        "storage": 128,
-        "priceAmd": 52000
-      },
-      {
-        "ram": 6,
-        "storage": 128,
-        "priceAmd": 58000
-      }
-    ],
-    "camera": {
-      "main": "50 MP, f/1.8",
-      "front": "8 MP, f/2.0",
-      "video": "1080p@30fps",
-      "modules": 2
-    },
-    "battery": {
-      "capacity": 5000,
-      "wired": 25,
-      "wireless": 0
-    },
-    "body": {
-      "height": 167.3,
-      "width": 77.3,
-      "thickness": 7.9,
-      "weight": 189,
-      "materials": "Plastic front, plastic frame, plastic back"
-    },
-    "connectivity": {
-      "network": "4G LTE",
-      "sim": "Dual Nano-SIM",
-      "bluetooth": "5.3",
-      "wifi": "Wi-Fi 5",
-      "nfc": false
-    },
-    "cardSlot": true,
-    "os": "Android 14, One UI 6.1",
-    "colors": [
-      "Black",
-      "Light Blue",
-      "Gold"
-    ],
-    "summaryEn": "An entry-level Samsung with a large 720p LCD, 5000 mAh battery and a 50 MP camera, built for basic daily use.",
-    "unsure": [
-      "variants"
-    ],
-    "category": "phone",
-    "sources": [
-      "kimovil"
-    ]
   },
   {
     "id": "samsung-galaxy-a07",
@@ -45087,92 +43458,6 @@
     ]
   },
   {
-    "id": "samsung-galaxy-tab-s9-fe-x510",
-    "category": "tablet",
-    "brand": "Samsung",
-    "name": "Galaxy Tab S9 FE",
-    "aliases": [
-      "Samsung Galaxy Tab S9 FE X510 Silver",
-      "Samsung Galaxy Tab S9 FE X510 Mint",
-      "Samsung Galaxy Tab S9 FE X510 Gray",
-      "Samsung Galaxy Tab S9 FE X510 Lavender",
-      "Galaxy Tab S9 FE X510",
-      "Galaxy Tab S9 FE X516",
-      "Samsung Galaxy Tab S9 FE X516 Mint",
-      "Samsung Galaxy Tab S9 FE X516 Silver",
-      "Samsung Galaxy Tab S9 FE X516 Lavender",
-      "Samsung Galaxy Tab S9 FE X516 Gray"
-    ],
-    "tier": "mid",
-    "priceAmd": 164000,
-    "priceAmdMax": 203000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 6,
-        "storage": 128,
-        "priceAmd": 164000
-      },
-      {
-        "ram": 8,
-        "storage": 256,
-        "priceAmd": 203000
-      }
-    ],
-    "display": {
-      "size": 10.9,
-      "resolution": "2304x1440",
-      "refresh": 90,
-      "ppi": 249,
-      "type": "LCD IPS"
-    },
-    "battery": {
-      "capacity": 8000,
-      "wired": 45
-    },
-    "summaryEn": "Samsung Galaxy Tab S9 FE X510.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Android, One UI",
-    "year": 2023,
-    "chipset": {
-      "name": "Exynos 1380",
-      "process": "5 nm",
-      "gpu": "ARM Mali-G68 MP5"
-    },
-    "body": {
-      "weight": 521,
-      "height": 254.3,
-      "width": 165.8,
-      "thickness": 6.5,
-      "materials": "Aluminium alloy",
-      "ip": "IP68"
-    },
-    "connectivity": {
-      "bluetooth": "5.3",
-      "wifi": "Wi-Fi 6",
-      "nfc": false
-    },
-    "cardSlot": true,
-    "camera": {
-      "main": "12 MP, f/2.0",
-      "front": "8 MP",
-      "video": "4K"
-    },
-    "released": "2023-10",
-    "sources": [
-      "kimovil"
-    ],
-    "colors": [
-      "Gray",
-      "Silver",
-      "Lavender",
-      "Mint"
-    ]
-  },
-  {
     "id": "samsung-galaxy-tab-s9-plus",
     "category": "tablet",
     "brand": "Samsung",
@@ -47261,43 +45546,6 @@
     ],
     "colors": [
       "Black"
-    ]
-  },
-  {
-    "id": "samsung-qe55ls03bauxce",
-    "category": "tv",
-    "brand": "Samsung",
-    "name": "The Frame LS03B (QE55LS03BAUXCE)",
-    "aliases": [
-      "QE55LS03BAUXCE"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 429000,
-    "priceAmdMax": 429000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 429000
-      }
-    ],
-    "display": {
-      "size": 55,
-      "resolution": "3840 x 2160",
-      "refresh": 120,
-      "type": "LED"
-    },
-    "battery": {},
-    "summaryEn": "Samsung QE55LS03BAUXCE.",
-    "unsure": [
-      "popularity",
-      "display.refresh"
-    ],
-    "os": "Tizen",
-    "sources": [
-      "kitele"
     ]
   },
   {
@@ -50315,41 +48563,6 @@
     ]
   },
   {
-    "id": "sony-k-75xr70",
-    "category": "tv",
-    "brand": "Sony",
-    "name": "K-75XR70",
-    "aliases": [],
-    "tier": "flagship",
-    "priceAmd": 1234900,
-    "priceAmdMax": 1234900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 1234900
-      }
-    ],
-    "display": {
-      "size": 75,
-      "type": "Mini-LED",
-      "resolution": "3840 x 2160",
-      "refresh": 120
-    },
-    "battery": {},
-    "summaryEn": "Sony K-75XR70.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Google TV",
-    "sources": [
-      "kitele",
-      "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k75xr70"
-    ]
-  },
-  {
     "id": "sony-kd-55x85l",
     "category": "tv",
     "brand": "Sony",
@@ -52160,39 +50373,6 @@
     "connectivity": {
       "ports": "4 × HDMI 2.1"
     }
-  },
-  {
-    "id": "tcl-75c7k",
-    "category": "tv",
-    "brand": "TCL",
-    "name": "75C7K",
-    "tier": "upper-mid",
-    "priceAmd": 779900,
-    "priceAmdMax": 779900,
-    "popularity": 58,
-    "accent": "#5A6B7C",
-    "display": {
-      "size": 75,
-      "type": "QLED Mini-LED",
-      "resolution": "3840 x 2160",
-      "refresh": 144
-    },
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 779900
-      }
-    ],
-    "battery": {},
-    "summaryEn": "A 75-inch QLED television.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Google TV",
-    "sources": [
-      "kitele"
-    ]
   },
   {
     "id": "tcl-75t6d",
@@ -56700,75 +54880,6 @@
     ]
   },
   {
-    "id": "xiaomi-redmi-13c",
-    "category": "phone",
-    "brand": "Xiaomi",
-    "name": "Redmi 13C",
-    "aliases": [],
-    "tier": "budget",
-    "priceAmd": 34900,
-    "priceAmdMax": 34900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 4,
-        "storage": 128,
-        "priceAmd": 34900
-      }
-    ],
-    "display": {
-      "size": 6.74,
-      "resolution": "720x1600",
-      "refresh": 90,
-      "ppi": 260,
-      "brightness": 600,
-      "type": "LTPS LCD"
-    },
-    "battery": {
-      "capacity": 5000,
-      "wired": 18
-    },
-    "summaryEn": "Xiaomi Redmi 13C.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Android, HyperOS",
-    "year": 2023,
-    "chipset": {
-      "name": "MediaTek Helio G85 (MT6769V/CZ)",
-      "process": "12 nm",
-      "gpu": "Arm Mali-G52 MC2 950MHz",
-      "cpu": "Octa-core (2x2.0 GHz Cortex-A75 & 6x1.8 GHz Cortex-A55)"
-    },
-    "body": {
-      "weight": 192,
-      "height": 168,
-      "width": 78,
-      "thickness": 8.1,
-      "materials": "Plastic"
-    },
-    "connectivity": {
-      "network": "4G",
-      "bluetooth": "5.3",
-      "wifi": "Wi-Fi 5",
-      "nfc": false,
-      "sim": "Dual SIM"
-    },
-    "cardSlot": true,
-    "camera": {
-      "modules": 3,
-      "main": "50 MP, f/1.8",
-      "front": "8 MP"
-    },
-    "released": "2023-11",
-    "sources": [
-      "kimovil",
-      "https://www.mi.com/global/product/redmi-13c/specs/",
-      "https://shop.ucom.am/en/xiaomi-redmi-13c.html"
-    ]
-  },
-  {
     "id": "xiaomi-redmi-14c",
     "brand": "Xiaomi",
     "name": "Redmi 14C",
@@ -57440,117 +55551,6 @@
       "https://www.mi.com/global/product/redmi-buds-8-lite/specs/",
       "https://versus.com/",
       "https://vesta.am/bjjayin-heraxosner/akanjakalner/redmi-buds-8-lite-white"
-    ]
-  },
-  {
-    "id": "xiaomi-redmi-a2plus",
-    "category": "phone",
-    "brand": "Xiaomi",
-    "name": "Redmi A2+",
-    "aliases": [],
-    "tier": "budget",
-    "priceAmd": 41900,
-    "priceAmdMax": 41900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 3,
-        "storage": null,
-        "priceAmd": 41900
-      }
-    ],
-    "display": {
-      "size": 6.52,
-      "resolution": "720x1600"
-    },
-    "battery": {
-      "capacity": 5000
-    },
-    "summaryEn": "Xiaomi Redmi A2+.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Android",
-    "year": 2023,
-    "chipset": {
-      "name": "MediaTek Helio G36"
-    },
-    "body": {
-      "weight": 192
-    },
-    "camera": {
-      "main": "8 MP, f/2.0"
-    },
-    "sources": [
-      "https://www.mi.com/global/product/redmi-a2-plus/specs/"
-    ]
-  },
-  {
-    "id": "xiaomi-redmi-a3",
-    "category": "phone",
-    "brand": "Xiaomi",
-    "name": "Redmi A3",
-    "aliases": [],
-    "tier": "budget",
-    "priceAmd": 39900,
-    "priceAmdMax": 39900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 4,
-        "storage": 128,
-        "priceAmd": 39900
-      }
-    ],
-    "display": {
-      "size": 6.7,
-      "resolution": "720x1650",
-      "refresh": 90,
-      "ppi": 269,
-      "type": "LCD IPS"
-    },
-    "battery": {
-      "capacity": 5000,
-      "wired": 10
-    },
-    "summaryEn": "Xiaomi Redmi A3.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Android",
-    "year": 2024,
-    "chipset": {
-      "name": "MediaTek Helio G36",
-      "process": "12 nm",
-      "gpu": "IMG PowerVR GE8320 680 MHz"
-    },
-    "body": {
-      "weight": 199,
-      "height": 168.3,
-      "width": 76.3,
-      "thickness": 8.3,
-      "materials": "Glass"
-    },
-    "connectivity": {
-      "network": "4G",
-      "bluetooth": "5.3",
-      "wifi": "Wi-Fi 5",
-      "nfc": false,
-      "sim": "Dual SIM"
-    },
-    "cardSlot": true,
-    "camera": {
-      "modules": 2,
-      "main": "8 MP, f/2.0",
-      "front": "5 MP"
-    },
-    "released": "2024-02",
-    "sources": [
-      "kimovil",
-      "https://www.mi.com/uk/product/redmi-a3/specs/",
-      "https://mobilecentre.am/product/xiaomi-redmi-a3/30199/"
     ]
   },
   {
@@ -60207,51 +58207,6 @@
     ]
   },
   {
-    "id": "xiaomi-redmibook-14-jyu4635cn",
-    "category": "laptop",
-    "brand": "Xiaomi",
-    "name": "RedmiBook 14 (JYU4635CN)",
-    "tier": "mid",
-    "priceAmd": 459000,
-    "priceAmdMax": 459000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 14,
-      "type": "IPS",
-      "resolution": "2880x1800",
-      "refresh": 120,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core 5-220H"
-    },
-    "graphics": {
-      "name": "Intel UHD Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1360
-    },
-    "os": "Windows 11",
-    "released": "2025",
-    "summaryEn": "A 14-inch laptop with Intel Core 5-220H.",
-    "variants": [
-      {
-        "ram": 32,
-        "storage": 1024,
-        "priceAmd": 459000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ],
-    "aliases": [
-      "Xiaomi RedmiBook 14 JYU4635CN"
-    ]
-  },
-  {
     "id": "xiaomi-redmibook-14-jyu4645cn",
     "category": "laptop",
     "brand": "Xiaomi",
@@ -60599,51 +58554,6 @@
     ],
     "colors": [
       "Black"
-    ]
-  },
-  {
-    "id": "xiaomi-redmibook-pro-16-jyu4650cn",
-    "category": "laptop",
-    "brand": "Xiaomi",
-    "name": "RedmiBook Pro 16 (JYU4650CN)",
-    "tier": "upper-mid",
-    "priceAmd": 609000,
-    "priceAmdMax": 609000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 16,
-      "type": "IPS",
-      "resolution": "3072x1920",
-      "refresh": 165,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core Ultra 7-225H"
-    },
-    "graphics": {
-      "name": "Intel Arc Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1880
-    },
-    "os": "Windows 11",
-    "released": "2025",
-    "summaryEn": "A 16-inch laptop with Intel Core Ultra 7-225H.",
-    "variants": [
-      {
-        "ram": 32,
-        "storage": 1024,
-        "priceAmd": 609000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ],
-    "aliases": [
-      "Xiaomi RedmiBook Pro 16 JYU4650CN"
     ]
   },
   {
@@ -64282,72 +62192,6 @@
       "bluetooth": "5.3"
     },
     "os": "Android 13"
-  },
-  {
-    "id": "samsung-galaxy-s24-plus",
-    "category": "phone",
-    "brand": "Samsung",
-    "name": "Galaxy S24 Plus",
-    "aliases": [
-      "Samsung Galaxy S24 Plus 12/512GB"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 359000,
-    "priceAmdMax": 359000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 12,
-        "storage": 512,
-        "priceAmd": 359000
-      }
-    ],
-    "display": {
-      "size": 6.7,
-      "type": "Dynamic LTPO AMOLED 2X",
-      "resolution": "3120x1440",
-      "refresh": 120,
-      "protection": "Gorilla Glass Victus 2"
-    },
-    "battery": {
-      "capacity": 4900,
-      "wired": 45,
-      "wireless": 15
-    },
-    "summaryEn": "Samsung Galaxy S24 Plus.",
-    "unsure": [
-      "popularity"
-    ],
-    "chipset": {
-      "name": "Samsung Exynos 2400",
-      "process": "4 nm",
-      "gpu": "Xclipse 940",
-      "cpu": "Deca-core (1x3.2 GHz Cortex-X4 & 2x2.9 GHz & 3x2.6 GHz Cortex-A720 & 4x1.95 GHz Cortex-A520)"
-    },
-    "camera": {
-      "modules": 3,
-      "main": "50 MP, f/1.8, 24mm wide",
-      "telephoto": "10 MP, f/2.4, 67mm (telephoto)",
-      "ultrawide": "12 MP, f/2.2, 13mm, 120˚ (ultrawide)",
-      "front": "12 MP, f/2.2, 26mm (wide)",
-      "video": "8K@24/30fps"
-    },
-    "body": {
-      "height": 158.5,
-      "width": 75.9,
-      "thickness": 7.7,
-      "weight": 196,
-      "materials": "Glass front (Gorilla Glass Victus 2), glass back (Gorilla Glass Victus 2), aluminum frame",
-      "ip": "IP68"
-    },
-    "released": "2024-01",
-    "specSource": "gsmarena.com/samsung_galaxy_s24+-12772.php, 2026-10-03",
-    "connectivity": {
-      "bluetooth": "5.3",
-      "wifi": "Wi-Fi 6E"
-    },
-    "os": "Android 14"
   },
   {
     "id": "xiaomi-poco-f8-ultra",
@@ -71912,48 +69756,6 @@
     ]
   },
   {
-    "id": "honor-choice-tws-earbuds",
-    "category": "headphones",
-    "brand": "Honor",
-    "name": "Choice TWS Earbuds",
-    "aliases": [],
-    "tier": "budget",
-    "priceAmd": 19900,
-    "priceAmdMax": 19900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 19900
-      }
-    ],
-    "display": {},
-    "battery": {},
-    "summaryEn": "Honor Choice TWS Earbuds.",
-    "unsure": [
-      "popularity",
-      "display",
-      "chipset",
-      "battery.capacity"
-    ],
-    "colors": [],
-    "audio": {
-      "form": "tws",
-      "conn": "wireless"
-    },
-    "specNA": {
-      "connectivity.bluetooth": "several Honor Choice earbuds share this name with different Bluetooth versions; the shop does not say which (2026-10-03)"
-    },
-    "body": {
-      "weight": 47
-    },
-    "sources": [
-      "https://www.gadgetbytenepal.com/?p=90717"
-    ]
-  },
-  {
     "id": "jbl-quantum-100-m2-wired",
     "category": "headphones",
     "brand": "JBL",
@@ -72603,49 +70405,6 @@
     ]
   },
   {
-    "id": "asus-vivobook-15-6-core-5-120u-90nb13y1-m01px0",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "VivoBook 15.6\" Core 5-120U /90NB13Y1-M01PX0",
-    "aliases": [
-      "Asus VivoBook 15.6\" Core 5-120U /512GB Quiet Blue /90NB13Y1-M01PX0",
-      "Asus VivoBook 15.6\" Core 5-120U 16GB/512GB Quiet Blue /90NB13Y1-M01PX0"
-    ],
-    "tier": "mid",
-    "priceAmd": 279000,
-    "priceAmdMax": 279000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 279000
-      }
-    ],
-    "display": {
-      "size": 15.6,
-      "resolution": "1920x1080",
-      "type": "IPS",
-      "refresh": 60
-    },
-    "battery": {},
-    "summaryEn": "ASUS VivoBook 15.6\" Core 5-120U /90NB13Y1-M01PX0.",
-    "unsure": [
-      "popularity",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core 5-120U"
-    },
-    "body": {
-      "weight": 1700
-    },
-    "sources": [
-      "https://online.challenger.sg/products/asus-vb-x1504va-bq5343w-core-7-150u-16gb-1tb-15-6q-blue"
-    ]
-  },
-  {
     "id": "asus-vivobook-17-3-core-5-120u-90nb13x2-m00j00",
     "category": "laptop",
     "brand": "ASUS",
@@ -72833,50 +70592,6 @@
     "sources": [
       "https://online.challenger.sg/products/asus-vb-s3407ca-sf143w-u7-255h-16gb-1tb-14",
       "https://www.asus.com/ph/laptops/for-home/vivobook/asus-vivobook-s14-s3407/techspec/"
-    ]
-  },
-  {
-    "id": "lenovo-loq-15-6-i7-13645hx-rtx5050-83je0189rk",
-    "category": "laptop",
-    "brand": "Lenovo",
-    "name": "LOQ 15.6\" i7-13645HX RTX5050 /83JE0189RK",
-    "aliases": [
-      "Lenovo LOQ 15.6\" i7-13645HX /512GB RTX5050 Luna Grey /83JE0189RK",
-      "Lenovo LOQ 15.6\" i7-13645HX 16GB/512GB RTX5050 Luna Grey /83JE0189RK"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 550600,
-    "priceAmdMax": 550600,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 550600
-      }
-    ],
-    "display": {
-      "size": 15.6,
-      "resolution": "1920x1080"
-    },
-    "battery": {},
-    "summaryEn": "Lenovo LOQ 15.6\" i7-13645HX RTX5050 /83JE0189RK.",
-    "unsure": [
-      "popularity",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core i7-13645HX"
-    },
-    "body": {
-      "weight": 2400
-    },
-    "colors": [
-      "Grey"
-    ],
-    "sources": [
-      "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.pdf"
     ]
   },
   {
@@ -73209,46 +70924,6 @@
     ]
   },
   {
-    "id": "hp-omen-16-ultra-7-255hx-rtx-5070ti-c5hz1ea",
-    "category": "laptop",
-    "brand": "HP",
-    "name": "OMEN 16\" Ultra 7-255HX RTX 5070Ti /C5HZ1EA",
-    "aliases": [
-      "HP OMEN 16\" Ultra 7-255HX /1TB RTX 5070Ti Black /C5HZ1EA",
-      "HP OMEN 16\" Ultra 7-255HX 64GB/1TB RTX 5070Ti Black /C5HZ1EA"
-    ],
-    "tier": "flagship",
-    "priceAmd": 1399000,
-    "priceAmdMax": 1399000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 64,
-        "storage": 1024,
-        "priceAmd": 1399000
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "2560x1600",
-      "type": "IPS",
-      "refresh": 165
-    },
-    "battery": {},
-    "summaryEn": "HP OMEN 16\" Ultra 7-255HX RTX 5070Ti /C5HZ1EA.",
-    "unsure": [
-      "popularity",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core Ultra 7-255HX"
-    },
-    "body": {
-      "weight": 2500
-    }
-  },
-  {
     "id": "asus-zenbook-duo-14-5-touch-ultra-9-285h-w11-ux8406ca-is99t",
     "category": "laptop",
     "brand": "ASUS",
@@ -73295,86 +70970,6 @@
       "https://www.notebookcheck.net/",
       "https://www.asus.com/lk/laptops/for-home/zenbook/asus-zenbook-duo-2024-ux8406/techspec/"
     ],
-    "os": "Windows 11"
-  },
-  {
-    "id": "asus-vivobook-15-6-touch-core-7-150u-w11-f1504vap-ih79t",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "Vivobook 15.6\" Touch Core 7-150U W11 /F1504VAP-IH79T",
-    "aliases": [
-      "Asus Vivobook 15.6\" Touch Core 7-150U /1TB W11 SILVER /F1504VAP-IH79T",
-      "Asus Vivobook 15.6\" Touch Core 7-150U 16GB/1TB W11 SILVER /F1504VAP-IH79T*"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 386100,
-    "priceAmdMax": 386100,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 1024,
-        "priceAmd": 386100
-      }
-    ],
-    "display": {
-      "size": 15.6,
-      "resolution": "1920x1080",
-      "type": "IPS"
-    },
-    "battery": {},
-    "summaryEn": "ASUS Vivobook 15.6\" Touch Core 7-150U W11 /F1504VAP-IH79T.",
-    "unsure": [
-      "popularity",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core 7-150U"
-    },
-    "body": {
-      "weight": 1700
-    },
-    "os": "Windows 11"
-  },
-  {
-    "id": "asus-vivobook-16-i7-1355-win11-f1605va-ws74",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "Vivobook 16\" i7-1355 WIN11 /F1605VA-WS74",
-    "aliases": [
-      "Asus Vivobook 16\" i7-1355 /512GB WIN11 BLACK /F1605VA-WS74",
-      "Asus Vivobook 16\" i7-1355 16GB/512GB WIN11 BLACK /F1605VA-WS74*"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 334900,
-    "priceAmdMax": 334900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 334900
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "1920x1200",
-      "type": "IPS"
-    },
-    "battery": {},
-    "summaryEn": "ASUS Vivobook 16\" i7-1355 WIN11 /F1605VA-WS74.",
-    "unsure": [
-      "popularity",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core i7-1355U"
-    },
-    "body": {
-      "weight": 1800
-    },
     "os": "Windows 11"
   },
   {
@@ -73567,51 +71162,6 @@
     ]
   },
   {
-    "id": "hp-pavilion-16-r7-8840u-b2cv4ea",
-    "category": "laptop",
-    "brand": "HP",
-    "name": "Pavilion 16\" R7-8840U /B2CV4EA",
-    "aliases": [
-      "HP Pavilion 16\" R7-8840U 16/512 /B2CV4EA"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 369000,
-    "priceAmdMax": 369000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 369000
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "1920x1200",
-      "type": "IPS"
-    },
-    "battery": {
-      "capacity": 59
-    },
-    "summaryEn": "HP Pavilion 16\" R7-8840U /B2CV4EA.",
-    "unsure": [
-      "popularity",
-      "battery.capacity",
-      "body.weight"
-    ],
-    "chipset": {
-      "name": "AMD Ryzen 7 8840U"
-    },
-    "body": {
-      "weight": 1770
-    },
-    "sources": [
-      "https://www.notebookcheck.net/HP-Pavilion-16-af0075ng.984162.0.html",
-      "https://www.notebookcheck.net/"
-    ]
-  },
-  {
     "id": "hp-pavilion-16-ultra-5-125u-b2cv3ea",
     "category": "laptop",
     "brand": "HP",
@@ -73707,49 +71257,6 @@
     "os": "Windows 11"
   },
   {
-    "id": "honor-magicbook-x14-pro-i5-13420h-w11h-5301ahqk",
-    "category": "laptop",
-    "brand": "Honor",
-    "name": "MagicBook X14 Pro i5-13420H W11H /5301AHQK",
-    "aliases": [
-      "Honor MagicBook X14 Pro i5-13420H W11H Silver /5301AHQK",
-      "Honor MagicBook X14 Pro i5-13420H 8/512 W11H Silver /5301AHQK"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 305900,
-    "priceAmdMax": 305900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 512,
-        "priceAmd": 305900
-      }
-    ],
-    "display": {
-      "size": 14,
-      "resolution": "1920x1200",
-      "type": "IPS"
-    },
-    "battery": {},
-    "summaryEn": "Honor MagicBook X14 Pro i5-13420H W11H /5301AHQK.",
-    "unsure": [
-      "popularity",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core i5-13420H"
-    },
-    "body": {
-      "weight": 1400
-    },
-    "sources": [
-      "https://m.gsmarena.com/honor_unveils_magicbook_x_14_pro_and_x_16_pro_in_india-news-61971.php"
-    ],
-    "os": "Windows 11"
-  },
-  {
     "id": "apple-macbook-air-13-m3",
     "category": "laptop",
     "brand": "Apple",
@@ -73812,44 +71319,6 @@
     ]
   },
   {
-    "id": "hp-15-6-core-5-120u-a5cv9ea",
-    "category": "laptop",
-    "brand": "HP",
-    "name": "15.6\" Core 5 120U /A5CV9EA",
-    "aliases": [
-      "HP Laptop 15.6\" Core 5 120U /A5CV9EA",
-      "HP Laptop 15.6\" Core 5 120U 16/512 /A5CV9EA"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 329000,
-    "priceAmdMax": 329000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 329000
-      }
-    ],
-    "display": {
-      "size": 15.6,
-      "resolution": "1920x1080"
-    },
-    "battery": {},
-    "summaryEn": "HP 15.6\" Core 5 120U /A5CV9EA.",
-    "unsure": [
-      "popularity",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core 5-120U"
-    },
-    "body": {
-      "weight": 1650
-    }
-  },
-  {
     "id": "hp-15-6-fhd-i5-1334u-9u5w4ea",
     "category": "laptop",
     "brand": "HP",
@@ -73894,88 +71363,6 @@
     "colors": [
       "Silver"
     ]
-  },
-  {
-    "id": "honor-magicbook-x16-i5-12450h-5301ahhp",
-    "category": "laptop",
-    "brand": "Honor",
-    "name": "MagicBook X16 i5-12450H /5301AHHP",
-    "aliases": [
-      "Honor MagicBook X16 i5-12450H (BRN-F58) /5301AHHP",
-      "Honor MagicBook X16 i5-12450H 8/512 (BRN-F58) /5301AHHP",
-      "HONOR MagicBook X16 i5-12450H"
-    ],
-    "tier": "mid",
-    "priceAmd": 279900,
-    "priceAmdMax": 279900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 512,
-        "priceAmd": 279900
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "1920x1200",
-      "type": "IPS"
-    },
-    "battery": {},
-    "summaryEn": "Honor MagicBook X16 i5-12450H /5301AHHP.",
-    "unsure": [
-      "popularity",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core i5-12450H"
-    },
-    "body": {
-      "weight": 1680
-    }
-  },
-  {
-    "id": "asus-rog-strix-g16-16-i9-14900hx-16-1-4060-w11-g614jvr-es94",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "ROG STRIX G16 16\" i9-14900HX 16/1 4060 W11 /G614JVR-ES94",
-    "aliases": [],
-    "tier": "flagship",
-    "priceAmd": 797200,
-    "priceAmdMax": 797200,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 1024,
-        "priceAmd": 797200
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "2560x1600",
-      "type": "IPS"
-    },
-    "battery": {
-      "capacity": 90
-    },
-    "summaryEn": "ASUS ROG STRIX G16 16\" i9-14900HX 16/1 4060 W11 /G614JVR-ES94.",
-    "unsure": [
-      "popularity",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core i9-14900HX"
-    },
-    "body": {
-      "weight": 2500
-    },
-    "sources": [
-      "https://www.notebookcheck.net/"
-    ],
-    "os": "Windows 11"
   },
   {
     "id": "lenovo-yoga-slim-7-r5-7640s-83aa000brk",
@@ -74226,48 +71613,6 @@
     ],
     "connectivity": {
       "bluetooth": "6.0"
-    }
-  },
-  {
-    "id": "xiaomi-redmi-17c-4g",
-    "category": "phone",
-    "brand": "Xiaomi",
-    "name": "Redmi 17C 4G",
-    "aliases": [],
-    "tier": "budget",
-    "priceAmd": 94000,
-    "priceAmdMax": 94000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 4,
-        "storage": null,
-        "priceAmd": 94000
-      }
-    ],
-    "display": {
-      "size": 6.88,
-      "resolution": "720x1640",
-      "type": "IPS LCD"
-    },
-    "battery": {
-      "capacity": 5160
-    },
-    "summaryEn": "Xiaomi Redmi 17C 4G.",
-    "unsure": [
-      "popularity"
-    ],
-    "chipset": {
-      "name": "MediaTek Helio G81 Ultra"
-    },
-    "body": {
-      "weight": 206
-    },
-    "camera": {
-      "modules": 1,
-      "main": "13 MP f/2.2 wide",
-      "front": "5 MP"
     }
   },
   {
@@ -74647,90 +71992,6 @@
       "chipset": "exact model sheet not found",
       "chipset.name": "exact model sheet not found"
     }
-  },
-  {
-    "id": "lenovo-v15-g5-irl-15-6-intel-i5-13420h-fhd",
-    "category": "laptop",
-    "brand": "Lenovo",
-    "name": "V15 G5 IRL 15.6'' Intel i5-13420H FHD",
-    "aliases": [
-      "Lenovo Notebook V15 G5 IRL 15.6'' Intel i5-13420H FHD"
-    ],
-    "tier": "mid",
-    "priceAmd": 279000,
-    "priceAmdMax": 279000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 512,
-        "priceAmd": 279000
-      }
-    ],
-    "display": {
-      "size": 15.6,
-      "resolution": "1920x1080"
-    },
-    "battery": {
-      "capacity": 47
-    },
-    "summaryEn": "Lenovo V15 G5 IRL 15.6'' Intel i5-13420H FHD.",
-    "unsure": [
-      "popularity",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core i5-13420H"
-    },
-    "body": {
-      "weight": 1610
-    },
-    "sources": [
-      "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo/Lenovo_V15_G5_IRL/Lenovo_V15_G5_IRL_Spec.pdf",
-      "https://www.notebookcheck.net/"
-    ]
-  },
-  {
-    "id": "hp-15-6-ryzen-5-7320u-fhd",
-    "category": "laptop",
-    "brand": "HP",
-    "name": "15.6'' Ryzen 5-7320U FHD",
-    "aliases": [
-      "HP Notebook 15.6'' Ryzen 5-7320U FHD (FC0000)"
-    ],
-    "tier": "mid",
-    "priceAmd": 279000,
-    "priceAmdMax": 279000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 256,
-        "priceAmd": 279000
-      }
-    ],
-    "display": {
-      "size": 15.6,
-      "resolution": "1920x1080"
-    },
-    "battery": {},
-    "summaryEn": "HP 15.6'' Ryzen 5-7320U FHD.",
-    "unsure": [
-      "popularity",
-      "battery.capacity",
-      "body.weight"
-    ],
-    "chipset": {
-      "name": "AMD Ryzen 5 7320U"
-    },
-    "body": {
-      "weight": 1590
-    },
-    "sources": [
-      "https://www.notebookcheck.net/HP-15-fc0000.1062280.0.html"
-    ]
   },
   {
     "id": "apple-watch-se-2",
@@ -76387,90 +73648,6 @@
     ]
   },
   {
-    "id": "hp-15-6-core-3-100u-d05wsea",
-    "category": "laptop",
-    "brand": "HP",
-    "name": "15.6\" Core 3-100U /D05WSEA",
-    "aliases": [
-      "HP Laptop 15.6\" Core 3-100U /512GB Silver /D05WSEA"
-    ],
-    "tier": "mid",
-    "priceAmd": 272000,
-    "priceAmdMax": 272000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 512,
-        "priceAmd": 272000
-      }
-    ],
-    "display": {
-      "size": 15.6
-    },
-    "battery": {},
-    "summaryEn": "HP 15.6\" Core 3-100U /D05WSEA.",
-    "unsure": [
-      "popularity",
-      "display",
-      "chipset",
-      "battery.capacity",
-      "body.weight"
-    ],
-    "chipset": {
-      "name": "Intel Core 3 100U"
-    },
-    "specNA": {
-      "display.resolution": "HP SKU D05WSEA not found in any spec sheet (checked 2026-10-23)"
-    },
-    "body": {
-      "weight": 1590
-    },
-    "sources": [
-      "https://www.notebookcheck.net/HP-15-fc0000.1062280.0.html"
-    ]
-  },
-  {
-    "id": "asus-vivobook-15-6-r5-silver-m1502naq-bq255",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "Vivobook 15.6\" R5- Silver/M1502NAQ-BQ255",
-    "aliases": [
-      "Asus Vivobook 15.6\" R5-150 /512GB Silver/M1502NAQ-BQ255"
-    ],
-    "tier": "mid",
-    "priceAmd": 279900,
-    "priceAmdMax": 279900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 279900
-      }
-    ],
-    "display": {
-      "size": 15.6,
-      "resolution": "1920x1080"
-    },
-    "battery": {},
-    "summaryEn": "ASUS Vivobook 15.6\" R5- Silver/M1502NAQ-BQ255.",
-    "unsure": [
-      "popularity",
-      "display",
-      "chipset",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "AMD Ryzen 5 150"
-    },
-    "body": {
-      "weight": 1700
-    }
-  },
-  {
     "id": "lenovo-ideapad-slim-3-15-3-r7-83k700hrrk",
     "category": "laptop",
     "brand": "Lenovo",
@@ -76706,51 +73883,6 @@
     ]
   },
   {
-    "id": "lenovo-thinkpad-e16-g3-16-core-5-210h-21tf004rfw",
-    "category": "laptop",
-    "brand": "Lenovo",
-    "name": "ThinkPad E16 G3 16\" Core 5-210H /21TF004RFW",
-    "aliases": [
-      "Lenovo ThinkPad E16 G3 16\" Core 5-210H /512GB /21TF004RFW",
-      "ThinkPad E16 Gen 3 i5-210H",
-      "Lenovo ThinkPad E16 Gen 3 i5-210H /512GB (21TF004RFW)"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 360700,
-    "priceAmdMax": 437400,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 360700
-      }
-    ],
-    "display": {
-      "size": 16,
-      "type": "IPS",
-      "resolution": "1920x1200"
-    },
-    "battery": {},
-    "summaryEn": "Lenovo ThinkPad E16 G3 16\" Core 5-210H /21TF004RFW.",
-    "unsure": [
-      "popularity",
-      "display",
-      "chipset",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core 5 210H"
-    },
-    "body": {
-      "weight": 1620
-    },
-    "sources": [
-      "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_E16_Gen_3_Intel/ThinkPad_E16_Gen_3_Intel_Spec.pdf"
-    ]
-  },
-  {
     "id": "lenovo-ideapad-slim-3-15-3-i7-13620h-83k10032rk",
     "category": "laptop",
     "brand": "Lenovo",
@@ -76935,48 +74067,6 @@
     "os": "Windows 11",
     "colors": [
       "Gray"
-    ]
-  },
-  {
-    "id": "lenovo-ideapad-5-2-in-1-16-oled-i7-150u-83du003wrk",
-    "category": "laptop",
-    "brand": "Lenovo",
-    "name": "IdeaPad 5 2-in-1 16\" OLED i7-150U /83DU003WRK",
-    "aliases": [
-      "Lenovo IdeaPad 5 2-in-1 16\" OLED i7-150U Grey /83DU003WRK"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 458500,
-    "priceAmdMax": 458500,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 458500
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "2048x1280"
-    },
-    "battery": {},
-    "summaryEn": "Lenovo IdeaPad 5 2-in-1 16\" OLED i7-150U /83DU003WRK.",
-    "unsure": [
-      "popularity",
-      "display",
-      "chipset",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core 7 150U"
-    },
-    "body": {
-      "weight": 2000
-    },
-    "sources": [
-      "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_5_2_in_1_16IRU9/IdeaPad_5_2_in_1_16IRU9_Spec.pdf"
     ]
   },
   {
@@ -78817,55 +75907,6 @@
     ]
   },
   {
-    "id": "honor-pad-x9a-lte-5301amuy",
-    "category": "tablet",
-    "brand": "Honor",
-    "name": "Pad X9a LTE /5301AMUY",
-    "aliases": [
-      "Honor Pad X9a /256GB LTE Gray /5301AMUY"
-    ],
-    "tier": "mid",
-    "priceAmd": 179990,
-    "priceAmdMax": 179990,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 256,
-        "priceAmd": 179990
-      }
-    ],
-    "display": {
-      "size": 11.5,
-      "resolution": "2508x1504",
-      "type": "TFT LCD (IPS)"
-    },
-    "battery": {
-      "capacity": 8300
-    },
-    "summaryEn": "Honor Pad X9a LTE /5301AMUY.",
-    "unsure": [
-      "popularity",
-      "display",
-      "chipset",
-      "battery.capacity",
-      "body.weight"
-    ],
-    "chipset": {
-      "name": "Qualcomm Snapdragon 685",
-      "cpu": "Octa-core (4x2.8 GHz Kryo 265 Gold & 4x1.9 GHz Kryo 265 Silver)"
-    },
-    "body": {
-      "weight": 475
-    },
-    "sources": [
-      "https://www.gsmarena.com/honor_pad_x9a-13751.php",
-      "https://www.honor.com/global/tablets/honor-pad-x9a/",
-      "https://www.honor.com/lk/tablets/honor-pad-x9a/spec/"
-    ]
-  },
-  {
     "id": "xiaomi-pad-8-pro",
     "category": "tablet",
     "brand": "Xiaomi",
@@ -80020,39 +77061,6 @@
     ]
   },
   {
-    "id": "samsung-qe75q7faauxru",
-    "category": "tv",
-    "brand": "Samsung",
-    "name": "QE75Q7FAAUXRU",
-    "aliases": [],
-    "tier": "upper-mid",
-    "priceAmd": 408000,
-    "priceAmdMax": 408000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 408000
-      }
-    ],
-    "display": {
-      "size": 75,
-      "type": "QLED",
-      "resolution": "3840 x 2160",
-      "refresh": 60
-    },
-    "battery": {},
-    "summaryEn": "Samsung QE75Q7FAAUXRU.",
-    "unsure": [
-      "popularity",
-      "display.resolution",
-      "chipset"
-    ],
-    "os": "Tizen"
-  },
-  {
     "id": "samsung-qe75q8faauxru",
     "category": "tv",
     "brand": "Samsung",
@@ -80593,39 +77601,6 @@
     ]
   },
   {
-    "id": "sony-k-85xr70",
-    "category": "tv",
-    "brand": "Sony",
-    "name": "K-85XR70",
-    "aliases": [],
-    "tier": "flagship",
-    "priceAmd": 1399900,
-    "priceAmdMax": 1399900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 1399900
-      }
-    ],
-    "display": {
-      "size": 85,
-      "type": "Mini LED",
-      "resolution": "3840 x 2160",
-      "refresh": 120
-    },
-    "battery": {},
-    "summaryEn": "Sony K-85XR70.",
-    "unsure": [
-      "popularity",
-      "display.resolution",
-      "chipset"
-    ],
-    "os": "Google TV"
-  },
-  {
     "id": "sony-k-98xr50",
     "category": "tv",
     "brand": "Sony",
@@ -81133,51 +78108,6 @@
     ]
   },
   {
-    "id": "acer-aspire-go-ag15-71pt-72ga-i7-13620h",
-    "category": "laptop",
-    "brand": "Acer",
-    "name": "Aspire Go AG15-71PT-72GA i7-13620H",
-    "aliases": [
-      "Acer Aspire Go AG15-71PT-72GA i7-13620H /512GB (NX.J71AA.002)"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 351600,
-    "priceAmdMax": 351600,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 351600
-      }
-    ],
-    "display": {
-      "size": 15.6,
-      "resolution": "1920x1080",
-      "touch": true
-    },
-    "battery": {},
-    "summaryEn": "A 15.6-inch laptop with Intel Core i7-13620H, 16 GB RAM and 512 GB storage.",
-    "unsure": [
-      "popularity"
-    ],
-    "chipset": {
-      "name": "Intel Core i7-13620H"
-    },
-    "graphics": {
-      "name": "Intel Graphics",
-      "type": "integrated"
-    },
-    "os": "Windows 11 Home",
-    "body": {
-      "weight": 1800
-    },
-    "sources": [
-      "https://laptopdecision.com/compare/acer-aspire-go-15-ag15-71-vs-hp-probook-4-g1a-14"
-    ]
-  },
-  {
     "id": "acer-aspire-lite-al16-54p-3185-i3-1305u",
     "category": "laptop",
     "brand": "Acer",
@@ -81289,51 +78219,6 @@
     ]
   },
   {
-    "id": "acer-aspire-vero-av16-51p-7063-ultra",
-    "category": "laptop",
-    "brand": "Acer",
-    "name": "Aspire Vero AV16-51P-7063",
-    "aliases": [
-      "Acer Aspire Vero AV16-51P-7063 Ultra 7 /512GB",
-      "Aspire Vero AV16-51P-7063 Ultra"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 340600,
-    "priceAmdMax": 340600,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 340600
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "1920x1200"
-    },
-    "battery": {},
-    "summaryEn": "A 16-inch laptop with Intel Core Ultra 7-155H, 16 GB RAM and 512 GB storage.",
-    "unsure": [
-      "popularity"
-    ],
-    "chipset": {
-      "name": "Intel Core Ultra 7-155H"
-    },
-    "graphics": {
-      "name": "Intel Graphics",
-      "type": "integrated"
-    },
-    "os": "Windows 11 Home",
-    "body": {
-      "weight": 1800
-    },
-    "sources": [
-      "https://www.acer.com/gb-en/laptops/aspire/aspire-vero-16/pdp/NX.KV7EK.008"
-    ]
-  },
-  {
     "id": "acer-nitro-5-an515-58-77z2-gaming-i7-12700h-plus-rtx3060",
     "category": "laptop",
     "brand": "Acer",
@@ -81379,99 +78264,6 @@
     "sources": [
       "https://laptopdecision.com/compare/Acer-Nitro-5-AN515-58-vs-Acer-Nitro-5-AN517-41",
       "https://allsell.am/en/acer-nitro-5-an515-58-77z2-16gb-i-1tb"
-    ]
-  },
-  {
-    "id": "acer-nitro-v-16-anv16-72-73vj-core-7-240h",
-    "category": "laptop",
-    "brand": "Acer",
-    "name": "Nitro V 16 ANV16-72-73VJ Core 7 240H",
-    "aliases": [
-      "Acer Nitro V 16 ANV16-72-73VJ Core 7 240H /512GB"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 620000,
-    "priceAmdMax": 620000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 32,
-        "storage": 512,
-        "priceAmd": 620000
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "1920x1200",
-      "type": "IPS LCD",
-      "refresh": 180,
-      "touch": false
-    },
-    "battery": {
-      "capacity": 76
-    },
-    "summaryEn": "A 16-inch laptop with Intel Core 7-240H, 32 GB RAM and 512 GB storage.",
-    "unsure": [
-      "popularity"
-    ],
-    "chipset": {
-      "name": "Intel Core 7-240H"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 5060 8GB",
-      "type": "discrete"
-    },
-    "os": "Windows 11 Home",
-    "body": {
-      "weight": 2400
-    },
-    "sources": [
-      "https://laptopmedia.com/?p=1820495"
-    ]
-  },
-  {
-    "id": "acer-nitro-v16-anv16-72-933f-i9-270h-rtx5070",
-    "category": "laptop",
-    "brand": "Acer",
-    "name": "Nitro V16 ANV16-72-933F i9-270H RTX5070",
-    "aliases": [
-      "Acer Nitro V16 ANV16-72-933F i9-270H /1TB RTX5070"
-    ],
-    "tier": "flagship",
-    "priceAmd": 799000,
-    "priceAmdMax": 799000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 32,
-        "storage": 1024,
-        "priceAmd": 799000
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "1920x1200"
-    },
-    "battery": {},
-    "summaryEn": "A 16-inch laptop with Intel Core 9-270H, 32 GB RAM and 1024 GB storage.",
-    "unsure": [
-      "popularity"
-    ],
-    "chipset": {
-      "name": "Intel Core 9-270H"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 5070 8GB",
-      "type": "discrete"
-    },
-    "os": "Windows 11",
-    "body": {
-      "weight": 2400
-    },
-    "sources": [
-      "https://laptopmedia.com/?p=1820495"
     ]
   },
   {
@@ -81524,196 +78316,6 @@
     ],
     "colors": [
       "Black"
-    ]
-  },
-  {
-    "id": "acer-predator-helios-neo-16s-ai",
-    "category": "laptop",
-    "brand": "Acer",
-    "name": "Predator Helios Neo 16S AI",
-    "aliases": [
-      "Acer Predator Helios Neo 16S AI (PHN16S-71-91AW) /1TB"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 699000,
-    "priceAmdMax": 699000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 1024,
-        "priceAmd": 699000
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "2560x1600"
-    },
-    "battery": {
-      "capacity": 76
-    },
-    "summaryEn": "A 16-inch laptop with Intel Core Ultra 9-275HX, 16 GB RAM and 1024 GB storage.",
-    "unsure": [
-      "popularity",
-      "body.weight"
-    ],
-    "chipset": {
-      "name": "Intel Core Ultra 9-275HX"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 5060 8GB",
-      "type": "discrete"
-    },
-    "os": "Windows 11",
-    "body": {
-      "weight": 2200
-    },
-    "sources": [
-      "https://www.notebookcheck.net/Acer-Predator-Helios-Neo-16S-AI-PHN16S-I51-Reviews-and-Specs.1336363.0.html",
-      "https://www.notebookcheck.net/"
-    ]
-  },
-  {
-    "id": "acer-swift-16-ai-sf16-51t-76tg",
-    "category": "laptop",
-    "brand": "Acer",
-    "name": "Swift 16 AI SF16-51T-76TG",
-    "aliases": [
-      "Acer Swift 16 AI SF16-51T-76TG /1TB"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 399000,
-    "priceAmdMax": 399000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 1024,
-        "priceAmd": 399000
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "2880x1800",
-      "type": "OLED",
-      "touch": true
-    },
-    "battery": {},
-    "summaryEn": "A 16-inch laptop with Intel Core Ultra 7-256V, 16 GB RAM and 1024 GB storage.",
-    "unsure": [
-      "popularity"
-    ],
-    "chipset": {
-      "name": "Intel Core Ultra 7-256V"
-    },
-    "graphics": {
-      "name": "Intel Arc Graphics",
-      "type": "integrated"
-    },
-    "body": {
-      "weight": 1500
-    },
-    "sources": [
-      "https://laptopmedia.com/?p=1669060"
-    ]
-  },
-  {
-    "id": "asus-vivobook-14-flip-celeron-n4500-j1400ka-ds02t",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "VivoBook 14 Flip Celeron N4500 J1400KA-DS02T",
-    "aliases": [
-      "Asus VivoBook 14 Flip Celeron N4500 /64GB J1400KA-DS02T (90NB0VK1-M005A0)"
-    ],
-    "tier": "mid",
-    "priceAmd": 149000,
-    "priceAmdMax": 149000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 4,
-        "storage": 64,
-        "priceAmd": 149000
-      }
-    ],
-    "display": {
-      "size": 14,
-      "resolution": "1366x768",
-      "touch": true
-    },
-    "battery": {},
-    "summaryEn": "A 14-inch laptop with Intel Celeron N4500, 4 GB RAM and 64 GB storage.",
-    "unsure": [
-      "popularity",
-      "body.weight"
-    ],
-    "chipset": {
-      "name": "Intel Celeron N4500"
-    },
-    "graphics": {
-      "name": "Intel Graphics",
-      "type": "integrated"
-    },
-    "os": "DOS",
-    "body": {
-      "weight": 1500
-    },
-    "sources": [
-      "https://www.asus.com/ca-en/laptops/for-home/vivobook/vivobook-go-14-flip-j1400/"
-    ]
-  },
-  {
-    "id": "asus-vivobook-15-core-i7-x1504za-nj247",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "Vivobook 15 Core i7 X1504ZA-NJ247",
-    "aliases": [
-      "Asus Vivobook 15 Core i7 /512GB X1504ZA-NJ247"
-    ],
-    "tier": "mid",
-    "priceAmd": 295000,
-    "priceAmdMax": 320000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 512,
-        "priceAmd": 295000
-      },
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 320000
-      }
-    ],
-    "display": {
-      "size": 15.6,
-      "resolution": "1920x1080"
-    },
-    "battery": {
-      "capacity": 42
-    },
-    "summaryEn": "A 15.6-inch laptop with Intel Core i7-1255U, 8 GB RAM and 512 GB storage or 16 GB RAM and 512 GB storage.",
-    "unsure": [
-      "popularity"
-    ],
-    "chipset": {
-      "name": "Intel Core i7-1255U"
-    },
-    "graphics": {
-      "name": "Intel Iris Xe Graphics",
-      "type": "integrated"
-    },
-    "os": "DOS",
-    "body": {
-      "weight": 1700
-    },
-    "sources": [
-      "https://www.notebookcheck.net/"
     ]
   },
   {
@@ -82055,52 +78657,6 @@
     ],
     "colors": [
       "Silver"
-    ]
-  },
-  {
-    "id": "asus-zenbook-duo-ux8406ma-ds76t-ultra-7-155h-oled",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "ZenBook DUO UX8406MA-DS76T Ultra 7 155H OLED",
-    "aliases": [
-      "Asus ZenBook DUO UX8406MA-DS76T Ultra 7 155H /1TB OLED"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 625000,
-    "priceAmdMax": 625000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 1024,
-        "priceAmd": 625000
-      }
-    ],
-    "display": {
-      "size": 14,
-      "resolution": "1920x1200",
-      "type": "OLED",
-      "touch": true
-    },
-    "battery": {},
-    "summaryEn": "A 14-inch laptop with Intel Core Ultra 7-155H, 16 GB RAM and 1024 GB storage.",
-    "unsure": [
-      "popularity"
-    ],
-    "chipset": {
-      "name": "Intel Core Ultra 7-155H"
-    },
-    "graphics": {
-      "name": "Intel Graphics",
-      "type": "integrated"
-    },
-    "os": "Windows 11",
-    "body": {
-      "weight": 1650
-    },
-    "sources": [
-      "https://www.asus.com/jp/laptops/for-home/zenbook/asus-zenbook-duo-2024-ux8406/techspec/"
     ]
   },
   {
@@ -82901,51 +79457,6 @@
     ]
   },
   {
-    "id": "hp-gaming-omen-16-n0023dx-ryzen",
-    "category": "laptop",
-    "brand": "HP",
-    "name": "OMEN 16-N0023Dx",
-    "aliases": [
-      "HP Gaming OMEN 16-N0023Dx Ryzen 7 /512GB (6ABH3UA#ABA)",
-      "Gaming OMEN 16-N0023Dx Ryzen"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 601400,
-    "priceAmdMax": 601400,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 601400
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "1920x1080"
-    },
-    "battery": {},
-    "summaryEn": "A 16-inch laptop with AMD Ryzen 7 6800H, 16 GB RAM and 512 GB storage.",
-    "unsure": [
-      "popularity"
-    ],
-    "chipset": {
-      "name": "AMD Ryzen 7 6800H"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 3060 6GB",
-      "type": "discrete"
-    },
-    "os": "Windows 11 Home",
-    "body": {
-      "weight": 2418
-    },
-    "sources": [
-      "https://files.bbystatic.com/B7GiWyTaUN0ckFH1IQIIog%3D%3D/Datasheet"
-    ]
-  },
-  {
     "id": "hp-omen-17-db1000-gaming-ryzen-ai-9",
     "category": "laptop",
     "brand": "HP",
@@ -83350,53 +79861,6 @@
     ]
   },
   {
-    "id": "hp-probook-4-g1a-ryzen-5",
-    "category": "laptop",
-    "brand": "HP",
-    "name": "ProBook 4 G1A Ryzen 5",
-    "aliases": [
-      "HP ProBook 4 G1A Ryzen 5 230 /512GB (B9YM2ET)"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 323400,
-    "priceAmdMax": 323400,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 323400
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "1920x1200"
-    },
-    "battery": {},
-    "summaryEn": "A 16-inch laptop with AMD Ryzen 5 230, 16 GB RAM and 512 GB storage.",
-    "unsure": [
-      "popularity"
-    ],
-    "chipset": {
-      "name": "AMD Ryzen 5 230"
-    },
-    "graphics": {
-      "name": "AMD Radeon Graphics",
-      "type": "integrated"
-    },
-    "colors": [
-      "Silver"
-    ],
-    "os": "Windows 11 Pro",
-    "body": {
-      "weight": 1750
-    },
-    "sources": [
-      "https://www.pgrid.app/us/laptops/hp-probook-4-g1a-16in-clamshell"
-    ]
-  },
-  {
     "id": "hp-probook-440-g11-ultra-7-155u",
     "category": "laptop",
     "brand": "HP",
@@ -83671,55 +80135,6 @@
     ],
     "colors": [
       "Silver"
-    ]
-  },
-  {
-    "id": "asus-vivobook-core-i7-x1404va-i712512",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "VivoBook 14 X1404VA-I712512",
-    "aliases": [
-      "Asus VivoBook Core i7 /512GB X1404VA-I712512",
-      "VivoBook Core i7 X1404VA-I712512"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 339000,
-    "priceAmdMax": 339000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 12,
-        "storage": 512,
-        "priceAmd": 339000
-      }
-    ],
-    "display": {
-      "size": 14,
-      "resolution": "1920x1080"
-    },
-    "battery": {
-      "capacity": 42
-    },
-    "summaryEn": "A 14-inch laptop with Intel Core i7-1355U, 12 GB RAM and 512 GB storage.",
-    "unsure": [
-      "popularity",
-      "body.weight"
-    ],
-    "chipset": {
-      "name": "Intel Core i7-1355U"
-    },
-    "graphics": {
-      "name": "Intel Iris Xe Graphics",
-      "type": "integrated"
-    },
-    "os": "Windows 11",
-    "body": {
-      "weight": 1400
-    },
-    "sources": [
-      "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-14-x1404/techspec/",
-      "https://www.notebookcheck.net/"
     ]
   },
   {
@@ -86514,52 +82929,6 @@
     ]
   },
   {
-    "id": "lenovo-legion-5-15akp10-ryzen-ai-7",
-    "category": "laptop",
-    "brand": "Lenovo",
-    "name": "Legion 5 15AKP10 Ryzen AI 7",
-    "aliases": [
-      "Lenovo Legion 5 15AKP10 Ryzen AI 7 350 /512GB (83F1003JRK)"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 623400,
-    "priceAmdMax": 623400,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 623400
-      }
-    ],
-    "display": {
-      "size": 15,
-      "resolution": "2560x1600"
-    },
-    "battery": {},
-    "summaryEn": "Lenovo Legion 5 15AKP10 Ryzen AI 7.",
-    "unsure": [
-      "popularity",
-      "display",
-      "chipset",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "AMD Ryzen 7 350"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 5050 8GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2000
-    },
-    "sources": [
-      "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15AKP10/Legion_5_15AKP10_Spec.pdf"
-    ]
-  },
-  {
     "id": "lenovo-legion-5-15irx10-i7-14700hx",
     "category": "laptop",
     "brand": "Lenovo",
@@ -86601,99 +82970,6 @@
     ],
     "colors": [
       "Black"
-    ]
-  },
-  {
-    "id": "lenovo-legion-5-16irx9-core-i5",
-    "category": "laptop",
-    "brand": "Lenovo",
-    "name": "Legion 5 16IRX9 Core i5",
-    "aliases": [
-      "Lenovo Legion 5 16IRX9 Core i5 /512GB (83DG000DRK)"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 623400,
-    "priceAmdMax": 623400,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 623400
-      }
-    ],
-    "display": {
-      "size": 16,
-      "type": "IPS",
-      "resolution": "2560x1600",
-      "refresh": 165
-    },
-    "battery": {
-      "capacity": 80
-    },
-    "summaryEn": "Lenovo Legion 5 16IRX9 Core i5.",
-    "unsure": [
-      "popularity"
-    ],
-    "chipset": {
-      "name": "Intel Core i5-13450HX"
-    },
-    "body": {
-      "weight": 2360
-    },
-    "sources": [
-      "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_16IRX9/Legion_5_16IRX9_Spec.pdf",
-      "https://www.notebookcheck.net/"
-    ]
-  },
-  {
-    "id": "lenovo-legion-5-16irx9-i5-13450hx",
-    "category": "laptop",
-    "brand": "Lenovo",
-    "name": "Legion 5 16IRX9 i5-13450HX",
-    "aliases": [
-      "Lenovo Legion 5 16IRX9 i5-13450HX /512GB (83DG000BRK)"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 531400,
-    "priceAmdMax": 531400,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": 16,
-        "storage": 512,
-        "priceAmd": 531400
-      }
-    ],
-    "display": {
-      "size": 16,
-      "resolution": "2560x1600"
-    },
-    "battery": {
-      "capacity": 80
-    },
-    "summaryEn": "Lenovo Legion 5 16IRX9 i5-13450HX.",
-    "unsure": [
-      "popularity",
-      "display",
-      "chipset",
-      "battery.capacity"
-    ],
-    "chipset": {
-      "name": "Intel Core i5-13450HX"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 4050 6GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2360
-    },
-    "sources": [
-      "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_16IRX9/Legion_5_16IRX9_Spec.pdf",
-      "https://www.notebookcheck.net/"
     ]
   },
   {
@@ -93944,89 +90220,6 @@
     "notes": "Shop listings name no lens; their photos show grey non-Transitions lenses, which meta.com offers on the black Fury only as Polarized Grey."
   },
   {
-    "priceAmd": 299000,
-    "priceAmdMax": 299000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "colors": [
-      "Black"
-    ],
-    "variants": [
-      {
-        "storage": 32,
-        "priceAmd": 299000
-      }
-    ],
-    "unsure": [
-      "popularity"
-    ],
-    "id": "meta-fury-black-transitions-grey",
-    "category": "smartglasses",
-    "brand": "Meta",
-    "name": "Fury — Black / Transitions Grey",
-    "aliases": [
-      "Ray-Ban Meta Fury/Clear to Grey Transition"
-    ],
-    "glasses": {
-      "style": "Fury",
-      "frame": "Black",
-      "lens": "Transitions Grey",
-      "runtime": 8,
-      "lensWidth": 51
-    },
-    "camera": {
-      "main": "12 MP",
-      "video": "3K / 30 fps"
-    },
-    "summaryEn": "Meta Fury AI glasses with Black frames and Transitions Grey lenses: 12 MP camera with 3K video, open-ear speakers, 6 microphones, up to 8 hours of battery.",
-    "sources": [
-      "https://www.yerevanmobile.am/ru/ray-ban-meta-fury-classic-black.html",
-      "https://www.meta.com/ai-glasses/meta-glasses/fury-black-grey-transitions/"
-    ]
-  },
-  {
-    "priceAmd": 309000,
-    "priceAmdMax": 309000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "colors": [
-      "Black"
-    ],
-    "variants": [
-      {
-        "storage": 32,
-        "priceAmd": 309000
-      }
-    ],
-    "unsure": [
-      "popularity"
-    ],
-    "id": "meta-starfire-kylie-edition-black-black",
-    "category": "smartglasses",
-    "brand": "Meta",
-    "name": "Starfire Kylie Edition — Classic Black / Black",
-    "aliases": [
-      "Meta AI Glasses Starfire Kylie Edition/Black"
-    ],
-    "glasses": {
-      "style": "Starfire Kylie Edition",
-      "frame": "Classic Black",
-      "lens": "Black",
-      "runtime": 8,
-      "lensWidth": 48
-    },
-    "camera": {
-      "main": "12 MP",
-      "video": "3K / 30 fps"
-    },
-    "summaryEn": "Meta Starfire Kylie Edition AI glasses with Classic Black frames and Black lenses: 12 MP camera with 3K video, open-ear speakers, 6 microphones, up to 8 hours of battery.",
-    "sources": [
-      "https://www.yerevanmobile.am/ru/meta-ai-glasses-starfire-kylie-edition-black.html",
-      "https://www.meta.com/ai-glasses/meta-glasses/starfire-kylie-black-black/",
-      "https://www.meta.com/au/ai-glasses/meta-glasses/starfire-kylie-black-black/"
-    ]
-  },
-  {
     "priceAmd": 279300,
     "priceAmdMax": 279300,
     "popularity": 40,
@@ -94113,93 +90306,6 @@
     "specNA": {
       "glasses.lensWidth": "Exact numeric lens width is not published on the checked official Meta Ray-Ban Display product/specification page (2026-11-03); do not copy dimensions from another frame."
     }
-  },
-  {
-    "id": "samsung-galaxy-s24-fe",
-    "brand": "Samsung",
-    "name": "Galaxy S24 FE",
-    "tier": "midrange",
-    "released": "2024-10",
-    "priceAmd": 199000,
-    "priceAmdMax": 199000,
-    "popularity": 55,
-    "accent": "#5C6470",
-    "display": {
-      "size": 6.7,
-      "type": "Dynamic AMOLED 2X",
-      "resolution": "2340x1080",
-      "refresh": 120,
-      "ppi": 385
-    },
-    "chipset": {
-      "name": "Samsung Exynos 2400e",
-      "process": "4 nm",
-      "gpu": "Xclipse 940",
-      "cpu": "Deca-core (1x3.1 GHz Cortex-X4 & 2x2.9 GHz & 3x2.6 GHz Cortex-A720 & 4x1.95 GHz Cortex-A520)"
-    },
-    "variants": [
-      {
-        "ram": 8,
-        "storage": 128,
-        "priceAmd": 199000
-      },
-      {
-        "ram": 8,
-        "storage": 256,
-        "priceAmd": 199000
-      },
-      {
-        "ram": 8,
-        "storage": 512,
-        "priceAmd": 199000
-      }
-    ],
-    "camera": {
-      "modules": 3,
-      "main": "50 MP, f/1.8, OIS",
-      "ultrawide": "12 MP, f/2.2",
-      "telephoto": "8 MP, f/2.4, 3x optical zoom",
-      "front": "10 MP",
-      "video": "8K@30fps"
-    },
-    "battery": {
-      "capacity": 4700,
-      "wired": 25,
-      "wireless": 15
-    },
-    "body": {
-      "height": 162,
-      "width": 77.3,
-      "thickness": 8,
-      "weight": 213,
-      "materials": "Aluminium frame, glass front and back",
-      "ip": "IP68"
-    },
-    "connectivity": {
-      "network": "5G",
-      "wifi": "Wi-Fi 6E",
-      "bluetooth": "5.3",
-      "nfc": true
-    },
-    "cardSlot": false,
-    "os": "Android, One UI",
-    "updates": "7 years of OS and security updates",
-    "colors": [
-      "Blue",
-      "Graphite",
-      "Gray",
-      "Mint",
-      "Yellow"
-    ],
-    "category": "phone",
-    "summaryEn": "Samsung Galaxy S24 FE: 6.7-inch 120 Hz AMOLED, Exynos 2400e, triple camera with 3x telephoto, 4,700 mAh battery and 7 years of updates.",
-    "sources": [
-      "https://www.samsung.com/uk/smartphones/galaxy-s24-fe/buy/",
-      "https://likemobile.am/en/samsung-galaxy-s24-fe-8256gb-gray"
-    ],
-    "unsure": [
-      "popularity"
-    ]
   },
   {
     "id": "ray-ban-meta-skyler-gen-2-shiny-black-transitions-graphite-green-size52",
@@ -124298,45 +120404,6 @@
     "colors": [
       "Silver"
     ]
-  },
-  {
-    "id": "kenwood-kvc3100s",
-    "category": "kitchen",
-    "brand": "Kenwood",
-    "name": "Kitchen Machine KVC3100S",
-    "aliases": [
-      "Kenwood KVC3100S",
-      "KENWOOD KVC3100S",
-      "KVC3100S",
-      "KENWOOD KVC3100S Kitchen Machines"
-    ],
-    "tier": "flagship",
-    "popularity": 35,
-    "accent": "#5C6470",
-    "appliance": {
-      "type": "stand_mixer",
-      "power": 1000
-    },
-    "battery": {},
-    "summaryEn": "Kenwood Kitchen Machine KVC3100S: 1000 W, 7.3 kg.",
-    "sources": [
-      "https://vlv.am/en/Product/6987"
-    ],
-    "unsure": [
-      "popularity"
-    ],
-    "priceAmd": 159900,
-    "priceAmdMax": 159900,
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 159900
-      }
-    ],
-    "body": {
-      "weight": 7300
-    }
   },
   {
     "id": "kenwood-tcx751rd",

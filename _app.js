@@ -3270,15 +3270,18 @@ function cmpRow(p) {
       <span><b>${esc(fullName(p))}<small class="cmcat">${esc(catName(catOf(p)))}</small></b><i>${amd(bestOf(p))}${o ? ` <em>· ${esc(({hy:'ամենամատչելին՝',ru:'дешевле всего:',en:'cheapest at'})[st.lang] || 'cheapest at')} ${esc(shopName(o.shop))}</em>` : ''}</i></span>
     </button>`;
 }
+let CMP_TAG = '';
 function paintCmpRes() {
   const box = $('#cmres'); if (!box) return;
   const q = $('#cmq') ? $('#cmq').value.trim() : '';
   if (q) { const list = cmpCandidates(q); box.innerHTML = list.length ? list.map(cmpRow).join('') : `<p class="cmnone">${esc(x('emptyT'))}</p>`; return; }
-  const all = cmpCandidates('', true), top = all.slice(0, 4), rest = all.slice(4);
-  const groups = new Map();
-  for (const p of rest) { const c = catOf(p); if (!groups.has(c)) groups.set(c, []); if (groups.get(c).length < 6) groups.get(c).push(p); }
-  const secs = [...groups.entries()]; // Map keeps the order products came in: most popular section first
-  box.innerHTML = top.map(cmpRow).join('') + (secs.length ? '<hr class="cmsep">' + secs.map(([c, l]) => `<h3 class="cmsec">${esc(catName(c))}</h3>${l.map(cmpRow).join('')}`).join('') : '');
+  const all = cmpCandidates('', true);
+  // owner 28 Nov: the 4 most popular, a line, then category tags; a tag shows only that category
+  const cats = [...new Set(all.map(catOf))];
+  if (CMP_TAG && !cats.includes(CMP_TAG)) CMP_TAG = '';
+  const tags = cats.length > 1 ? `<hr class="cmsep"><div class="cmtags">${cats.map(c => `<button class="cmtag${c === CMP_TAG ? ' on' : ''}" data-cmtag="${esc(c)}" aria-pressed="${c === CMP_TAG}">${esc(catName(c))}</button>`).join('')}</div>` : '';
+  const list = CMP_TAG ? all.filter(p => catOf(p) === CMP_TAG).slice(0, 30) : all.slice(0, 4);
+  box.innerHTML = (CMP_TAG ? tags + list.map(cmpRow).join('') : list.map(cmpRow).join('') + tags);
 }
 
 // A partial product startup keeps every identity, but global views/search must
@@ -3520,6 +3523,8 @@ document.addEventListener('click', e => {
     if (link) { location.hash = link.getAttribute('href'); return; }
   }
   const act = e.target.closest('[data-act]');
+  const tag = e.target.closest('[data-cmtag]');
+  if (tag) { CMP_TAG = CMP_TAG === tag.dataset.cmtag ? '' : tag.dataset.cmtag; paintCmpRes(); return; }
   const pair = e.target.closest('[data-pair]');
   if (pair) { st.cmp = pair.dataset.pair.split(','); save(); render(); return; }
   if (act && act.dataset.act === 'openadd') {
