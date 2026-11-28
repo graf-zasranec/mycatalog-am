@@ -1039,7 +1039,58 @@ const CAT_NOUN = {
   laptop: { hy: 'Նոութբուքերի', ru: 'Ноутбуки', en: 'Laptop' },
   phone: { hy: 'Սմարթֆոնների', ru: 'Смартфоны', en: 'Smartphone' },
   ereader: { hy: 'Kindle-ի և էլեկտրոնային գրքերի', ru: 'Kindle и электронные книги', en: 'Kindle and e-reader' },
+  headphones: { hy: "Ականջակալների", ru: "Наушники", en: "Headphone" },
+  watch: { hy: "Խելացի ժամացույցների", ru: "Умные часы", en: "Smartwatch" },
+  vacuum: { hy: "Փոշեկուլների", ru: "Пылесосы", en: "Vacuum cleaner" },
+  kitchen: { hy: "Խոհանոցային տեխնիկայի", ru: "Кухонная техника", en: "Kitchen appliance" },
+  console: { hy: "Խաղային կոնսոլների", ru: "Игровые приставки", en: "Game console" },
+  monitor: { hy: "Մոնիտորների", ru: "Мониторы", en: "Monitor" },
+  camera: { hy: "Ֆոտոխցիկների", ru: "Фотоаппараты", en: "Camera" },
+  speaker: { hy: "Բարձրախոսների", ru: "Колонки", en: "Speaker" },
 };
+const CAT_GUIDE = {
+  headphones: {
+    hy: "Աղմկոտ միջավայրի համար համեմատեք ակտիվ աղմկամարումը, իսկ երկար օգտագործման համար՝ հարմարավետությունն ու մարտկոցի աշխատանքը։",
+    ru: "Для шумных мест сравните активное шумоподавление, а для долгого ношения — удобство посадки и автономность.",
+    en: "Compare active noise cancellation for noisy places, and check fit and battery life for longer listening.",
+  },
+  watch: {
+    hy: "Ստուգեք հեռախոսի համատեղելիությունը, պատյանի չափը և արդյոք ձեզ պետք է GPS կամ բջջային կապ։",
+    ru: "Проверьте совместимость с телефоном, размер корпуса и необходимость GPS или мобильной связи.",
+    en: "Check phone compatibility and case size, and decide whether you need GPS or cellular connectivity.",
+  },
+  vacuum: {
+    hy: "Ընտրեք ըստ հատակի տեսակի։ Ռոբոտի համար ստուգեք շեմերի բարձրությունը, իսկ անլար մոդելի համար՝ աշխատանքի տևողությունը։",
+    ru: "Учитывайте тип пола. Для робота проверьте высоту порогов, для беспроводной модели — время работы.",
+    en: "Start with your floor type. Check threshold clearance for robots and runtime for cordless models.",
+  },
+  kitchen: {
+    hy: "Համեմատեք տարայի ծավալը, սարքի չափերը և թե որ մասերն են հանվում մաքրելու համար։",
+    ru: "Сравните объём чаши, размеры прибора и наличие съёмных деталей для очистки.",
+    en: "Compare capacity, counter space and which parts come off for cleaning.",
+  },
+  console: {
+    hy: "Եթե սկավառակներով խաղեր ունեք, ստուգեք սկավառակակրի առկայությունը։ Համեմատեք նաև հիշողությունն ու փաթեթի պարունակությունը։",
+    ru: "Если у вас игры на дисках, проверьте наличие дисковода. Сравните объём памяти и комплектацию.",
+    en: "Check for a disc drive if you own physical games. Compare storage and what comes in the box.",
+  },
+  monitor: {
+    hy: "Համեմատեք անկյունագիծը, լուծաչափը և թարմացման հաճախականությունը։ Ստուգեք՝ ձեր սարքն ինչ միացքով է ապահովում ցանկալի ռեժիմը։",
+    ru: "Сравните диагональ, разрешение и частоту обновления. Проверьте, какой разъём вашего устройства поддерживает нужный режим.",
+    en: "Compare screen size, resolution and refresh rate, then check which port on your device supports that combination.",
+  },
+  camera: {
+    hy: "Համեմատելիս պարզեք՝ գինը միայն ֆոտոխցիկի՞ համար է, թե ներառում է օբյեկտիվ։ Ստուգեք նաև օբյեկտիվների համատեղելիությունը։",
+    ru: "Уточните, входит ли объектив в цену, и проверьте совместимость объективов с байонетом камеры.",
+    en: "Check whether the price includes a lens and which lenses fit the camera mount.",
+  },
+  speaker: {
+    hy: "Տանը օգտագործելու համար ստուգեք միացումները, իսկ տեղափոխվող մոդելի համար՝ քաշը, մարտկոցի աշխատանքը և ջրակայունությունը։",
+    ru: "Для дома проверьте разъёмы, для портативной модели — вес, автономность и защиту от воды.",
+    en: "Check inputs for home use. For a portable speaker, compare weight, battery life and water resistance.",
+  },
+};
+const BUYER_Q = { hy: "Ի՞նչ ստուգել գնելուց առաջ։", ru: "Что проверить перед покупкой?", en: "What should I check before buying?" };
 const SHOW_ALL = { hy: n => `Ցույց տալ բոլոր ${n} մոդելները`, ru: n => `Показать все модели: ${n}`, en: n => `Show all ${n} models` };
 const TOP = (lang, path) => {
   const pre = PRE[lang], c = CHROME[lang], app = lang === 'hy' ? '/' : `/?lang=${lang}`;
@@ -1250,6 +1301,11 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
       faq: [[`How much is the cheapest model?`, `Today the cheapest is ${nm(lo)} at ${amd(bestOf(lo))}.`],
         [`What do they cost in Armenia?`, `${n} models, priced from ${amd(bestOf(lo))} to ${amd(hiP)}.`],
         [`Which models are the most popular?`, `Most popular on Better.am: ${topTxt}.`]] } }[lang];
+    const guide = CAT_GUIDE[c]?.[lang];
+    if (guide) {
+      C.intro += ` ${guide}`;
+      C.faq.push([BUYER_Q[lang], guide]);
+    }
     return C;
   };
   // thin: a brand or type sub-section of 3 products or fewer - reachable, not indexed (audit 2026-11-28)
@@ -1278,7 +1334,7 @@ ${(() => { const g = BLOG.filter(a => (a.cats || []).includes(path.split('/')[1]
 <h2>${t.models}</h2>
 <ul class="pg">${list.slice(0, CARD_LIMIT).map(p => `<li><a class="cd" href="${R}${pre}p/${p.id}/">${cardImg(p)}<b>${esc(nameOf(p))}</b><span class="pr">${t.from(amd(bestOf(p)))}</span></a></li>`).join('\n')}</ul>
 ${list.length > CARD_LIMIT ? `<details class="more"><summary>${SHOW_ALL[lang](list.length)}</summary><ul class="pl">${list.slice(CARD_LIMIT).map(p => `<li><a href="${R}${pre}p/${p.id}/">${esc(nameOf(p))}</a><span>${t.from(amd(bestOf(p)))}</span></li>`).join('\n')}</ul></details>` : ''}
-<p style="margin-top:22px">${esc(factsOf(list))}</p>
+${!trail.length && CAT_GUIDE[path.split('/')[1]] ? '' : `<p style="margin-top:22px">${esc(factsOf(list))}</p>`}
 ${seo ? `<h2>${FAQ_W[lang]}</h2>\n${seo.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}` : ''}
 <p class="upd">${today.split('-').reverse().join('.')}</p>
 </main>${FOOT(lang)}</body></html>
