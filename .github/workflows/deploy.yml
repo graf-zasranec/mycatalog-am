@@ -105,7 +105,7 @@ jobs:
       # What the shops sell that the catalogue lacks - input for the new-model check. An artifact,
       # not a commit: the repo root is the public Pages site and this file is gitignored for that.
       - name: Save unmatched shop listings
-        if: always() && steps.prices.outcome == 'success'
+        if: always() && hashFiles('data/unmatched.json') != ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: unmatched

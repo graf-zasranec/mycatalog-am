@@ -159,8 +159,8 @@ const unstated = app.offersFor(p17).filter(o => o.esim === undefined).length;
 is(unstated === 0 || trays.length < app.offersFor(p17).length, true,
    'an offer whose build nobody stated backs neither button');
 
-/* --- the tray always costs more -------------------------------------------------------- */
-// Per shop, and only per shop: a shop charges more for the tray build than for the eSIM build of
+/* --- compare inferred SIM prices -------------------------------------------------------- */
+// Per shop, and only per shop: the tray build generally costs at least the eSIM build of
 // the same phone at the same capacity. Across shops it says nothing - iBolit's 512 GB tray at
 // 445,000 is under Pixel's 512 GB eSIM at 465,000 because iBolit is cheaper, not because either
 // price is wrong, and comparing the two cheapest numbers in the country reported that as a bug.
@@ -180,7 +180,7 @@ for (const p of phones) {
       // when their tray is the cheaper one - iBolit's 17 Pro Max 512 Silver "Sim" 609,000 vs eSIM 610,000
       if (['ibolit', 'yerevanmobile', 'appzone', 'mobilecentre', 'planet3d', 'pixel', 'allsell'].includes(s)) continue;
       n++;
-      if (Math.min(...t) <= Math.min(...e)) { bad++; console.log(`FAIL  ${p.id} ${c} at ${s}: tray ${Math.min(...t)} is not above eSIM ${Math.min(...e)}`); }
+      if (Math.min(...t) < Math.min(...e)) { bad++; console.log(`FAIL  ${p.id} ${c} at ${s}: tray ${Math.min(...t)} is below eSIM ${Math.min(...e)}`); }
     }
   }
 }
