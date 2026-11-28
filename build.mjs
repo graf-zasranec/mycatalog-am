@@ -548,7 +548,7 @@ const HEAD_OPEN = appJs => `<!doctype html>
 <meta name="twitter:image" content="${SEO.url}${SEO.img}">
 <script type="application/ld+json">${JSON.stringify([homeListLD('hy'),
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '#website', name: 'Better.am', alternateName: 'better.am', url: SITE, inLanguage: ['hy', 'ru', 'en'] },
-  { '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '#organization', name: 'Better.am', url: SITE, logo: SITE + 'images/brand-icon-512.png' }
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '#organization', name: 'Better.am', url: SITE, logo: SITE + 'images/brand-icon-512.png', sameAs: ['https://www.instagram.com/better__am/'] }
 ]).replace(/</g, String.fromCharCode(92) + "u003c")}<\/script>
 ${alts('')}
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -1468,7 +1468,7 @@ for (const lang of ['ru','en']) {
   const pre=PRE[lang],url=SITE+pre,title=lang==='ru'?'Сравнение цен на электронику в Армении | Better.am':'Compare electronics prices in Armenia | Better.am';
   const rendered=renderProduct(null,lang);
   const seoTags=/<title>[\s\S]*?<\/title>|<meta (?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")[^>]*>|<link rel="(?:canonical|alternate)"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
-  const translatedHead=HEAD({title,desc:lang==='ru'?'Сравните реальные цены на электронику в магазинах Армении.':'Compare real electronics prices across Armenian shops.',url,img:SITE+SEO.img,ld:[homeListLD(lang),{'@context':'https://schema.org','@type':'WebSite',name:'Better.am',url:SITE,inLanguage:lang}],lang,path:''}).split('</head>')[0];
+  const translatedHead=HEAD({title,desc:lang==='ru'?'Сравните реальные цены на электронику в магазинах Армении.':'Compare real electronics prices across Armenian shops.',url,img:SITE+SEO.img,ld:[homeListLD(lang),{'@context':'https://schema.org','@type':'WebSite','@id':SITE+'#website',name:'Better.am',alternateName:'better.am',url:SITE,inLanguage:lang},{'@context':'https://schema.org','@type':'Organization','@id':SITE+'#organization',name:'Better.am',url:SITE,logo:SITE+'images/brand-icon-512.png',sameAs:['https://www.instagram.com/better__am/']}],lang,path:''}).split('</head>')[0];
   let head=sharedHome.split('</head>')[0].replace(seoTags,'').replace('<html lang="hy">','<html lang="'+lang+'">').replace("base-uri 'none'","base-uri 'self'")+'<base href="/">'+(translatedHead.match(seoTags)||[]).join('\n');
   const links=html=>html.replace(/href="#\/p\/([^"#]+)"/g,(_,id)=>'href="/'+pre+'p/'+id+'/" data-route="#/p/'+id+'"').replace(/href="#\/c\/([^"#]+)"/g,(_,cat)=>'href="/'+pre+'c/'+cat+'/" data-route="#/c/'+cat+'"').replace(/href="#\/blog(?:\/([^"#]+))?"/g,(_,id)=>'href="/'+pre+'b/'+(id?id+'/':'')+'" data-route="#/blog'+(id?'/'+id:'')+'"');
   let body=emptyDiv(sharedHome.slice(sharedHome.indexOf('</head>')+7),'id="masthero"');
