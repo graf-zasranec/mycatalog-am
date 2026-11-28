@@ -81,7 +81,7 @@
   --ink-66:#F7E1E3;
 
   --bg:#F7F3EC; --surface:#fffdfa; --surface2:#F1EBE1; --shot:#EFE9DF;
-  --text:#161C28; --body:#4A5262; --muted:#626974;
+  --text:#161C28; --body:#4A5262; --muted:#575e69;
   --line:#E6DFD4; --line2:#D9D0C2;
   --brand:#6E2433; --brand-ink:#fffdfa; --brand-soft:#EFE1E3; --brand-2:#561B28;
   --apricot:#6E2433; --apricot-soft:#F7E5E3;
@@ -1490,7 +1490,7 @@ a.store:hover .nm{color:var(--brand)}
 .has-compare-selection{padding-bottom:100px}
 
 /* Approved production design */
-:root{--bg:#f1ede8;--surface:#fffdfa;--surface2:#e8e1dc;--shot:#e8e1dc;--text:#1d1b20;--body:#554f59;--muted:#6a636e;--line:#d9d0cc;--line2:#c9bfc2;--brand:#6E2433;--brand-ink:#fffdfa;--brand-soft:#EFE1E3;--brand-2:#561B28;--apricot:#6E2433;--apricot-soft:#EFE1E3;--ui:Manrope,'Noto Sans Armenian',system-ui,sans-serif;--maxw:1440px}
+:root{--bg:#f1ede8;--surface:#fffdfa;--surface2:#e8e1dc;--shot:#e8e1dc;--text:#1d1b20;--body:#554f59;--muted:#5f5862;--line:#d9d0cc;--line2:#c9bfc2;--brand:#6E2433;--brand-ink:#fffdfa;--brand-soft:#EFE1E3;--brand-2:#561B28;--apricot:#6E2433;--apricot-soft:#EFE1E3;--ui:Manrope,'Noto Sans Armenian',system-ui,sans-serif;--maxw:1440px}
 :root[data-theme=dark]{--bg:#111217;--surface:#1b1c24;--surface2:#252630;--shot:#2c303b;--text:#FBFAF7;--body:#D2CFD8;--muted:#B1ADBA;--line:#30303c;--line2:#464351;--brand:#7A2A3A;--brand-ink:#fffdfa;--brand-soft:#33191F;--brand-2:#C95B6E;--apricot:#E08B9A;--apricot-soft:#33191F;--good:#87d7b0;--good-soft:#19382c}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111217;--surface:#1b1c24;--surface2:#252630;--shot:#2c303b;--text:#FBFAF7;--body:#D2CFD8;--muted:#B1ADBA;--line:#30303c;--line2:#464351;--brand:#7A2A3A;--brand-ink:#fffdfa;--brand-soft:#33191F;--brand-2:#C95B6E;--apricot:#E08B9A;--apricot-soft:#33191F}}
 #mast{display:contents}.topnav{position:sticky;top:0;z-index:70;background:var(--bg);width:100%;border-bottom:1px solid var(--line);height:86px}.topnav .logo .wm{font-family:var(--wordmark)}.srch input{border:1px solid var(--line2);border-radius:28px;background:var(--surface);padding-left:44px}.srch input:focus{border-color:var(--brand);outline:2px solid var(--brand-2);outline-offset:2px}.mast-hero{width:100%;padding-top:22px;padding-bottom:18px}.mast-hero[hidden]{display:none!important}
@@ -1997,6 +1997,19 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 :root[data-theme=dark] .pcard .go svg{stroke:var(--text)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pcard .go svg{stroke:var(--text)}}
 :root[data-theme=dark] .pcard:hover .go svg{stroke:#fff}
+
+/* UI review remainder (28 Nov) */
+.pp-at{color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.pp-at:hover{text-decoration-color:currentColor}
+/* colour dots: 44px tap area, same look */
+.cs button,.pcard .sw,.pcard .dot{position:relative}
+.cs button::after,.pcard .dot::after{content:"";position:absolute;inset:-10px}
+/* whole card is the link on phones (name link stretched); compare + stays above it */
+@media(max-width:800px){.pcard{position:relative}.pcard .pname a::after,.pcard h3 a::after{content:"";position:absolute;inset:0;z-index:1}.pcard .fav{z-index:3}}
+/* one Apply button in the filter panel: keep the bottom pair */
+.bx-filter-quick{display:none!important} /* the bottom Apply stays */
+/* Deals burst keeps one width in every language so the nav does not shift */
+.nav a.nav-deal{min-width:96px;text-align:center}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>

@@ -84,7 +84,7 @@ const X = {
     kinds: { console: 'Կոնսոլ', handheld: 'Ձեռքի կոնսոլ', controller: 'Ջոյստիկ', wheel: 'Ղեկ', vr: 'VR ակնոց', drone: 'Դրոն', camera: 'Տեսախցիկ', gimbal: 'Ստաբիլիզատոր', mic: 'Միկրոֆոն', other: 'Այլ' },
     findL: 'Որոնել', showN: 'Ցույց տալ {n}', filtersT: 'Զտիչներ', closeL: 'Փակել',
     atShop: '{shop}', lessDearest: 'ամենաթանկ խանութից {n} ֏ ցածր',
-    histNone: '{c}-ի գնի պատմությունը կսկսվի հաջորդ գիշերային թարմացումից', histLow: 'Ամենացածրը {d}-ից ի վեր', histAbove: '{p}%-ով բարձր {d}-ի ամենացածրից', histLowLine: 'Ամենացածրը {d}-ից՝ {n} ֏ ({d2})', histWhat: 'օրվա ամենացածր գինը՝ {c}', histKeys: 'Սլաքներով կարդացեք ամեն օրը', histLowest: 'Ամենացածր',
+    histNone: '{c}-ի գնի պատմությունը կսկսվի հաջորդ գիշերային թարմացումից', histLow: 'Ամենացածրը {d}-ից ի վեր', histAbove: '{p}%-ով բարձր ամենացածր գնից ({d})', histLowLine: 'Ամենացածրը {d}-ից՝ {n} ֏ ({d2})', histWhat: 'օրվա ամենացածր գինը՝ {c}', histKeys: 'Սլաքներով կարդացեք ամեն օրը', histLowest: 'Ամենացածր',
     spotT: 'Օրվա առաջարկը', blogSub: 'Գների, համեմատման և տեխնիկայի ընտրության մասին', faqL: 'Հաճախ տրվող հարցեր', allPosts: 'Բոլոր հոդվածները', readL: 'Կարդալ',
     dealUsual: 'սովորական գնից {n} ֏ ցածր', otherColour: 'Լուսանկարում կարող է այլ գույն լինել', sourcesL: 'Աղբյուրներ', dealDrop: '↓ {n} ֏ {d}-ից', prevL: 'Նախորդը', nextL: 'Հաջորդը',
     formF: 'Տեսակ', forms: { tws: 'Անլար (TWS)', 'in-ear': 'Լարով ականջակալներ', full: 'Գլխին՝ ականջների վրա', neckband: 'Պարանոցի շուրջ', open: 'Բաց / սեղմակով' },
@@ -119,7 +119,7 @@ const X = {
     kinds: { console: 'Консоль', handheld: 'Портативная консоль', controller: 'Геймпад', wheel: 'Руль', vr: 'VR-гарнитура', drone: 'Дрон', camera: 'Камера', gimbal: 'Стабилизатор', mic: 'Микрофон', other: 'Другое' },
     findL: 'Найти', showN: 'Показать {n}', filtersT: 'Фильтры', closeL: 'Закрыть',
     atShop: 'в {shop}', lessDearest: 'на {n} ֏ дешевле самого дорогого магазина',
-    histNone: 'История цены для {c} начнётся со следующего ночного обновления', histLow: 'Самая низкая с {d}', histAbove: 'На {p}% выше минимума {d}', histLowLine: 'Минимум с {d}: {n} ֏ ({d2})', histWhat: 'самая низкая цена дня, {c}', histKeys: 'Стрелки читают каждый день', histLowest: 'Минимум',
+    histNone: 'История цены для {c} начнётся со следующего ночного обновления', histLow: 'Самая низкая с {d}', histAbove: 'На {p}% выше самой низкой цены ({d})', histLowLine: 'Минимум с {d}: {n} ֏ ({d2})', histWhat: 'самая низкая цена дня, {c}', histKeys: 'Стрелки читают каждый день', histLowest: 'Минимум',
     spotT: 'Выгода дня', blogSub: 'О ценах, сравнении и выборе техники', faqL: 'Частые вопросы', allPosts: 'Все статьи', readL: 'Читать',
     dealUsual: 'на {n} ֏ ниже обычной цены', otherColour: 'На фото может быть другой цвет', sourcesL: 'Источники', dealDrop: '↓ {n} ֏ с {d}', prevL: 'Назад', nextL: 'Вперёд',
     formF: 'Тип', forms: { tws: 'Беспроводные (TWS)', 'in-ear': 'Проводные вкладыши', full: 'Накладные и полноразмерные', neckband: 'С шейным ободом', open: 'Открытые / клипсы' },
@@ -157,7 +157,7 @@ const X = {
     kinds: { console: 'Console', handheld: 'Handheld', controller: 'Controller', wheel: 'Racing wheel', vr: 'VR headset', drone: 'Drone', camera: 'Camera', gimbal: 'Gimbal', mic: 'Microphone', other: 'Other' },
     findL: 'Find', showN: 'Show {n}', filtersT: 'Filters', closeL: 'Close',
     atShop: 'at {shop}', lessDearest: '{n} ֏ less than the dearest shop',
-    histNone: 'Price history for {c} starts with the next nightly update', histLow: 'Lowest since {d}', histAbove: '{p}% above the {d} low', histLowLine: 'Lowest since {d}: {n} ֏ on {d2}', histWhat: 'cheapest shop each day, {c}', histKeys: 'Arrow keys read each day', histLowest: 'Lowest',
+    histNone: 'Price history for {c} starts with the next nightly update', histLow: 'Lowest since {d}', histAbove: '{p}% above its lowest price ({d})', histLowLine: 'Lowest since {d}: {n} ֏ on {d2}', histWhat: 'cheapest shop each day, {c}', histKeys: 'Arrow keys read each day', histLowest: 'Lowest',
     spotT: 'Deal of the day', blogSub: 'On prices, comparing and choosing', faqL: 'Frequently asked questions', allPosts: 'All posts', readL: 'Read',
     dealUsual: '{n} ֏ below the usual price', otherColour: 'Photo may show another colour', sourcesL: 'Sources', dealDrop: '↓ {n} ֏ since {d}', prevL: 'Previous', nextL: 'Next',
     formF: 'Type', forms: { tws: 'True wireless (TWS)', 'in-ear': 'Wired earphones', full: 'On-ear & over-ear', neckband: 'Neckband', open: 'Open-ear / clip' },
@@ -313,7 +313,7 @@ function nameTag(p, scr) {
   if (YEAR_TAG.has(p.category)) {
     const y = p.year || +(String(p.released || '').match(/^(\d{4})/) || [])[1];
     // this year's model reads green (owner, 2026-09-24)
-    return y ? ` <span class="ny num${y >= new Date().getFullYear() ? ' cur' : ''}" data-nosnippet>${y}</span>` : '';
+    return y ? ` <span class="ny num${y >= new Date().getFullYear() ? ' cur' : ''}" data-nosnippet aria-hidden="true">${y}</span>` : '';
   }
   if (SIZE_TAG.has(p.category)) {
     const ss = [...new Set((p.variants || []).map(v => v.size).filter(v => v != null))].sort((a, b) => a - b);
@@ -1849,7 +1849,7 @@ function card(p) {
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></div>
       ${rest.length ? `<ul class="poffers">${rest.map(([sh, pr]) =>
         `<li><span>${esc(shopName(sh))}</span><b class="num">${money(pr)} ֏</b></li>`).join('')}${
-        more > 0 ? `<li class="mo">+${more}</li>` : ''}</ul>` : ''}
+        more > 0 ? `<li class="mo">+${esc(nx(more, 'shops'))}</li>` : ''}</ul>` : ''}
     </div>
   </article>`;
 }
@@ -2650,7 +2650,7 @@ function detailView(p) {
           <button type="button" class="p2-more" data-p2-specs>${esc(t('detail.full_specs'))}<span>${nSpecs}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}
           <div class="pprice2">
             <span class="lb">${offs.length ? esc(x('bestPrice')) : esc(noOffersLabel)}${offs.length && cfgLbl ? ' · ' + esc(cfgLbl) : ''}</span>
-            <div class="pp-row"><b class="num">${hasShownPrice ? money(shownPrice) + ' ֏' : '—'}</b>${rows.length ? `<span class="pp-at">${esc(x('atShop').replace('{shop}', shopName(rows[0].shop)))}</span>` : ''}</div>
+            <div class="pp-row"><b class="num">${hasShownPrice ? money(shownPrice) + ' ֏' : '—'}</b>${rows.length ? `<a class="pp-at" href="${esc(safeHref(rows[0].url))}" target="_blank" rel="noopener noreferrer" data-shop="${esc(rows[0].shop)}" data-pid="${esc(p.id)}" data-price="${rows[0].price || ''}">${esc(x('atShop').replace('{shop}', shopName(rows[0].shop)))}</a>` : ''}</div>
             ${rows.length > 1 || verdict ? `<div class="pp-pills">${rows.length > 1 && rows[rows.length - 1].price > lo
               ? `<span class="hp good">${esc(x('lessDearest').replace('{n}', money(rows[rows.length - 1].price - lo)))}</span>` : ''}${verdict}</div>` : ''}
           </div>
@@ -3983,7 +3983,7 @@ function bxTopAndMore(keys,flags,pool){
   const more=[shop,...rest].filter(Boolean),n=more.length+flags.filter(k=>bxFilterGroupBody(k,pool)).length;
   const active=/bx-filter-active/.test(more.join('')+flagHTML),open=BX_FILTER_OPEN.has('more')?BX_FILTER_OPEN.get('more'):active;
   return `${top.join('')}${n?`<details class="bx-more-filters" data-bx-section="more" ${open?'open':''}><summary>${esc(bxFilterWord('more'))} <span class="num">${n}</span></summary><div class="bx-spec-fields">${more.join('')}</div><div class="bx-flag-fields">${flagHTML}</div></details>`:''}`;}
-function bxFilterFormBody(barHTML){const pool=inView(),bar=barHTML||filterBar(),keys=[...bar.matchAll(/<details[^>]*data-drop="([^"]+)"/g)].map(m=>m[1]).filter(k=>!['brand','price','shop','sort'].includes(k));const flags=[...bar.matchAll(/<button class="toggle[^"]*" data-f="([^"]+)"/g)].map(m=>m[1]);const cats=[...new Set(DATA.filter(hasReal).map(catOf))];return `<form class="bx-filter-form"><div class="bx-filter-head"><h2>${esc(x('filtersT'))}</h2><button type="submit" class="bx-filter-quick">${esc(x('applyF'))}</button><button type="button" class="bx-filter-close" data-fsclose="1" aria-label="${esc(x('closeL'))}">×</button></div><div class="bx-filter-fields">${st.cat?'':bxCategoryChoices(cats)}${bxChipGroup('brand',pool)}<fieldset class="bx-fieldset"><legend>${esc(t('filter.price'))} · ֏</legend><div class="bx-price-inputs"><label>${esc(t('common.from'))}<input name="min" type="number" inputmode="numeric" min="0" step="1" data-bx-min value="${st.pmin!==PMIN?st.pmin:''}" placeholder="${PMIN}"></label><label>${esc(t('common.to'))}<input name="max" type="number" inputmode="numeric" min="0" step="1" data-bx-max value="${st.pmax!==PMAX?st.pmax:''}" placeholder="${PMAX}"></label></div><div class="bx-budgets">${[100000,300000,1000000].map(n=>`<button type="button" data-bx-budget="${n}" title="${esc(bxFilterWord('budget'))} ${money(n)} ֏" aria-label="${esc(bxFilterWord('budget'))} ${money(n)} ֏">≤${n>=1e6?n/1e6+'M':n/1e3+'K'}</button>`).join('')}</div><p class="bx-filter-error" role="alert" hidden></p></fieldset>${bxTopAndMore(keys,flags,pool)}</div><div class="bx-filter-actions"><button type="button" data-rm="all">${esc(t('common.reset'))}</button><button type="submit" class="bx-apply">${esc(x('applyF'))}</button></div></form>`;}
+function bxFilterFormBody(barHTML){const pool=inView(),bar=barHTML||filterBar(),keys=[...bar.matchAll(/<details[^>]*data-drop="([^"]+)"/g)].map(m=>m[1]).filter(k=>!['brand','price','shop','sort'].includes(k));const flags=[...bar.matchAll(/<button class="toggle[^"]*" data-f="([^"]+)"/g)].map(m=>m[1]);const cats=[...new Set(DATA.filter(hasReal).map(catOf))];return `<form class="bx-filter-form"><div class="bx-filter-head"><h2>${esc(x('filtersT'))}</h2><button type="submit" class="bx-filter-quick">${esc(x('applyF'))}</button><button type="button" class="bx-filter-close" data-fsclose="1" aria-label="${esc(x('closeL'))}">×</button></div><div class="bx-filter-fields">${st.cat?'':bxCategoryChoices(cats)}${bxChipGroup('brand',pool)}<fieldset class="bx-fieldset"><legend>${esc(t('filter.price'))} · ֏</legend><div class="bx-price-inputs"><label>${esc(t('common.from'))}<input name="min" type="number" inputmode="numeric" min="0" step="1" data-bx-min value="${st.pmin!==PMIN?st.pmin:''}" placeholder="${money(PMIN)} ֏"></label><label>${esc(t('common.to'))}<input name="max" type="number" inputmode="numeric" min="0" step="1" data-bx-max value="${st.pmax!==PMAX?st.pmax:''}" placeholder="${money(PMAX)} ֏"></label></div><div class="bx-budgets">${[100000,300000,1000000].map(n=>`<button type="button" data-bx-budget="${n}" title="${esc(bxFilterWord('budget'))} ${money(n)} ֏" aria-label="${esc(bxFilterWord('budget'))} ${money(n)} ֏">≤${n>=1e6?n/1e6+'M':n/1e3+'K'}</button>`).join('')}</div><p class="bx-filter-error" role="alert" hidden></p></fieldset>${bxTopAndMore(keys,flags,pool)}</div><div class="bx-filter-actions"><button type="button" data-rm="all">${esc(t('common.reset'))}</button><button type="submit" class="bx-apply">${esc(x('applyF'))}</button></div></form>`;}
 function bxRestoreFilters(force=false){const bar=document.querySelector('#fbar');if(!bar)return;let panel=document.querySelector('.bx-filter-sidebar');const signature=bxFilterSignature();if(panel&&!force&&panel.dataset.signature===signature)return;if(!panel){panel=document.createElement('aside');panel.className='bx-filter-sidebar';panel.setAttribute('aria-label',x('filtersT'));bar.before(panel);}panel.dataset.signature=signature;panel.innerHTML=bxFilterForm();}
 // On a phone the sidebar is a closed sheet (display:none) until "Filters" is tapped. Building it
 // inside the route change was a third of going back to the catalogue on a phone, for a form
