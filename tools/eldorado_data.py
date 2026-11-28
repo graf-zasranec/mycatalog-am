@@ -4,7 +4,7 @@ from bs4 import BeautifulSoup
 
 
 def primary_color(title):
-    labels = {'wht':'White','white':'White','blk':'Black','black':'Black','blu':'Blue','blue':'Blue','grey':'Grey','gray':'Grey','silver':'Silver','gold':'Gold','green':'Green','pink':'Pink','purple':'Purple','red':'Red','beige':'Beige','navy':'Navy','mint':'Mint','teal':'Teal','inox':'Inox'}
+    labels = {'wht':'White','white':'White','blk':'Black','black':'Black','blu':'Blue','blue':'Blue','grey':'Grey','gray':'Grey','silver':'Silver','gold':'Gold','green':'Green','pink':'Pink','purple':'Purple','pur':'Purple','red':'Red','beige':'Beige','navy':'Navy','mint':'Mint','teal':'Teal','inox':'Inox'}
     matches = re.findall(r'(?<![A-Za-z])(light[ -]blue|dark[ -]blue|'+'|'.join(labels)+r')(?![A-Za-z])', title, re.I)
     finishes = {labels.get(m.lower(),m.title()) for m in matches}
     return next(iter(finishes)) if len(finishes) == 1 else None
@@ -40,6 +40,14 @@ def product_row(html, url):
     row = dict(url=url, title=title, price=prices[0], inStock=stock, detailVerified=True,
                preorder=bool(button and stock and preorder))
     finish = primary_color(title)
+    if finish is None:
+        # The page's own spec list: <li><div class="detail_name">Color</div><div class="detail_unit">White</div>
+        # (KitchenAid 5KEK1701EPL, 28 Nov 2026). The first such list is this product's.
+        for li in soup.select('ul.details_inner li'):
+            name, unit = li.select_one('.detail_name'), li.select_one('.detail_unit')
+            if name and unit and re.fullmatch(r'colou?r', name.get_text(strip=True), re.I):
+                finish = unit.get_text(' ', strip=True) or None
+                break
     if finish is not None:
         row['color'] = finish
     # Keep each fixed SKU's configuration. The title can omit RAM and storage.

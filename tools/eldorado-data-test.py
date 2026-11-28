@@ -20,6 +20,12 @@ class EldoradoDataTests(unittest.TestCase):
                                extra='<div class="related"><span data-price-type="finalPrice" data-price-amount="500"></span></div>'), 'url')
         self.assertEqual(row['price'], 39900)
 
+    def test_colour_from_spec_list_when_title_has_none(self):
+        html = page('<span data-price-type="finalPrice" data-price-amount="99000"></span>').replace('Sony WH-CH720N Blue', 'KITCHENAID (5KEK1701EPL)')
+        html += '<ul class="details_inner"><li><div class="detail_name">Color</div>\n<div class="detail_unit">\n White </div></li></ul>'
+        self.assertEqual(product_row(html, 'url')['color'], 'White')
+        self.assertEqual(product_row(page('<span data-price-type="finalPrice" data-price-amount="58000"></span>').replace('Sony WH-CH720N Blue', 'JBL Charge 6PUR'), 'url')['color'], 'Purple')
+
     def test_expired_sale_reads_regular_price(self):
         self.assertEqual(product_row(page('<span data-price-type="finalPrice" data-price-amount="57900"></span>'), 'url')['price'], 57900)
 
