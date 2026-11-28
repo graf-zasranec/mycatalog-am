@@ -798,15 +798,23 @@ function build({ inline, standalone }) {
 //
 // robots.txt is a request, not a lock: the named companies honour it, a scraper that ignores it
 // is not stopped by it.
+// Owner, 28 Nov: AI SEARCH bots (they fetch a page to answer a person's question and link to it)
+// may read the site; AI TRAINING crawlers (collecting pages for their own models) stay blocked.
+// Google cuts titles near 60 characters (SEO audit 28 Nov: a third of product titles were longer).
+// Drop the brand suffix first, then fall back to "<name> <price word>" so the search word survives.
+const fitTitle = (full, n, lang) => full.length <= 60 ? full
+  : full.replace(/ \| Better\.am$/, '').length <= 60 ? full.replace(/ \| Better\.am$/, '')
+  : `${n} ${({ hy: 'գին', ru: 'цена', en: 'price' })[lang] || 'price'}`;
+const AI_SEARCH = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User',
+  'DuckAssistBot', 'MistralAI-User', 'YouBot'];
 const AI_BOTS = [
-  'GPTBot', 'ChatGPT-User', 'OAI-SearchBot',                    // OpenAI
-  'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', // Anthropic
+  'GPTBot',                                                     // OpenAI training
+  'ClaudeBot', 'anthropic-ai',                                  // Anthropic training
   'GoogleOther', 'GoogleOther-Image', 'GoogleOther-Video', 'Google-CloudVertexBot',
   'Applebot-Extended',
-  'PerplexityBot', 'Perplexity-User',
   'meta-externalagent', 'meta-externalfetcher', 'FacebookBot',
   'Amazonbot', 'Bytespider', 'CCBot', 'cohere-ai', 'cohere-training-data-crawler',
-  'MistralAI-User', 'DuckAssistBot', 'YouBot', 'Diffbot', 'AI2Bot', 'Ai2Bot-Dolma',
+  'Diffbot', 'AI2Bot', 'Ai2Bot-Dolma',
   'PanguBot', 'Timpibot', 'ImagesiftBot', 'Omgilibot', 'omgili', 'Kangaroo Bot', 'Webzio-Extended',
   'YandexAdditional', 'YandexAdditionalBot',                     // Yandex's AI answers (Neuro)
 ];
@@ -819,11 +827,15 @@ const PUBLIC_CRAWLERS = ['Googlebot', 'Googlebot-Image', 'Google Favicon', 'Goog
   'Yandex', 'YandexBot', 'DuckDuckBot', 'Applebot',
   'facebookexternalhit', 'Facebot', 'Twitterbot', 'LinkedInBot', 'WhatsApp',
   'TelegramBot', 'Discordbot', 'Slackbot', 'Pinterestbot'];
-fs.writeFileSync('robots.txt', '# AI access is restricted to the Google-Extended exception below.\n'
+fs.writeFileSync('robots.txt', '# AI training crawlers are blocked; AI search assistants are allowed below.\n'
   + AI_BOTS.map(b => `User-agent: ${b}`).join('\n') + `
 Disallow: /
 
 ${PUBLIC_CRAWLERS.map(b => `User-agent: ${b}`).join('\n')}
+Allow: /
+
+# AI search assistants: answer a person's question with a link back.
+${AI_SEARCH.map(b => `User-agent: ${b}`).join('\n')}
 Allow: /
 
 # Gemini grounding and model training.
@@ -1248,7 +1260,7 @@ for (const lang of LANGS) {
     // A page with one shop or none compares nothing; it stays reachable but out of the index until a
     // second shop sells it (audit 2026-11-28: such pages were "Discovered - currently not indexed").
     const thinProduct = shopsOf(p) < 1; // owner 28 Nov: only pages with no shop are hidden; a one-shop page still answers "<model> price"
-    const page = HEAD({ title: t.title(n), desc: DESC(p, lang), url, img, ld, lang, path, robots: thinProduct ? 'noindex,follow' : '' }) + `
+    const page = HEAD({ title: fitTitle(t.title(n), n, lang), desc: DESC(p, lang), url, img, ld, lang, path, robots: thinProduct ? 'noindex,follow' : '' }) + `
 <header><a href="${R}${app}">Better.am</a></header>
 <nav class="bc" aria-label="Breadcrumb"><a href="${R}${app}">Better.am</a> › <a href="${R}${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a> › <span>${esc(n)}</span></nav>
 <main>
