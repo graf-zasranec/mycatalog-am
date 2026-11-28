@@ -77,4 +77,19 @@ for source in sorted((root / 'images' / 'cut').glob('*.webp')):
 (root / 'data' / 'photo-previews.json').write_text(json.dumps(previews, separators=(',', ':')) + '\n', encoding='utf-8')
 print(f'{len(manifest)} exact-photo thumbnails: {before:,} -> {after:,} bytes')
 
+# owner 28 Nov: a replaced or removed photo leaves its old thumbnails behind (7,960 of 30,141 files);
+# delete every thumbnail no current photo points to, so no stale copy is ever served.
+keep = set()
+for t in manifest.values():
+    b = t[:-5]
+    keep.update({t, b + '-240.webp', b + '-320.webp', b + '-800.webp'})
+for v in previews.values():
+    if isinstance(v, dict) and v.get('src'): keep.add(v['src'])
+removed = 0
+if len(manifest) > 1000:   # never on a broken or partial run
+    for f in (root / 'images' / 'thumb').glob('*.webp'):
+        if f.relative_to(root).as_posix() not in keep:
+            f.unlink(); removed += 1
+print(f'{removed} stale thumbnails removed')
+
 (root / 'data' / 'photo-native-metrics.json').write_text(json.dumps(native_metrics, separators=(',', ':')) + '\n', encoding='utf-8')
