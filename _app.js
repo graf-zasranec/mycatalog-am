@@ -190,6 +190,10 @@ const LS = 'better.v2';
 const D = { lang: 'hy', theme: 'auto', cat: '', q: '', scrmin: 0, touch: 0, brands: [], shops: [], pmin: 0, pmax: 0, bounds: null, ram: 0, stor: 0, weight: 0, scrs: [], batt: 0, hz: 0, cam: 0, life: 0, cpus: [], gpus: [], waters: [], hforms: [], hconns: [], hplugs: [], spks: [], reses: [], atypes: [], apower: 0, avol: 0, aload: 0, abtu: 0, asets: 0, g5: false, nfc: false, chg: 0, wless: false, sd: false, gstyles: [], glenses: [], kinds: [], anc: 0, gaming: false, sort: 'popular', page: 1, cmp: [] };
 let st = { ...D };
 try { Object.assign(st, JSON.parse(localStorage.getItem(LS) || localStorage.getItem('mycatalog.v2') || '{}')); } catch (e) { }
+// The language a page's URL implies (/p/x/ is Armenian, /en/ is English) is that page's language,
+// not the visitor's choice: saving it flipped an English reader to Armenian after one static link
+// (UI review 28 Nov). Only the language switch changes the saved preference.
+let PREF_LANG = null; try { const sv = JSON.parse(localStorage.getItem(LS) || 'null'); if (sv && sv.lang) PREF_LANG = sv.lang; } catch (e) { }
 // Saved state is user-editable and outlives releases: a language we dropped, a sort that no longer
 // exists, or an array that came back as a string would all render as a broken page.
 for (const k of ['brands', 'cmp', 'cpus', 'gpus', 'shops', 'hforms', 'hconns', 'hplugs', 'spks', 'reses', 'atypes', 'gstyles', 'glenses', 'kinds']) if (!Array.isArray(st[k])) st[k] = [];
@@ -227,7 +231,9 @@ st.page = Number.isFinite(+st.page) && +st.page >= 1 ? Math.floor(+st.page) : 1;
 // Stored range keys include their inch boundaries and stay stable across data updates.
 st.scrs = Array.isArray(st.scrs) ? st.scrs.filter(v => typeof v === 'string' && /^\d+(?:\.\d+)?~(?:\d+(?:\.\d+)?)?$/.test(v)) : [];
 st.waters = Array.isArray(st.waters) ? st.waters.filter(v => ['splash', 'dip'].includes(v)) : [];
-const save = () => { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) { } };
+// Another open tab that changes theme or language must not be overwritten by this tab's older copy.
+window.addEventListener('storage', e => { if (e.key !== LS || !e.newValue) return; try { const n = JSON.parse(e.newValue); if (n.theme && n.theme !== st.theme) { st.theme = n.theme; if (st.theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = st.theme; } if (n.lang) PREF_LANG = n.lang; } catch (er) { } });
+const save = () => { try { localStorage.setItem(LS, JSON.stringify({ ...st, lang: PREF_LANG || st.lang })); } catch (e) { } };
 
 // The price filter compares against each phone's CHEAPEST offer, so the slider bounds have to be
 // built from those same numbers. Using the priciest variant here left the top of the range inert.
@@ -3514,7 +3520,7 @@ document.addEventListener('click', e => {
     return;
   }
   const L = e.target.closest('[data-lang]');
-  if (L) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); st.lang = L.dataset.lang; save(); render(true); return; }
+  if (L) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); st.lang = PREF_LANG = L.dataset.lang; save(); render(true); return; }
   if (e.target.closest('#themeBtn')) {
     // two themes only: white-blue and dark-blue. From 'auto', flip away from what the OS shows.
     const osDark = matchMedia('(prefers-color-scheme:dark)').matches;
