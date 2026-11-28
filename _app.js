@@ -3268,7 +3268,7 @@ function cmpRow(p) {
   const o = offersFor(p)[0];
   return `<button class="cmrow" data-add="${esc(p.id)}">
       <img src="${esc(THUMB(p.id))}" alt="" loading="lazy">
-      <span><b>${esc(fullName(p))}<small class="cmcat">${esc(CMP_TAG ? p.brand : catName(catOf(p)))}</small></b><i>${amd(bestOf(p))}${o ? ` <em>· ${esc(({hy:'ամենամատչելին՝',ru:'дешевле всего:',en:'cheapest at'})[st.lang] || 'cheapest at')} ${esc(shopName(o.shop))}</em>` : ''}</i></span>
+      <span><b>${esc(fullName(p))}${CMP_BRAND ? '' : `<small class="cmcat">${esc(CMP_TAG ? p.brand : catName(catOf(p)))}</small>`}</b><i>${amd(bestOf(p))}${o ? ` <em>· ${esc(({hy:'ամենամատչելին՝',ru:'дешевле всего:',en:'cheapest at'})[st.lang] || 'cheapest at')} ${esc(shopName(o.shop))}</em>` : ''}</i></span>
     </button>`;
 }
 let CMP_TAG = '', CMP_BRAND = '';
@@ -3281,8 +3281,8 @@ function paintCmpRes() {
   const cats = [...new Set(all.map(catOf))];
   if (CMP_TAG && !cats.includes(CMP_TAG)) CMP_TAG = '';
   const chip = $('#cmchip');
-  if (chip) chip.innerHTML = CMP_TAG ? `<button class="cmchip" data-cmtag-clear="1" aria-label="${esc(catName(CMP_TAG))} ×">${esc(catName(CMP_TAG))}${CMP_BRAND ? ' · ' + esc(CMP_BRAND) : ''}<i aria-hidden="true">×</i></button>` : '';
-  { const inp = $('#cmq'), cw = chip && chip.firstElementChild ? chip.firstElementChild.offsetWidth : 0; if (inp) { inp.style.paddingLeft = cw ? (cw + 20) + 'px' : ''; inp.placeholder = cw ? (({hy:'Որոնել',ru:'Поиск',en:'Search'})[st.lang] || 'Search') : t('nav.search_placeholder'); } }
+  if (chip) chip.innerHTML = CMP_TAG ? `<button class="cmchip" data-cmtag-clear="1" aria-label="${esc(catName(CMP_TAG))} ×">${esc(catName(CMP_TAG))}<i aria-hidden="true">×</i></button>${CMP_BRAND ? `<button class="cmchip" data-cmbrand-clear="1" aria-label="${esc(CMP_BRAND)} ×">${esc(CMP_BRAND)}<i aria-hidden="true">×</i></button>` : ''}` : '';
+  { const inp = $('#cmq'), cw = chip && chip.firstElementChild ? chip.getBoundingClientRect().width : 0; if (inp) { inp.style.paddingLeft = cw ? (cw + 20) + 'px' : ''; inp.placeholder = cw ? (({hy:'Որոնել',ru:'Поиск',en:'Search'})[st.lang] || 'Search') : t('nav.search_placeholder'); } }
   if (!CMP_TAG) {
     if (q) { const list = cmpCandidates(q); box.innerHTML = list.length ? list.map(cmpRow).join('') : `<p class="cmnone">${esc(x('emptyT'))}</p>`; return; }
     const tags = cats.length > 1 ? `<hr class="cmsep"><div class="cmtags">${cats.map(c => `<button class="cmtag" data-cmtag="${esc(c)}">${esc(catName(c))}</button>`).join('')}</div>` : '';
@@ -3294,7 +3294,7 @@ function paintCmpRes() {
   const brands = [...new Set(inCat.map(p => p.brand))];
   if (CMP_BRAND && !brands.includes(CMP_BRAND)) CMP_BRAND = '';
   const list = inCat.filter(p => (!CMP_BRAND || p.brand === CMP_BRAND) && (!n || (p.brand + ' ' + fullName(p)).toLowerCase().includes(n))).slice(0, 40);
-  const btags = brands.length > 1 ? `<div class="cmtags">${brands.map(b => `<button class="cmtag${b === CMP_BRAND ? ' on' : ''}" data-cmbrand="${esc(b)}" aria-pressed="${b === CMP_BRAND}">${esc(b)}</button>`).join('')}</div><hr class="cmsep">` : '';
+  const btags = brands.length > 1 && !CMP_BRAND ? `<div class="cmtags">${brands.map(b => `<button class="cmtag${b === CMP_BRAND ? ' on' : ''}" data-cmbrand="${esc(b)}" aria-pressed="${b === CMP_BRAND}">${esc(b)}</button>`).join('')}</div><hr class="cmsep">` : '';
   box.innerHTML = btags + (list.length ? list.map(cmpRow).join('') : `<p class="cmnone">${esc(x('emptyT'))}</p>`);
 }
 
@@ -3540,6 +3540,7 @@ document.addEventListener('click', e => {
   const tag = e.target.closest('[data-cmtag]');
   if (tag) { CMP_TAG = tag.dataset.cmtag; CMP_BRAND = ''; paintCmpRes(); $('#cmq')?.focus(); return; }
   if (e.target.closest('[data-cmtag-clear]')) { CMP_TAG = ''; CMP_BRAND = ''; if ($('#cmq')) $('#cmq').value = ''; paintCmpRes(); $('#cmq')?.focus(); return; }
+  if (e.target.closest('[data-cmbrand-clear]')) { CMP_BRAND = ''; paintCmpRes(); $('#cmq')?.focus(); return; }
   const br = e.target.closest('[data-cmbrand]');
   if (br) { CMP_BRAND = CMP_BRAND === br.dataset.cmbrand ? '' : br.dataset.cmbrand; paintCmpRes(); return; }
   const pair = e.target.closest('[data-pair]');
