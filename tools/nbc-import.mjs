@@ -11,6 +11,7 @@
 //
 // Remove only explicit sold-out or deleted pages; an unreadable page retains its rows.
 import fs from 'node:fs';
+import { nbcColours } from './nbc-colours.mjs';
 
 const file = process.argv.slice(2).find(a => !a.startsWith('--'));
 const write = process.argv.includes('--write'), fetchIt = process.argv.includes('--fetch');
@@ -26,7 +27,7 @@ const parse = l => {
   }
   return [...out, cur];
 };
-const got = {}, heading = {};
+const got = {}, heading = {}, colours = {};
 if (fetchIt) {
   const urls = [...new Set(fs.readFileSync('data/listings.csv', 'utf8').split(/\r?\n/).map(l => l.split(','))
     .filter(f => f[0] === 'notebookcentre').map(f => f[4]))];
@@ -40,6 +41,8 @@ if (fetchIt) {
         // product page defaults to one SIM build, so keep that in the title for the SIM label (owner, 2026-11-27).
         const h1 = ((h.match(/<h1[^>]*>([^<]+)/) || [])[1] || '').replace(/&amp;/g, '&').trim();
         if (h1.includes(' / ') && !h1.includes(',')) heading[u] = h1;
+        // the colour picker: <input name="color-options" ...><label ... data-label="Teal"> (28 Nov 2026)
+        const cs = nbcColours(h); if (cs.length) colours[u] = cs;
         if (/"availability":\s*"https?:\/\/schema.org\/(OutOfStock|Discontinued|SoldOut)/.test(h)) got[u] = 0;
         else if (/"availability":\s*"https?:\/\/schema.org\/InStock/.test(h) && p >= 10000) got[u] = Math.round(p);
         else console.warn('Unrecognized price/stock; keeping previous row: ' + u);
@@ -71,7 +74,10 @@ const out = raw.split(nl).filter(l => {
   const f = l.split(',');
   if (f[0] !== 'notebookcentre' || !got[f[4]]) return l;
   String(got[f[4]]) === f[5] ? same++ : changed++;
-  f[5] = String(got[f[4]]); f[8] = today; if (heading[f[4]]) f[1] = heading[f[4]]; return f.join(',');
+  f[5] = String(got[f[4]]); f[8] = today; if (heading[f[4]]) f[1] = heading[f[4]];
+  // a row with no colour gets every colour the page offers; scrape.mjs keeps the ones the product has
+  if ((!f[3] || f[3].includes('|')) && colours[f[4]]) f[3] = colours[f[4]].length === 1 ? colours[f[4]][0] : colours[f[4]].join('|');
+  return f.join(',');
 });
 console.log(`same ${same}, changed ${changed}, removed (no price) ${gone}, not in export ${missing}`);
 if (write) fs.writeFileSync(P, out.join(nl));

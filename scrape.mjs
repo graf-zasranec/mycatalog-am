@@ -923,6 +923,19 @@ function colorLoose(label, colors) {
   const near = (colors || []).filter(c => a.length > 5 && one(sq(c), a));
   return near.length === 1 ? near[0] : null;
 }
+// A hand row whose colour cell lists every colour its page offers ("Teal|Purple|Black", written
+// by tools/nbc-import.mjs from Notebook Centre's colour picker, 28 Nov 2026) is one offer per
+// colour. Only names that map onto the product's own colours (directly or via
+// data/color-aliases.json) become rows; if none map, one row with no colour stays.
+let HAND_ALIASES;
+function expandHandColours(r) {
+  if (!r.color || !r.color.includes('|')) return [r];
+  if (HAND_ALIASES === undefined) { try { HAND_ALIASES = JSON.parse(fs.readFileSync('data/color-aliases.json', 'utf8')); } catch { HAND_ALIASES = {}; } }
+  const own = (phoneById[r.id] || {}).colors || [], al = HAND_ALIASES[r.id] || {};
+  const got = [...new Set(r.color.split('|').map(c => c.trim()).filter(Boolean)
+    .map(c => (al[c] && own.includes(al[c]) ? al[c] : colorOf(c, own)) || null).filter(Boolean))];
+  return got.length ? got.map(color => ({ ...r, color })) : [{ ...r, color: '' }];
+}
 function colorOf(text, colors) {
   const h = String(text).toLowerCase();
   let hit = null;
@@ -1764,6 +1777,43 @@ if (process.argv[2] === '--selftest') {
     let got; try { got = matchPhone(t); } catch (e) { got = 'THREW ' + e.message; }
     if ((got === notId) !== same || String(got).startsWith('THREW')) { bad++; console.log(`FAIL edition guard got=${got} for ${t}`); }
   }
+  // jblSkuColour: the colour code at the end of JBL's SKU
+  for (const [text, want] of [['JBL T310CBLK/T jbl-t310cblk-t.html', 'Black'], ['JBL Go 5 jbl-go5pur-t.html', 'Purple'],
+    ['Portable speaker JBL Charge 6 PUR portable-speaker-jbl-charge-6pur', 'Purple'], ['JBL Authentics 300 jbl-auth300blkuk.html', 'Black'],
+    ['JBL Tune 520C BLK WHT', null], ['JBL Tune 520C', null], ['JBL Authentics 200 (BK)', 'Black'], ['JBL Tune Flex 2 Ghost (WH)', 'White'], ['JBL Pure Bass', null]]) {
+    const got = jblSkuColour(text, 'jbl-x', ['Black', 'White', 'Purple']);
+    if (got !== want) { bad++; console.log(`FAIL jblSkuColour ${text} got ${got} want ${want}`); }
+  }
+  if (jblSkuColour('T310CBLK', 'sony-x', ['Black']) !== null) { bad++; console.log('FAIL jblSkuColour must be JBL-only'); }
+  // extraRam: lone small GB on a phone title, or RAM in the url
+  {
+    const ph = phones.find(p => p.category === 'phone'), mb = phones.find(p => p.category === 'laptop');
+    for (const [o, want] of [
+      [{ id: ph.id, title: 'Samsung Galaxy A57 8GB', url: 'https://x/y' }, 8],
+      [{ id: ph.id, title: 'Samsung Galaxy A37 8G 5G', url: 'https://x/y' }, null],
+      [{ id: ph.id, title: 'iPhone 17 Pro 256GB', url: 'https://x/y' }, null],
+      [{ id: ph.id, title: 'Galaxy S26 12GB 256GB', url: 'https://x/y' }, null],
+      [{ id: mb.id, title: 'Macbook Pro 14 M4 Pro', url: 'https://appzone.am/en/Assortment/macbook-pro-14-m4-pro-24gb-512gb/' }, 24],
+      [{ id: mb.id, title: 'x', url: 'https://s/ipad-128gb-512gb' }, null],
+    ]) { const got = extraRam(o); if (got !== want) { bad++; console.log(`FAIL extraRam ${o.title} ${o.url} got ${got} want ${want}`); } }
+  }
+  // slugConfig: AllSell's slugs carry RAM and storage (28 Nov 2026)
+  for (const [u, want] of [
+    ['https://allsell.am/en/samsung-galaxy-a07-black-4gb-64', '4/64'],
+    ['https://allsell.am/en/samsung-galaxy-a37-white-128-6gb', '6/128'],
+    ['https://allsell.am/en/iphone-17-pro-blue-dark-256-12gb-esim-esim', '12/256'],
+    ['https://allsell.am/en/xiaomi-redmi-note-15-pro-5g-black-512-12gb', '12/512'],
+    ['https://allsell.am/en/iphone-17-pro-256', '/'],
+    ['https://allsell.am/en/samsung-galaxy-s26-ultra-256-512-12gb', '/'],
+  ]) { const c = slugConfig(u), got = `${c.ram ?? ''}/${c.storage ?? ''}`; if (got !== want) { bad++; console.log(`FAIL slugConfig ${u} got ${got} want ${want}`); } }
+  // hand-row colour lists (Notebook Centre picker): mapped names only, unmapped -> one blank row
+  {
+    const w = phones.find(p => (p.colors || []).includes('Midnight') && (p.colors || []).includes('Starlight'));
+    const ex = expandHandColours({ id: w.id, color: 'Starlight|Midnight|Plaid' });
+    if (ex.map(r => r.color).join() !== 'Starlight,Midnight') { bad++; console.log('FAIL expandHandColours ' + JSON.stringify(ex)); }
+    const none = expandHandColours({ id: w.id, color: 'Plaid|Tartan' });
+    if (none.length !== 1 || none[0].color !== '') { bad++; console.log('FAIL expandHandColours unmapped ' + JSON.stringify(none)); }
+  }
   console.log(bad ? `${bad} failure(s)` : `all ${editionCases.length + cases.length + st.length + ramCases.length + colCases.length + urlCases.length + priceCases.length + stockCases.length + simCases.length + pixCases.length + mcCases.length + medCases.length + buildCases.length + flipCases.length + capCases.length + labelCases.length + pinCases.length + simPinCases.length + cellCases.length + saleCases.length + 1} checks pass`);
   process.exit(bad ? 1 : 0);
 }
@@ -1935,6 +1985,45 @@ function watchCaseText(text, id) {
     ' '
   ).replace(/\b(?:sport band|sport loop|ocean band|alpine loop|trail loop|milanese loop|link bracelet)\b/gi, ' ');
 }
+// JBL's SKU ends in a colour code: T310CBLK, TFLEX2GBLK, AUTH300BLKUK, GO5PUR, "charge-6pur",
+// "flip-7-pur" (Eldorado, Zigzag, 28 Nov 2026). Only for JBL products, only onto their own colours.
+function jblSkuColour(text, id, colors) {
+  const JBL_CODES = { bk: 'Black', wh: 'White', blk: 'Black', blu: 'Blue', wht: 'White', pur: 'Purple', red: 'Red', grn: 'Green', pnk: 'Pink', gry: 'Gray', sil: 'Silver' };
+  if (!/^jbl-/.test(id || '') || !colors || !colors.length) return null;
+  const found = new Set();
+  for (const tok of String(text || '').toLowerCase().split(/[^a-z0-9]+/)) {
+    const m = /^(?:[a-z]*\d[a-z0-9]*?)?(bk|wh|blk|blu|wht|pur|red|grn|pnk|gry|sil)(?:uk|eu|am|as|t)?$/.exec(tok);
+    if (m && (tok.length <= 3 || /\d/.test(tok))) found.add(JBL_CODES[m[1]]);
+  }
+  if (found.size !== 1) return null;
+  const c = [...found][0];
+  return colors.find(x => x.toLowerCase() === c.toLowerCase()) || null;
+}
+// A phone or tablet title naming ONE memory figure of 24 GB or less names its RAM - no phone has
+// had 8 GB of storage for a decade: Stivo's "Samsung Galaxy A57 8GB", Ucom's "honor 400 5g 8gb".
+// "8G" is not read (5G is a network). The url is read too, for RAM only and only up to 32 GB:
+// AppZone's ".../macbook-pro-14-m4-pro-24gb-512gb/" (28 Nov 2026).
+function extraRam(o) {
+  const cat = (phoneById[o.id] || {}).category;
+  if (cat === 'phone' || cat === 'tablet') {
+    const all = [...String(o.title || '').matchAll(/(?<![\d.])(\d{1,4})\s*(gb|tb|գբ|гб)(?![a-z])/gi)];
+    if (all.length === 1 && /gb|գբ|гб/i.test(all[0][2]) && +all[0][1] <= 24 && REAL_CAPACITY.has(+all[0][1])) return +all[0][1];
+  }
+  const r = ramOf(String(o.url || '').replace(/^[a-z]+:\/\/[^/]+/i, '').replace(/[?#].*$/, '').replace(/[-_/.]+/g, ' '));
+  return r && r <= 32 ? r : null;
+}
+// AllSell slugs spell the configuration: ".../samsung-galaxy-a37-white-128-6gb",
+// ".../samsung-galaxy-a07-black-4gb-64", ".../iphone-17-pro-blue-dark-256-12gb-esim-esim". Read
+// only when the slug has exactly one "<n>gb" (RAM) and exactly one bare capacity >= 32 (storage),
+// with RAM the smaller - the shape no model number takes (28 Nov 2026).
+function slugConfig(url) {
+  const last = String(url || '').toLowerCase().replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop() || '';
+  const t = last.split('-');
+  const ram = t.map(x => /^(\d{1,2})gb$/.exec(x)).filter(Boolean).map(m => +m[1]);
+  const bare = t.filter(x => /^\d{2,4}$/.test(x)).map(Number).filter(n => n >= 32 && REAL_CAPACITY.has(n));
+  if (ram.length !== 1 || bare.length !== 1 || !REAL_CAPACITY.has(ram[0]) || ram[0] >= bare[0]) return {};
+  return { ram: ram[0], storage: bare[0] };
+}
 const enrich = (o, {allowSoleColor = true} = {}) => ({
   ...o,
   band: o.band ?? bandOf(o.title + ' ' + urlWords(o.url), o.id),
@@ -1942,8 +2031,9 @@ const enrich = (o, {allowSoleColor = true} = {}) => ({
   // as a size and put a "64" chip beside the real ones; keep only sizes the product has.
   storage: (((phoneById[o.id] || {}).category === 'watch' && o.storage != null
       && !((phoneById[o.id] || {}).variants || []).some(v => v.storage === o.storage)) ? null : o.storage)
+    ?? ((phoneById[o.id] || {}).category !== 'watch' ? slugConfig(o.url).storage : undefined)
     ?? soleValue(((phoneById[o.id] || {}).variants || []).map(v => v.storage)),
-  ram: o.ram ?? ramOf(o.title),
+  ram: o.ram ?? ramOf(o.title) ?? slugConfig(o.url).ram ?? extraRam(o),
   // enrich never filled this, so every offer carried size:null and the 14"/16" chips filtered
   // nothing - both buttons showed the whole offer list, at one price. The title is often silent
   // about the screen but the URL slug is not ("macbook-pro-16-2-m5-max"), as with colour below.
@@ -1956,6 +2046,7 @@ const enrich = (o, {allowSoleColor = true} = {}) => ({
   // that publishes an image gets it now, which is 32 more offers that can say what they are.
   color: caseColorOf(o.title, (phoneById[o.id] || {}).colors) ?? o.color ?? colorOf(watchCaseText(o.title, o.id) + ' ' + watchCaseText(urlWords(o.url), o.id), (phoneById[o.id] || {}).colors)
     ?? (o.image ? colorFromImage(o.image, (phoneById[o.id] || {}).colors) : null)
+    ?? jblSkuColour(o.title + ' ' + String(o.url || '').split('/').pop(), o.id, (phoneById[o.id] || {}).colors)
     ?? (allowSoleColor ? soleValue((phoneById[o.id] || {}).colors) : null)
     ?? colorWords(urlWords(o.url))
 });
@@ -3431,7 +3522,8 @@ try {
                  storage: r.cap ? +r.cap : null, ram: r.ram ? +r.ram : ramOf(r.title),
                  esim: simBuild(`${r.title} ${r.url}`) }))
     .filter(r => Number.isFinite(+r.price) && +r.price > 0)
-    .filter(r => r.id || (dropped.push(`${r.shop}: ${r.title}`) && false));
+    .filter(r => r.id || (dropped.push(`${r.shop}: ${r.title}`) && false))
+    .flatMap(expandHandColours);
   // A row that names no product used to vanish without a word - two Bose headphones lost every
   // offer that way (2026-10-03). Say how many, and keep the list where somebody can read it.
   if (dropped.length) {
