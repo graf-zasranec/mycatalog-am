@@ -928,6 +928,13 @@ function colorLoose(label, colors) {
 // colour. Only names that map onto the product's own colours (directly or via
 // data/color-aliases.json) become rows; if none map, one row with no colour stays.
 let HAND_ALIASES;
+// data/color-aliases.json at the reader, for shops whose generic names would otherwise be dropped
+// as duplicates before the alias pass runs (3DPlanet Pixels: same price, colour unmapped).
+function aliasColour(id, raw) {
+  if (HAND_ALIASES === undefined) { try { HAND_ALIASES = JSON.parse(fs.readFileSync('data/color-aliases.json', 'utf8')); } catch { HAND_ALIASES = {}; } }
+  const c = (HAND_ALIASES[id] || {})[raw], own = (phoneById[id] || {}).colors || [];
+  return c && own.includes(c) ? c : null;
+}
 function expandHandColours(r) {
   if (!r.color || !r.color.includes('|')) return [r];
   if (HAND_ALIASES === undefined) { try { HAND_ALIASES = JSON.parse(fs.readFileSync('data/color-aliases.json', 'utf8')); } catch { HAND_ALIASES = {}; } }
@@ -1806,6 +1813,7 @@ if (process.argv[2] === '--selftest') {
     ['https://allsell.am/en/iphone-17-pro-256', '/'],
     ['https://allsell.am/en/samsung-galaxy-s26-ultra-256-512-12gb', '/'],
   ]) { const c = slugConfig(u), got = `${c.ram ?? ''}/${c.storage ?? ''}`; if (got !== want) { bad++; console.log(`FAIL slugConfig ${u} got ${got} want ${want}`); } }
+  if (aliasColour('google-pixel-11', 'Dark Green') !== 'Pistachio' || aliasColour('google-pixel-11', 'Nope') !== null) { bad++; console.log('FAIL aliasColour'); }
   // hand-row colour lists (Notebook Centre picker): mapped names only, unmapped -> one blank row
   {
     const w = phones.find(p => (p.colors || []).includes('Midnight') && (p.colors || []).includes('Starlight'));
@@ -2803,7 +2811,8 @@ const SHOPS = {
               size: z.size ?? undefined,
               // same rule as magentoChildren: a colour name of 3DPlanet's own that maps to
               // none of the product's colours is left unstated rather than invented
-              color: c.name ? (colorOf(c.name, (phoneById[id] || {}).colors) || null) : null,
+              color: c.name ? (colorOf(c.name, (phoneById[id] || {}).colors) || aliasColour(id, c.name)) : null,
+              colorRaw: c.name || undefined, // data/color-aliases.json maps 3DPlanet's generic names (Pixel: Dark Green -> Jade)
               // The SIM build's own label rides in the title too, the way every other shop's
               // does - ibolit's url says "-1sim", redstore's title says "eSim". A later pass
               // re-derives esim from title+url for every shop and would DELETE a value it

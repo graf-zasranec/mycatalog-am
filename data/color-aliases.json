@@ -20,7 +20,10 @@
     "Awesome Grey": "Awesome Gray",
     "Sky Blue": "Awesome Icyblue",
     "Մանուշակագույն": "Awesome Lilac",
-    "Sky": "Awesome Icyblue"
+    "Sky": "Awesome Icyblue",
+    "Blue": "Awesome Icyblue",
+    "Light Purple": "Awesome Lilac",
+    "Ice Blue": "Awesome Icyblue"
   },
   "samsung-galaxy-z-flip-7": {
     "Black": "Jetblack",
@@ -93,7 +96,8 @@
   "samsung-galaxy-s26-plus": {
     "Blue": "Sky Blue",
     "Lavender": "Cobalt Violet",
-    "Purple": "Cobalt Violet"
+    "Purple": "Cobalt Violet",
+    "Ice Blue": "Sky Blue"
   },
   "honor-magic-8-pro": {
     "Gold": "Sunrise Gold",
@@ -171,7 +175,8 @@
     "Graygreen": "Awesome Graygreen",
     "Purple": "Awesome Lavender",
     "Lavender": "Awesome Lavender",
-    "White": "Awesome White"
+    "White": "Awesome White",
+    "Lavander": "Awesome Lavender"
   },
   "samsung-galaxy-s26-ultra": {
     "Blue": "Sky Blue",
@@ -403,12 +408,14 @@
   "apple-iphone-17-pro-max": {
     "White": "Silver",
     "Navy": "Deep Blue",
-    "Տիեզերական նարնջագույն": "Cosmic Orange"
+    "Տիեզերական նարնջագույն": "Cosmic Orange",
+    "Blue Dark": "Deep Blue"
   },
   "apple-iphone-17-pro": {
     "White": "Silver",
     "Navy": "Deep Blue",
-    "Տիեզերական նարնջագույն": "Cosmic Orange"
+    "Տիեզերական նարնջագույն": "Cosmic Orange",
+    "Blue Dark": "Deep Blue"
   },
   "apple-iphone-17": {
     "Green": "Sage",
@@ -465,13 +472,18 @@
     "Lavender": "Frost",
     "Black": "Obsidian",
     "Pink": "Hibiscus",
-    "Green": "Pistachio"
+    "Green": "Pistachio",
+    "Purple": "Frost",
+    "Dark Green": "Pistachio"
   },
   "google-pixel-11-pro": {
     "Black": "Obsidian",
     "Green": "Olive",
     "Gray": "Fog",
-    "Grey": "Fog"
+    "Grey": "Fog",
+    "Peach Pink": "Canyon",
+    "Dark Green": "Olive",
+    "Light Green": "Fog"
   },
   "honor-x9d": {
     "Black": "Midnight Black"
@@ -591,7 +603,10 @@
     "Cream": "Cream Brass"
   },
   "google-pixel-11-pro-xl": {
-    "Black": "Obsidian"
+    "Black": "Obsidian",
+    "Peach Pink": "Canyon",
+    "Dark Green": "Olive",
+    "Light Green": "Fog"
   },
   "samsung-galaxy-z-fold-8": {
     "Բաց կանաչ": "Pistachio",
@@ -600,10 +615,16 @@
     "Մոխրագույն": "Graphite",
     "Light Green": "Pistachio",
     "Purple": "Lavender",
-    "Gray": "Graphite"
+    "Gray": "Graphite",
+    "Light Violet": "Lavender",
+    "White": "Cream",
+    "Black": "Graphite"
   },
   "google-pixel-10-pro": {
-    "Black": "Obsidian"
+    "Black": "Obsidian",
+    "Starlight": "Porcelain",
+    "Dark Blue": "Moonstone",
+    "Dark Green": "Jade"
   },
   "xiaomi-redmi-17": {
     "Կանաչ": "Green",
@@ -817,7 +838,8 @@
     "Մշուշոտ կապույտ": "Blue"
   },
   "samsung-galaxy-a07s": {
-    "Purple": "Light Violet"
+    "Purple": "Light Violet",
+    "Light Purple": "Light Violet"
   },
   "samsung-galaxy-a08": {
     "Blue": "Dark Blue"
@@ -930,5 +952,15 @@
   },
   "berg-crystal-bgac-i-24": {
     "Snow": "White"
+  },
+  "google-pixel-10-pro-xl": {
+    "Black": "Obsidian",
+    "Starlight": "Porcelain",
+    "Dark Blue": "Moonstone",
+    "Dark Green": "Jade"
+  },
+  "google-pixel-10-pro-fold-gu0np": {
+    "Gray": "Moonstone",
+    "Lime": "Jade"
   }
 }
