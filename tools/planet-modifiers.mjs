@@ -30,3 +30,15 @@ export function planetSizeOptions(mod){
  if(!mod.size?.length)return [{size:null,price:0,active:true}];
  return mod.size.map(o=>({...o,size:parseFloat(String(o.name).replace(',','.'))||null})).filter(o=>o.size&&o.size<20);
 }
+
+// A page with no storage choice (speakers, earbuds, controllers) still carries ONE hidden
+// storage-btn with an empty label; its data-id is the variation whose modifiers hold the colours
+// (JBL Charge 6, /variations/128/modifiers -> Color: Black, 28 Nov 2026).
+export function readPlanetVariation(html) {
+  for (const [, attrs] of String(html).matchAll(/<button\b([^>]*)>/gi)) {
+    if (!/\bclass\s*=\s*"[^"]*\bstorage-btn\b/.test(attrs)) continue;
+    const id = (/\bdata-id\s*=\s*"(\d+)"/.exec(attrs) || [])[1];
+    if (id) return id;
+  }
+  return null;
+}

@@ -1,4 +1,4 @@
-import {readPlanetModifiers,planetRamOptions,planetSizeOptions,readPlanetStorage} from './tools/planet-modifiers.mjs';
+import {readPlanetModifiers,planetRamOptions,planetSizeOptions,readPlanetStorage,readPlanetVariation} from './tools/planet-modifiers.mjs';
 // Collects real smartphone prices from Armenian online shops into data/prices.json.
 //
 //   node scrape.mjs            all shops
@@ -2682,8 +2682,15 @@ const SHOPS = {
         const tiers = readPlanetStorage(html, capOf);
         if (!tiers.length) {
           const price = Math.round(Number((o && o.price) || 0));
-          if (price >= 5000 && title) out.push({ id, price, title, url: u, image: img,
-            storage: storageOf(title) ?? storageOf(u), inStock: true });
+          if (!(price >= 5000 && title)) continue;
+          const base = { id, price, title, url: u, image: img, storage: storageOf(title) ?? storageOf(u), inStock: true };
+          // no storage choice: the colours still come from the one hidden variation's modifiers
+          const vid = readPlanetVariation(html);
+          const cols = vid ? ((await planetModifiers(vid)).color || []).filter(c => c.active) : [];
+          if (vid) await sleep(DELAY_MS);
+          if (!cols.length) { out.push(base); continue; }
+          for (const c of cols) out.push({ ...base, price: price + c.price,
+            color: colorOf(c.name, (phoneById[id] || {}).colors) || null, colorRaw: c.name });
           continue;
         }
         for (const t of tiers) {
