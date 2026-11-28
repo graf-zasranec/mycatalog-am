@@ -1950,6 +1950,11 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 /* owner 28 Nov: header search in the nav's type size, slimmer pill */
 @media(min-width:801px){.topnav .srch input{height:38px;font-size:.875rem;font-weight:600;padding-left:38px;border-radius:19px}.topnav .srch input::placeholder{font-size:.875rem;font-weight:500}.topnav .srch{max-width:440px}}
 
+@media (min-width:801px) and (max-width:1000px){
+  .topnav{height:auto;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
+  .topnav .srch{order:1;flex-basis:100%;max-width:none}
+}
+
 /* owner 28 Nov: compact phone footer */
 @media(max-width:800px){.ft{margin-top:24px}.ft .shell{padding-block:12px 14px;gap:2px 14px;font-size:12px;line-height:1.35}
 .ft .shell>b{font-size:13px}.ft-note{flex-basis:100%;order:3;font-size:12px}
