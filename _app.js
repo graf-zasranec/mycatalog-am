@@ -2653,6 +2653,7 @@ function detailView(p) {
             ${rows.length > 1 || verdict ? `<div class="pp-pills">${rows.length > 1 && rows[rows.length - 1].price > lo
               ? `<span class="hp good">${esc(x('lessDearest').replace('{n}', money(rows[rows.length - 1].price - lo)))}</span>` : ''}${verdict}</div>` : ''}
           </div>
+          ${rows.length > 1 ? `<ol class="ptop3">${rows.slice(0, 3).map((o, i) => `<li><a href="${esc(safeHref(o.url))}" target="_blank" rel="noopener noreferrer" data-shop="${esc(o.shop)}" data-pid="${esc(p.id)}" data-price="${o.price || ''}"><span>${esc(shopName(o.shop))}</span><b class="num">${amd(o.price)}</b></a></li>`).join('')}</ol>` : ''}
           <div class="pcta">
             ${offs.length ? `<a class="btn" href="#/offers/${esc(p.id)}">${esc(x('checkPrices'))}</a>` : ''}
             <button class="btn${offs.length ? ' ghost' : ''}" data-cmp-btn="${esc(p.id)}">${esc(inC ? t('detail.in_compare') : t('detail.add_compare'))}</button>
@@ -3092,13 +3093,31 @@ function compareOptions(p, sel) {
       ${values.map(v => `<option value="${esc(v)}"${v === sel[axis] ? ' selected' : ''}>${esc(fmt(v))}</option>`).join('')}</select></label>`;
   }).join('')}</div>`;
 }
+function cmpModalHTML(ps = st.cmp.map(byId).filter(Boolean)) {
+  return `    <div class="cmodal" id="cmodal" hidden>
+      <div class="cmbox" role="dialog" aria-modal="true" aria-label="${esc(t('detail.add_compare'))}">
+        <button class="cmx" data-act="closeadd" aria-label="${esc(t('compare.clear'))}">×</button>
+        <h2>${esc(t('detail.add_compare'))}</h2>
+        <input id="cmq" type="search" autocomplete="off" placeholder="${esc(t('nav.search_placeholder'))}"
+          aria-label="${esc(t('nav.search_placeholder'))}">
+        <div id="cmres" class="cmres"></div>
+        <div class="cmnow"><span class="cmlbl">${esc(t('compare.in_list'))}</span>
+          ${ps.map(p => `<div class="cmrow">
+            <img src="${esc(THUMB(p.id))}" alt="" loading="lazy">
+            <span><b>${esc(fullName(p))}</b><i>${amd(bestOf(p))}</i></span>
+            <button class="x" data-cmp="${esc(p.id)}" aria-label="${esc(t('compare.clear'))}: ${esc(fullName(p))}">×</button>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
 function compareView() {
   const ps = st.cmp.map(byId).filter(Boolean);
   const selections = ps.map(compareConfig), shown = ps.map((p, i) => selectedProduct(p, selections[i]));
   const chosenOffers = ps.map((p, i) => selectionOffers(p, selections[i]));
   // It borrowed the catalogue's "try changing the filters" - a screen with no filters on it.
   // The button below already says what to do, so the wrong sentence just goes.
-  const n = ps.length, canAdd = n < MAXCMP, slot = canAdd ? 1 : 0;
+  const n = ps.length, canAdd = n < MAXCMP, slot = canAdd && n <= 1 ? 1 : 0; // owner 28 Nov: the + column only while it is the obvious next step
   const cols = n ? `200px repeat(${n + slot},minmax(0,1fr))` : 'minmax(0,1fr)';
 
   let rows = '', nDiff = 0, nSame = 0;
@@ -3143,6 +3162,16 @@ function compareView() {
         (slot ? `<div class="c ${cls}" data-cmp-row="${esc('empty:' + k)}"></div>` : '');
     }
   }
+  if (!n) {
+    // owner 28 Nov (review 3.3): an empty table with counters and toggles said nothing; one line, one button, a few starting pairs
+    const L = ({hy:['Ավելացրեք 2 կամ ավելի ապրանք՝ համեմատելու համար','Հայտնի համեմատություններ'],ru:['Добавьте 2 или больше товаров для сравнения','Популярные сравнения'],en:['Add 2 or more products to compare','Popular comparisons']})[st.lang] || [];
+    const pairs = [['apple-iphone-18-pro','apple-iphone-17-pro'],['apple-iphone-17','samsung-galaxy-s26'],['apple-airpods-pro-3','sony-wf-1000xm5-wireless-headphones'],['apple-macbook-air-13-m5','apple-macbook-air-13-m4']].filter(pr => pr.every(id => byId(id) && hasReal(byId(id))));
+    return `<div class="shell"><div class="navrow">${backLink('#/', t('nav.catalog'))}</div>
+      <div class="cmp-empty-st"><h1 class="sh">${esc(t('compare.title'))}</h1><p>${esc(L[0])}</p>
+      <button class="btn addbtn" data-act="openadd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>${esc(addLabel())}</button>
+      ${pairs.length ? `<h2>${esc(L[1])}</h2><div class="cmp-pairs">${pairs.map(pr => `<button class="cmp-pair" data-pair="${esc(pr.join(','))}">${pr.map(id => `<img src="${esc(THUMB(id))}" alt="" loading="lazy">`).join('')}<span>${pr.map(id => esc(byId(id).name)).join(' <i>vs</i> ')}</span></button>`).join('')}</div>` : ''}</div>
+      ${cmpModalHTML([])}</div>`;
+  }
   return `<div class="shell">
     <div class="navrow">${backLink('#/', t('nav.catalog'))}</div>
     <div class="cbar">
@@ -3168,22 +3197,7 @@ function compareView() {
       </div>
       <div class="ctable">${rows}</div>
     </div>
-    <div class="cmodal" id="cmodal" hidden>
-      <div class="cmbox" role="dialog" aria-modal="true" aria-label="${esc(t('detail.add_compare'))}">
-        <button class="cmx" data-act="closeadd" aria-label="${esc(t('compare.clear'))}">×</button>
-        <h2>${esc(t('detail.add_compare'))}</h2>
-        <input id="cmq" type="search" autocomplete="off" placeholder="${esc(t('nav.search_placeholder'))}"
-          aria-label="${esc(t('nav.search_placeholder'))}">
-        <div id="cmres" class="cmres"></div>
-        <div class="cmnow"><span class="cmlbl">${esc(t('compare.in_list'))}</span>
-          ${ps.map(p => `<div class="cmrow">
-            <img src="${esc(THUMB(p.id))}" alt="" loading="lazy">
-            <span><b>${esc(fullName(p))}</b><i>${amd(bestOf(p))}</i></span>
-            <button class="x" data-cmp="${esc(p.id)}" aria-label="${esc(t('compare.clear'))}: ${esc(fullName(p))}">×</button>
-          </div>`).join('')}
-        </div>
-      </div>
-    </div></div>`;
+    ${cmpModalHTML(ps)}</div>`;
 }
 
 function updateComparison(p, axis, value) {
@@ -3236,24 +3250,35 @@ const addLabel = p => t('compare.add_phone');
 
 // The picker only offers what can actually join this table: same product type, not already in
 // it. A query is optional - with the field empty it shows the most popular candidates.
-function cmpCandidates(q) {
+function cmpCandidates(q, all = false) {
   const cur = st.cmp.map(byId).filter(Boolean);
   const cat = cur.length ? catOf(cur[0]) : null;
   // same haystack the catalogue search uses, so typing here behaves like typing up there
   const n = (q || '').trim().toLowerCase();
-  return DATA
+  const l = DATA
     .filter(p => hasReal(p) && !st.cmp.includes(p.id) && (!cat || catOf(p) === cat))
     .filter(p => !n || (p.brand + ' ' + fullName(p)).toLowerCase().includes(n))
-    .sort((a, b) => b.popularity - a.popularity)
-    .slice(0, 8);
+    .sort((a, b) => b.popularity - a.popularity);
+  return all ? l : l.slice(0, 8);
+}
+// owner 28 Nov: each row says what kind of product it is and which shop has it cheapest;
+// with no query, the 4 most popular come first, then a line, then every section in turn.
+function cmpRow(p) {
+  const o = offersFor(p)[0];
+  return `<button class="cmrow" data-add="${esc(p.id)}">
+      <img src="${esc(THUMB(p.id))}" alt="" loading="lazy">
+      <span><b>${esc(fullName(p))}<small class="cmcat">${esc(catName(catOf(p)))}</small></b><i>${amd(bestOf(p))}${o ? ` <em>· ${esc(({hy:'ամենամատչելին՝',ru:'дешевле всего:',en:'cheapest at'})[st.lang] || 'cheapest at')} ${esc(shopName(o.shop))}</em>` : ''}</i></span>
+    </button>`;
 }
 function paintCmpRes() {
   const box = $('#cmres'); if (!box) return;
-  const list = cmpCandidates($('#cmq') ? $('#cmq').value : '');
-  box.innerHTML = list.length ? list.map(p => `<button class="cmrow" data-add="${esc(p.id)}">
-      <img src="${esc(THUMB(p.id))}" alt="" loading="lazy">
-      <span><b>${esc(fullName(p))}</b><i>${amd(bestOf(p))}</i></span>
-    </button>`).join('') : `<p class="cmnone">${esc(x('emptyT'))}</p>`;
+  const q = $('#cmq') ? $('#cmq').value.trim() : '';
+  if (q) { const list = cmpCandidates(q); box.innerHTML = list.length ? list.map(cmpRow).join('') : `<p class="cmnone">${esc(x('emptyT'))}</p>`; return; }
+  const all = cmpCandidates('', true), top = all.slice(0, 4), rest = all.slice(4);
+  const groups = new Map();
+  for (const p of rest) { const c = catOf(p); if (!groups.has(c)) groups.set(c, []); if (groups.get(c).length < 6) groups.get(c).push(p); }
+  const secs = [...groups.entries()]; // Map keeps the order products came in: most popular section first
+  box.innerHTML = top.map(cmpRow).join('') + (secs.length ? '<hr class="cmsep">' + secs.map(([c, l]) => `<h3 class="cmsec">${esc(catName(c))}</h3>${l.map(cmpRow).join('')}`).join('') : '');
 }
 
 // A partial product startup keeps every identity, but global views/search must
@@ -3495,6 +3520,8 @@ document.addEventListener('click', e => {
     if (link) { location.hash = link.getAttribute('href'); return; }
   }
   const act = e.target.closest('[data-act]');
+  const pair = e.target.closest('[data-pair]');
+  if (pair) { st.cmp = pair.dataset.pair.split(','); save(); render(); return; }
   if (act && act.dataset.act === 'openadd') {
     const m = $('#cmodal');
     if (m) {
