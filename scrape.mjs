@@ -403,7 +403,8 @@ function matchPhone(text, meta) {
   if (!id) return id;
   let raw = String(text || ''); try { raw = decodeURIComponent(raw); } catch {}
   raw = raw.toLowerCase(); const p = phoneById[id] || {};
-  if (!['ereader', 'tablet', 'phone', 'laptop', 'watch'].includes(p.category)) return id; // JBL JR headphones are kids' models by name const own = `${p.id || ''} ${p.name || ''}`.toLowerCase();
+  if (!['ereader', 'tablet', 'phone', 'laptop', 'watch'].includes(p.category)) return id; // JBL JR headphones are kids' models by name
+  const own = `${p.id || ''} ${p.name || ''}`.toLowerCase();
   for (const w of EDITION_WORDS) if (new RegExp(`\\b${w}\\b`).test(raw) && !own.includes(w)) return null;
   return id;
 }
@@ -1757,7 +1758,17 @@ if (process.argv[2] === '--selftest') {
     const got = read(html, regular);
     if (got !== want) { bad++; console.log(`FAIL ${read.name} sale price got=${got} want=${want}`); }
   }
-  console.log(bad ? `${bad} failure(s)` : `all ${cases.length + st.length + ramCases.length + colCases.length + urlCases.length + priceCases.length + stockCases.length + simCases.length + pixCases.length + mcCases.length + medCases.length + buildCases.length + flipCases.length + capCases.length + labelCases.length + pinCases.length + simPinCases.length + cellCases.length + saleCases.length + 1} checks pass`);
+  // EDITION_WORDS guard (28 Nov): a Kids edition must never land on the plain Paperwhite 12, and
+  // the guard must not throw - a missing declaration once failed every shop's adapter.
+  const editionCases = [
+    ['Amazon Kindle Paperwhite Kids 16GB 12th gen Starfish', 'amazon-kindle-paperwhite-12', false],
+    ['Amazon Kindle Paperwhite 16GB 12th generation Black', 'amazon-kindle-paperwhite-12', true],
+  ];
+  for (const [t, notId, same] of editionCases) {
+    let got; try { got = matchPhone(t); } catch (e) { got = 'THREW ' + e.message; }
+    if ((got === notId) !== same || String(got).startsWith('THREW')) { bad++; console.log(`FAIL edition guard got=${got} for ${t}`); }
+  }
+  console.log(bad ? `${bad} failure(s)` : `all ${editionCases.length + cases.length + st.length + ramCases.length + colCases.length + urlCases.length + priceCases.length + stockCases.length + simCases.length + pixCases.length + mcCases.length + medCases.length + buildCases.length + flipCases.length + capCases.length + labelCases.length + pinCases.length + simPinCases.length + cellCases.length + saleCases.length + 1} checks pass`);
   process.exit(bad ? 1 : 0);
 }
 
