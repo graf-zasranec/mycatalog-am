@@ -1027,6 +1027,15 @@ const LANG_NAMES = { hy: 'ՀԱՅ', ru: 'РУС', en: 'ENG' };
 // A section can hold 445 products. The most popular get cards; the rest fold into one plain list,
 // which stays in the page so every product keeps its link from here.
 const CARD_LIMIT = 48;
+const FAQ_W = { hy: 'Հաճախ տրվող հարցեր', ru: 'Частые вопросы', en: 'Frequently asked questions' };
+// head categories with their own price-led title (hy genitive plural, ru/en headline nouns)
+const CAT_NOUN = {
+  tv: { hy: 'Հեռուստացույցների', ru: 'Телевизоры', en: 'TV' },
+  tablet: { hy: 'Պլանշետների', ru: 'Планшеты', en: 'Tablet' },
+  laptop: { hy: 'Նոութբուքերի', ru: 'Ноутбуки', en: 'Laptop' },
+  phone: { hy: 'Սմարթֆոնների', ru: 'Смартфоны', en: 'Smartphone' },
+  ereader: { hy: 'Kindle-ի և էլեկտրոնային գրքերի', ru: 'Kindle и электронные книги', en: 'Kindle and e-reader' },
+};
 const SHOW_ALL = { hy: n => `Ցույց տալ բոլոր ${n} մոդելները`, ru: n => `Показать все модели: ${n}`, en: n => `Show all ${n} models` };
 const TOP = (lang, path) => {
   const pre = PRE[lang], c = CHROME[lang], app = lang === 'hy' ? '/' : `/?lang=${lang}`;
@@ -1207,21 +1216,54 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
   }
   // One page per section, and one per brand inside it ("Samsung phones") wherever a brand has three
   // priced products or more: every product with its cheapest price, linking to its own page.
+  // Price-led title, a factual intro and an FAQ for the head categories (audit 2026-11-28: shops and
+  // aggregators that answer "how much" outrank a bare list). Every sentence is computed from today's
+  // prices; no shop counts, no claims we cannot check.
+  const catSeo = (c, list) => {
+    const N = CAT_NOUN[c]; if (!N) return null;
+    const by = list.slice().sort((a, b) => bestOf(a) - bestOf(b)), lo = by[0], hiP = Math.max(...list.map(p => offersOf(p).at(-1).price));
+    const top = list.slice(0, 3), n = list.length, f = t.from, nm = nameOf;
+    const topTxt = top.map(p => `${nm(p)} (${f(amd(bestOf(p)))})`).join(', ');
+    const C = { hy: {
+      title: `${N.hy} գներ Հայաստանում՝ ${amd(bestOf(lo))}-ից, ${n} մոդել | Better.am`,
+      desc: `${N.hy} գները Հայաստանում՝ ${amd(bestOf(lo))}-ից ${amd(hiP)}, ${n} մոդել։ Ամենամատչելին՝ ${nm(lo)}։ Գները թարմացվում են ամեն օր։`,
+      intro: `Better.am-ում այսօր ${n} մոդել է՝ ${amd(bestOf(lo))}-ից մինչև ${amd(hiP)}։ Ամենամատչելին՝ ${nm(lo)}՝ ${amd(bestOf(lo))}։ Ամենահայտնիները՝ ${topTxt}։ Գները թարմացվում են ամեն օր, համեմատվում է նույն տարբերակի գինը։`,
+      faq: [[`Որքա՞ն արժե ամենամատչելի մոդելը։`, `Այսօր ամենամատչելին ${nm(lo)}-ն է՝ ${amd(bestOf(lo))}։`],
+        [`Ինչ գներով են վաճառվում Հայաստանում։`, `${n} մոդելի գները՝ ${amd(bestOf(lo))}-ից մինչև ${amd(hiP)}։`],
+        [`Որ մոդելներն են ամենահայտնին։`, `Better.am-ում ամենահայտնիները՝ ${topTxt}։`]] },
+    ru: {
+      title: `${N.ru} в Армении: цены от ${amd(bestOf(lo))}, ${SECTION_N.ru(n)} | Better.am`,
+      desc: `${N.ru} в Армении: цены от ${amd(bestOf(lo))} до ${amd(hiP)}, ${SECTION_N.ru(n)}. Дешевле всего — ${nm(lo)}. Цены обновляются ежедневно.`,
+      intro: `Сегодня на Better.am ${SECTION_N.ru(n)} — от ${amd(bestOf(lo))} до ${amd(hiP)}. Дешевле всего — ${nm(lo)}, ${amd(bestOf(lo))}. Популярные: ${topTxt}. Цены обновляются каждый день, сравнивается одна и та же конфигурация.`,
+      faq: [[`Сколько стоит самая доступная модель?`, `Сегодня дешевле всего ${nm(lo)} — ${amd(bestOf(lo))}.`],
+        [`Какие цены в Армении?`, `${SECTION_N.ru(n)}, цены от ${amd(bestOf(lo))} до ${amd(hiP)}.`],
+        [`Какие модели самые популярные?`, `Самые популярные на Better.am: ${topTxt}.`]] },
+    en: {
+      title: `${N.en} prices in Armenia: from ${amd(bestOf(lo))}, ${n} models | Better.am`,
+      desc: `${N.en} prices in Armenia from ${amd(bestOf(lo))} to ${amd(hiP)}, ${n} models. Cheapest: ${nm(lo)}. Prices updated daily.`,
+      intro: `Better.am lists ${n} models today, from ${amd(bestOf(lo))} to ${amd(hiP)}. The cheapest is ${nm(lo)} at ${amd(bestOf(lo))}. Most popular: ${topTxt}. Prices are updated every day and compared for the same configuration.`,
+      faq: [[`How much is the cheapest model?`, `Today the cheapest is ${nm(lo)} at ${amd(bestOf(lo))}.`],
+        [`What do they cost in Armenia?`, `${n} models, priced from ${amd(bestOf(lo))} to ${amd(hiP)}.`],
+        [`Which models are the most popular?`, `Most popular on Better.am: ${topTxt}.`]] } }[lang];
+    return C;
+  };
   // thin: a brand or type sub-section of 3 products or fewer - reachable, not indexed (audit 2026-11-28)
   const listPage = ({ list, path, label, trail, appHash, brands = [], others = [], sections = [], thin = false }) => {
     // one sentence of facts only this list has, so a brand page is more than a list of links
     const factsOf = l => { const c = l.slice().sort((a, b) => bestOf(a) - bestOf(b)), w = l.slice().sort((a, b) => shopsOf(b) - shopsOf(a))[0];
       return t.facts(nameOf(c[0]), amd(bestOf(c[0])), nameOf(w), shopsOf(w), amd(bestOf(c[0])), amd(Math.max(...l.map(p => offersOf(p).at(-1).price))), new Set(l.flatMap(p => offersOf(p).map(o => o.shop))).size); };
     const R = '../'.repeat(path.split('/').length - 1 + (pre ? 1 : 0)), url = home + path;
-    const desc = label + '. ' + t.cdesc(list.length, amd(Math.min(...list.map(bestOf))));
+    const seo = !trail.length ? catSeo(path.split('/')[1], list) : null;
+    const desc = seo ? seo.desc : label + '. ' + t.cdesc(list.length, amd(Math.min(...list.map(bestOf))));
+    const faqLd = seo ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seo.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [];
     // people search "Kindle price", not "e-reader": 36 impressions a month at position 5 (Search Console, Nov 2026)
-    const page = HEAD({ title: t.ctitle(path === 'c/ereader/' ? `Kindle, ${label}` : label), desc, url, img: SITE + SEO.img,
-      ld: [crumbs([['Better.am', SITE + app], ...trail.map(([n, u]) => [n, home + u]), [label, url]])], lang, path, robots: thin ? 'noindex,follow' : '' }) + `
+    const page = HEAD({ title: seo ? seo.title : t.ctitle(path === 'c/ereader/' ? `Kindle, ${label}` : label), desc, url, img: SITE + SEO.img,
+      ld: [crumbs([['Better.am', SITE + app], ...trail.map(([n, u]) => [n, home + u]), [label, url]]), ...faqLd], lang, path, robots: thin ? 'noindex,follow' : '' }) + `
 ${TOP(lang, path)}
 <nav class="bc" aria-label="Breadcrumb"><a href="${R}${app}">Better.am</a> › ${trail.map(([n, u]) => `<a href="${R}${pre}${u}">${esc(n)}</a> › `).join('')}<span>${esc(label)}</span></nav>
 <main>
 <h1>${esc(label)}</h1>
-<p class="lead">${esc(desc)}</p>
+<p class="lead">${esc(seo ? seo.intro : desc)}</p>
 <a class="go" href="${R}${app}#/${appHash}">${t.cgo}</a>
 ${others.length ? `<p class="lead" style="margin:18px 0 0">${t.others}</p><ul class="pills" style="margin-top:6px">${others.map(([n, u]) => `<li><a href="${R}${pre}${u}">${esc(n)}</a></li>`).join('')}</ul>` : ''}
 ${sections.length ? `<h2>${SECTIONS_H[lang]}</h2>
@@ -1232,6 +1274,7 @@ ${(() => { const g = BLOG.filter(a => (a.cats || []).includes(path.split('/')[1]
 <ul class="pg">${list.slice(0, CARD_LIMIT).map(p => `<li><a class="cd" href="${R}${pre}p/${p.id}/">${cardImg(p)}<b>${esc(nameOf(p))}</b><span class="pr">${t.from(amd(bestOf(p)))}</span></a></li>`).join('\n')}</ul>
 ${list.length > CARD_LIMIT ? `<details class="more"><summary>${SHOW_ALL[lang](list.length)}</summary><ul class="pl">${list.slice(CARD_LIMIT).map(p => `<li><a href="${R}${pre}p/${p.id}/">${esc(nameOf(p))}</a><span>${t.from(amd(bestOf(p)))}</span></li>`).join('\n')}</ul></details>` : ''}
 <p style="margin-top:22px">${esc(factsOf(list))}</p>
+${seo ? `<h2>${FAQ_W[lang]}</h2>\n${seo.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}` : ''}
 <p class="upd">${today.split('-').reverse().join('.')}</p>
 </main>${FOOT(lang)}</body></html>
 `;
@@ -1270,7 +1313,6 @@ const LIVE = s => s.replace(/\{\{price:([\w-]+)\}\}/g, (m, id) => livePrice(id) 
     livePrice(a) != null && livePrice(b) != null ? amd(Math.abs(livePrice(b) - livePrice(a))) : '—');
 // "## " starts a heading, "- " a list item (consecutive ones form one list), anything else a paragraph
 const SHOPS_W = { hy: n => `${n} խանութ`, ru: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'магазин' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'магазина' : 'магазинов'}`, en: n => `${n} shop${n === 1 ? '' : 's'}` };
-const FAQ_W = { hy: 'Հաճախ տրվող հարցեր', ru: 'Частые вопросы', en: 'Frequently asked questions' };
 const FROM_W = { hy: 'սկսած', ru: 'от', en: 'from' };
 // "!items:<id>,..." (resolved from !list above) as the same cards as the price-drops page
 const itemsHTML = (ids, lang, root) => {
