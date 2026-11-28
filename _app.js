@@ -3100,8 +3100,8 @@ function cmpModalHTML(ps = st.cmp.map(byId).filter(Boolean)) {
       <div class="cmbox" role="dialog" aria-modal="true" aria-label="${esc(t('detail.add_compare'))}">
         <button class="cmx" data-act="closeadd" aria-label="${esc(t('compare.clear'))}">×</button>
         <h2>${esc(t('detail.add_compare'))}</h2>
-        <input id="cmq" type="search" autocomplete="off" placeholder="${esc(t('nav.search_placeholder'))}"
-          aria-label="${esc(t('nav.search_placeholder'))}">
+        <div class="cmqwrap"><span id="cmchip"></span><input id="cmq" type="search" autocomplete="off" placeholder="${esc(t('nav.search_placeholder'))}"
+          aria-label="${esc(t('nav.search_placeholder'))}"></div>
         <div id="cmres" class="cmres"></div>
         <div class="cmnow"><span class="cmlbl">${esc(t('compare.in_list'))}</span>
           ${ps.map(p => `<div class="cmrow">
@@ -3269,21 +3269,34 @@ function cmpRow(p) {
   const o = offersFor(p)[0];
   return `<button class="cmrow" data-add="${esc(p.id)}">
       <img src="${esc(THUMB(p.id))}" alt="" loading="lazy">
-      <span><b>${esc(fullName(p))}<small class="cmcat">${esc(catName(catOf(p)))}</small></b><i>${amd(bestOf(p))}${o ? ` <em>· ${esc(({hy:'ամենամատչելին՝',ru:'дешевле всего:',en:'cheapest at'})[st.lang] || 'cheapest at')} ${esc(shopName(o.shop))}</em>` : ''}</i></span>
+      <span><b>${esc(fullName(p))}<small class="cmcat">${esc(CMP_TAG ? p.brand : catName(catOf(p)))}</small></b><i>${amd(bestOf(p))}${o ? ` <em>· ${esc(({hy:'ամենամատչելին՝',ru:'дешевле всего:',en:'cheapest at'})[st.lang] || 'cheapest at')} ${esc(shopName(o.shop))}</em>` : ''}</i></span>
     </button>`;
 }
-let CMP_TAG = '';
+let CMP_TAG = '', CMP_BRAND = '';
+// owner 28 Nov: a chosen category moves into the search bar with an x; the other categories go,
+// brand tags take their place, and typing searches inside that category (asus + Laptops = Asus laptops).
 function paintCmpRes() {
   const box = $('#cmres'); if (!box) return;
   const q = $('#cmq') ? $('#cmq').value.trim() : '';
-  if (q) { const list = cmpCandidates(q); box.innerHTML = list.length ? list.map(cmpRow).join('') : `<p class="cmnone">${esc(x('emptyT'))}</p>`; return; }
   const all = cmpCandidates('', true);
-  // owner 28 Nov: the 4 most popular, a line, then category tags; a tag shows only that category
   const cats = [...new Set(all.map(catOf))];
   if (CMP_TAG && !cats.includes(CMP_TAG)) CMP_TAG = '';
-  const tags = cats.length > 1 ? `<hr class="cmsep"><div class="cmtags">${cats.map(c => `<button class="cmtag${c === CMP_TAG ? ' on' : ''}" data-cmtag="${esc(c)}" aria-pressed="${c === CMP_TAG}">${esc(catName(c))}</button>`).join('')}</div>` : '';
-  const list = CMP_TAG ? all.filter(p => catOf(p) === CMP_TAG).slice(0, 30) : all.slice(0, 4);
-  box.innerHTML = (CMP_TAG ? tags + list.map(cmpRow).join('') : list.map(cmpRow).join('') + tags);
+  const chip = $('#cmchip');
+  if (chip) chip.innerHTML = CMP_TAG ? `<button class="cmtag on cmchip" data-cmtag-clear="1" aria-label="${esc(catName(CMP_TAG))} ×">${esc(catName(CMP_TAG))}${CMP_BRAND ? ' · ' + esc(CMP_BRAND) : ''}<i aria-hidden="true">×</i></button>` : '';
+  { const inp = $('#cmq'), cw = chip && chip.firstElementChild ? chip.firstElementChild.offsetWidth : 0; if (inp) inp.style.paddingLeft = cw ? (cw + 20) + 'px' : ''; }
+  if (!CMP_TAG) {
+    if (q) { const list = cmpCandidates(q); box.innerHTML = list.length ? list.map(cmpRow).join('') : `<p class="cmnone">${esc(x('emptyT'))}</p>`; return; }
+    const tags = cats.length > 1 ? `<hr class="cmsep"><div class="cmtags">${cats.map(c => `<button class="cmtag" data-cmtag="${esc(c)}">${esc(catName(c))}</button>`).join('')}</div>` : '';
+    box.innerHTML = all.slice(0, 4).map(cmpRow).join('') + tags;
+    return;
+  }
+  const n = q.toLowerCase();
+  const inCat = all.filter(p => catOf(p) === CMP_TAG);
+  const brands = [...new Set(inCat.map(p => p.brand))];
+  if (CMP_BRAND && !brands.includes(CMP_BRAND)) CMP_BRAND = '';
+  const list = inCat.filter(p => (!CMP_BRAND || p.brand === CMP_BRAND) && (!n || (p.brand + ' ' + fullName(p)).toLowerCase().includes(n))).slice(0, 40);
+  const btags = brands.length > 1 ? `<div class="cmtags">${brands.map(b => `<button class="cmtag${b === CMP_BRAND ? ' on' : ''}" data-cmbrand="${esc(b)}" aria-pressed="${b === CMP_BRAND}">${esc(b)}</button>`).join('')}</div><hr class="cmsep">` : '';
+  box.innerHTML = btags + (list.length ? list.map(cmpRow).join('') : `<p class="cmnone">${esc(x('emptyT'))}</p>`);
 }
 
 // A partial product startup keeps every identity, but global views/search must
@@ -3526,7 +3539,10 @@ document.addEventListener('click', e => {
   }
   const act = e.target.closest('[data-act]');
   const tag = e.target.closest('[data-cmtag]');
-  if (tag) { CMP_TAG = CMP_TAG === tag.dataset.cmtag ? '' : tag.dataset.cmtag; paintCmpRes(); return; }
+  if (tag) { CMP_TAG = tag.dataset.cmtag; CMP_BRAND = ''; paintCmpRes(); $('#cmq')?.focus(); return; }
+  if (e.target.closest('[data-cmtag-clear]')) { CMP_TAG = ''; CMP_BRAND = ''; paintCmpRes(); $('#cmq')?.focus(); return; }
+  const br = e.target.closest('[data-cmbrand]');
+  if (br) { CMP_BRAND = CMP_BRAND === br.dataset.cmbrand ? '' : br.dataset.cmbrand; paintCmpRes(); return; }
   const pair = e.target.closest('[data-pair]');
   if (pair) { st.cmp = pair.dataset.pair.split(','); save(); render(); return; }
   if (act && act.dataset.act === 'openadd') {

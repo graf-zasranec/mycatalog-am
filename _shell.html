@@ -2045,6 +2045,13 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
  body.scrolled .nav a{padding-block:6px}
  body.scrolled .nav a.nav-deal{transform:scale(.9)}
 }
+
+/* compare picker: chosen category sits inside the search bar */
+.cmqwrap{position:relative;display:flex;align-items:center}
+.cmqwrap #cmq{flex:1}
+#cmchip:not(:empty){position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:1}
+.cmchip{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 10px 4px 14px}
+.cmchip i{font-style:normal;font-size:16px;line-height:1;opacity:.85}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>
