@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T09:44:49.156Z",
+ "generated": "2026-11-28T14:51:59.244Z",
  "shops": {
   "ispace": {
    "name": "iSpace",
@@ -237,20 +237,6 @@
     "inStock": true,
     "band": null,
     "shop": "eldorado"
-   },
-   {
-    "id": "samsung-qe77s95fauxru",
-    "price": 1699900,
-    "title": "Samsung QE77S95FAUXRU",
-    "url": "https://www.zigzag.am/am/samsung-qe77s95fauxru.html",
-    "storage": null,
-    "ram": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T18:23:28.937085+00:00",
-    "inStock": true,
-    "band": null,
-    "color": "Black",
-    "shop": "zigzag"
    }
   ],
   "samsung-mre65r95hauxpy": [
@@ -3608,7 +3594,8 @@
     "color": "Silver",
     "shop": "ibolit",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T04:04:36.611Z"
+    "checkedAt": "2026-11-27T04:04:36.611Z",
+    "esim": true
    },
    {
     "id": "apple-iphone-17-pro-max",
@@ -7935,21 +7922,6 @@
     "inStock": true,
     "band": null,
     "color": "Black",
-    "shop": "zigzag",
-    "esim": true
-   },
-   {
-    "id": "apple-iphone-18-pro",
-    "price": 549900,
-    "title": "Apple iPhone 18 Pro 256GB Burgundy /Dual eSim",
-    "url": "https://www.zigzag.am/am/apple-iphone-18-pro-256gb-burgundy-dual-esim.html",
-    "storage": 256,
-    "ram": 12,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T17:12:51.373415+00:00",
-    "inStock": true,
-    "band": null,
-    "color": "Burgundy",
     "shop": "zigzag",
     "esim": true
    },
@@ -25170,13 +25142,15 @@
     "url": "https://www.smartbox.am/en/shop/view/3910/",
     "price": 294800,
     "inStock": true,
-    "band": null,
-    "storage": 256,
+    "color": "Black",
+    "colorRaw": "Black",
     "ram": 12,
-    "color": null,
+    "ramFromPage": true,
+    "storage": 256,
+    "band": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:10.570Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:28.297Z",
     "esim": false
    },
    {
@@ -25324,6 +25298,22 @@
     "shop": "pixel",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T20:09:53.754Z",
+    "esim": false
+   },
+   {
+    "id": "xiaomi-17t-pro",
+    "title": "Xiaomi 17T Pro 12 512GB",
+    "url": "https://www.smartbox.am/en/shop/view/3911/",
+    "price": 316200,
+    "inStock": true,
+    "ram": 12,
+    "ramFromPage": true,
+    "storage": 512,
+    "band": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:28.963Z",
     "esim": false
    },
    {
@@ -26861,21 +26851,6 @@
   "honor-400-pro": [
    {
     "id": "honor-400-pro",
-    "price": 219900,
-    "title": "Smartphone HONOR 400 Pro 12GB/ 256GB (5109BUTA) Lunar Grey",
-    "url": "https://eldorado.am/en/honor-400-pro-12gb-512gb-5109buta-lunar-grey",
-    "storage": 256,
-    "ram": 12,
-    "color": "Lunar Gray",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T09:39:12.806446+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado",
-    "esim": false
-   },
-   {
-    "id": "honor-400-pro",
     "price": 249000,
     "title": "Honor 400 Pro/Midnight Black 12/512",
     "url": "https://ibolit.mobi/product/honor-400-pro-midnight-black-12-512/",
@@ -27542,13 +27517,14 @@
     "url": "https://www.smartbox.am/en/shop/view/3907/",
     "price": 219300,
     "inStock": true,
-    "band": null,
-    "storage": 256,
     "ram": 12,
+    "ramFromPage": true,
+    "storage": 256,
+    "band": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:08.993Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:26.298Z",
     "esim": false
    },
    {
@@ -27702,13 +27678,15 @@
     "url": "https://www.smartbox.am/en/shop/view/3908/",
     "price": 247900,
     "inStock": true,
-    "band": null,
-    "storage": 512,
+    "color": "Black",
+    "colorRaw": "Black",
     "ram": 12,
-    "color": null,
+    "ramFromPage": true,
+    "storage": 512,
+    "band": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:09.513Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:26.985Z",
     "esim": false
    },
    {
@@ -28236,13 +28214,14 @@
     "url": "https://www.smartbox.am/en/shop/view/4103/",
     "price": 178500,
     "inStock": true,
+    "ram": 8,
+    "ramFromPage": true,
     "band": null,
     "storage": 256,
-    "ram": 8,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:46.575Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:27.655Z",
     "esim": false
    },
    {
@@ -30723,8 +30702,8 @@
     "ram": 8,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:26.747Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:21.866Z",
     "esim": false
    },
    {
@@ -31430,21 +31409,6 @@
     "band": null,
     "shop": "eldorado",
     "esim": false
-   },
-   {
-    "id": "samsung-galaxy-a37",
-    "shop": "eldorado",
-    "title": "Smartphone Samsung A376 Galaxy A37 5G 6/128GB DS Awesome Graygreen",
-    "price": 129900,
-    "storage": 128,
-    "ram": 6,
-    "color": "Awesome Graygreen",
-    "url": "https://eldorado.am/en/samsung-a376-galaxy-a37-5g-6-128gb-ds-awesome-graygreen",
-    "seeded": true,
-    "esim": false,
-    "inStock": true,
-    "seen": "2026-11-26",
-    "band": null
    },
    {
     "url": "https://appzone.am/en/Assortment/samsung-galaxy-a37/",
@@ -32863,13 +32827,14 @@
     "url": "https://www.smartbox.am/en/shop/view/4122/",
     "price": 117300,
     "inStock": true,
+    "ram": 6,
+    "ramFromPage": true,
     "band": null,
     "storage": null,
-    "ram": 6,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:53.501Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:36.436Z",
     "esim": false
    },
    {
@@ -33006,13 +32971,14 @@
     "url": "https://www.smartbox.am/en/shop/view/4102/",
     "price": 142800,
     "inStock": true,
+    "ram": 8,
+    "ramFromPage": true,
     "band": null,
     "storage": 128,
-    "ram": 6,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:46.013Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:26.969Z",
     "esim": false
    },
    {
@@ -33274,13 +33240,15 @@
     "url": "https://www.smartbox.am/en/shop/view/4123/",
     "price": 163200,
     "inStock": true,
-    "band": null,
-    "storage": 256,
+    "color": "Black",
+    "colorRaw": "Black",
     "ram": 8,
-    "color": null,
+    "ramFromPage": true,
+    "storage": 512,
+    "band": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:54.019Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:37.167Z",
     "esim": false
    },
    {
@@ -35268,8 +35236,8 @@
     "ram": 8,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:32.327Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:28.371Z",
     "esim": false
    },
    {
@@ -37052,13 +37020,14 @@
     "url": "https://www.smartbox.am/en/shop/view/4037/",
     "price": 100000,
     "inStock": true,
+    "ram": 6,
+    "ramFromPage": true,
     "band": null,
     "storage": null,
-    "ram": 6,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:31.909Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:03.918Z",
     "esim": false
    },
    {
@@ -37269,17 +37238,36 @@
    },
    {
     "id": "xiaomi-redmi-note-17-5g",
+    "title": "Xiaomi Redmi Note 17 5G — 6GB 256GB",
+    "url": "https://www.smartbox.am/en/shop/view/4038/",
+    "price": 114200,
+    "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
+    "ram": 6,
+    "ramFromPage": true,
+    "storage": 256,
+    "band": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:04.596Z",
+    "esim": false
+   },
+   {
+    "id": "xiaomi-redmi-note-17-5g",
     "title": "Xiaomi Redmi Note 17 5G — 8GB 256GB",
     "url": "https://www.smartbox.am/en/shop/view/4121/",
     "price": 117300,
     "inStock": true,
-    "band": null,
-    "storage": null,
+    "color": "Black",
+    "colorRaw": "Black",
     "ram": 8,
-    "color": null,
+    "ramFromPage": true,
+    "storage": 256,
+    "band": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:52.961Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:35.925Z",
     "esim": false
    },
    {
@@ -38329,8 +38317,8 @@
     "ram": 12,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:24.730Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:20.007Z",
     "esim": false
    },
    {
@@ -40240,13 +40228,14 @@
     "url": "https://www.smartbox.am/en/shop/view/4109/",
     "price": 70000,
     "inStock": true,
+    "ram": 4,
+    "ramFromPage": true,
     "band": null,
     "storage": 128,
-    "ram": 4,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:50.293Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:31.702Z",
     "esim": false
    },
    {
@@ -40691,6 +40680,22 @@
    },
    {
     "id": "xiaomi-redmi-17",
+    "title": "Xiaomi Redmi 17 4 256GB",
+    "url": "https://www.smartbox.am/en/shop/view/4108/",
+    "price": 85000,
+    "inStock": true,
+    "ram": 4,
+    "ramFromPage": true,
+    "storage": 256,
+    "band": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:31.059Z",
+    "esim": false
+   },
+   {
+    "id": "xiaomi-redmi-17",
     "price": 88200,
     "storage": 256,
     "ram": 4,
@@ -40922,13 +40927,14 @@
     "url": "https://www.smartbox.am/en/shop/view/4036/",
     "price": 99900,
     "inStock": true,
+    "ram": 8,
+    "ramFromPage": true,
     "band": null,
     "storage": 256,
-    "ram": 8,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:31.365Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:03.267Z",
     "esim": false
    },
    {
@@ -43787,13 +43793,15 @@
     "url": "https://www.smartbox.am/en/shop/view/4001/",
     "price": 66000,
     "inStock": true,
-    "band": null,
-    "storage": null,
+    "color": "Light Gold",
+    "colorRaw": "Gold",
     "ram": 4,
-    "color": null,
+    "ramFromPage": true,
+    "storage": 256,
+    "band": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:25.941Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:53.697Z",
     "esim": false
    },
    {
@@ -44164,21 +44172,6 @@
    },
    {
     "id": "xiaomi-redmi-a7-pro",
-    "title": "Xiaomi Redmi A7 Pro 4GB 128GB",
-    "url": "https://www.smartbox.am/en/shop/view/3756/",
-    "price": 52990,
-    "inStock": true,
-    "band": null,
-    "storage": null,
-    "ram": 4,
-    "color": null,
-    "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:55.224Z",
-    "esim": false
-   },
-   {
-    "id": "xiaomi-redmi-a7-pro",
     "price": 54600,
     "storage": 128,
     "ram": 4,
@@ -44223,6 +44216,23 @@
     "shop": "pixel",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T20:10:23.131Z",
+    "esim": false
+   },
+   {
+    "id": "xiaomi-redmi-a7-pro",
+    "title": "Xiaomi Redmi A7 Pro 4GB 128GB",
+    "url": "https://www.smartbox.am/en/shop/view/3756/",
+    "price": 54990,
+    "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
+    "ram": 4,
+    "ramFromPage": true,
+    "storage": 128,
+    "band": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:02.629Z",
     "esim": false
    },
    {
@@ -44699,8 +44709,8 @@
     "ram": 8,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:07.096Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:53.875Z",
     "cell": false
    }
   ],
@@ -44767,21 +44777,6 @@
     "shop": "ucom",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T03:51:36.710Z",
-    "cell": false
-   },
-   {
-    "id": "xiaomi-redmi-pad-2",
-    "price": 85900,
-    "title": "Tablet Xiaomi Redmi Pad 2 4GB/128GB Graphite Gray",
-    "url": "https://eldorado.am/en/tablet-redmi-pad-2-4g-128gb-graphite-gray",
-    "storage": 128,
-    "ram": 4,
-    "color": "Gray",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T09:46:32.968883+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado",
     "cell": false
    },
    {
@@ -44964,13 +44959,14 @@
     "url": "https://www.smartbox.am/en/shop/view/2782/",
     "price": 116700,
     "inStock": true,
+    "color": "Gray",
+    "colorRaw": "Gray",
     "band": null,
     "storage": 256,
     "ram": 8,
-    "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:07.821Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:40.187Z",
     "cell": true
    },
    {
@@ -46006,6 +46002,22 @@
   "honor-pad-x7-lte-jms-l09": [
    {
     "id": "honor-pad-x7-lte-jms-l09",
+    "title": "Honor Pad X7 (JMS-L09) 4GB 128GB LTE Tablet",
+    "url": "https://www.smartbox.am/en/shop/view/3720/",
+    "price": 55000,
+    "inStock": true,
+    "color": "Gray",
+    "colorRaw": "Gray",
+    "band": null,
+    "storage": 128,
+    "ram": 4,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:51.781Z",
+    "cell": true
+   },
+   {
+    "id": "honor-pad-x7-lte-jms-l09",
     "price": 64900,
     "title": "Honor Pad X7 8.7\" 4GB/128GB LTE Gray /5504ADRG",
     "url": "https://www.zigzag.am/am/honor-pad-x7-8-7-4gb-128gb-lte-gray-5504adrg.html",
@@ -46041,21 +46053,6 @@
   "honor-pad-x7-jms-w09": [
    {
     "id": "honor-pad-x7-jms-w09",
-    "title": "HONOR PAD X7 4GB 128GB (JMS-W09)",
-    "url": "https://www.smartbox.am/en/shop/view/3719/",
-    "price": 55000,
-    "inStock": true,
-    "band": null,
-    "storage": 128,
-    "ram": 4,
-    "color": "Gray",
-    "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:47.741Z",
-    "cell": false
-   },
-   {
-    "id": "honor-pad-x7-jms-w09",
     "price": 59900,
     "title": "HONOR Pad X7 4GB/128GB Gray (JMS-W09)",
     "url": "https://vlv.am/en/Product/44916",
@@ -46085,6 +46082,21 @@
     "inStock": true,
     "band": null,
     "shop": "eldorado",
+    "cell": false
+   },
+   {
+    "id": "honor-pad-x7-jms-w09",
+    "title": "HONOR PAD X7 4GB 128GB (JMS-W09)",
+    "url": "https://www.smartbox.am/en/shop/view/3719/",
+    "price": 65000,
+    "inStock": true,
+    "band": null,
+    "storage": 128,
+    "ram": 4,
+    "color": "Gray",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:51.151Z",
     "cell": false
    }
   ],
@@ -46167,8 +46179,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:39.373Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:36.669Z"
    },
    {
     "title": "Xiaomi Air Fryer 6,5 L",
@@ -46302,8 +46314,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:31.342Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:45.051Z"
    },
    {
     "title": "Xiaomi Mi Smart Air Fryer 6,5 L",
@@ -46830,8 +46842,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:51.355Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:33.080Z"
    },
    {
     "title": "Mijia capsule coffee machine",
@@ -46893,6 +46905,21 @@
     "color": "Gray",
     "shop": "viva",
     "seen": "2026-11-27"
+   },
+   {
+    "id": "xiaomi-semi-automatic-espresso-machine-bhr9798eu",
+    "title": "Xiaomi Semi‑Automatic Espresso Machine (CME003)",
+    "url": "https://www.smartbox.am/en/shop/view/3118/",
+    "price": 49990,
+    "inStock": true,
+    "color": "Gray",
+    "colorRaw": "Silver",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:22.211Z"
    }
   ],
   "samsung-vcc5241s3k": [
@@ -47313,13 +47340,14 @@
     "url": "https://www.smartbox.am/en/shop/view/3435/",
     "price": 276700,
     "inStock": true,
+    "color": "White",
+    "colorRaw": "White",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:13.230Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:05.275Z"
    },
    {
     "id": "xiaomi-robot-vacuum-5-pro",
@@ -48071,13 +48099,14 @@
     "url": "https://www.smartbox.am/en/shop/view/2622/",
     "price": 58100,
     "inStock": true,
+    "color": "Titanium Gold",
+    "colorRaw": "Titanium Gold",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "Titanium Gold",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:01.436Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:31.550Z"
    },
    {
     "id": "dreame-ahd51-pocket",
@@ -48112,20 +48141,6 @@
     "shop": "vlv",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T04:19:03.207Z"
-   },
-   {
-    "id": "dreame-ahd51-pocket",
-    "title": "Dreame Pocket Space Gray Hair Dryer",
-    "url": "https://www.smartbox.am/en/shop/view/2623/",
-    "price": 60000,
-    "inStock": true,
-    "band": null,
-    "storage": null,
-    "ram": null,
-    "color": "Space Gray",
-    "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:02.111Z"
    },
    {
     "id": "dreame-ahd51-pocket",
@@ -48319,13 +48334,14 @@
     "url": "https://www.smartbox.am/en/shop/view/2621/",
     "price": 122400,
     "inStock": true,
+    "color": "Gold Titanium",
+    "colorRaw": "Gold Titanium",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "Gold Titanium",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:00.795Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:30.922Z"
    },
    {
     "id": "dreame-amf18a-airstyle-pro",
@@ -48377,6 +48393,20 @@
    }
   ],
   "dreame-ama10a-hairdryer-aero-straight": [
+   {
+    "id": "dreame-ama10a-hairdryer-aero-straight",
+    "title": "Dreame AeroStraight (AMA10A)",
+    "url": "https://www.smartbox.am/en/shop/view/3380/",
+    "price": 80000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Brown",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:58.174Z"
+   },
    {
     "id": "dreame-ama10a-hairdryer-aero-straight",
     "price": 139900,
@@ -49021,8 +49051,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:22.603Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:46.977Z"
    },
    {
     "id": "jbl-charge-6",
@@ -50784,8 +50814,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:50.942Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:57.971Z"
    },
    {
     "id": "dreame-tasti-dz30",
@@ -50872,8 +50902,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:46.886Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:00.424Z"
    },
    {
     "id": "xiaomi-redmi-buds-6-play",
@@ -51009,8 +51039,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:31.103Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:27.145Z"
    },
    {
     "id": "xiaomi-redmi-8-lite",
@@ -51161,6 +51191,20 @@
   ],
   "xiaomi-smart-air-purifier-4-compact-bhr5860eu": [
    {
+    "id": "xiaomi-smart-air-purifier-4-compact-bhr5860eu",
+    "title": "Xiaomi Air Purifier 4 Compact",
+    "url": "https://www.smartbox.am/en/shop/view/708/",
+    "price": 35900,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "White",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:44:48.610Z"
+   },
+   {
     "title": "Xiaomi Smart Air Purifier 4 Compact",
     "url": "https://miarmenia.am/en/product/181/%D6%85%D5%A4%D5%A8-%D5%B4%D5%A1%D6%84%D6%80%D5%B8%D5%B2-%D5%BD%D5%A1%D6%80%D6%84-xiaomi-smart-air-purifier-4-compact",
     "price": 36900,
@@ -51232,6 +51276,21 @@
    }
   ],
   "xiaomi-smart-air-purifier-4-lite-bhr5274gl": [
+   {
+    "id": "xiaomi-smart-air-purifier-4-lite-bhr5274gl",
+    "title": "Xiaomi Mi Purifier 4 Lite",
+    "url": "https://www.smartbox.am/en/shop/view/602/",
+    "price": 61750,
+    "inStock": true,
+    "color": "White",
+    "colorRaw": "White",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:44:39.216Z"
+   },
    {
     "title": "Xiaomi Mi Air Purifier 4 Lite",
     "url": "https://miarmenia.am/en/product/180/%D6%85%D5%A4%D5%A8-%D5%B4%D5%A1%D6%84%D6%80%D5%B8%D5%B2-%D5%BD%D5%A1%D6%80%D6%84-xiaomi-mi-air-purifier-4-lite",
@@ -52702,15 +52761,15 @@
     "id": "xiaomi-smart-double-stack-air-fryer-12l-bhr0883eu",
     "title": "Xiaomi Smart Double Stack Air Fryer 12L",
     "url": "https://www.smartbox.am/en/shop/view/3624/",
-    "price": 71250,
+    "price": 69900,
     "inStock": true,
     "band": null,
     "storage": null,
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:38.018Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:35.497Z"
    },
    {
     "title": "Xiaomi Smart Double Stack Air Fryer 12L",
@@ -53182,8 +53241,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:04.048Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:35.041Z"
    }
   ],
   "kenwood-fdp22-000gy": [
@@ -53729,20 +53788,6 @@
     "shop": "allsell",
     "seen": "2026-11-28",
     "checkedAt": "2026-11-28T06:55:10.187Z"
-   },
-   {
-    "id": "de-longhi-ecam290-85",
-    "price": 251900,
-    "title": "DeLonghi ECAM290.85.SBX Magnifica Evo",
-    "url": "https://www.zigzag.am/am/delonghi-ecam290-85-sbx-magnifica-evo.html",
-    "storage": null,
-    "ram": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T17:31:57.924248+00:00",
-    "inStock": true,
-    "band": null,
-    "color": "Silver/Black",
-    "shop": "zigzag"
    }
   ],
   "de-longhi-ecam380-95": [
@@ -53839,6 +53884,20 @@
   "xiaomi-truclean-w30-pro": [
    {
     "id": "xiaomi-truclean-w30-pro",
+    "title": "Xiaomi Truclean W30 Wet Dry",
+    "url": "https://www.smartbox.am/en/shop/view/3414/",
+    "price": 128500,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "White",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:03.371Z"
+   },
+   {
+    "id": "xiaomi-truclean-w30-pro",
     "price": 129000,
     "title": "Xiaomi Truclean W30 Pro Wet Dry Vacuum",
     "url": "https://redstore.am/en/product/xiaomi-truclean-w30-pro-wet-dry-vacuum",
@@ -53911,8 +53970,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:12.359Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:30.351Z"
    },
    {
     "id": "xiaomi-vacuum-h50-bhr08gueu",
@@ -54025,15 +54084,15 @@
     "id": "xiaomi-vacuum-h50-pro-bhr089neu",
     "title": "Xiaomi Robot Vacuum H50 Pro",
     "url": "https://www.smartbox.am/en/shop/view/3912/",
-    "price": 197700,
+    "price": 198900,
     "inStock": true,
     "band": null,
     "storage": null,
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:11.673Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:29.613Z"
    },
    {
     "title": "Xiaomi Robot Vacuum H50 Pro",
@@ -54140,6 +54199,20 @@
    }
   ],
   "mova-e30-ultra-vacuum": [
+   {
+    "id": "mova-e30-ultra-vacuum",
+    "title": "Dreame Mova E30 Ultra Robot Vacuum",
+    "url": "https://www.smartbox.am/en/shop/view/2492/",
+    "price": 210300,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "White",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:15.924Z"
+   },
    {
     "id": "mova-e30-ultra-vacuum",
     "price": 216900,
@@ -54294,8 +54367,8 @@
     "ram": null,
     "color": "Dark Gray Silver",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:55.746Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:39.003Z"
    },
    {
     "title": "Xiaomi Robot Vacuum 6 Max",
@@ -56159,8 +56232,8 @@
     "ram": null,
     "color": "Sakura Pink",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:08.453Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:55.141Z"
    },
    {
     "id": "mova-master-10",
@@ -56173,8 +56246,8 @@
     "ram": null,
     "color": "Lunar Silver",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:07.757Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:54.515Z"
    },
    {
     "id": "mova-master-10",
@@ -59704,8 +59777,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:04:00.591Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:47.794Z"
    },
    {
     "id": "xiaomi-redmi-headphones-neo",
@@ -60027,20 +60100,6 @@
     "checkedAt": "2026-11-28T07:21:25.957Z"
    },
    {
-    "id": "xiaomi-a27qi",
-    "title": "Xiaomi 2K Monitor A27Qi 2026 — 27&quot; QHD IPS 120Hz",
-    "url": "https://www.smartbox.am/en/shop/view/4134/",
-    "price": 69990,
-    "inStock": true,
-    "band": null,
-    "storage": null,
-    "ram": null,
-    "color": "Black",
-    "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:56.804Z"
-   },
-   {
     "title": "Xiaomi 2K Monitor A27Qi 2026",
     "url": "https://miarmenia.am/en/product/550/xiaomi-2k-monitor-a27qi-2026",
     "price": 87900,
@@ -60072,18 +60131,34 @@
   "xiaomi-tv-a-pro": [
    {
     "id": "xiaomi-tv-a-pro",
+    "shop": "redstore",
+    "title": "Xiaomi TV A Pro(L43MB-APME)(2026)",
+    "price": 139000,
+    "storage": null,
+    "ram": null,
+    "size": 43,
+    "color": "Black",
+    "url": "https://redstore.am/en/product/xiaomi-tv-a-prol43mb-apme2026",
+    "seeded": true,
+    "inStock": true,
+    "seen": "2026-11-28",
+    "band": null
+   },
+   {
+    "id": "xiaomi-tv-a-pro",
     "title": "Xiaomi TV A Pro 55 2026 (L55MB‑APRU) 55&quot; Smart TV QLED 4K",
     "url": "https://www.smartbox.am/en/shop/view/3795/",
     "price": 207600,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Dark gray",
     "band": null,
     "storage": null,
     "ram": null,
     "size": 55,
-    "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:02.154Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:16.627Z"
    },
    {
     "title": "Xiaomi TV A Pro 50 2026",
@@ -60123,14 +60198,16 @@
     "url": "https://www.smartbox.am/en/shop/view/4065/",
     "price": 357000,
     "inStock": true,
-    "band": null,
-    "storage": null,
-    "ram": null,
-    "size": 75,
     "color": "Black",
+    "colorRaw": "Dark Gray",
+    "ram": 2,
+    "ramFromPage": true,
+    "storage": 8,
+    "band": null,
+    "size": 75,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:36.188Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:09.866Z"
    },
    {
     "id": "xiaomi-tv-a-pro",
@@ -60194,8 +60271,8 @@
     "size": 43,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:11.803Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:02.067Z"
    },
    {
     "id": "xiaomi-tv-a",
@@ -60263,6 +60340,22 @@
     "checkedAt": "2026-11-27T04:08:30.054Z"
    },
    {
+    "id": "xiaomi-tv-a",
+    "title": "Xiaomi TV A 55&quot; 2026 (L55MB-ARU) 4K Smart TV with Google TV",
+    "url": "https://www.smartbox.am/en/shop/view/3793/",
+    "price": 187800,
+    "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "size": 55,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:15.190Z"
+   },
+   {
     "title": "Xiaomi TV A 50 2026",
     "url": "https://miarmenia.am/en/product/614/xiaomi-tv-a-50-2026",
     "price": 219900,
@@ -60309,6 +60402,23 @@
     "size": 55,
     "color": "Black",
     "shop": "zigzag"
+   },
+   {
+    "id": "xiaomi-tv-a",
+    "title": "Xiaomi TV A 65&quot; 2026 (L65MB-ARU) 4K Smart TV with Google TV",
+    "url": "https://www.smartbox.am/en/shop/view/3794/",
+    "price": 265200,
+    "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
+    "ram": 2,
+    "ramFromPage": true,
+    "storage": 8,
+    "band": null,
+    "size": 65,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:15.946Z"
    },
    {
     "id": "xiaomi-tv-a",
@@ -60614,15 +60724,15 @@
     "id": "xiaomi-smart-air-purifier-4-pro-bhr5056eu",
     "title": "Xiaomi Smart Air Purifier 4 Pro",
     "url": "https://www.smartbox.am/en/shop/view/885/",
-    "price": 113700,
+    "price": 107100,
     "inStock": true,
     "band": null,
     "storage": null,
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:58:57.141Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:07.995Z"
    },
    {
     "title": "Xiaomi Smart Air Purifier 4 Pro",
@@ -60729,8 +60839,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:30.056Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:43.574Z"
    },
    {
     "title": "Xiaomi Vacuum Cleaner G20 LIte",
@@ -60875,8 +60985,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:17.518Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:37.409Z"
    },
    {
     "id": "xiaomi-sound-pocket",
@@ -60918,8 +61028,8 @@
     "ram": null,
     "color": "Gray",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:22.071Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:41.951Z"
    },
    {
     "id": "xiaomi-vacuum-cleaner-g20-max",
@@ -61037,8 +61147,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:02.868Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:48.476Z"
    },
    {
     "id": "xiaomi-robot-vacuum-5",
@@ -61523,13 +61633,14 @@
     "url": "https://www.smartbox.am/en/shop/view/3622/",
     "price": 550800,
     "inStock": true,
-    "band": null,
-    "storage": 512,
     "ram": 16,
+    "ramFromPage": true,
+    "storage": 512,
+    "band": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:36.832Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:34.048Z",
     "esim": false
    },
    {
@@ -62384,13 +62495,15 @@
     "url": "https://www.smartbox.am/en/shop/view/4107/",
     "price": 168300,
     "inStock": true,
-    "band": null,
-    "storage": 512,
+    "color": "Black",
+    "colorRaw": "Black",
     "ram": 8,
-    "color": null,
+    "ramFromPage": true,
+    "storage": 512,
+    "band": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:49.188Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:30.363Z",
     "esim": false
    },
    {
@@ -62900,8 +63013,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:32.926Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:29.021Z"
    },
    {
     "title": "Xiaomi Vacuum Cleaner P30",
@@ -62978,6 +63091,20 @@
    }
   ],
   "xiaomi-truclean-w20-wet-dry-vacuum": [
+   {
+    "id": "xiaomi-truclean-w20-wet-dry-vacuum",
+    "title": "XIAOMI VACUUM CLEANER w20",
+    "url": "https://www.smartbox.am/en/shop/view/2005/",
+    "price": 74900,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "White",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:42.658Z"
+   },
    {
     "title": "Xiaomi Truclean W20 Wet Dry Vacuum",
     "url": "https://miarmenia.am/en/product/166/%D5%B1%D5%A5%D5%BC%D6%84%D5%AB-%D6%83%D5%B8%D5%B7%D5%A5%D5%AF%D5%B8%D6%82%D5%AC--xiaomi-truclean-w20-wet-dry-vacuum",
@@ -63077,8 +63204,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:44.086Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:25.296Z"
    },
    {
     "title": "Xiaomi Robot Vacuum S40",
@@ -63166,6 +63293,20 @@
    }
   ],
   "xiaomi-sound-outdoor-30w-speaker": [
+   {
+    "id": "xiaomi-sound-outdoor-30w-speaker",
+    "title": "XIAOMI Mi Portable speaker Sound Outdoor 30W MDZ-38-DB",
+    "url": "https://www.smartbox.am/en/shop/view/1931/",
+    "price": 19800,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:36.691Z"
+   },
    {
     "id": "xiaomi-sound-outdoor-30w-speaker",
     "price": 24900,
@@ -63325,20 +63466,6 @@
     "band": null,
     "color": "Turquoise",
     "shop": "zigzag"
-   },
-   {
-    "id": "yandex-station-max",
-    "price": 184000,
-    "title": "Speaker Smart speaker Yandex Station Max Blue (YNDX-0008)",
-    "url": "https://eldorado.am/en/jandeks-stancija-maks-blue-yndx-0008",
-    "storage": null,
-    "ram": null,
-    "color": "Blue",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:15:45.016373+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
    },
    {
     "id": "yandex-station-max",
@@ -63790,15 +63917,15 @@
     "id": "xiaomi-redmi-buds-8-pro",
     "title": "Xiaomi Redmi Buds 8 Pro (A.N.C.)",
     "url": "https://www.smartbox.am/en/shop/view/3929/",
-    "price": 27000,
+    "price": 29990,
     "inStock": true,
     "band": null,
     "storage": null,
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:12.880Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:32.516Z"
    },
    {
     "id": "xiaomi-redmi-buds-8-pro",
@@ -63867,13 +63994,14 @@
     "url": "https://www.smartbox.am/en/shop/view/1891/",
     "price": 12600,
     "inStock": true,
+    "color": "White",
+    "colorRaw": "White",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:11.648Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:29.877Z"
    },
    {
     "id": "xiaomi-router-ac1200",
@@ -64042,13 +64170,14 @@
     "url": "https://www.smartbox.am/en/shop/view/4111/",
     "price": 66500,
     "inStock": true,
+    "color": "Gray",
+    "colorRaw": "Black",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "Gray",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:50.828Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:32.241Z"
    },
    {
     "title": "Mijia Smart Steam Air Fryer 7L",
@@ -64093,8 +64222,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:18.467Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:12.500Z"
    },
    {
     "id": "xiaomi-smart-kettle-2-pro",
@@ -64155,8 +64284,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:13.065Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:31.029Z"
    },
    {
     "title": "Xiaomi Curved Gaming Monitor G34WQi",
@@ -64207,15 +64336,16 @@
     "id": "xiaomi-soundbar-pro-2-1",
     "title": "Xiaomi Soundbar Pro 2.1 ch (MDZ-41-DB)",
     "url": "https://www.smartbox.am/en/shop/view/3993/",
-    "price": 71250,
+    "price": 69900,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:24.296Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:50.930Z"
    },
    {
     "title": "Xiaomi Soundbar Pro 2.1 ch",
@@ -64262,6 +64392,21 @@
   ],
   "xiaomi-mijia-smart-air-purifier-max": [
    {
+    "id": "xiaomi-mijia-smart-air-purifier-max",
+    "title": "Xiaomi Mijia Air Purifier Max (AC-M34-SC)",
+    "url": "https://www.smartbox.am/en/shop/view/3980/",
+    "price": 173400,
+    "inStock": true,
+    "color": "White",
+    "colorRaw": "White",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:48.749Z"
+   },
+   {
     "title": "Mijia Smart Air Purifier Max",
     "url": "https://miarmenia.am/en/product/639/mijia-smart-air-purifier-max",
     "price": 237900,
@@ -64283,13 +64428,14 @@
     "url": "https://www.smartbox.am/en/shop/view/2361/",
     "price": 187800,
     "inStock": true,
+    "color": "Silver",
+    "colorRaw": "White",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "Silver",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:46.256Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:08.466Z"
    },
    {
     "title": "Xiaomi Smart Air Purifier elite",
@@ -64815,8 +64961,8 @@
     "ram": null,
     "color": "Dark Grey",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:30.732Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:44.303Z"
    },
    {
     "title": "Mi Body Composition Scale S400",
@@ -64969,6 +65115,20 @@
   ],
   "xiaomi-tv-box-s-3rd-gen": [
    {
+    "id": "xiaomi-tv-box-s-3rd-gen",
+    "title": "Xiaomi tv box S 3th gen MDZ-32-AA",
+    "url": "https://www.smartbox.am/en/shop/view/2466/",
+    "price": 28990,
+    "inStock": true,
+    "band": null,
+    "storage": 32,
+    "ram": 2,
+    "color": "Black",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:14.552Z"
+   },
+   {
     "title": "Xiaomi TV Box S 3nd Gen",
     "url": "https://miarmenia.am/en/product/359/%D5%B0%D5%A5%D5%BC%D5%B8%D6%82%D5%BD%D5%BF%D5%A1%D5%BF%D5%A5%D5%BD%D5%A1%D5%B5%D5%AB%D5%B6-%D5%AF%D6%81%D5%B8%D6%80%D5%A4-xiaomi-tv-box-s-3nd-gen",
     "price": 33900,
@@ -65076,6 +65236,20 @@
    }
   ],
   "xiaomi-handheld-vacuum-g30-max": [
+   {
+    "id": "xiaomi-handheld-vacuum-g30-max",
+    "title": "Xiaomi Vacuum Cleaner G30 Max",
+    "url": "https://www.smartbox.am/en/shop/view/4049/",
+    "price": 142700,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Gray",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:07.279Z"
+   },
    {
     "title": "Xiaomi Handheld Vacuum Cleaner G30 Max",
     "url": "https://miarmenia.am/en/product/638/xiaomi-handheld-vacuum-cleaner-g30-max",
@@ -65261,6 +65435,20 @@
   ],
   "dreame-h12-dual": [
    {
+    "id": "dreame-h12-dual",
+    "title": "Dreame H12 Dual Wet and Dry Vacuum",
+    "url": "https://www.smartbox.am/en/shop/view/2613/",
+    "price": 252100,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Black",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:29.582Z"
+   },
+   {
     "title": "Dreame H12 Dual Wet and Dry",
     "url": "https://miarmenia.am/en/product/441/%D5%B1%D5%A5%D5%BC%D6%84%D5%AB-%D6%83%D5%B8%D5%B7%D5%A5%D5%AF%D5%B8%D6%82%D5%AC-dreame-h12-dual-wet-and-dry",
     "price": 307900,
@@ -65292,6 +65480,20 @@
    }
   ],
   "dreame-r10s": [
+   {
+    "id": "dreame-r10s",
+    "title": "DREAME R10S (VZV22A) powerful cordless vacuum cleaner",
+    "url": "https://www.smartbox.am/en/shop/view/3730/",
+    "price": 80000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Beige",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:56.453Z"
+   },
    {
     "id": "dreame-r10s",
     "price": 94900,
@@ -65517,8 +65719,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:04:01.191Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:48.318Z"
    },
    {
     "id": "xiaomi-redmi-watch-6-lite",
@@ -65620,8 +65822,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:04:01.720Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:49.049Z"
    },
    {
     "id": "xiaomi-redmi-watch-6-active",
@@ -65762,13 +65964,14 @@
     "url": "https://www.smartbox.am/en/shop/view/4126/",
     "price": 13500,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:55.226Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:38.463Z"
    },
    {
     "id": "xiaomi-smart-band-11-active",
@@ -66042,8 +66245,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:12.477Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:03.980Z"
    },
    {
     "title": "Xiaomi Handheld Garment Steamer",
@@ -66249,13 +66452,14 @@
     "url": "https://www.smartbox.am/en/shop/view/4136/",
     "price": 22500,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:57.909Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:42.245Z"
    },
    {
     "id": "xiaomi-desktop-speaker",
@@ -66327,8 +66531,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:57.334Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:41.580Z"
    },
    {
     "title": "Xiaomi Bluetooth Speaker Essential",
@@ -66392,15 +66596,15 @@
     "id": "xiaomi-mijia-smart-air-purifier-6",
     "title": "Xiaomi Mijia Smart Air Purifier 6",
     "url": "https://www.smartbox.am/en/shop/view/3625/",
-    "price": 80750,
+    "price": 79900,
     "inStock": true,
     "band": null,
     "storage": null,
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:38.705Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:36.018Z"
    }
   ],
   "xiaomi-poco-f9-ultra": [
@@ -73368,13 +73572,15 @@
     "url": "https://www.smartbox.am/en/shop/view/3182/",
     "price": 60000,
     "inStock": true,
-    "band": null,
-    "storage": 256,
+    "color": "Midnight Black",
+    "colorRaw": "Black",
     "ram": 8,
-    "color": null,
+    "ramFromPage": true,
+    "storage": 256,
+    "band": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:49.374Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:31.581Z",
     "esim": false
    },
    {
@@ -75812,14 +76018,16 @@
     "url": "https://www.smartbox.am/en/shop/view/3935/",
     "price": 265200,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Silver",
+    "ram": 8,
+    "ramFromPage": true,
     "band": null,
     "storage": null,
-    "ram": 8,
     "size": 15,
-    "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:13.429Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:33.144Z"
    },
    {
     "id": "asus-vivobook-x1504va",
@@ -76283,6 +76491,22 @@
    },
    {
     "id": "hp-omnibook-3-17-dg0107dx",
+    "title": "Laptop HP Omnibook 3 17-DG0107DX 17.3&quot;FHD ULTRA 7-255U 16GB DDR5 512GB intel graphics D7NF3UA#ABA",
+    "url": "https://www.smartbox.am/en/shop/view/4092/",
+    "price": 360900,
+    "inStock": true,
+    "color": "Black",
+    "colorRaw": "Grey",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:23.779Z"
+   },
+   {
+    "id": "hp-omnibook-3-17-dg0107dx",
     "price": 399000,
     "title": "HP OmniBook 3 17-DG0107DX",
     "url": "https://redstore.am/en/product/hp-omnibook-3-17-dg0107dx",
@@ -76296,20 +76520,6 @@
     "shop": "redstore",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T04:32:43.639Z"
-   },
-   {
-    "id": "hp-omnibook-3-17-dg0107dx",
-    "title": "Laptop HP Omnibook 3 17-DG0107DX 17.3&quot;FHD ULTRA 7-255U 16GB DDR5 512GB intel graphics D7NF3UA#ABA",
-    "url": "https://www.smartbox.am/en/shop/view/4092/",
-    "price": 428400,
-    "inStock": true,
-    "band": null,
-    "storage": 512,
-    "ram": 16,
-    "color": "Black",
-    "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:44.313Z"
    },
    {
     "id": "hp-omnibook-3-17-dg0107dx",
@@ -76385,18 +76595,37 @@
    },
    {
     "id": "dell-15-dc15250",
+    "title": "Laptop Dell DC15250 15,6&quot;FHD Touch INTEL CORE i5-1334U 8GB DDR 5 512GB SSD",
+    "url": "https://www.smartbox.am/en/shop/view/4080/",
+    "price": 270300,
+    "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
+    "ram": 8,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 15,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:17.779Z"
+   },
+   {
+    "id": "dell-15-dc15250",
     "title": "Laptop Dell 15 DC15250 -7427BLK-PUS 15,6&quot; FHD Touch Ci7-1355U 16GB 512GB SSD Intel (LDC15250-7427BLK-PUS)",
     "url": "https://www.smartbox.am/en/shop/view/4081/",
     "price": 305900,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
+    "ram": 16,
+    "ramFromPage": true,
     "band": null,
     "storage": 512,
-    "ram": 16,
     "size": 15,
-    "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:40.534Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:18.308Z"
    },
    {
     "id": "dell-15-dc15250",
@@ -78169,8 +78398,7 @@
     "band": null,
     "size": 16,
     "shop": "istyle",
-    "seen": "2026-11-27",
-    "nt": false
+    "seen": "2026-11-27"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78184,8 +78412,7 @@
     "band": null,
     "size": 16,
     "shop": "istyle",
-    "seen": "2026-11-27",
-    "nt": false
+    "seen": "2026-11-27"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78202,8 +78429,7 @@
     "color": "Silver",
     "shop": "redstore",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T04:22:55.070Z",
-    "nt": false
+    "checkedAt": "2026-11-27T04:22:55.070Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78220,8 +78446,7 @@
     "color": "Space Black",
     "shop": "redstore",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T04:22:55.974Z",
-    "nt": false
+    "checkedAt": "2026-11-27T04:22:55.974Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78236,8 +78461,7 @@
     "color": "Space Black",
     "shop": "yerevanmobile",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T11:37:57.588Z",
-    "nt": false
+    "checkedAt": "2026-11-27T11:37:57.588Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78252,8 +78476,7 @@
     "color": "Silver",
     "shop": "yerevanmobile",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T11:38:00.046Z",
-    "nt": false
+    "checkedAt": "2026-11-27T11:38:00.046Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78267,8 +78490,7 @@
     "url": "https://notebookcentre.am/en/product/macbook-pro-14-m5-pro-mgdr4-2026",
     "seeded": true,
     "seen": "2026-11-27",
-    "band": null,
-    "nt": false
+    "band": null
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78282,8 +78504,7 @@
     "url": "https://notebookcentre.am/en/product/macbook-pro-14-m5-pro-mgdn4-silver-2026",
     "seeded": true,
     "seen": "2026-11-27",
-    "band": null,
-    "nt": false
+    "band": null
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78299,8 +78520,7 @@
     "color": "Space Black",
     "shop": "allsell",
     "seen": "2026-11-28",
-    "checkedAt": "2026-11-28T06:51:20.680Z",
-    "nt": false
+    "checkedAt": "2026-11-28T06:51:20.680Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78316,8 +78536,7 @@
     "color": "Silver",
     "shop": "allsell",
     "seen": "2026-11-28",
-    "checkedAt": "2026-11-28T06:51:22.700Z",
-    "nt": false
+    "checkedAt": "2026-11-28T06:51:22.700Z"
    },
    {
     "url": "https://appzone.am/en/Assortment/macbook-pro-14-m5-pro-24gb-2tb/",
@@ -78336,8 +78555,7 @@
     "band": null,
     "shop": "appzone",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:33:18.104Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:33:18.104Z"
    },
    {
     "url": "https://appzone.am/en/Assortment/macbook-pro-14-m5-pro-24gb-2tb/",
@@ -78356,8 +78574,7 @@
     "band": null,
     "shop": "appzone",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:33:18.104Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:33:18.104Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78374,8 +78591,7 @@
     "color": "Silver",
     "shop": "ibolit",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T04:06:53.831Z",
-    "nt": false
+    "checkedAt": "2026-11-27T04:06:53.831Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78392,8 +78608,7 @@
     "color": "Space Black",
     "shop": "redstore",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T04:22:44.029Z",
-    "nt": false
+    "checkedAt": "2026-11-27T04:22:44.029Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78410,8 +78625,7 @@
     "color": "Silver",
     "shop": "redstore",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T04:22:44.928Z",
-    "nt": false
+    "checkedAt": "2026-11-27T04:22:44.928Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78428,8 +78642,7 @@
     "color": "Silver",
     "shop": "ibolit",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T04:06:53.407Z",
-    "nt": false
+    "checkedAt": "2026-11-27T04:06:53.407Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78444,8 +78657,7 @@
     "color": "Silver",
     "shop": "yerevanmobile",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T11:38:51.637Z",
-    "nt": false
+    "checkedAt": "2026-11-27T11:38:51.637Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78461,8 +78673,7 @@
     "size": 16,
     "shop": "pixel",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T20:14:03.262Z",
-    "nt": false
+    "checkedAt": "2026-11-27T20:14:03.262Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78478,8 +78689,7 @@
     "size": 16,
     "shop": "pixel",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T20:14:03.262Z",
-    "nt": false
+    "checkedAt": "2026-11-27T20:14:03.262Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78495,8 +78705,7 @@
     "color": "Space Black",
     "shop": "allsell",
     "seen": "2026-11-28",
-    "checkedAt": "2026-11-28T06:51:24.689Z",
-    "nt": false
+    "checkedAt": "2026-11-28T06:51:24.689Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78513,8 +78722,7 @@
     "color": "Space Black",
     "shop": "ispace",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:46:50.003Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:46:50.003Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78531,8 +78739,7 @@
     "color": "Silver",
     "shop": "ispace",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:46:51.344Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:46:51.344Z"
    },
    {
     "price": 1274900,
@@ -78549,8 +78756,7 @@
     "ram": 24,
     "size": 14,
     "color": "Silver",
-    "shop": "istore",
-    "nt": false
+    "shop": "istore"
    },
    {
     "price": 1274900,
@@ -78567,8 +78773,7 @@
     "ram": 24,
     "size": 14,
     "color": "Space Black",
-    "shop": "istore",
-    "nt": false
+    "shop": "istore"
    },
    {
     "url": "https://appzone.am/en/Assortment/macbook-pro-16-m5-pro-24gb-1tb/",
@@ -78587,8 +78792,7 @@
     "band": null,
     "shop": "appzone",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:33:02.606Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:33:02.606Z"
    },
    {
     "url": "https://appzone.am/en/Assortment/macbook-pro-16-m5-pro-24gb-1tb/",
@@ -78607,8 +78811,7 @@
     "band": null,
     "shop": "appzone",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:33:02.606Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:33:02.606Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78624,8 +78827,7 @@
     "color": "Silver",
     "shop": "planet3d",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:55:47.599Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:55:47.599Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78641,8 +78843,7 @@
     "color": "Space Black",
     "shop": "planet3d",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:55:49.206Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:55:49.206Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78659,8 +78860,7 @@
     "color": "Space Black",
     "shop": "ibolit",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T04:07:24.275Z",
-    "nt": false
+    "checkedAt": "2026-11-27T04:07:24.275Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78674,8 +78874,7 @@
     "band": null,
     "size": 16,
     "shop": "istyle",
-    "seen": "2026-11-27",
-    "nt": false
+    "seen": "2026-11-27"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78689,8 +78888,7 @@
     "band": null,
     "size": 16,
     "shop": "istyle",
-    "seen": "2026-11-27",
-    "nt": false
+    "seen": "2026-11-27"
    },
    {
     "url": "https://appzone.am/en/Assortment/macbook-pro-14-m5-pro-24gb-2tb/",
@@ -78709,8 +78907,7 @@
     "band": null,
     "shop": "appzone",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:33:18.104Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:33:18.104Z"
    },
    {
     "url": "https://appzone.am/en/Assortment/macbook-pro-14-m5-pro-24gb-2tb/",
@@ -78729,8 +78926,7 @@
     "band": null,
     "shop": "appzone",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:33:18.104Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:33:18.104Z"
    },
    {
     "price": 1477900,
@@ -78747,8 +78943,7 @@
     "ram": 24,
     "size": 16,
     "color": "Silver",
-    "shop": "istore",
-    "nt": false
+    "shop": "istore"
    },
    {
     "price": 1477900,
@@ -78765,8 +78960,7 @@
     "ram": 24,
     "size": 16,
     "color": "Space Black",
-    "shop": "istore",
-    "nt": false
+    "shop": "istore"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78782,8 +78976,7 @@
     "color": "Space Black",
     "shop": "allsell",
     "seen": "2026-11-28",
-    "checkedAt": "2026-11-28T06:51:26.875Z",
-    "nt": false
+    "checkedAt": "2026-11-28T06:51:26.875Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78798,8 +78991,7 @@
     "size": 16,
     "color": "Space Black",
     "shop": "vega",
-    "seen": "2026-11-27",
-    "nt": false
+    "seen": "2026-11-27"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78814,8 +79006,7 @@
     "band": null,
     "size": 16,
     "color": "Silver",
-    "shop": "zigzag",
-    "nt": false
+    "shop": "zigzag"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78830,8 +79021,7 @@
     "band": null,
     "size": 16,
     "color": "Space Black",
-    "shop": "zigzag",
-    "nt": false
+    "shop": "zigzag"
    },
    {
     "price": 1527900,
@@ -78848,8 +79038,7 @@
     "ram": 24,
     "size": 14,
     "color": "Silver",
-    "shop": "istore",
-    "nt": false
+    "shop": "istore"
    },
    {
     "price": 1527900,
@@ -78866,8 +79055,7 @@
     "ram": 24,
     "size": 14,
     "color": "Space Black",
-    "shop": "istore",
-    "nt": false
+    "shop": "istore"
    },
    {
     "price": 1591000,
@@ -78883,8 +79071,7 @@
     "ram": 48,
     "size": 14,
     "color": "Space Black",
-    "shop": "istore",
-    "nt": false
+    "shop": "istore"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78899,8 +79086,7 @@
     "inStock": true,
     "band": null,
     "size": 14,
-    "shop": "eldorado",
-    "nt": false
+    "shop": "eldorado"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78916,8 +79102,7 @@
     "color": "Space Black",
     "shop": "planet3d",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:55:50.571Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:55:50.571Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78933,8 +79118,7 @@
     "color": "Silver",
     "shop": "planet3d",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:55:51.901Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:55:51.901Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -78949,8 +79133,7 @@
     "band": null,
     "size": 14,
     "color": "Silver",
-    "shop": "zigzag",
-    "nt": false
+    "shop": "zigzag"
    },
    {
     "url": "https://appzone.am/en/Assortment/macbook-pro-16-m5-pro-24gb-1tb/",
@@ -78969,8 +79152,7 @@
     "band": null,
     "shop": "appzone",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:33:02.606Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:33:02.606Z"
    },
    {
     "url": "https://appzone.am/en/Assortment/macbook-pro-16-m5-pro-24gb-1tb/",
@@ -78989,8 +79171,7 @@
     "band": null,
     "shop": "appzone",
     "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T03:33:02.606Z",
-    "nt": false
+    "checkedAt": "2026-11-27T03:33:02.606Z"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -79005,8 +79186,7 @@
     "inStock": true,
     "band": null,
     "size": 16,
-    "shop": "eldorado",
-    "nt": false
+    "shop": "eldorado"
    },
    {
     "price": 1756900,
@@ -79023,8 +79203,7 @@
     "ram": 48,
     "size": 16,
     "color": "Space Black",
-    "shop": "istore",
-    "nt": false
+    "shop": "istore"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -79039,8 +79218,7 @@
     "size": 16,
     "color": "Space Black",
     "shop": "vega",
-    "seen": "2026-11-27",
-    "nt": false
+    "seen": "2026-11-27"
    },
    {
     "price": 1826900,
@@ -79057,8 +79235,7 @@
     "ram": 48,
     "size": 16,
     "color": "Silver",
-    "shop": "istore",
-    "nt": false
+    "shop": "istore"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -79073,8 +79250,7 @@
     "band": null,
     "size": 16,
     "color": "Space Black",
-    "shop": "zigzag",
-    "nt": false
+    "shop": "zigzag"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -79088,8 +79264,7 @@
     "band": null,
     "size": 16,
     "shop": "istyle",
-    "seen": "2026-11-27",
-    "nt": false
+    "seen": "2026-11-27"
    },
    {
     "id": "apple-macbook-pro-14-m5-pro",
@@ -79103,8 +79278,7 @@
     "band": null,
     "size": 16,
     "shop": "istyle",
-    "seen": "2026-11-27",
-    "nt": false
+    "seen": "2026-11-27"
    }
   ],
   "hp-hyperx-omen-16-am2715nr": [
@@ -79605,20 +79779,6 @@
    },
    {
     "id": "apple-airpods-5",
-    "price": 69900,
-    "title": "Apple AirPods 5 /MKFW4",
-    "url": "https://www.zigzag.am/am/apple-airpods-5-mkfw4.html",
-    "storage": null,
-    "ram": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T17:01:49.212288+00:00",
-    "inStock": true,
-    "band": null,
-    "color": "White",
-    "shop": "zigzag"
-   },
-   {
-    "id": "apple-airpods-5",
     "price": 79000,
     "title": "AirPods 5 Wireless",
     "url": "https://ibolit.mobi/product/airpods-5-wireless/",
@@ -80004,8 +80164,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:45.941Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:27.842Z"
    },
    {
     "id": "apple-airpods-pro-3",
@@ -80255,8 +80415,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:48.094Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:01.641Z"
    },
    {
     "url": "https://appzone.am/en/Assortment/airpods-4-with-active-noise-cancellation/",
@@ -86806,21 +86966,6 @@
    {
     "id": "xiaomi-redmi-15",
     "price": 66900,
-    "title": "Smartphone Xiaomi REDMI 15 6GB/128GB RU (25062RN2DY) Sandy Purple",
-    "url": "https://eldorado.am/en/redmi-15-6gb-128gb-sandy-purple-ru-25062rn2dy",
-    "storage": 128,
-    "ram": 6,
-    "color": "Purple",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:20:00.310461+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado",
-    "esim": false
-   },
-   {
-    "id": "xiaomi-redmi-15",
-    "price": 66900,
     "title": "Xiaomi Redmi 15 6GB/128GB Black",
     "url": "https://shop.viva.am/en/product/xiaomi-redmi-15-6gb-128gb-black/",
     "storage": 128,
@@ -87674,21 +87819,6 @@
     "shop": "telecom",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T03:41:10.750Z",
-    "esim": false
-   },
-   {
-    "id": "xiaomi-redmi-note-15",
-    "price": 89900,
-    "title": "Smartphone REDMI Note15 8GB/256GB EU (2510DRA23E) Black",
-    "url": "https://eldorado.am/en/redmi-note15-8gb-256gb-black-eu-2510dra23e",
-    "storage": 256,
-    "ram": 8,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T11:44:14.831989+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado",
     "esim": false
    },
    {
@@ -90364,8 +90494,8 @@
     "ram": null,
     "color": "Midnight",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:16.550Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:10.666Z"
    },
    {
     "id": "apple-watch-se-3",
@@ -97368,14 +97498,16 @@
     "url": "https://www.smartbox.am/en/shop/view/3713/",
     "price": 765000,
     "inStock": true,
+    "color": "Space Black",
+    "colorRaw": "Black",
+    "ram": 16,
+    "ramFromPage": true,
     "band": null,
     "storage": 512,
-    "ram": 16,
     "size": 14,
-    "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:47.137Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:49.233Z"
    },
    {
     "id": "apple-macbook-pro-14-m5",
@@ -103048,13 +103180,14 @@
     "url": "https://www.smartbox.am/en/shop/view/1915/",
     "price": 48000,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:15.563Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:33.410Z"
    },
    {
     "id": "marshall-major-v",
@@ -104005,20 +104138,6 @@
    },
    {
     "id": "samsung-ue55m80hauxpy",
-    "price": 259900,
-    "title": "Samsung UE55M80HAUXPY",
-    "url": "https://www.zigzag.am/am/samsung-ue55m80hauxpy.html",
-    "storage": null,
-    "ram": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T18:24:40.951046+00:00",
-    "inStock": true,
-    "band": null,
-    "color": "Black",
-    "shop": "zigzag"
-   },
-   {
-    "id": "samsung-ue55m80hauxpy",
     "price": 259960,
     "title": "SAMSUNG UE55M80HAUXPY",
     "url": "https://vlv.am/en/Product/46663",
@@ -104076,20 +104195,6 @@
     "shop": "vlv",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T04:40:34.868Z"
-   },
-   {
-    "id": "samsung-qe50qn70hauxpy",
-    "price": 374000,
-    "title": "Smart TV Samsung QE50QN70HAUXPY",
-    "url": "https://eldorado.am/en/samsung-qe50qn70hauxpy",
-    "storage": null,
-    "ram": null,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T08:51:32.151110+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
    }
   ],
   "lg-86qned85b6b": [
@@ -105598,21 +105703,6 @@
     "color": "Gray",
     "shop": "vega",
     "seen": "2026-11-27"
-   },
-   {
-    "id": "honor-magicbook-x16-2026-16-wuxga-ssd1tb",
-    "price": 369900,
-    "title": "Notebook Honor MagicBook X16 2026 (BRG-X) (5301ARGN) 16\" WUXGA 16GB/SSD1TB Space Gray",
-    "url": "https://eldorado.am/en/honor-magicbook-x16-2026-brg-x-5301argn-16-wuxga-16gb-ssd1tb-space-gray",
-    "storage": 1024,
-    "ram": 16,
-    "color": "Gray",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:17:55.061185+00:00",
-    "inStock": true,
-    "band": null,
-    "size": 16,
-    "shop": "eldorado"
    }
   ],
   "lenovo-ideapad-slim-3-15irh10-i5": [
@@ -105718,14 +105808,16 @@
     "url": "https://www.smartbox.am/en/shop/view/10005/",
     "price": 290700,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Grey",
+    "ram": 8,
+    "ramFromPage": true,
     "band": null,
     "storage": 512,
-    "ram": 8,
     "size": 16,
-    "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:04:03.871Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:54.277Z"
    },
    {
     "id": "hp-omnibook-3-16-bu0305dx",
@@ -106093,6 +106185,20 @@
   "marshall-motif-ii-anc": [
    {
     "id": "marshall-motif-ii-anc",
+    "title": "Marshall MOTIF II A.N.C.",
+    "url": "https://www.smartbox.am/en/shop/view/1191/",
+    "price": 70000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Black",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:37.665Z"
+   },
+   {
+    "id": "marshall-motif-ii-anc",
     "price": 74900,
     "storage": null,
     "title": "Ականջակալ Marshall Motif II ANC True Wireless Earphones",
@@ -106363,8 +106469,8 @@
     "ram": null,
     "color": "Silver",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:58:42.231Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:44:49.898Z"
    },
    {
     "id": "sony-wf-1000xm5-wireless-headphones",
@@ -111117,20 +111223,6 @@
     "color": "Black",
     "shop": "vega",
     "seen": "2026-11-27"
-   },
-   {
-    "id": "de-longhi-rivelia-exam440-55-b",
-    "price": 279900,
-    "title": "Coffee machine Delonghi RIVELIA EXAM440.55.B",
-    "url": "https://eldorado.am/en/delonghi-rivelia-exam440-55-b",
-    "storage": null,
-    "ram": null,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T11:56:41.029689+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
    }
   ],
   "de-longhi-rivelia-exam440-35-b": [
@@ -111221,20 +111313,6 @@
     "shop": "allsell",
     "seen": "2026-11-28",
     "checkedAt": "2026-11-28T06:55:19.060Z"
-   },
-   {
-    "id": "de-longhi-ecam450-65-g",
-    "price": 375200,
-    "title": "DeLonghi ECAM450.65.G",
-    "url": "https://www.zigzag.am/am/delonghi-ecam450-65-g.html",
-    "storage": null,
-    "ram": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T17:32:12.538798+00:00",
-    "inStock": true,
-    "band": null,
-    "color": "Black",
-    "shop": "zigzag"
    }
   ],
   "de-longhi-magnifica-plus-ecam320-61-g": [
@@ -112026,20 +112104,6 @@
     "inStock": true,
     "band": null,
     "color": "Red",
-    "shop": "zigzag"
-   },
-   {
-    "id": "kenwood-fdp23-380",
-    "price": 31900,
-    "title": "Kenwood FDP23.380GY food processor MultiPro Go blue",
-    "url": "https://www.zigzag.am/en/kenwood-fdp23-380gy-food-processor-multipro-go-blue.html",
-    "storage": null,
-    "ram": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T18:53:37.067536+00:00",
-    "inStock": true,
-    "band": null,
-    "color": "Blue",
     "shop": "zigzag"
    }
   ],
@@ -114492,13 +114556,14 @@
     "url": "https://www.smartbox.am/en/shop/view/10001/",
     "price": 255000,
     "inStock": true,
+    "color": "Ceramic Apricot / Topaz",
+    "colorRaw": "Other",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "Ceramic Apricot / Topaz",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:04:03.336Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:53.633Z"
    },
    {
     "id": "dyson-airwrap-hs09",
@@ -115683,20 +115748,6 @@
   "sony-k-65xr80m2": [
    {
     "id": "sony-k-65xr80m2",
-    "price": 1149900,
-    "title": "Sony K-65XR80M2",
-    "url": "https://www.zigzag.am/am/sony-k-65xr80m2.html",
-    "storage": null,
-    "ram": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T18:27:19.330294+00:00",
-    "inStock": true,
-    "band": null,
-    "color": "Black",
-    "shop": "zigzag"
-   },
-   {
-    "id": "sony-k-65xr80m2",
     "price": 1149990,
     "title": "SONY K-65XR80M2",
     "url": "https://vlv.am/en/Product/41523",
@@ -115920,8 +115971,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:18.776Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:42.504Z"
    },
    {
     "id": "jbl-partybox-stage-320",
@@ -116689,8 +116740,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:23.143Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:47.511Z"
    },
    {
     "id": "jbl-xtreme-4",
@@ -117131,14 +117182,16 @@
     "url": "https://www.smartbox.am/en/shop/view/4032/",
     "price": 601800,
     "inStock": true,
+    "color": "Jasper Gray",
+    "colorRaw": "Grey",
+    "ram": 32,
+    "ramFromPage": true,
     "band": null,
     "storage": null,
-    "ram": 32,
     "size": 14,
-    "color": "Jasper Gray",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:29.208Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:00.404Z"
    }
   ],
   "asus-vivobook-16": [
@@ -117239,6 +117292,23 @@
    }
   ],
   "dell-vostro-3530-i7": [
+   {
+    "id": "dell-vostro-3530-i7",
+    "title": "Laptop Dell Vostro 3530 15.6&quot;FHD INTEL CORE I7 1355U 8GB DDR4 512 GB",
+    "url": "https://www.smartbox.am/en/shop/view/3781/",
+    "price": 270300,
+    "inStock": true,
+    "color": "Gray",
+    "colorRaw": "Black",
+    "ram": 8,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 15,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:11.817Z"
+   },
    {
     "id": "dell-vostro-3530-i7",
     "price": 299000,
@@ -119761,15 +119831,16 @@
     "id": "xiaomi-vacuum-h40-bhr07xbeu",
     "title": "Xiaomi Robot Vacuum H40",
     "url": "https://www.smartbox.am/en/shop/view/3320/",
-    "price": 85500,
+    "price": 89000,
     "inStock": true,
+    "color": "White",
+    "colorRaw": "White",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:01.533Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:47.283Z"
    },
    {
     "id": "xiaomi-vacuum-h40-bhr07xbeu",
@@ -122842,8 +122913,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:09.600Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:27.867Z"
    }
   ],
   "amazfit-gts": [
@@ -122858,8 +122929,8 @@
     "ram": null,
     "color": "Pink",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:58:17.865Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:44:23.580Z"
    },
    {
     "id": "amazfit-gts",
@@ -123994,8 +124065,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:58:47.918Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:44:55.729Z"
    },
    {
     "id": "apple-earpods-lightning",
@@ -124009,20 +124080,6 @@
     "seeded": true,
     "seen": "2026-11-27",
     "band": null
-   },
-   {
-    "id": "apple-earpods-lightning",
-    "price": 11000,
-    "title": "Wired headphones  Earpods MMTN2ZM/A (A1748)",
-    "url": "https://eldorado.am/en/apple-earpods-mmtn2zm-a-a1748",
-    "storage": null,
-    "ram": null,
-    "color": "White",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:16:13.372676+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
    },
    {
     "id": "apple-earpods-lightning",
@@ -124681,8 +124738,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:20.786Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:31.834Z"
    },
    {
     "id": "beats-studio",
@@ -125184,8 +125241,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:58:59.718Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:10.526Z"
    },
    {
     "id": "marshall-minor-iii",
@@ -125248,22 +125305,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:13.802Z"
-   },
-   {
-    "id": "jbl-jr310bt",
-    "price": 16900,
-    "title": "JBL JR310BT Kids Red Headphones",
-    "url": "https://eldorado.am/en/jbl-jr310bt-kids-red",
-    "storage": null,
-    "ram": null,
-    "color": "Red",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T12:14:00.063779+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:24.161Z"
    },
    {
     "id": "jbl-jr310bt",
@@ -125798,20 +125841,6 @@
     "shop": "mobilecentre",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T03:39:38.617Z"
-   },
-   {
-    "id": "jbl-tune-125bt",
-    "price": 14900,
-    "title": "Wireless in-ear headphones JBL Tune 125BT Black",
-    "url": "https://eldorado.am/en/jbl-tune-125bt-black",
-    "storage": null,
-    "ram": null,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:16:22.277201+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
    }
   ],
   "beats-studio-wireless": [
@@ -125975,20 +126004,6 @@
     "shop": "mobilecentre",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T03:39:48.039Z"
-   },
-   {
-    "id": "beats-flex-all-day",
-    "price": 39900,
-    "title": "Wireless Earphones Beats Flex All-Day (A2295)",
-    "url": "https://eldorado.am/en/beats-flex-all-day-wireless-earphones-yuzu-yellow-model-a2295",
-    "storage": null,
-    "ram": null,
-    "color": "Yellow",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:20:38.682776+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
    }
   ],
   "samsung-galaxy-buds": [
@@ -126335,8 +126350,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:19.377Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:43.135Z"
    },
    {
     "id": "jbl-partybox-520",
@@ -128811,8 +128826,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:11.112Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:01.498Z"
    },
    {
     "id": "dyson-nural-hd16-strawberry",
@@ -129049,8 +129064,8 @@
     "ram": null,
     "color": "Nickel/Copper",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:35.549Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:32.904Z"
    },
    {
     "id": "dyson-ht01-airstrait-straightener-plum",
@@ -129611,8 +129626,8 @@
     "ram": null,
     "color": "Silver",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:52.511Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:36.137Z"
    },
    {
     "id": "xiaomi-double-wall-electric-kettle-bhr9539eu",
@@ -129651,13 +129666,14 @@
     "url": "https://www.smartbox.am/en/shop/view/1843/",
     "price": 13500,
     "inStock": true,
+    "color": "White",
+    "colorRaw": "Stainless Steel",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:07.639Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:24.514Z"
    },
    {
     "id": "xiaomi-electric-kettle-2-bhr5927eu",
@@ -131830,8 +131846,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:34.043Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:07.967Z"
    },
    {
     "id": "dyson-hs08-i-d",
@@ -132664,8 +132680,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:29.897Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:25.789Z"
    },
    {
     "id": "apple-airtag",
@@ -133389,8 +133405,8 @@
     "ram": null,
     "color": "Gray",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:06.289Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:22.400Z"
    },
    {
     "id": "dji-mic-3",
@@ -133834,21 +133850,6 @@
    }
   ],
   "xiaomi-poco-m7": [
-   {
-    "id": "xiaomi-poco-m7",
-    "price": 64900,
-    "title": "Smartphone XIAOMI POCO M7 6GB/128GB RU (25062PC34G) Black",
-    "url": "https://eldorado.am/en/smartphone-xiaomi-poco-m7-6gb-128gb-black-ru-25062pc34g",
-    "storage": 128,
-    "ram": 6,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:19:51.655083+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado",
-    "esim": false
-   },
    {
     "id": "xiaomi-poco-m7",
     "price": 64900,
@@ -135803,6 +135804,20 @@
    },
    {
     "id": "xiaomi-smart-band-10",
+    "title": "Xiaomi Mi Band 10 Ceramic Edition",
+    "url": "https://www.smartbox.am/en/shop/view/3642/",
+    "price": 22500,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:38.596Z"
+   },
+   {
+    "id": "xiaomi-smart-band-10",
     "price": 23000,
     "title": "Xiaomi Smart Band 10",
     "url": "https://www.yerevanmobile.am/en/xiaomi-smart-band-10.html",
@@ -137724,8 +137739,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:09.069Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:19.605Z"
    },
    {
     "id": "marshall-willen",
@@ -138737,8 +138752,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:27.959Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:40.944Z"
    }
   ],
   "dji-mic-mini": [
@@ -138893,8 +138908,8 @@
     "ram": null,
     "color": "Gray",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:58.244Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:43.276Z"
    },
    {
     "id": "dji-osmo-mobile-7-p",
@@ -139249,13 +139264,14 @@
     "url": "https://www.smartbox.am/en/shop/view/3258/",
     "price": 193800,
     "inStock": true,
+    "color": "Gray",
+    "colorRaw": "Gray (in some markets also available in Cyan)",
     "band": null,
     "storage": 256,
     "ram": 8,
-    "color": "Gray",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:00.114Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:46.083Z",
     "cell": true
    },
    {
@@ -139344,8 +139360,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:00.651Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:13.739Z"
    },
    {
     "id": "xiaomi-redmi-watch-5-active",
@@ -139493,14 +139509,15 @@
     "url": "https://www.smartbox.am/en/shop/view/4066/",
     "price": 234600,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Dark Gray",
     "band": null,
     "storage": null,
     "ram": null,
     "size": 55,
-    "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:36.761Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:10.549Z"
    },
    {
     "id": "xiaomi-tv-s-mini",
@@ -139531,8 +139548,8 @@
     "size": 65,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:37.285Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:11.363Z"
    },
    {
     "id": "xiaomi-tv-s-mini",
@@ -139595,23 +139612,8 @@
     "size": 75,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:37.825Z"
-   },
-   {
-    "id": "xiaomi-tv-s-mini",
-    "title": "Xiaomi TV S Mini LED 85 2026 (L85MC-SME)",
-    "url": "https://www.smartbox.am/en/shop/view/4069/",
-    "price": 592100,
-    "inStock": true,
-    "band": null,
-    "storage": null,
-    "ram": null,
-    "size": 85,
-    "color": "Black",
-    "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:38.381Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:12.067Z"
    }
   ],
   "honor-choice-speaker-pro": [
@@ -142511,16 +142513,18 @@
     "id": "lenovo-ideapad-slim-3-15ian8",
     "title": "Lenovo IdeaPad Slim 3 15IAN8 i3-N305 8GB SSD256GB 15.6",
     "url": "https://www.smartbox.am/en/shop/view/2021/",
-    "price": 188600,
+    "price": 193700,
     "inStock": true,
+    "color": "Gray",
+    "colorRaw": "Grey",
+    "ram": 8,
+    "ramFromPage": true,
     "band": null,
     "storage": 256,
-    "ram": 8,
     "size": 15,
-    "color": "Gray",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:23.421Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:44.615Z"
    },
    {
     "id": "lenovo-ideapad-slim-3-15ian8",
@@ -143241,8 +143245,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:24.831Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:52.116Z"
    },
    {
     "id": "xiaomi-a24i",
@@ -143366,20 +143370,6 @@
    }
   ],
   "samsung-dw50r4070bb-wt": [
-   {
-    "id": "samsung-dw50r4070bb-wt",
-    "price": 204000,
-    "title": "Samsung DW50R4070BB/WT",
-    "url": "https://www.zigzag.am/en/samsung-dw50r4070bb-wt.html",
-    "storage": null,
-    "ram": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T19:01:06.891371+00:00",
-    "inStock": true,
-    "band": null,
-    "color": "White",
-    "shop": "zigzag"
-   },
    {
     "id": "samsung-dw50r4070bb-wt",
     "price": 255000,
@@ -143894,14 +143884,16 @@
     "url": "https://www.smartbox.am/en/shop/view/4143/",
     "price": 448800,
     "inStock": true,
+    "color": "Luna Gray",
+    "colorRaw": "Grey",
+    "ram": 16,
+    "ramFromPage": true,
     "band": null,
     "storage": null,
-    "ram": null,
     "size": 15,
-    "color": "Luna Gray",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:59.516Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:45.001Z"
    },
    {
     "id": "lenovo-loq-15",
@@ -145812,8 +145804,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:32.954Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:05.278Z"
    },
    {
     "id": "fujifilm-instax-mini-13",
@@ -146071,8 +146063,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:34.564Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:08.582Z"
    },
    {
     "id": "fujifilm-instax-mini-evo",
@@ -147079,20 +147071,6 @@
     "shop": "vlv",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T04:32:18.679Z"
-   },
-   {
-    "id": "sony-wh-ch520",
-    "price": 27900,
-    "title": "Sony WH CH520L Blue Wireless headphones",
-    "url": "https://eldorado.am/en/sony-wh-ch520l-blue",
-    "storage": null,
-    "ram": null,
-    "color": "Blue",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:20:28.678931+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
    }
   ],
   "fujifilm-instax-mini-12": [
@@ -147107,8 +147085,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:22.704Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:33.560Z"
    },
    {
     "id": "fujifilm-instax-mini-12",
@@ -147801,20 +147779,6 @@
     "shop": "allsell",
     "seen": "2026-11-28",
     "checkedAt": "2026-11-28T07:20:01.500Z"
-   },
-   {
-    "id": "toshiba-gr-rt468we-pmj-06",
-    "price": 372000,
-    "title": "Refrigerator TOSHIBA GR-RT468WE-PMJ(06)",
-    "url": "https://eldorado.am/en/toshiba-gr-rt468we-pmj-06",
-    "storage": null,
-    "ram": null,
-    "color": "Anthracite",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T12:30:53.738476+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
    }
   ],
   "toshiba-gr-rf610we-pms-06": [
@@ -150244,6 +150208,20 @@
     "band": null,
     "color": "Black",
     "shop": "zigzag"
+   },
+   {
+    "id": "xiaomi-a27i-2026",
+    "title": "Xiaomi Monitor A27i 2026 Full HD 144Hz",
+    "url": "https://www.smartbox.am/en/shop/view/4063/",
+    "price": 49990,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Black",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:09.155Z"
    }
   ],
   "panasonic-nf-cc600ats": [
@@ -150427,8 +150405,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:08.306Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:25.192Z"
    },
    {
     "id": "xiaomi-electric-kettle-2-lite-bhr9036eu",
@@ -150588,6 +150566,20 @@
    },
    {
     "id": "sony-wh-1000xm6",
+    "title": "Sony WH‑1000XM6",
+    "url": "https://www.smartbox.am/en/shop/view/2665/",
+    "price": 168300,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:37.028Z"
+   },
+   {
+    "id": "sony-wh-1000xm6",
     "price": 169000,
     "storage": null,
     "title": "Անլար ականջակալ Sony WH-1000XM6",
@@ -150660,20 +150652,6 @@
     "band": null,
     "color": null,
     "shop": "zigzag"
-   },
-   {
-    "id": "sony-wh-1000xm6",
-    "title": "Sony WH‑1000XM6",
-    "url": "https://www.smartbox.am/en/shop/view/2665/",
-    "price": 197700,
-    "inStock": true,
-    "band": null,
-    "storage": null,
-    "ram": null,
-    "color": null,
-    "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:05.359Z"
    }
   ],
   "hisense-rs23wc": [
@@ -151220,6 +151198,23 @@
    },
    {
     "id": "lenovo-legion-5-15ahp11-ryzen-7",
+    "title": "Laptop Lenovo Legion 5 15AHP11 15.3″ WQXGA OLED AMD Ryzen 7 250 RTX 5060 8GB 24GB RAM 1TB SSD",
+    "url": "https://www.smartbox.am/en/shop/view/4162/",
+    "price": 795600,
+    "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
+    "ram": 24,
+    "ramFromPage": true,
+    "band": null,
+    "storage": null,
+    "size": 15,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:51.794Z"
+   },
+   {
+    "id": "lenovo-legion-5-15ahp11-ryzen-7",
     "price": 1312400,
     "storage": 2048,
     "ram": 32,
@@ -151557,20 +151552,6 @@
     "shop": "vlv",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T04:23:01.103Z"
-   },
-   {
-    "id": "hisense-65e7q-pro",
-    "price": 345900,
-    "title": "Smart TV HISENSE 65E7Q PRO",
-    "url": "https://eldorado.am/en/hisense-65e7q-pro",
-    "storage": null,
-    "ram": null,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T12:53:42.501273+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
    },
    {
     "id": "hisense-65e7q-pro",
@@ -151946,14 +151927,16 @@
     "url": "https://www.smartbox.am/en/shop/view/2543/",
     "price": 408000,
     "inStock": true,
+    "color": "Gray",
+    "colorRaw": "Grey",
+    "ram": 8,
+    "ramFromPage": true,
     "band": null,
     "storage": 512,
-    "ram": 8,
     "size": 15,
-    "color": "Gray",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:55.777Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:21.854Z"
    },
    {
     "id": "hp-victus-15-fa2013dx",
@@ -158774,14 +158757,16 @@
     "url": "https://www.smartbox.am/en/shop/view/4079/",
     "price": 408000,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Grey",
+    "ram": 16,
+    "ramFromPage": true,
     "band": null,
     "storage": 1024,
-    "ram": 16,
     "size": 16,
-    "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:40.014Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:17.165Z"
    },
    {
     "id": "hp-omnibook-x-flip-16-as0023dx",
@@ -163358,8 +163343,8 @@
     "ram": null,
     "color": "Metallic Jade",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:16.856Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:27.237Z"
    },
    {
     "id": "amazon-kindle-scribe",
@@ -163760,8 +163745,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:16.839Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:35.397Z"
    },
    {
     "id": "xiaomi-redmi-band-9-pro",
@@ -163792,8 +163777,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:20.461Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:44.524Z"
    },
    {
     "id": "xiaomi-smart-band-10-pro",
@@ -163972,8 +163957,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:25.406Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:52.818Z"
    },
    {
     "id": "google-fitbit-air",
@@ -164610,14 +164595,16 @@
     "url": "https://www.smartbox.am/en/shop/view/4124/",
     "price": 270300,
     "inStock": true,
+    "color": "Silver",
+    "colorRaw": "Blue",
+    "ram": 8,
+    "ramFromPage": true,
     "band": null,
     "storage": 256,
-    "ram": 8,
     "size": 14,
-    "color": "Silver",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:54.652Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:37.830Z"
    }
   ],
   "hp-15-fd0180nia": [
@@ -165152,14 +165139,16 @@
     "url": "https://www.smartbox.am/en/shop/view/3956/",
     "price": 499800,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Blue",
+    "ram": 32,
+    "ramFromPage": true,
     "band": null,
     "storage": 1024,
-    "ram": 32,
     "size": 16,
-    "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:17.715Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:38.907Z"
    }
   ],
   "hp-omnibook-7-16-az0595": [
@@ -165885,6 +165874,21 @@
   "asus-zenbook-flip-ux3407qa-x1p512": [
    {
     "id": "asus-zenbook-flip-ux3407qa-x1p512",
+    "title": "Asus ZenBook UX3407QA-X1P512 14&quot; snapdragon x plus Qualqomm Adreno 16gb ram 512gb ssd touch",
+    "url": "https://www.smartbox.am/en/shop/view/3698/",
+    "price": 427400,
+    "inStock": true,
+    "band": null,
+    "storage": 512,
+    "ram": 16,
+    "size": 14,
+    "color": "Beige",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:47.505Z"
+   },
+   {
+    "id": "asus-zenbook-flip-ux3407qa-x1p512",
     "price": 599000,
     "title": "Asus ZenBook Flip UX3407QA-X1P512",
     "url": "https://redstore.am/en/product/asus-zenbook-flip-ux3407qa-x1p512",
@@ -166154,6 +166158,22 @@
     "shop": "redstore",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T04:37:55.756Z"
+   },
+   {
+    "id": "asus-tuf-a18-fa808um-is74",
+    "title": "Laptop ASUS TUF FA808UM-IS74 18,0&quot; FHD+ 144Hz AMD Ryzen 7 260 32GB DDR5 2TB SSD RTX5060 8GB",
+    "url": "https://www.smartbox.am/en/shop/view/10006/",
+    "price": 765000,
+    "inStock": true,
+    "color": "Black",
+    "colorRaw": "Grey",
+    "ram": 32,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 1024,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:55.000Z"
    }
   ],
   "msi-katana-15-hx-b14wgk-293us": [
@@ -167388,6 +167408,20 @@
    }
   ],
   "xiaomi-gaming-g27qi": [
+   {
+    "id": "xiaomi-gaming-g27qi",
+    "title": "Gaming Monitor Xiaomi G27Qi 2026 FAST IPS 200HZ",
+    "url": "https://www.smartbox.am/en/shop/view/3801/",
+    "price": 77990,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Black",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:19.696Z"
+   },
    {
     "id": "xiaomi-gaming-g27qi",
     "price": 99000,
@@ -169694,8 +169728,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:07.852Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:18.379Z"
    },
    {
     "id": "marshall-stockwell-2",
@@ -170013,13 +170047,14 @@
     "url": "https://www.smartbox.am/en/shop/view/3971/",
     "price": 142800,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:21.567Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:45.738Z"
    },
    {
     "id": "jbl-partybox-encore-2",
@@ -170128,8 +170163,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:22.082Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:46.438Z"
    },
    {
     "id": "jbl-partybox-on-the-go-2",
@@ -170330,8 +170365,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:08.930Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:25.894Z"
    },
    {
     "id": "xiaomi-electric-glass-kettle-bhr7490ru",
@@ -170513,13 +170548,14 @@
     "url": "https://www.smartbox.am/en/shop/view/1764/",
     "price": 247100,
     "inStock": true,
+    "color": "Black",
+    "colorRaw": "Black",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:03.215Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:16.320Z"
    }
   ],
   "midea-mdrc405fzf01gl": [
@@ -172147,8 +172183,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:49.395Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:11.925Z"
    },
    {
     "id": "sony-wh-ch720n",
@@ -174160,6 +174196,20 @@
    },
    {
     "id": "sony-wh-1000xm5",
+    "title": "Sony WH-1000XM5 With A.N.C.",
+    "url": "https://www.smartbox.am/en/shop/view/2446/",
+    "price": 127500,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:12.455Z"
+   },
+   {
+    "id": "sony-wh-1000xm5",
     "price": 139000,
     "title": "Sony WH-1000XM5/Bluetooth",
     "url": "https://www.yerevanmobile.am/en/sony-wh-1000xm5-bluetooth.html",
@@ -175116,6 +175166,20 @@
   "xiaomi-22-5w-power-bank-20000": [
    {
     "id": "xiaomi-22-5w-power-bank-20000",
+    "title": "XIAOMI Power Bank 20000mAh 22.5W (PB2020MI)",
+    "url": "https://www.smartbox.am/en/shop/view/3446/",
+    "price": 11000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:07.316Z"
+   },
+   {
+    "id": "xiaomi-22-5w-power-bank-20000",
     "price": 14800,
     "title": "Power Bank Xiaomi 20000mAh 22.5W Dark Gray",
     "url": "https://redstore.am/en/product/power-bank-xiaomi-20000mah-225w-dark-gray",
@@ -175572,6 +175636,20 @@
    }
   ],
   "xiaomi-212w-power-bank-25000": [
+   {
+    "id": "xiaomi-212w-power-bank-25000",
+    "title": "Xiaomi 212W HyperCharge Power Bank 25000 mAh (P03MI)",
+    "url": "https://www.smartbox.am/en/shop/view/3401/",
+    "price": 31500,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Black",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:02.700Z"
+   },
    {
     "id": "xiaomi-212w-power-bank-25000",
     "price": 59000,
@@ -180481,8 +180559,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:42.404Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:04.493Z"
    },
    {
     "id": "xiaomi-humidifier-2-lite-bhr6605eu",
@@ -181319,20 +181397,6 @@
     "band": null,
     "color": "Brown",
     "shop": "zigzag"
-   },
-   {
-    "id": "marshall-major-iv",
-    "price": 53900,
-    "title": "Wireless headphones Marshall Major IV",
-    "url": "https://eldorado.am/en/marshall-major-iv",
-    "storage": null,
-    "ram": null,
-    "color": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:15:54.014343+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
    }
   ],
   "hisense-rs-6d": [
@@ -182054,8 +182118,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:58:40.894Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:44:47.954Z"
    },
    {
     "id": "xiaomi-smart-humidifier-2-bhr6026eu",
@@ -184478,6 +184542,20 @@
   "xiaomi-vacuum-s40c-bhr9664eu": [
    {
     "id": "xiaomi-vacuum-s40c-bhr9664eu",
+    "title": "Xiaomi Robot Vacuum S40C",
+    "url": "https://www.smartbox.am/en/shop/view/3348/",
+    "price": 57000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "White",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:49.152Z"
+   },
+   {
+    "id": "xiaomi-vacuum-s40c-bhr9664eu",
     "price": 59900,
     "title": "XIAOMI Robot Vacuum S40C (BHR9664EU)",
     "url": "https://vlv.am/en/Product/41539",
@@ -184970,6 +185048,21 @@
   "mova-metalish-af10-pro-air-fryer": [
    {
     "id": "mova-metalish-af10-pro-air-fryer",
+    "title": "Dreame Mova Metalish AF10 Pro",
+    "url": "https://www.smartbox.am/en/shop/view/3388/",
+    "price": 35000,
+    "inStock": true,
+    "color": "Black",
+    "colorRaw": "Metalish",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:00.273Z"
+   },
+   {
+    "id": "mova-metalish-af10-pro-air-fryer",
     "price": 49900,
     "title": "MOVA Metalish AF10 Pro Black (948850)",
     "url": "https://vlv.am/en/Product/42898",
@@ -185140,13 +185233,14 @@
     "url": "https://www.smartbox.am/en/shop/view/3684/",
     "price": 8100,
     "inStock": true,
+    "color": "Space Gray",
+    "colorRaw": "Gray",
     "band": null,
     "storage": null,
     "ram": null,
-    "color": "Space Gray",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:45.173Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:46.714Z"
    },
    {
     "id": "xiaomi-ultra-slim-power-bank-5000",
@@ -185299,6 +185393,20 @@
   "mova-flip10": [
    {
     "id": "mova-flip10",
+    "title": "Mova Flip10 Pearl White (AMFL10)",
+    "url": "https://www.smartbox.am/en/shop/view/3367/",
+    "price": 49300,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "White",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:55.751Z"
+   },
+   {
+    "id": "mova-flip10",
     "price": 50900,
     "title": "MOVA Flip10 Pearl White (AMFL10)(944401)",
     "url": "https://vlv.am/en/Product/44185",
@@ -185381,6 +185489,20 @@
    }
   ],
   "xiaomi-67w-power-bank-20000": [
+   {
+    "id": "xiaomi-67w-power-bank-20000",
+    "title": "Xiaomi Power Bank 20000mAh 67W PB2067",
+    "url": "https://www.smartbox.am/en/shop/view/3683/",
+    "price": 16200,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Ice Blue",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:45.977Z"
+   },
    {
     "id": "xiaomi-67w-power-bank-20000",
     "price": 21900,
@@ -185877,20 +185999,6 @@
     "shop": "vlv",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T04:40:00.996Z"
-   },
-   {
-    "id": "asus-fx607v",
-    "price": 495900,
-    "title": "Laptop ASUS FX607V (FX607VU-RL046) (90NR0N06-M00310)",
-    "url": "https://eldorado.am/en/laptop-asus-fx607v-fx607vu-rl046-90nr0n06-m00310",
-    "storage": 512,
-    "ram": 16,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:19:32.626574+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
    }
   ],
   "roborock-qrevo-curvx": [
@@ -189830,22 +189938,6 @@
     "shop": "eldorado"
    }
   ],
-  "lenovo-83lk00cvus": [
-   {
-    "id": "lenovo-83lk00cvus",
-    "price": 435900,
-    "title": "Laptop Lenovo 83LK00CVUS",
-    "url": "https://eldorado.am/en/laptop-lenovo-83lk00cvus",
-    "storage": 512,
-    "ram": 16,
-    "color": "Gray",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T13:15:20.395828+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
   "lenovo-loq-15iax9": [
    {
     "id": "lenovo-loq-15iax9",
@@ -189857,20 +189949,6 @@
     "color": "Black",
     "seen": "2026-11-26",
     "checkedAt": "2026-11-26T13:15:29.174942+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   },
-   {
-    "id": "lenovo-loq-15iax9",
-    "price": 499900,
-    "title": "Laptop Lenovo LOQ 15IAX9 (83GS00E6RK)",
-    "url": "https://eldorado.am/en/laptop-lenono-loq-15iax9-83gs00e6rk",
-    "storage": 512,
-    "ram": 16,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:19:23.889290+00:00",
     "inStock": true,
     "band": null,
     "shop": "eldorado"
@@ -189968,22 +190046,6 @@
     "color": "Gray",
     "seen": "2026-11-26",
     "checkedAt": "2026-11-26T13:16:18.630915+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "hp-envy-hayden-22c1": [
-   {
-    "id": "hp-envy-hayden-22c1",
-    "price": 559900,
-    "title": "Notebook HP ENVY Hayden 22C1 16 GB/1 TB (6Y9T0EA)",
-    "url": "https://eldorado.am/en/hp-envy-hayden-22c1-16-gb-1-tb-6y9t0ea",
-    "storage": 1024,
-    "ram": 16,
-    "color": "Silver",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T13:16:27.288406+00:00",
     "inStock": true,
     "band": null,
     "shop": "eldorado"
@@ -190528,134 +190590,6 @@
     "shop": "eldorado"
    }
   ],
-  "nothing-ear-a": [
-   {
-    "id": "nothing-ear-a",
-    "price": 51900,
-    "title": "Nothing Ear (A) B162 white wireless headphones",
-    "url": "https://eldorado.am/en/nothing-ear-a-b162-white",
-    "storage": null,
-    "ram": null,
-    "color": "White",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:16:03.633607+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "samsung-ue55u8000fuxru": [
-   {
-    "id": "samsung-ue55u8000fuxru",
-    "price": 273900,
-    "title": "Smart TV Samsung UE55U8000FUXRU",
-    "url": "https://eldorado.am/en/samsung-ue55u8000fuxru",
-    "storage": null,
-    "ram": null,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:16:31.977073+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "samsung-ue65u8000fuxru": [
-   {
-    "id": "samsung-ue65u8000fuxru",
-    "price": 352900,
-    "title": "Smart TV Samsung UE65U8000FUXRU",
-    "url": "https://eldorado.am/en/samsung-ue65u8000fuxru",
-    "storage": null,
-    "ram": null,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:16:40.601023+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "lg-65qned70a6a": [
-   {
-    "id": "lg-65qned70a6a",
-    "price": 639000,
-    "title": "Smart TV LG 65QNED70A6A",
-    "url": "https://eldorado.am/en/smart-tv-lg-65qned70a6a",
-    "storage": null,
-    "ram": null,
-    "color": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:16:49.468967+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "samsung-qe75qn70fauxru": [
-   {
-    "id": "samsung-qe75qn70fauxru",
-    "price": 984900,
-    "title": "Smart TV Samsung QE75QN70FAUXRU",
-    "url": "https://eldorado.am/en/smart-tv-samsung-qe75qn70fauxru",
-    "storage": null,
-    "ram": null,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:16:58.138779+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "samsung-qe55q7fam": [
-   {
-    "id": "samsung-qe55q7fam",
-    "price": 4894000,
-    "title": "Mirror TV Samsung QE55Q7FAM",
-    "url": "https://eldorado.am/en/samsung-qe55q7fam",
-    "storage": null,
-    "ram": null,
-    "color": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:17:08.115642+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "honor-magicbook-x16-2025": [
-   {
-    "id": "honor-magicbook-x16-2025",
-    "price": 319900,
-    "title": "Laptop HONOR MagicBook X16 2025 16GB/512GB (5301ALWS) Space Gray",
-    "url": "https://eldorado.am/en/laptop-honor-magicbook-x16-2025-16gb-512gb-5301alws-space-gray",
-    "storage": 512,
-    "ram": 16,
-    "color": "Grey",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:17:27.789833+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "lenovo-ideapad-slim-5-14irh10": [
-   {
-    "id": "lenovo-ideapad-slim-5-14irh10",
-    "price": 379900,
-    "title": "Laptop Lenovo IdeaPad Slim 5 14IRH10 (83HR002SRK) Luna Grey",
-    "url": "https://eldorado.am/en/laptop-lenovo-ideapad-slim-5-14irh10-83hr002srk-luna-grey",
-    "storage": 512,
-    "ram": 16,
-    "color": "Grey",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:17:45.930697+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
   "asus-fa506n": [
    {
     "id": "asus-fa506n",
@@ -190671,20 +190605,6 @@
     "shop": "yerevanmobile",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T11:37:33.321Z"
-   },
-   {
-    "id": "asus-fa506n",
-    "price": 449900,
-    "title": "Laptop ASUS FA506N (FA506NC-HN024) (90NR0JF7-M001U0)",
-    "url": "https://eldorado.am/en/laptop-asus-fa506n-fa506nc-hn024-90nr0jf7-m001u0",
-    "storage": 512,
-    "ram": 16,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:18:31.065138+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
    }
   ],
   "samsung-ls32cg554eu": [
@@ -190700,52 +190620,6 @@
     "checkedAt": "2026-11-26T13:21:22.361488+00:00",
     "inStock": true,
     "preorder": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "aoc-49-lcd-ag493ucx": [
-   {
-    "id": "aoc-49-lcd-ag493ucx",
-    "price": 559900,
-    "title": "Gaming monitor AOC 49\" LCD AG493UCX",
-    "url": "https://eldorado.am/en/aoc-49-lcd-ag493ucx",
-    "storage": null,
-    "ram": null,
-    "color": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:19:42.767110+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "bose-soundsport-free": [
-   {
-    "id": "bose-soundsport-free",
-    "price": 99900,
-    "title": "Wireless Earbuds Bose SoundSport Free Bright Orange",
-    "url": "https://eldorado.am/en/bose-soundsport-free-wrls-hdph-orn-navy",
-    "storage": null,
-    "ram": null,
-    "color": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:20:47.598583+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   },
-   {
-    "id": "bose-soundsport-free",
-    "price": 99900,
-    "title": "Wireless Earbuds Bose SoundSport Free Black",
-    "url": "https://eldorado.am/en/bose-soundsport-free-wrls-hdph-blk",
-    "storage": null,
-    "ram": null,
-    "color": "Triple Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:20:56.596114+00:00",
-    "inStock": true,
     "band": null,
     "shop": "eldorado"
    }
@@ -190811,8 +190685,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:53.352Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:06.680Z"
    },
    {
     "id": "wacom-one-by-wacom-small",
@@ -190868,8 +190742,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:58:56.451Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:06.602Z"
    },
    {
     "id": "wacom-intuos-s",
@@ -190962,8 +190836,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:56.330Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:41.268Z"
    }
   ],
   "wacom-intuos-pro-m": [
@@ -192281,20 +192155,6 @@
     "preorder": true,
     "band": null,
     "shop": "eldorado"
-   },
-   {
-    "id": "babyliss-6719de",
-    "price": 23900,
-    "title": "Babyliss 6719DE 2200W hair dryer",
-    "url": "https://www.zigzag.am/en/babyliss-6719de-2200w-hair-dryer.html",
-    "storage": null,
-    "ram": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T18:47:35.808111+00:00",
-    "inStock": true,
-    "band": null,
-    "color": "Gray",
-    "shop": "zigzag"
    }
   ],
   "babyliss-5336npe": [
@@ -192314,20 +192174,6 @@
    }
   ],
   "babyliss-6710de": [
-   {
-    "id": "babyliss-6710de",
-    "price": 16900,
-    "title": "Babyliss 6710DE 2100W hair dryer",
-    "url": "https://www.zigzag.am/en/babyliss-6710de-2100w-hair-dryer.html",
-    "storage": null,
-    "ram": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T18:47:30.948351+00:00",
-    "inStock": true,
-    "band": null,
-    "color": "Black",
-    "shop": "zigzag"
-   },
    {
     "id": "babyliss-6710de",
     "price": 18900,
@@ -194157,8 +194003,8 @@
     "ram": null,
     "color": "White",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:00:03.950Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:16.974Z"
    },
    {
     "id": "xiaomi-air-fryer-essential-6l-bhr8588eu",
@@ -195412,22 +195258,6 @@
     "shop": "eldorado"
    }
   ],
-  "toshiba-gr-ag475ubz-c": [
-   {
-    "id": "toshiba-gr-ag475ubz-c",
-    "price": 349000,
-    "title": "Refrigerator TOSHIBA GR-AG475UBZ-C(XB)",
-    "url": "https://eldorado.am/en/toshiba-gr-ag475ubz-c-xb",
-    "storage": null,
-    "ram": null,
-    "color": "Black",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:00:25.933985+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
   "lg-gb-f61blhmn": [
    {
     "id": "lg-gb-f61blhmn",
@@ -195455,22 +195285,6 @@
     "color": "Silver",
     "seen": "2026-11-26",
     "checkedAt": "2026-11-26T14:00:43.646440+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "toshiba-grrb308we-dgj": [
-   {
-    "id": "toshiba-grrb308we-dgj",
-    "price": 379000,
-    "title": "Refrigerator TOSHIBA GRRB308WE-DGJ(22)",
-    "url": "https://eldorado.am/en/toshiba-grrb308we-dgj-22",
-    "storage": null,
-    "ram": null,
-    "color": "Gray",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:00:52.668312+00:00",
     "inStock": true,
     "band": null,
     "shop": "eldorado"
@@ -195519,22 +195333,6 @@
     "color": "Beige",
     "seen": "2026-11-26",
     "checkedAt": "2026-11-26T14:01:21.424246+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "samsung-rb38t630esa-ef": [
-   {
-    "id": "samsung-rb38t630esa-ef",
-    "price": 411900,
-    "title": "Refrigerator Samsung RB38T630ESA/EF",
-    "url": "https://eldorado.am/en/samsung-rb38t630esa-ef",
-    "storage": null,
-    "ram": null,
-    "color": "Silver",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:01:30.351467+00:00",
     "inStock": true,
     "band": null,
     "shop": "eldorado"
@@ -195796,22 +195594,6 @@
     "shop": "eldorado"
    }
   ],
-  "sharp-sj-fp910-wh5": [
-   {
-    "id": "sharp-sj-fp910-wh5",
-    "price": 799900,
-    "title": "Refrigerator  Sharp (SJ-FP910-WH5)",
-    "url": "https://eldorado.am/en/sharp-sj-fp910-wh5",
-    "storage": null,
-    "ram": null,
-    "color": "White",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:04:04.164028+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
   "bosch-kgd86ai31u": [
    {
     "id": "bosch-kgd86ai31u",
@@ -195828,22 +195610,6 @@
     "shop": "eldorado"
    }
   ],
-  "sharp-sj-fsd910n-wh5": [
-   {
-    "id": "sharp-sj-fsd910n-wh5",
-    "price": 899900,
-    "title": "Refrigerator Sharp SJ-FSD910N-WH5",
-    "url": "https://eldorado.am/en/sharp-sj-fsd910n-wh5",
-    "storage": null,
-    "ram": null,
-    "color": "White",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:04:22.957951+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
   "hitachi-r-wb-720-vuc0-gmg": [
    {
     "id": "hitachi-r-wb-720-vuc0-gmg",
@@ -195855,22 +195621,6 @@
     "color": "Black",
     "seen": "2026-11-26",
     "checkedAt": "2026-11-26T14:04:31.797658+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "bosch-kan90vi20r": [
-   {
-    "id": "bosch-kan90vi20r",
-    "price": 981400,
-    "title": "Refrigerator Bosch KAN90VI20R",
-    "url": "https://eldorado.am/en/bosch-kan90vi20r",
-    "storage": null,
-    "ram": null,
-    "color": "Silver",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:04:42.038890+00:00",
     "inStock": true,
     "band": null,
     "shop": "eldorado"
@@ -196693,22 +196443,6 @@
     "color": null,
     "seen": "2026-11-26",
     "checkedAt": "2026-11-26T14:12:09.551629+00:00",
-    "inStock": true,
-    "band": null,
-    "shop": "eldorado"
-   }
-  ],
-  "bosch-wtm85251by": [
-   {
-    "id": "bosch-wtm85251by",
-    "price": 439900,
-    "title": "Dryer Bosch WTM85251BY",
-    "url": "https://eldorado.am/en/bosch-wtm85251by",
-    "storage": null,
-    "ram": null,
-    "color": "White",
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T14:12:19.073363+00:00",
     "inStock": true,
     "band": null,
     "shop": "eldorado"
@@ -198196,8 +197930,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:01:07.164Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:39.594Z"
    },
    {
     "id": "amazon-kindle-11",
@@ -198771,8 +198505,8 @@
     "ram": null,
     "color": "Black",
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:58:28.936Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:44:34.759Z"
    },
    {
     "id": "xiaomi-smart-ir-control",
@@ -199604,6 +199338,20 @@
   "amazon-kindle-paperwhite-12": [
    {
     "id": "amazon-kindle-paperwhite-12",
+    "title": "Amazon Kindle Paperwhite 12 gen 7",
+    "url": "https://www.smartbox.am/en/shop/view/1720/",
+    "price": 75000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:09.783Z"
+   },
+   {
+    "id": "amazon-kindle-paperwhite-12",
     "price": 89000,
     "title": "Amazon Kindle Paperwhite 12 Gen/16GB",
     "url": "https://www.yerevanmobile.am/en/amazon-kindle-paperwhite-12-gen.html",
@@ -199756,13 +199504,15 @@
     "url": "https://www.smartbox.am/en/shop/view/4120/",
     "price": 55000,
     "inStock": true,
-    "band": null,
-    "storage": 128,
-    "ram": 6,
     "color": "Black",
+    "colorRaw": "Black",
+    "ram": 6,
+    "ramFromPage": true,
+    "storage": 128,
+    "band": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:03:52.439Z",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:35.172Z",
     "esim": false
    }
   ],
@@ -199825,8 +199575,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T10:02:53.400Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:00.573Z"
    },
    {
     "id": "sony-wf-1000xm6",
@@ -200155,6 +199905,20 @@
    }
   ],
   "dreame-vacuum-l40-eub": [
+   {
+    "id": "dreame-vacuum-l40-eub",
+    "title": "Robot Vacuum Cleaner DREAME L40 (RLL42SDA)",
+    "url": "https://www.smartbox.am/en/shop/view/3728/",
+    "price": 137700,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "White",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:54.998Z"
+   },
    {
     "id": "dreame-vacuum-l40-eub",
     "price": 139900,
@@ -200921,8 +200685,8 @@
     "ram": null,
     "color": null,
     "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:00.314Z"
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:11.126Z"
    }
   ],
   "jbl-tune-530c": [
@@ -201573,6 +201337,20 @@
    }
   ],
   "xiaomi-gaming-g25i-2026": [
+   {
+    "id": "xiaomi-gaming-g25i-2026",
+    "title": "Xiaomi Gaming Monitor G25i 2026 — 24.5&quot; FHD Fast IPS 240Hz 1ms HDR400",
+    "url": "https://www.smartbox.am/en/shop/view/4133/",
+    "price": 55000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Black",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:40.338Z"
+   },
    {
     "id": "xiaomi-gaming-g25i-2026",
     "price": 59000,
@@ -202935,6 +202713,20 @@
   "amazon-kindle-paperwhite-kids-11": [
    {
     "id": "amazon-kindle-paperwhite-kids-11",
+    "title": "Amazon Kindle Paperwhite kids 2021 (11th Gen) 8gb",
+    "url": "https://www.smartbox.am/en/shop/view/963/",
+    "price": 70000,
+    "inStock": true,
+    "band": null,
+    "storage": 16,
+    "ram": null,
+    "color": "Black",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:13.105Z"
+   },
+   {
+    "id": "amazon-kindle-paperwhite-kids-11",
     "price": 75000,
     "title": "Amazon Kindle Kids Paperwhite 11 Gen",
     "url": "https://www.yerevanmobile.am/en/amazon-kindle-kids-paperwhite-11-gen.html",
@@ -202946,20 +202738,6 @@
     "shop": "yerevanmobile",
     "seen": "2026-11-27",
     "checkedAt": "2026-11-27T11:30:53.238Z"
-   },
-   {
-    "id": "amazon-kindle-paperwhite-kids-11",
-    "title": "Amazon Kindle Paperwhite kids 2021 (11th Gen) 8gb",
-    "url": "https://www.smartbox.am/en/shop/view/963/",
-    "price": 70000,
-    "inStock": true,
-    "band": null,
-    "storage": 8,
-    "ram": null,
-    "color": null,
-    "shop": "smartbox",
-    "seen": "2026-11-27",
-    "checkedAt": "2026-11-27T09:59:02.186Z"
    }
   ],
   "xiaomi-watch-s5-46mm": [
@@ -203912,6 +203690,23 @@
    }
   ],
   "hp-envy-x360-15-ew1058wm": [
+   {
+    "id": "hp-envy-x360-15-ew1058wm",
+    "title": "Laptop HP Envy x360 15.6&quot; Touch 15-ew1058wm intel core I5-1335U intel graphics 8gb 512gb 85S59UA#ABA",
+    "url": "https://www.smartbox.am/en/shop/view/4077/",
+    "price": 306000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Silver",
+    "ram": 8,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 15,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:15.918Z"
+   },
    {
     "id": "hp-envy-x360-15-ew1058wm",
     "price": 329000,
@@ -206187,6 +205982,20 @@
   "fujifilm-instax-mini-se": [
    {
     "id": "fujifilm-instax-mini-se",
+    "title": "Fujifilm Instax Mini SE",
+    "url": "https://www.smartbox.am/en/shop/view/4150/",
+    "price": 45000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:46.524Z"
+   },
+   {
+    "id": "fujifilm-instax-mini-se",
     "title": "Ֆոտոխցիկ Fujifilm Instax Mini SE",
     "url": "https://allsell.am/en/fujifilm-instax-mini-se",
     "image": "https://allsell.am/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/p/i/pink_1.png",
@@ -206203,6 +206012,21 @@
    }
   ],
   "xiaomi-microwave-oven": [
+   {
+    "id": "xiaomi-microwave-oven",
+    "title": "Xiaomi Microwave Oven",
+    "url": "https://www.smartbox.am/en/shop/view/3177/",
+    "price": 27000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "White",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:31.062Z"
+   },
    {
     "id": "xiaomi-microwave-oven",
     "price": 39000,
@@ -206222,6 +206046,20 @@
   "philips-322e1c": [
    {
     "id": "philips-322e1c",
+    "title": "PHILIPS Eline 322E1C 00 (31.5&quot;, Curved) FHD 75Hz",
+    "url": "https://www.smartbox.am/en/shop/view/3379/",
+    "price": 80000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:57.545Z"
+   },
+   {
+    "id": "philips-322e1c",
     "price": 85000,
     "storage": null,
     "title": "Philips 32\" 322E1C/00",
@@ -206234,6 +206072,1575 @@
     "shop": "allsell",
     "seen": "2026-11-28",
     "checkedAt": "2026-11-28T07:30:38.286Z"
+   }
+  ],
+  "razer-blackshark-v2-x": [
+   {
+    "id": "razer-blackshark-v2-x",
+    "title": "Razer BlackShark V2 X Gaming Headset",
+    "url": "https://www.smartbox.am/en/shop/view/801/",
+    "price": 20000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Black",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:44:57.686Z"
+   }
+  ],
+  "amazfit-bip-3": [
+   {
+    "id": "amazfit-bip-3",
+    "title": "Amazfit Bip 3 Black",
+    "url": "https://www.smartbox.am/en/shop/view/839/",
+    "price": 18000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:44:58.877Z"
+   }
+  ],
+  "xiaomi-mijia-smart-kettle-2-mjhwsh03ym": [
+   {
+    "id": "xiaomi-mijia-smart-kettle-2-mjhwsh03ym",
+    "title": "Xiaomi Mijia Smart Kettle 2 MJHWSH03YM",
+    "url": "https://www.smartbox.am/en/shop/view/874/",
+    "price": 13500,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "White",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:07.310Z"
+   }
+  ],
+  "xiaomi-mijia-dc-inverter-tower-fan-2": [
+   {
+    "id": "xiaomi-mijia-dc-inverter-tower-fan-2",
+    "title": "Xiaomi Mijia DC Inverter Tower Fan 2",
+    "url": "https://www.smartbox.am/en/shop/view/1033/",
+    "price": 40500,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:17.127Z"
+   }
+  ],
+  "honor-choice-earbuds-x5e": [
+   {
+    "id": "honor-choice-earbuds-x5e",
+    "title": "Honor Choice Earbuds X5e TWS Wireless Earbuds",
+    "url": "https://www.smartbox.am/en/shop/view/1159/",
+    "price": 20000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:29.841Z"
+   }
+  ],
+  "xiaomi-mijia-hair-clipper-2": [
+   {
+    "id": "xiaomi-mijia-hair-clipper-2",
+    "title": "Xiaomi Mijia Hair Clipper 2",
+    "url": "https://www.smartbox.am/en/shop/view/1193/",
+    "price": 14390,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:38.401Z"
+   }
+  ],
+  "amazfit-pop-3s": [
+   {
+    "id": "amazfit-pop-3s",
+    "title": "Xiaomi Amazfit Pop 3S",
+    "url": "https://www.smartbox.am/en/shop/view/1204/",
+    "price": 20700,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:45:39.092Z"
+   }
+  ],
+  "xiaomi-buds-5": [
+   {
+    "id": "xiaomi-buds-5",
+    "title": "Xiaomi BUDS 5",
+    "url": "https://www.smartbox.am/en/shop/view/1716/",
+    "price": 36000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:09.223Z"
+   }
+  ],
+  "google-pixel-buds-pro-2": [
+   {
+    "id": "google-pixel-buds-pro-2",
+    "title": "Google Pixel Buds Pro 2",
+    "url": "https://www.smartbox.am/en/shop/view/1737/",
+    "price": 99000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:11.885Z"
+   }
+  ],
+  "xiaomi-magnetic-power-bank-5000-wireless": [
+   {
+    "id": "xiaomi-magnetic-power-bank-5000-wireless",
+    "title": "Անլար լիցքավորիչ Внешний аккумулятор Xiaomi Magnetic Power Bank 5000 mAh (WPB507)",
+    "url": "https://www.smartbox.am/en/shop/view/1780/",
+    "price": 11700,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:18.253Z"
+   }
+  ],
+  "sennheiser-gsp-302": [
+   {
+    "id": "sennheiser-gsp-302",
+    "title": "Headphone SENNHEISER GSP302",
+    "url": "https://www.smartbox.am/en/shop/view/1831/",
+    "price": 30000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:21.054Z"
+   }
+  ],
+  "sennheiser-hd-350bt": [
+   {
+    "id": "sennheiser-hd-350bt",
+    "title": "Earphones SENNHEISER HD 350BT WIRELESS",
+    "url": "https://www.smartbox.am/en/shop/view/1832/",
+    "price": 30000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Black",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:21.796Z"
+   }
+  ],
+  "xiaomi-qcooker-kettle-cr-sh1501": [
+   {
+    "id": "xiaomi-qcooker-kettle-cr-sh1501",
+    "title": "Smart Xiaomi Qcooker Kettle CR-SH1501 1.5L 1500W",
+    "url": "https://www.smartbox.am/en/shop/view/1841/",
+    "price": 13500,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:23.002Z"
+   }
+  ],
+  "xiaomi-mi-health-pot-mysh0e1acm": [
+   {
+    "id": "xiaomi-mi-health-pot-mysh0e1acm",
+    "title": "Xiaomi Mi Home Intelligent Multifunction Health Pot MYSH0E1ACM",
+    "url": "https://www.smartbox.am/en/shop/view/1846/",
+    "price": 16200,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "White",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:26.638Z"
+   }
+  ],
+  "amazfit-bip-5-unity": [
+   {
+    "id": "amazfit-bip-5-unity",
+    "title": "Smart watch Amazfit Bip 5 Unity",
+    "url": "https://www.smartbox.am/en/shop/view/1854/",
+    "price": 25000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:27.262Z"
+   }
+  ],
+  "xiaomi-magnetic-power-bank-6000": [
+   {
+    "id": "xiaomi-magnetic-power-bank-6000",
+    "title": "Power Bank Xiaomi magnetic power bank 6000mah",
+    "url": "https://www.smartbox.am/en/shop/view/1925/",
+    "price": 16200,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:34.670Z"
+   }
+  ],
+  "honor-choice-portable-speaker-vna-00": [
+   {
+    "id": "honor-choice-portable-speaker-vna-00",
+    "title": "Honor Choice Portable Bluetooth Speaker VNA-00",
+    "url": "https://www.smartbox.am/en/shop/view/1928/",
+    "price": 10000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:36.044Z"
+   }
+  ],
+  "panasonic-mx-ac210s": [
+   {
+    "id": "panasonic-mx-ac210s",
+    "title": "Panasonic MX-AC210S 1.5L 0.2L",
+    "url": "https://www.smartbox.am/en/shop/view/2008/",
+    "price": 21990,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:43.261Z"
+   }
+  ],
+  "philips-273v7qdsb": [
+   {
+    "id": "philips-273v7qdsb",
+    "title": "Lcd Monitor Philips 27&quot; IPS 75 Гц FHD 1920x1080 273v7qdsb 01",
+    "url": "https://www.smartbox.am/en/shop/view/2101/",
+    "price": 52000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:46:55.545Z"
+   }
+  ],
+  "xiaomi-electric-shaver-s101": [
+   {
+    "id": "xiaomi-electric-shaver-s101",
+    "title": "Xiaomi Mi electric Shaver S101",
+    "url": "https://www.smartbox.am/en/shop/view/2460/",
+    "price": 13000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:13.135Z"
+   }
+  ],
+  "dreame-h14-wet-dry": [
+   {
+    "id": "dreame-h14-wet-dry",
+    "title": "Dreame H14 Dual Wet and Dry Vacuum",
+    "url": "https://www.smartbox.am/en/shop/view/2493/",
+    "price": 285600,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Black",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:16.658Z"
+   }
+  ],
+  "xiaomi-mijia-water-flosser-meo705": [
+   {
+    "id": "xiaomi-mijia-water-flosser-meo705",
+    "title": "Xiaomi Mijia MEO705 water flosser",
+    "url": "https://www.smartbox.am/en/shop/view/2501/",
+    "price": 15750,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "White",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:18.014Z"
+   }
+  ],
+  "xiaomi-mijia-desktop-fan-zmydfs01dm": [
+   {
+    "id": "xiaomi-mijia-desktop-fan-zmydfs01dm",
+    "title": "Xiaomi Mijia Desktop Fan (ZMYDFS01DM)",
+    "url": "https://www.smartbox.am/en/shop/view/2582/",
+    "price": 13500,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:25.062Z"
+   }
+  ],
+  "dreame-mova-k10": [
+   {
+    "id": "dreame-mova-k10",
+    "title": "Dreame Mova K10 wet and dry vacuum cleaner",
+    "url": "https://www.smartbox.am/en/shop/view/2591/",
+    "price": 73000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "white",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:26.430Z"
+   }
+  ],
+  "xiaomi-smart-projector-l1-pro": [
+   {
+    "id": "xiaomi-smart-projector-l1-pro",
+    "title": "Xiaomi Smart Projector L1 Pro",
+    "url": "https://www.smartbox.am/en/shop/view/2611/",
+    "price": 135400,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:28.938Z"
+   }
+  ],
+  "dreame-h15-pro-heat": [
+   {
+    "id": "dreame-h15-pro-heat",
+    "title": "Vacuum Cleaner Dreame H15 Pro Heat wet and dry",
+    "url": "https://www.smartbox.am/en/shop/view/2614/",
+    "price": 285600,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Gray",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:30.219Z"
+   }
+  ],
+  "xiaomi-smart-projector-l1": [
+   {
+    "id": "xiaomi-smart-projector-l1",
+    "title": "Xiaomi Smart Projector L1",
+    "url": "https://www.smartbox.am/en/shop/view/2626/",
+    "price": 90250,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:34.427Z"
+   }
+  ],
+  "acer-aspire-c24-1800": [
+   {
+    "id": "acer-aspire-c24-1800",
+    "title": "all-in-one Acer Aspire C24-1800 DQ.BLFMC.007 Intel Core i3-1305U 8 256GB",
+    "url": "https://www.smartbox.am/en/shop/view/2637/",
+    "price": 219300,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Black",
+    "ram": 8,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 256,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:36.419Z"
+   }
+  ],
+  "xiaomi-massage-gun-mini-3": [
+   {
+    "id": "xiaomi-massage-gun-mini-3",
+    "title": "Xiaomi Massage Gun Mini 3 (MJJMQ07YM)",
+    "url": "https://www.smartbox.am/en/shop/view/2763/",
+    "price": 22500,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:38.344Z"
+   }
+  ],
+  "xiaomi-smart-pet-care-air-purifier-ac-m30-sc": [
+   {
+    "id": "xiaomi-smart-pet-care-air-purifier-ac-m30-sc",
+    "title": "Xiaomi PURIFIER Smart Pet Care Air Purifier AC‑M30‑SC",
+    "url": "https://www.smartbox.am/en/shop/view/2786/",
+    "price": 36000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:40.889Z"
+   }
+  ],
+  "razer-hammerhead-pro-v2": [
+   {
+    "id": "razer-hammerhead-pro-v2",
+    "title": "Gaming Earbuds Razer Hammerhead Pro V2",
+    "url": "https://www.smartbox.am/en/shop/view/2824/",
+    "price": 20000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:42.253Z"
+   }
+  ],
+  "razer-hammerhead-true-wireless": [
+   {
+    "id": "razer-hammerhead-true-wireless",
+    "title": "Razer Hammerhead True Wireless — stylish true wireless in-ear earbuds",
+    "url": "https://www.smartbox.am/en/shop/view/2825/",
+    "price": 14990,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:42.845Z"
+   }
+  ],
+  "dreame-r10-pro-aqua-vzv15a": [
+   {
+    "id": "dreame-r10-pro-aqua-vzv15a",
+    "title": "Dreame R10 Pro Aqua cordless vacuum cleaner with dry and wet cleaning",
+    "url": "https://www.smartbox.am/en/shop/view/2920/",
+    "price": 127500,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Aqua",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:52.837Z"
+   }
+  ],
+  "dreame-h12-pro-flexreach": [
+   {
+    "id": "dreame-h12-pro-flexreach",
+    "title": "Dreame H12 Pro FlexReach 2-in-1 Vacuum and Floor Washer",
+    "url": "https://www.smartbox.am/en/shop/view/2923/",
+    "price": 174500,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:53.427Z"
+   }
+  ],
+  "xiaomi-mijia-evaporative-cooling-fan": [
+   {
+    "id": "xiaomi-mijia-evaporative-cooling-fan",
+    "title": "Xiaomi Mijia Smart Evaporative Cooling Fan (ZFSLFS01DM)",
+    "url": "https://www.smartbox.am/en/shop/view/2957/",
+    "price": 76000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:47:55.992Z"
+   }
+  ],
+  "lenovo-ideacentre-aio-24irh9-f0hn00fnru": [
+   {
+    "id": "lenovo-ideacentre-aio-24irh9-f0hn00fnru",
+    "title": "Lenovo IdeaCentre all-in-one 24IRH9 (F0HN00FNRU) core i5 16GB 512GB",
+    "url": "https://www.smartbox.am/en/shop/view/2982/",
+    "price": 387600,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Cloud Grey",
+    "band": null,
+    "storage": 512,
+    "ram": 16,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:00.830Z"
+   }
+  ],
+  "lenovo-ideacentre-aio-27irh9-f0hm00f2ru": [
+   {
+    "id": "lenovo-ideacentre-aio-27irh9-f0hm00f2ru",
+    "title": "Lenovo IdeaCentre all-in-one 27IRH9 (F0HM00F2RU) Core i7 16GB 512GB",
+    "url": "https://www.smartbox.am/en/shop/view/2989/",
+    "price": 428400,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Cloud Grey",
+    "band": null,
+    "storage": 512,
+    "ram": 16,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:02.168Z"
+   }
+  ],
+  "hp-15-fd0213tu": [
+   {
+    "id": "hp-15-fd0213tu",
+    "title": "Laptop HP 15-fd0213TU Intel Core I7 1355U 16GB DDR4 512GB 15,6&quot; FHD",
+    "url": "https://www.smartbox.am/en/shop/view/3106/",
+    "price": 306000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Silver",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 15,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:20.243Z"
+   }
+  ],
+  "xiaomi-watch-s4": [
+   {
+    "id": "xiaomi-watch-s4",
+    "title": "Xiaomi Watch S4",
+    "url": "https://www.smartbox.am/en/shop/view/3147/",
+    "price": 57000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:26.526Z"
+   }
+  ],
+  "xiaomi-electric-shaver-s301": [
+   {
+    "id": "xiaomi-electric-shaver-s301",
+    "title": "Xiaomi Mi Electric Shaver S301",
+    "url": "https://www.smartbox.am/en/shop/view/3189/",
+    "price": 11700,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:34.210Z"
+   }
+  ],
+  "xiaomi-multifunctional-kettle-mjdgnysh04dem": [
+   {
+    "id": "xiaomi-multifunctional-kettle-mjdgnysh04dem",
+    "title": "Xiaomi Multifunctional Kettle(MJDGNYSH04DEM)",
+    "url": "https://www.smartbox.am/en/shop/view/3191/",
+    "price": 14400,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:35.604Z"
+   }
+  ],
+  "honor-choice-open-ear-orl-me00": [
+   {
+    "id": "honor-choice-open-ear-orl-me00",
+    "title": "HONOR Choice Open-Ear (ORL-ME00)",
+    "url": "https://www.smartbox.am/en/shop/view/3204/",
+    "price": 25000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:38.161Z"
+   }
+  ],
+  "xiaomi-bluetooth-speaker-oh3s": [
+   {
+    "id": "xiaomi-bluetooth-speaker-oh3s",
+    "title": "Xiaomi Bluetooth Speaker (OH3S)",
+    "url": "https://www.smartbox.am/en/shop/view/3253/",
+    "price": 26990,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:44.007Z"
+   }
+  ],
+  "mova-ig20-pro-air-fry-grill": [
+   {
+    "id": "mova-ig20-pro-air-fry-grill",
+    "title": "Mova Indoor Air Fry Grill IG20 Pro Black",
+    "url": "https://www.smartbox.am/en/shop/view/3368/",
+    "price": 75000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:56.394Z"
+   }
+  ],
+  "dreame-air-purifier-pm20": [
+   {
+    "id": "dreame-air-purifier-pm20",
+    "title": "Xiaomi Dreame Air Purifier PM20",
+    "url": "https://www.smartbox.am/en/shop/view/3375/",
+    "price": 247100,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:57.019Z"
+   }
+  ],
+  "dreame-r10s-essential": [
+   {
+    "id": "dreame-r10s-essential",
+    "title": "Dreame R10S Essential Cordless upright vacuum",
+    "url": "https://www.smartbox.am/en/shop/view/3381/",
+    "price": 74990,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:48:58.794Z"
+   }
+  ],
+  "dreame-pet-air-ap10": [
+   {
+    "id": "dreame-pet-air-ap10",
+    "title": "Dreame Pet Air AP10 Air purifier",
+    "url": "https://www.smartbox.am/en/shop/view/3419/",
+    "price": 153000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:04.598Z"
+   }
+  ],
+  "xiaomi-power-bank-20000-33w-pb2": [
+   {
+    "id": "xiaomi-power-bank-20000-33w-pb2",
+    "title": "Xiaomi Power Bank 20000mAh 33W (PB2 BHR8851GL)",
+    "url": "https://www.smartbox.am/en/shop/view/3440/",
+    "price": 11700,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:05.886Z"
+   }
+  ],
+  "xiaomi-magnetic-power-bank-10000-33w-wpb1007mi": [
+   {
+    "id": "xiaomi-magnetic-power-bank-10000-33w-wpb1007mi",
+    "title": "Xiaomi Magnetic Power Bank 10000mAh 33W (WPB1007MI)",
+    "url": "https://www.smartbox.am/en/shop/view/3445/",
+    "price": 17990,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:06.566Z"
+   }
+  ],
+  "hp-omnibook-x-17-dd0013dx": [
+   {
+    "id": "hp-omnibook-x-17-dd0013dx",
+    "title": "Laptop HP OmniBook X 17-dd0013dx 17,3&quot; FHD Touch Core Ultra 7-256V 16GB LPDDR5x 1TB SSD Intel ARC B5UH5UA#ABA",
+    "url": "https://www.smartbox.am/en/shop/view/3559/",
+    "price": 407000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Silver",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 1024,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:17.445Z"
+   }
+  ],
+  "lg-ultrafine-27us500-w": [
+   {
+    "id": "lg-ultrafine-27us500-w",
+    "title": "Monitor LG UltraFine 27US500-W 27″ UHD 4K (3840 × 2160)",
+    "url": "https://www.smartbox.am/en/shop/view/3577/",
+    "price": 117300,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:24.418Z"
+   }
+  ],
+  "xiaomi-gaming-monitor-g24i-2026": [
+   {
+    "id": "xiaomi-gaming-monitor-g24i-2026",
+    "title": "Xiaomi Monitor G24i 2026 (P24FDA-RGGL) 23.8",
+    "url": "https://www.smartbox.am/en/shop/view/3612/",
+    "price": 55000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:29.547Z"
+   }
+  ],
+  "xiaomi-watch-s4-41mm": [
+   {
+    "id": "xiaomi-watch-s4-41mm",
+    "title": "Xiaomi Watch S4 (41 mm) Sunset Gold",
+    "url": "https://www.smartbox.am/en/shop/view/3644/",
+    "price": 89900,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Gold",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:40.146Z"
+   }
+  ],
+  "acer-aspire-go-15-ag15-21pt": [
+   {
+    "id": "acer-aspire-go-15-ag15-21pt",
+    "title": "Laptop Acer Aspire Go 15 AG15-21PT 5,6&quot; FHD Touch AMD Ryzen 5 7520U 8GB LPDDR5 512GB SSD AMD Radeon",
+    "url": "https://www.smartbox.am/en/shop/view/3679/",
+    "price": 214200,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Silver",
+    "ram": 8,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 15,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:44.804Z"
+   }
+  ],
+  "xiaomi-power-bank-10000-33w-pb1033mi": [
+   {
+    "id": "xiaomi-power-bank-10000-33w-pb1033mi",
+    "title": "Xiaomi Power Bank 10000mAh 33W PB1033MI",
+    "url": "https://www.smartbox.am/en/shop/view/3682/",
+    "price": 10000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:45.442Z"
+   }
+  ],
+  "hp-h320-gaming-headset": [
+   {
+    "id": "hp-h320-gaming-headset",
+    "title": "HP H320 Headphones (Gaming Headset)",
+    "url": "https://www.smartbox.am/en/shop/view/3714/",
+    "price": 12000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:49.908Z"
+   }
+  ],
+  "hp-h200s-gaming-headset": [
+   {
+    "id": "hp-h200s-gaming-headset",
+    "title": "HP H200S wired gaming headphones",
+    "url": "https://www.smartbox.am/en/shop/view/3716/",
+    "price": 11000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:50.529Z"
+   }
+  ],
+  "dreame-vacuum-d20-pro-plus-eua": [
+   {
+    "id": "dreame-vacuum-d20-pro-plus-eua",
+    "title": "Dreame D20 Pro Plus Robot Vacuum 13,000 Pa",
+    "url": "https://www.smartbox.am/en/shop/view/3727/",
+    "price": 204000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:54.341Z"
+   }
+  ],
+  "dreame-h40-cvf13a-humidifier": [
+   {
+    "id": "dreame-h40-cvf13a-humidifier",
+    "title": "DREAME H40 (CVF13A) evaporative humidifier",
+    "url": "https://www.smartbox.am/en/shop/view/3729/",
+    "price": 80000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Gray",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:49:55.829Z"
+   }
+  ],
+  "xiaomi-rice-cooker-c1-pro-4l-mfb090": [
+   {
+    "id": "xiaomi-rice-cooker-c1-pro-4l-mfb090",
+    "title": "Xiaomi Multifunction Rice Cooker C1 Pro 4L (MFB090)",
+    "url": "https://www.smartbox.am/en/shop/view/3764/",
+    "price": 40500,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:04.544Z"
+   }
+  ],
+  "hp-spectre-x360-16-aa0097nr": [
+   {
+    "id": "hp-spectre-x360-16-aa0097nr",
+    "title": "Laptop HP Spectre x360 16-aa0097nr 16&quot; 2.8K OLED Touch Intel Ultra 7 155H 16GB LPDDR5x 2TB SSD RTX 4050 6GB 9C9B6UA#ABA",
+    "url": "https://www.smartbox.am/en/shop/view/3776/",
+    "price": 663000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Black",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 2048,
+    "size": 16,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:09.152Z"
+   }
+  ],
+  "hp-spectre-x360-16-aa0013dx": [
+   {
+    "id": "hp-spectre-x360-16-aa0013dx",
+    "title": "Laptop HP Spectre x360 16-aa0013dx 16&#x27;&#x27; FLIP ULTRA7-155H 16GB DDR5 1TB INTEL ARC WIN 11",
+    "url": "https://www.smartbox.am/en/shop/view/3777/",
+    "price": 489600,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Black",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 1024,
+    "size": 16,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:09.848Z"
+   }
+  ],
+  "lenovo-thinkpad-l13-gen-4-21fg000bix": [
+   {
+    "id": "lenovo-thinkpad-l13-gen-4-21fg000bix",
+    "title": "Laptop Lenovo ThinkPad L13 Gen4 13,3&quot; FHD Ci5-1335U LPDDR5 16GB 512GB SSD Intel Graphics 21FG000BIX",
+    "url": "https://www.smartbox.am/en/shop/view/3778/",
+    "price": 357000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Black",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 13,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:10.571Z"
+   }
+  ],
+  "asus-vivobook-15-x1502va-bq1327": [
+   {
+    "id": "asus-vivobook-15-x1502va-bq1327",
+    "title": "Laptop ASUS Vivobook X1502VA-BQ1327 15,6&quot; FHD Ci5-13420H 8GB 512GB SSD",
+    "url": "https://www.smartbox.am/en/shop/view/3779/",
+    "price": 275300,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Silver",
+    "ram": 8,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 15,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:11.177Z"
+   }
+  ],
+  "hp-all-in-one-27-cr2057": [
+   {
+    "id": "hp-all-in-one-27-cr2057",
+    "title": "HP All-in-One 27-cr2057 – Intel Ultra 7, 32GB RAM, 1TB SSD, 24” FHD Touch",
+    "url": "https://www.smartbox.am/en/shop/view/3788/",
+    "price": 561000,
+    "inStock": true,
+    "band": null,
+    "storage": 1024,
+    "ram": 32,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:13.145Z"
+   }
+  ],
+  "lenovo-v15-g5-irl-i7-13620h": [
+   {
+    "id": "lenovo-v15-g5-irl-i7-13620h",
+    "title": "Laptop Lenovo V15 G5 IRL 15,6&quot; FHD Ci7-13620H 16GB DDR5 512GB SSD Intel Graphics",
+    "url": "https://www.smartbox.am/en/shop/view/3789/",
+    "price": 336600,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Black",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 15,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:13.845Z"
+   }
+  ],
+  "sony-wf-1000xm4": [
+   {
+    "id": "sony-wf-1000xm4",
+    "title": "Sony WF-1000XM4 wireless in-ear headphones",
+    "url": "https://www.smartbox.am/en/shop/view/3820/",
+    "price": 75000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Black",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:21.054Z"
+   }
+  ],
+  "dreame-t50-mix": [
+   {
+    "id": "dreame-t50-mix",
+    "title": "Dreame T50 Mix Wet & Dry",
+    "url": "https://www.smartbox.am/en/shop/view/3905/",
+    "price": 204000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": "Black",
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:25.664Z"
+   }
+  ],
+  "xiaomi-mijia-evaporative-humidifier-pro-5l": [
+   {
+    "id": "xiaomi-mijia-evaporative-humidifier-pro-5l",
+    "title": "Xiaomi Mijia Smart Evaporative Humidifier Pro 5L (CJSJSQ06ZM)",
+    "url": "https://www.smartbox.am/en/shop/view/3915/",
+    "price": 39990,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:31.032Z"
+   }
+  ],
+  "sennheiser-cx-400-ii": [
+   {
+    "id": "sennheiser-cx-400-ii",
+    "title": "Sennheiser CX 400-II Precision",
+    "url": "https://www.smartbox.am/en/shop/view/3918/",
+    "price": 12000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Black",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:31.622Z"
+   }
+  ],
+  "roborock-s8-pro": [
+   {
+    "id": "roborock-s8-pro",
+    "title": "Roborock S8 Pro Robot Vacuum",
+    "url": "https://www.smartbox.am/en/shop/view/3959/",
+    "price": 122400,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Black",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:39.598Z"
+   }
+  ],
+  "roborock-f25-alt": [
+   {
+    "id": "roborock-f25-alt",
+    "title": "Roborock F25 ALT — Advanced Cordless Wet & Dry Vacuum Cleaner",
+    "url": "https://www.smartbox.am/en/shop/view/3960/",
+    "price": 163200,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:40.458Z"
+   }
+  ],
+  "jbl-grip": [
+   {
+    "id": "jbl-grip",
+    "title": "JBL Grip — Compact Portable Bluetooth Speaker",
+    "url": "https://www.smartbox.am/en/shop/view/3963/",
+    "price": 35000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:41.869Z"
+   }
+  ],
+  "acer-ek251q-p6": [
+   {
+    "id": "acer-ek251q-p6",
+    "title": "Acer EK251Q P6 24.5&quot; 144Hz FHD IPS",
+    "url": "https://www.smartbox.am/en/shop/view/3979/",
+    "price": 46000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:48.073Z"
+   }
+  ],
+  "aoc-u27g4r": [
+   {
+    "id": "aoc-u27g4r",
+    "title": "AOC U27G4R 4K UHD 160 Hz Full HD 320 Hz 3840 × 2160 &1920 × 1080",
+    "url": "https://www.smartbox.am/en/shop/view/3987/",
+    "price": 168300,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:50.038Z"
+   }
+  ],
+  "xiaomi-oscillation-toothbrush-mes609": [
+   {
+    "id": "xiaomi-oscillation-toothbrush-mes609",
+    "title": "Xiaomi Oscillation Electric Toothbrush (MES609)",
+    "url": "https://www.smartbox.am/en/shop/view/3995/",
+    "price": 16000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:51.588Z"
+   }
+  ],
+  "dreame-bladeless-fan-mf10": [
+   {
+    "id": "dreame-bladeless-fan-mf10",
+    "title": "Dreame Bladeless Fan MF10",
+    "url": "https://www.smartbox.am/en/shop/view/4009/",
+    "price": 127500,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Stellar Silver",
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:55.502Z"
+   }
+  ],
+  "samsung-galaxy-book4-edge-16-np960xma": [
+   {
+    "id": "samsung-galaxy-book4-edge-16-np960xma",
+    "title": "Laptop Samsung GalaxyBook4 Edge NP960XMA 16,0&quot; 3K 120Hz AMOLED Touch Snapdragon X Elite 16GB 512GB SSD",
+    "url": "https://www.smartbox.am/en/shop/view/4010/",
+    "price": 428400,
+    "inStock": true,
+    "color": "Sapphire Blue",
+    "colorRaw": "Blue",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 16,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:56.116Z"
+   }
+  ],
+  "hp-victus-15-fb3113dx": [
+   {
+    "id": "hp-victus-15-fb3113dx",
+    "title": "Laptop HP Victus 15-fb3113dx 15.6&quot; FHD 144Hz AMD Ryzen 5 7535HS 8GB DDR5 512GB RTX 3050 6GB",
+    "url": "https://www.smartbox.am/en/shop/view/4020/",
+    "price": 377400,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Grey",
+    "ram": 8,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 15,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:50:58.877Z"
+   }
+  ],
+  "hp-elitebook-860-g10-9y307us": [
+   {
+    "id": "hp-elitebook-860-g10-9y307us",
+    "title": "Laptop HP EliteBook 860 G10 16,0&quot; WUXGA (FHD+) Intel Core i5-1345U 16GB DDR5 512GB 9Y307US#ABA",
+    "url": "https://www.smartbox.am/en/shop/view/4043/",
+    "price": 357000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Silver",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 16,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:05.816Z"
+   }
+  ],
+  "dell-14s-ds4265": [
+   {
+    "id": "dell-14s-ds4265",
+    "title": "Laptop Dell 14S DS4265 14,0&quot; FHD+ Touch AMD Ryzen AI 5 430 16GB 512GB SSD AMD Radeon",
+    "url": "https://www.smartbox.am/en/shop/view/4075/",
+    "price": 357000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Blue",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 14,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:15.223Z"
+   }
+  ],
+  "lenovo-ideapad-slim-3-15-6-w11-abyss-bl-82xq012hus": [
+   {
+    "id": "lenovo-ideapad-slim-3-15-6-w11-abyss-bl-82xq012hus",
+    "title": "Laptop Lenovo IdeaPad Slim 3 15AMN8 15.6&quot;FHD RYZEN 5-40 8GB LPDDR5 256GB AMD RADEON GRAPHICS WIN11",
+    "url": "https://www.smartbox.am/en/shop/view/4083/",
+    "price": 214200,
+    "inStock": true,
+    "color": "Blue",
+    "colorRaw": "Blue",
+    "ram": 8,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 15,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:18.987Z"
+   }
+  ],
+  "hp-omnibook-x-flip-14-fk0033dx": [
+   {
+    "id": "hp-omnibook-x-flip-14-fk0033dx",
+    "title": "Laptop HP Omni X 14-fk0033dx 14&quot; 2K TOUCH Ryzen Ai 7-350 24GB LPDDR5x 1TB B6QE6UA#ABA",
+    "url": "https://www.smartbox.am/en/shop/view/4086/",
+    "price": 458000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Silver",
+    "ram": 24,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 1024,
+    "size": 14,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:20.880Z"
+   }
+  ],
+  "lenovo-loq-15arp10e": [
+   {
+    "id": "lenovo-loq-15arp10e",
+    "title": "Laptop Lenovo LOQ 15ARP10E 15.6&quot; FHD 144Hz RYZEN 7-170 RTX 3050 6GB 16GB 512GB",
+    "url": "https://www.smartbox.am/en/shop/view/4095/",
+    "price": 428400,
+    "inStock": true,
+    "color": "Luna Grey",
+    "colorRaw": "Grey",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 15,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:24.384Z"
+   }
+  ],
+  "hp-elitebook-x360-830-g10-8h4u1uc": [
+   {
+    "id": "hp-elitebook-x360-830-g10-8h4u1uc",
+    "title": "Laptop HP EliteBook x360 830 G10 13.3&quot; Flip WUXGA Touch Core i7-1365U 32GB LPDDR5 512GB SSD 8H4U1UC#ABA",
+    "url": "https://www.smartbox.am/en/shop/view/4097/",
+    "price": 416200,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Silver",
+    "ram": 32,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 13,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:24.973Z"
+   }
+  ],
+  "asus-rog-strix-g16-g614fm-s5031": [
+   {
+    "id": "asus-rog-strix-g16-g614fm-s5031",
+    "title": "Laptop ASUS ROG Strix G16 G614F G614FM-S5031 16&quot; WQXGA IPS 500 NIT Ryzen 9 9955HX 16GB DDR5-5600 SO-DIMM 1TB RTX 5060 8GB",
+    "url": "https://www.smartbox.am/en/shop/view/4117/",
+    "price": 795600,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Grey",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 1024,
+    "size": 16,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:33.721Z"
+   }
+  ],
+  "asus-rog-strix-g16-g615jmr-as74": [
+   {
+    "id": "asus-rog-strix-g16-g615jmr-as74",
+    "title": "Laptop ASUS ROG Strix G16 G615J MR-AS74 FHD+ 165Hz Core i7-14650HX 16GB DDR5 1TB SSD RTX 5060 8GB 90NR0LB1-M000M0 (G615JMR-AS74)",
+    "url": "https://www.smartbox.am/en/shop/view/4138/",
+    "price": 714000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Grey",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 1024,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:42.848Z"
+   }
+  ],
+  "jbl-wave-beam-2": [
+   {
+    "id": "jbl-wave-beam-2",
+    "title": "JBL Wave Beam 2",
+    "url": "https://www.smartbox.am/en/shop/view/4145/",
+    "price": 20000,
+    "inStock": true,
+    "band": null,
+    "storage": null,
+    "ram": null,
+    "color": null,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:45.726Z"
+   }
+  ],
+  "dell-latitude-3450-i5-1335u": [
+   {
+    "id": "dell-latitude-3450-i5-1335u",
+    "title": "Laptop Dell Latitude 3450 14,0&quot; FHD Ci5-1335U 16GB DDR5 256GB SSD Intel",
+    "url": "https://www.smartbox.am/en/shop/view/4158/",
+    "price": 305000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Grey",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 256,
+    "size": 14,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:49.816Z"
+   }
+  ],
+  "hp-omen-16-ae0000tx": [
+   {
+    "id": "hp-omen-16-ae0000tx",
+    "title": "Laptop HP OMEN 16-ae0000TX 16,1&quot;QHD 240Hz Ci7-14650HX 16GB DDR5 512GB SSD RTX4060 8GB",
+    "url": "https://www.smartbox.am/en/shop/view/4166/",
+    "price": 622200,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Grey",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 16,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:53.090Z"
+   }
+  ],
+  "acer-nitro-v-16-ai-anv16-61": [
+   {
+    "id": "acer-nitro-v-16-ai-anv16-61",
+    "title": "Laptop Acer Nitro V16 AI ANV16-61 16,0&quot; FHD+ 180Hz AMD Ryzen AI 7 350 16GB DDR5 1TB SSD RTX5060 8GB",
+    "url": "https://www.smartbox.am/en/shop/view/10007/",
+    "price": 612000,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Black",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 1024,
+    "size": 16,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:55.691Z"
+   }
+  ],
+  "asus-tuf-gaming-a16-fa608pp": [
+   {
+    "id": "asus-tuf-gaming-a16-fa608pp",
+    "title": "Laptop ASUS TUF FA608PP-TF A16_97 16,0&quot; FHD+ 165Hz AMD Ryzen 9 8940HX 16GB DDR5 512GB SSD RTX5070 8GB",
+    "url": "https://www.smartbox.am/en/shop/view/10008/",
+    "price": 794600,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Grey",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 16,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:56.558Z"
+   }
+  ],
+  "acer-nitro-v-15-anv15-52-58p7": [
+   {
+    "id": "acer-nitro-v-15-anv15-52-58p7",
+    "title": "Laptop Acer Nitro V 15 ANV15-52-58P7 15,6&quot; FHD 165Hz Core 5-210H 16GB DDR5 512GB SSD RTX4050 6GB",
+    "url": "https://www.smartbox.am/en/shop/view/10010/",
+    "price": 479400,
+    "inStock": true,
+    "color": null,
+    "colorRaw": "Black",
+    "ram": 16,
+    "ramFromPage": true,
+    "band": null,
+    "storage": 512,
+    "size": 15,
+    "shop": "smartbox",
+    "seen": "2026-11-28",
+    "checkedAt": "2026-11-28T14:51:57.798Z"
    }
   ],
   "asus-vivobook-x1504va-nj436": [
@@ -207555,20 +208962,6 @@
     "inStock": true,
     "band": null,
     "color": "Blue",
-    "shop": "zigzag"
-   },
-   {
-    "id": "apple-airpods-max-usb-c-2024",
-    "price": 255000,
-    "title": "Apple AirPods Max 2024 Midnight USB-C /MWW43*",
-    "url": "https://www.zigzag.am/am/apple-airpods-max-2024-midnight-usb-c-mww43.html",
-    "storage": null,
-    "ram": null,
-    "seen": "2026-11-26",
-    "checkedAt": "2026-11-26T17:02:05.442403+00:00",
-    "inStock": true,
-    "band": null,
-    "color": "Midnight",
     "shop": "zigzag"
    },
    {
