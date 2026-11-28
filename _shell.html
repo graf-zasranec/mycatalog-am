@@ -2011,6 +2011,21 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 /* Deals burst keeps one width in every language so the nav does not shift */
 .nav a.nav-deal{min-width:96px;text-align:center}
 @media(max-width:800px){.ptop3{display:none}} /* phones: the PDP2 price bar and shop list already lead */
+
+/* owner 28 Nov: design batch - home pulse line instead of stats, neutral category tiles, wine savings colour */
+.bx-pulse{display:grid;gap:6px;color:rgba(255,255,255,.72);font-size:14px}
+.bx-pulse a{color:#fff;text-decoration:none;font-size:clamp(18px,1.7vw,24px);font-weight:700;line-height:1.25}
+.bx-pulse a b{display:block;color:#F0B8C2;font-weight:800}
+.bx-pulse a:hover{text-decoration:underline}
+@media(min-width:801px){
+ .bx-grid .bx-category,.bx-grid .bx-category.bx-tv{background:var(--surface2);color:var(--text)}
+ .bx-grid .bx-category .bx-count{background:var(--surface);color:var(--muted)}
+ .bx-grid .bx-category.bx-tv .bx-art{width:72%;height:96%;right:-2%;bottom:0}
+}
+:root{--save-bg:#F3E1E5;--save-fg:#6E2433}
+:root[data-theme=dark]{--save-bg:#3A1A22;--save-fg:#F0B8C2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--save-bg:#3A1A22;--save-fg:#F0B8C2}}
+@media(min-width:801px){.bx-save,.badge.dchg.dn,.hp.good{background:var(--save-bg)!important;color:var(--save-fg)!important}} /* owner: phones keep their colours */
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>

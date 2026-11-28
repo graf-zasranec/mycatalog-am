@@ -154,7 +154,9 @@ for (const p of phones) {
   const last = pts[pts.length - 1];
   if (last.lo !== offs[0].price || last.shops < 2) continue;   // one shop flipping between two listings is noise
   let i = pts.length - 1;
-  while (i > 0 && pts[i - 1].shops === last.shops) i--;
+  // A shop leaving (owner removed Vesta/ASBC 28 Nov) can only raise the lowest price, never fake a fall,
+  // so earlier days with MORE shops stay in the run; only a new shop arriving starts it again.
+  while (i > 0 && pts[i - 1].shops >= last.shops) i--;
   const run = pts.slice(i);
   if (run.length < 7) continue;
   // the LAST day the higher price was seen, so a price that bounced back up and down again is
