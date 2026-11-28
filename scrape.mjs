@@ -395,7 +395,19 @@ function airpodsMaxId(text) {
   if(usb)return 'apple-airpods-max-usb-c-2024';
   return null; // Port/generation is required; bare Max spans incompatible versions.
 }
+// A shop's edition word that the matched product lacks means a different product: Zigzag's
+// "Kindle Paperwhite Kids ... Starfish" landed on the plain Paperwhite (owner, 28 Nov).
+const EDITION_WORDS = ['kids', 'signature', 'colorsoft', 'scribe', 'essentials'];
 function matchPhone(text, meta) {
+  const id = matchPhoneRaw(text, meta);
+  if (!id) return id;
+  let raw = String(text || ''); try { raw = decodeURIComponent(raw); } catch {}
+  raw = raw.toLowerCase(); const p = phoneById[id] || {};
+  if (!['ereader', 'tablet', 'phone', 'laptop', 'watch'].includes(p.category)) return id; // JBL JR headphones are kids' models by name const own = `${p.id || ''} ${p.name || ''}`.toLowerCase();
+  for (const w of EDITION_WORDS) if (new RegExp(`\\b${w}\\b`).test(raw) && !own.includes(w)) return null;
+  return id;
+}
+function matchPhoneRaw(text, meta) {
   // The pin first, as the comment below says, ahead of the AirPods Max reading too: iBolit's
   // "Apple AirPods Max  Red" is the Pink 2020 model and only data/links.csv can say so.
   const pinned = pinnedId(text);
