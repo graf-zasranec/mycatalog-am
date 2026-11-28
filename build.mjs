@@ -411,19 +411,22 @@ const bestOf = p => { const l = pricesOf(p); return l.length ? Math.min(...l) : 
 // A single Offer says "this costs X" and throws away the two facts this site exists to publish:
 // how many shops sell it and what the spread is. AggregateOffer carries both, and it is what
 // earns a price range in a search result rather than one bare number.
+// Better.am is not a merchant: always an AggregateOffer over the shops, one Offer per shop (its
+// cheapest) with that shop as seller, so Google reads a comparison, not an incomplete merchant
+// listing (audit 2026-11-28). No ratings: we have none.
 const offerOf = p => {
-  const l = pricesOf(p);
-  if (!l.length) return undefined;
-  if (l.length === 1) {
-    const o = PRICES.offers[p.id].find(o => Number.isFinite(o.price));
-    return { '@type': 'Offer', priceCurrency: 'AMD', price: l[0],
-      ...(o.inStock === true ? { availability: 'https://schema.org/InStock' } : {}),
-      ...(o.url && /^https?:\/\//.test(o.url) ? { url: o.url } : {}) };
-  }
+  const all = ((PRICES.offers && PRICES.offers[p.id]) || []).filter(o => Number.isFinite(o.price));
+  if (!all.length) return undefined;
+  const best = new Map();
+  for (const o of all) if (!best.has(o.shop) || o.price < best.get(o.shop).price) best.set(o.shop, o);
+  const per = [...best.values()].sort((a, b) => a.price - b.price);
   return {
     '@type': 'AggregateOffer', priceCurrency: 'AMD',
-    lowPrice: Math.min(...l), highPrice: Math.max(...l),
-    offerCount: new Set(((PRICES.offers && PRICES.offers[p.id]) || []).map(o => o.shop)).size,
+    lowPrice: Math.min(...all.map(o => o.price)), highPrice: Math.max(...all.map(o => o.price)), offerCount: per.length,
+    offers: per.map(o => ({ '@type': 'Offer', priceCurrency: 'AMD', price: o.price,
+      seller: { '@type': 'Organization', name: (PRICES.shops && PRICES.shops[o.shop] && PRICES.shops[o.shop].name) || o.shop },
+      ...(o.inStock === true ? { availability: 'https://schema.org/InStock' } : {}),
+      ...(o.url && /^https?:\/\//.test(o.url) ? { url: o.url } : {}) })),
   };
 };
 const SEO = {
@@ -447,7 +450,7 @@ const SEO = {
         category: p.category || 'phone',
         ...(productImage(p) ? { image: SITE + productImage(p) } : {}),
         url: SITE + 'p/' + p.id + '/',
-        offers: offerOf(p)
+        offers: (({ offers, ...summary }) => summary)(offerOf(p))  // per-shop offers live on the product page; the home stays light
       }
     }))
   }
