@@ -2656,21 +2656,21 @@ function detailView(p) {
           </div>
           ${rows.length > 1 ? `<ol class="ptop3">${rows.slice(0, 3).map((o, i) => `<li><a href="${esc(safeHref(o.url))}" target="_blank" rel="noopener noreferrer" data-shop="${esc(o.shop)}" data-pid="${esc(p.id)}" data-price="${o.price || ''}"><span>${esc(shopName(o.shop))}</span><b class="num">${amd(o.price)}</b></a></li>`).join('')}</ol>` : ''}
           <div class="pcta">
-            ${offs.length ? `<a class="btn" href="#/offers/${esc(p.id)}">${esc(x('checkPrices'))}</a>` : ''}
+            ${offs.length ? `<a class="btn" href="#/offers/${esc(p.id)}">${esc(x('allOffers'))} (${offersFor(p).length})</a>` : ''}
             <button class="btn${offs.length ? ' ghost' : ''}" data-cmp-btn="${esc(p.id)}">${esc(inC ? t('detail.in_compare') : t('detail.add_compare'))}</button>
           </div>
         </div>
       </div>
     </div>
 
-    ${!rows.length ? '' : `<h2 class="sh" id="buy">${esc(x('offersTitle'))} <em>${rows.length}</em></h2>`}
+    <div class="pdp-shoplist">${!rows.length ? '' : `<h2 class="sh" id="buy">${esc(x('offersTitle'))} <em>${rows.length}</em></h2>`}
     ${rows.length ? `<ol class="olist" id="offList">
       ${rows.slice(0, OFFER_PEEK).map((o, i) => offerRow(o, lo, i, p.variantUnit, '', p)).join('')}
     </ol>
     ${rows.length > OFFER_PEEK || offersFor(p).length > rows.length ? `<p class="allofflink"><a href="#/offers/${esc(p.id)}">${esc(x('allOffersN')
       .replace('{n}', offersFor(p).length).replace('{N}', nx(offersFor(p).length, 'offersLbl')).replace('{from}', fromShops(shopCount(offersFor(p)))))} →</a></p>` : ''}`
       : ''}
-    ${PDP2 && rows.length ? `<a class="p2-more p2-shops" href="#/offers/${esc(p.id)}">${esc(x('allOffers'))}<span>${shopCount(offersFor(p))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
+    </div>${PDP2 && rows.length ? `<a class="p2-more p2-shops" href="#/offers/${esc(p.id)}">${esc(x('allOffers'))}<span>${shopCount(offersFor(p))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
     ${offs.length ? `<p class="note">${esc(x('priceSrc'))} · ${esc(x('updated'))} ${esc(updatedOn())}</p>` : ''}
 
 
