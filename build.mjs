@@ -882,9 +882,10 @@ const CATS = Object.fromEntries([...rd('_app.js').matchAll(/cats: \{([^}]*)\}/g)
   [LANGS[i], Object.fromEntries([...m[1].matchAll(/(\w+): '([^']*)'/g)].map(x => [x[1], x[2]]))]));
 const catOf = p => p.category === 'earbuds' ? 'headphones' : (p.category || 'phone');
 const catLabel = (c, l = 'hy') => (CATS[l] || {})[c] || c;
+const METHOD = { hy: 'Better.am-ը խանութ չէ։ Համեմատում ենք խանութների հրապարակած գները՝ նույն RAM-ի, հիշողության և այլ տարբերակների համար։ Գինը, առկայությունը, երաշխիքն ու վերադարձի պայմանները վերջնականապես ստուգեք խանութում։ Չճշտված բնութագրերը նշվում են որպես անորոշ։', ru: 'Better.am сравнивает опубликованные цены магазинов для одинаковых конфигураций RAM, накопителя и других параметров. Мы не продаём товары. Окончательную цену, наличие, гарантию и возврат уточняйте у магазина. Неподтверждённые характеристики отмечены.', en: 'Better.am compares shops’ published prices for matching RAM, storage and other configurations. We do not sell products. Confirm the final price, availability, warranty and returns with the shop. Unconfirmed specifications are marked.' };
 const homeContent = (lang, interactive = false, images = {}) => {
   const pre = PRE[lang], title = { hy: 'Սարքերի գների համեմատություն Հայաստանում', ru: 'Сравнение цен на электронику в Армении', en: 'Compare electronics prices in Armenia' }[lang];
-  const method = { hy: 'Better.am-ը խանութ չէ։ Համեմատում ենք խանութների հրապարակած գները՝ նույն RAM-ի, հիշողության և այլ տարբերակների համար։ Գինը, առկայությունը, երաշխիքն ու վերադարձի պայմանները վերջնականապես ստուգեք խանութում։ Չճշտված բնութագրերը նշվում են որպես անորոշ։', ru: 'Better.am сравнивает опубликованные цены магазинов для одинаковых конфигураций RAM, накопителя и других параметров. Мы не продаём товары. Окончательную цену, наличие, гарантию и возврат уточняйте у магазина. Неподтверждённые характеристики отмечены.', en: 'Better.am compares shops’ published prices for matching RAM, storage and other configurations. We do not sell products. Confirm the final price, availability, warranty and returns with the shop. Unconfirmed specifications are marked.' }[lang];
+  const method = METHOD[lang];
   const products = phones.filter(p => offersOf(p).length).sort((a, b) => b.popularity - a.popularity).slice(0, 50);
   const cards = interactive ? `<div class="grid" data-nosnippet>${products.map(p => {
     const photo = images[p.id] || '';
@@ -1047,10 +1048,11 @@ const TOP = (lang, path) => {
 <div class="lg">${LANGS.map(l => l === lang ? `<span aria-current="true">${LANG_NAMES[l]}</span>` : `<a href="/${PRE[l]}${path}" hreflang="${l}">${LANG_NAMES[l]}</a>`).join('')}</div>
 </header></div>`;
 };
+const ABOUT_T = { hy: 'Մեր մասին', ru: 'О нас', en: 'About' };
 const FOOT = lang => {
   const pre = PRE[lang], c = CHROME[lang];
   const home = '/' + pre, A = { hy: ['Կապ', 'Գաղտնիություն', 'Պայմաններ', 'Թարմացվել է'], ru: ['Контакты', 'Конфиденциальность', 'Условия', 'Обновлено'], en: ['Contact', 'Privacy', 'Terms', 'Updated'] }[lang];
-  return `<footer class="ft"><div><b>Better.am</b><span>${A[3]} ${today.split('-').reverse().join('.')}</span><a href="${home}#/contact">${A[0]}</a><a href="${home}#/privacy">${A[1]}</a><a href="${home}#/terms">${A[2]}</a><small>${{ hy: 'Խանութ չենք, միայն համեմատում ենք գները', ru: 'Мы не магазин, только сравниваем цены', en: 'Not a shop, we only compare prices' }[lang]}</small></div></footer>`;
+  return `<footer class="ft"><div><b>Better.am</b><span>${A[3]} ${today.split('-').reverse().join('.')}</span><a href="/${pre}about/">${ABOUT_T[lang]}</a><a href="/${pre}contact/">${A[0]}</a><a href="/${pre}privacy/">${A[1]}</a><a href="/${pre}terms/">${A[2]}</a><small>${{ hy: 'Խանութ չենք, միայն համեմատում ենք գները', ru: 'Мы не магазин, только сравниваем цены', en: 'Not a shop, we only compare prices' }[lang]}</small></div></footer>`;
 };
 const THUMBS = fs.existsSync('data/thumbnails.json') ? JSON.parse(rd('data/thumbnails.json')) : {};
 const cardImg = p => {
@@ -1418,6 +1420,35 @@ ${(a.sources || []).length ? `<p class="upd">${t.sources}${a.sources.filter(s =>
 </main>${FOOT(lang)}</body></html>
 `);
     sitemapRows.push([url, A.body.some(s => s.startsWith('!items:')) ? lastMoved(items.map(id => phones.find(p => p.id === id)).filter(Boolean)) || a.modified || a.date : a.modified || a.date, 0.7]);
+  }
+}
+// Terms, privacy, contact and about as real pages (audit 2026-11-28: the app's #/ routes are one url
+// to a crawler). The text is the app's own, from data/strings.json; the about page is the method note.
+for (const lang of LANGS) {
+  const pre = PRE[lang], home = SITE + pre, app = lang === 'hy' ? '' : `?lang=${lang}`, T = k => STR[lang][k] || STR.hy[k] || '';
+  const docs = {
+    about: { title: ABOUT_T[lang], paras: [METHOD[lang]] },
+    contact: { title: T('contact.title'), paras: ['p1', 'p2'].map(p => T('contact.' + p)) },
+    privacy: { title: T('privacy.title'), paras: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p13', 'p14', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12'].map(p => T('privacy.' + p)) },
+    terms: { title: T('terms.title'), paras: Array.from({ length: 9 }, (_, i) => T('terms.p' + (i + 1))) },
+  };
+  for (const [key, d] of Object.entries(docs)) {
+    const path = `${key}/`, url = home + path, R = pre ? '../../' : '../';
+    const mail = T('contact.email'), email = key === 'contact' && mail && !/_HERE$/.test(mail)
+      ? (/^https?:\/\//i.test(mail) ? `<p><a href="${esc(mail)}" rel="noopener">${esc(mail.replace(/^https?:\/\//, ''))}</a></p>` : `<p><a href="mailto:${esc(mail)}">${esc(mail)}</a></p>`) : '';
+    const paras = d.paras.filter(Boolean);
+    fs.mkdirSync(pre + key, { recursive: true });
+    writePage(`${pre}${path}index.html`, HEAD({ title: `${d.title} | Better.am`, desc: paras[0].replace(/^## /, '').slice(0, 155), url, img: SITE + SEO.img,
+      ld: [crumbs([['Better.am', SITE + app], [d.title, url]])], lang, path }) + `
+${TOP(lang, path)}
+<nav class="bc" aria-label="Breadcrumb"><a href="${R}${app}">Better.am</a> › <span>${esc(d.title)}</span></nav>
+<main>
+<h1>${esc(d.title)}</h1>
+${paras.map(p => p.startsWith('## ') ? `<h2>${esc(p.slice(3))}</h2>` : `<p>${esc(p)}</p>`).join('\n')}
+${email}
+</main>${FOOT(lang)}</body></html>
+`);
+    sitemapRows.push([url, null, 0.3]);
   }
 }
 // A product folded into another keeps its url: the share page and any link to it that was
