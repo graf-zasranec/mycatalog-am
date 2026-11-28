@@ -1194,7 +1194,7 @@ for (const lang of LANGS) {
     ];
     // A page with one shop or none compares nothing; it stays reachable but out of the index until a
     // second shop sells it (audit 2026-11-28: such pages were "Discovered - currently not indexed").
-    const thinProduct = shopsOf(p) < 2;
+    const thinProduct = shopsOf(p) < 1; // owner 28 Nov: only pages with no shop are hidden; a one-shop page still answers "<model> price"
     const page = HEAD({ title: t.title(n), desc: DESC(p, lang), url, img, ld, lang, path, robots: thinProduct ? 'noindex,follow' : '' }) + `
 <header><a href="${R}${app}">Better.am</a></header>
 <nav class="bc" aria-label="Breadcrumb"><a href="${R}${app}">Better.am</a> › <a href="${R}${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a> › <span>${esc(n)}</span></nav>
