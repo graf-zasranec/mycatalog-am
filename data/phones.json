@@ -39374,13 +39374,15 @@
     "colors": [
       "Blue",
       "Ash Gray",
-      "Orange"
+      "Orange",
+      "Dark Gray"
     ],
     "settled": [
       "notADuplicate"
     ],
     "sources": [
-      "https://checkout-eu.nothing.tech/pages/cmf-watch-pro-2"
+      "https://checkout-eu.nothing.tech/pages/cmf-watch-pro-2",
+      "https://intl.nothing.tech/products/cmf-watch-pro-2"
     ]
   },
   {
@@ -183594,6 +183596,190 @@
     ],
     "sources": [
       "https://www.smartbox.am/en/shop/view/3612/"
+    ]
+  },
+  {
+    "id": "nothing-cmf-phone-2-pro",
+    "category": "phone",
+    "brand": "Nothing",
+    "name": "CMF Phone 2 Pro",
+    "aliases": [
+      "CMF Phone 2 Pro",
+      "Nothing CMF Phone 2 Pro",
+      "CMF by Nothing Phone 2 Pro",
+      "Nothing CMF Phone 2 Pro 8/128 Black /6974434225398",
+      "Nothing CMF Phone 2 Pro 8/128 White /6974434225411"
+    ],
+    "tier": "budget",
+    "popularity": 40,
+    "accent": "#2B2B2B",
+    "variants": [
+      {
+        "ram": 8,
+        "storage": 128,
+        "priceAmd": 129000
+      },
+      {
+        "ram": 8,
+        "storage": 256
+      }
+    ],
+    "display": {
+      "size": 6.77,
+      "type": "Flexible AMOLED",
+      "resolution": "1084x2392",
+      "refresh": 120,
+      "ppi": 387,
+      "brightness": 3000,
+      "protection": "Panda Glass"
+    },
+    "chipset": {
+      "name": "MediaTek Dimensity 7300 Pro 5G",
+      "process": "4 nm",
+      "cpu": "Octa-core, up to 2.5 GHz"
+    },
+    "camera": {
+      "modules": 3,
+      "main": "50 MP, f/1.88, 1/1.57\", PDAF",
+      "telephoto": "50 MP, f/1.85, 2x optical",
+      "ultrawide": "8 MP, f/2.2, 119.5°",
+      "front": "16 MP, f/2.45",
+      "video": "4K@30fps"
+    },
+    "battery": {
+      "capacity": 5000,
+      "wired": 33
+    },
+    "body": {
+      "height": 164,
+      "width": 78,
+      "thickness": 7.8,
+      "weight": 185,
+      "ip": "IP54"
+    },
+    "connectivity": {
+      "bluetooth": "5.4",
+      "nfc": true
+    },
+    "os": "Android 15, Nothing OS 3.2",
+    "year": 2025,
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "summaryEn": "CMF's 2025 phone with a 50 MP 2x telephoto, a 6.77-inch 120 Hz AMOLED and a 5000 mAh battery in a 7.8 mm body.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://intl.nothing.tech/products/cmf-phone-2-pro"
+    ],
+    "priceAmd": 129000,
+    "priceAmdMax": 129000
+  },
+  {
+    "id": "nothing-cmf-buds-2-plus",
+    "category": "headphones",
+    "brand": "Nothing",
+    "name": "CMF Buds 2 Plus",
+    "aliases": [
+      "CMF Buds 2 Plus",
+      "Nothing CMF Buds 2 Plus",
+      "CMF by Nothing Buds 2 Plus",
+      "Nothing CMF Buds 2 Plus Wireless Earbuds ANC /6974434225114",
+      "CMF by NOTHING Buds 2 Plus Light Gray"
+    ],
+    "tier": "budget",
+    "popularity": 40,
+    "accent": "#2E3F8F",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 29000
+      }
+    ],
+    "priceAmd": 29000,
+    "priceAmdMax": 36000,
+    "audio": {
+      "anc": true,
+      "form": "tws",
+      "conn": "wireless"
+    },
+    "battery": {
+      "life": "14 h (61.5 h with case), ANC off; 7.5 h (33 h) with ANC"
+    },
+    "connectivity": {
+      "bluetooth": "5.4"
+    },
+    "body": {
+      "weight": 4.5,
+      "ip": "IP55"
+    },
+    "colors": [
+      "Blue",
+      "Light Gray"
+    ],
+    "summaryEn": "CMF earbuds with 50 dB hybrid ANC, LDAC and up to 61.5 hours with the case.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://intl.nothing.tech/products/cmf-buds-2-plus"
+    ]
+  },
+  {
+    "id": "nothing-cmf-buds-2a",
+    "category": "headphones",
+    "brand": "Nothing",
+    "name": "CMF Buds 2A",
+    "aliases": [
+      "CMF Buds 2A",
+      "CMF Buds 2a",
+      "Nothing CMF Buds 2A",
+      "CMF by Nothing Buds 2A",
+      "CMF by NOTHING Buds 2A Dark Gray",
+      "CMF by NOTHING Buds 2A Light Gray",
+      "CMF by NOTHING Buds 2A Orange"
+    ],
+    "tier": "budget",
+    "popularity": 40,
+    "accent": "#E8572A",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 16900
+      }
+    ],
+    "priceAmd": 16900,
+    "priceAmdMax": 16900,
+    "audio": {
+      "anc": true,
+      "form": "tws",
+      "conn": "wireless"
+    },
+    "battery": {
+      "life": "8 h (35.5 h with case), ANC off; 5 h (23 h) with ANC"
+    },
+    "connectivity": {
+      "bluetooth": "5.4"
+    },
+    "body": {
+      "weight": 4.28,
+      "ip": "IP54"
+    },
+    "colors": [
+      "Dark Gray",
+      "Light Gray",
+      "Orange"
+    ],
+    "summaryEn": "CMF's cheapest ANC earbuds: 42 dB noise cancelling, Dirac tuning and up to 35.5 hours with the case.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://intl.nothing.tech/products/cmf-buds-2a"
     ]
   }
 ]
