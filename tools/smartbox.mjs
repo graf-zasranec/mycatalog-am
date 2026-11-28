@@ -12,10 +12,17 @@ export function parseSmartbox(html) {
   const now = html.includes('class="tag-price"') ? (box.match(/<span class="now">([\d\s ,]+)/) || [])[1] : '';
   const price = Number(String(now || '').replace(/\D/g, '')) || 0;
   const st = (html.match(/<span class="st( off)?">/) || []);
-  return { title, price, inStock: !!st[0] && !st[1] };
+  // Spec table <dt>Colour</dt><dd>Black</dd> (phones, laptops); pages without one often say
+  // "Color: Black" in the description (Marshall Major V, 28 Nov 2026). RAM/Storage from the table.
+  const spec = k => ((html.match(new RegExp(`<dt>${k}</dt><dd>([^<]+)</dd>`)) || [])[1] || '').trim();
+  const flat = html.replace(/\\u003c/g, '<').replace(/\\u003e/g, '>').replace(/<\/?(?:strong|b)>/g, '');
+  const colorRaw = spec('Colou?r') || ((flat.match(/(?:<br\s*\/?>|<p>|<li>|\n)\s*Colou?r\s*:\s*([A-Za-z][A-Za-z ]{1,30}?)\s*(?:<|\n)/) || [])[1] || '').trim();
+  const gb = v => { const m = /^(\d+(?:\.\d+)?)\s*(GB|TB)$/i.exec(v); return m ? Number(m[1]) * (/tb/i.test(m[2]) ? 1024 : 1) : undefined; };
+  const ram = gb(spec('RAM')), storage = gb(spec('Storage'));
+  return { title, price, inStock: !!st[0] && !st[1], ...(colorRaw ? { colorRaw } : {}), ...(ram ? { ram } : {}), ...(storage ? { storage } : {}) };
 }
 
-export async function collectSmartbox({ get, pause, matchPhone, pinnedIds = [], index = {} }) {
+export async function collectSmartbox({ get, pause, matchPhone, pinnedIds = [], index = {}, colorFor = () => null }) {
   const ids = [...new Set([...Object.entries(index).filter(([id, t]) => matchPhone(t + ' ' + smartboxUrl(id))).map(([id]) => id), ...pinnedIds])];
   const out = [];
   for (const id of ids) {
@@ -25,7 +32,9 @@ export async function collectSmartbox({ get, pause, matchPhone, pinnedIds = [], 
     const p = parseSmartbox(html);
     const pid = matchPhone(p.title + ' ' + url);
     if (!pid || p.price < 5000) continue;
-    out.push({ id: pid, title: p.title, url, price: p.price, inStock: p.inStock });
+    out.push({ id: pid, title: p.title, url, price: p.price, inStock: p.inStock,
+      ...(p.colorRaw ? { color: colorFor(pid, p.colorRaw) || null, colorRaw: p.colorRaw } : {}),
+      ...(p.ram ? { ram: p.ram, ramFromPage: true } : {}), ...(p.storage ? { storage: p.storage } : {}) });
   }
   return out;
 }

@@ -2006,7 +2006,7 @@ const SHOPS = {
       const fs=await import('node:fs');const {collectSmartbox}=await import('./tools/smartbox.mjs');
       let index={};try{index=JSON.parse(fs.readFileSync('data/smartbox-index.json','utf8'));}catch{}
       const pinnedIds=[...PINS.keys()].flatMap(u=>{const m=/^https:\/\/www\.smartbox\.am\/en\/shop\/view\/(\d+)\/$/.exec(u);return m?[m[1]]:[];});
-      return collectSmartbox({get,pause:()=>sleep(DELAY_MS),matchPhone,pinnedIds,index});
+      return collectSmartbox({get,pause:()=>sleep(DELAY_MS),matchPhone,pinnedIds,index,colorFor:(id,c)=>colorOf(c,(phoneById[id]||{}).colors)});
     }
   },
   // likemobile removed from better.am (owner, 23 Nov 2026): reader kept in tools/likemobile.mjs, not crawled
