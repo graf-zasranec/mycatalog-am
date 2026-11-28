@@ -176744,7 +176744,8 @@
       "https://gadgetbytenepal.com/product/honor-choice-earbuds-x5e"
     ],
     "audio": {
-      "form": "tws"
+      "form": "tws",
+      "conn": "wireless"
     },
     "connectivity": {
       "bluetooth": "5.3"
@@ -176869,7 +176870,8 @@
     ],
     "audio": {
       "form": "tws",
-      "anc": true
+      "anc": true,
+      "conn": "wireless"
     },
     "connectivity": {
       "bluetooth": "5.4"
@@ -176913,7 +176915,8 @@
     ],
     "audio": {
       "form": "tws",
-      "anc": true
+      "anc": true,
+      "conn": "wireless"
     },
     "connectivity": {
       "bluetooth": "5.4"
@@ -176993,7 +176996,8 @@
     ],
     "audio": {
       "form": "over-ear",
-      "anc": false
+      "anc": false,
+      "conn": "wireless"
     },
     "connectivity": {
       "bluetooth": "none, wired 3.5 mm"
@@ -177034,7 +177038,8 @@
     ],
     "audio": {
       "form": "over-ear",
-      "anc": false
+      "anc": false,
+      "conn": "wireless"
     },
     "connectivity": {
       "bluetooth": "5.0"
@@ -177503,7 +177508,9 @@
     ],
     "audio": {
       "form": "in-ear",
-      "anc": false
+      "anc": false,
+      "conn": "wireless",
+      "gaming": true
     },
     "connectivity": {
       "bluetooth": "none, wired 3.5 mm"
@@ -177544,7 +177551,8 @@
     ],
     "audio": {
       "form": "tws",
-      "anc": false
+      "anc": false,
+      "conn": "wireless"
     },
     "connectivity": {
       "bluetooth": "5.0"
@@ -177740,7 +177748,8 @@
     ],
     "audio": {
       "form": "open",
-      "anc": false
+      "anc": false,
+      "conn": "wireless"
     },
     "connectivity": {
       "bluetooth": "5.3"
@@ -177985,7 +177994,10 @@
     ],
     "audio": {
       "form": "over-ear",
-      "driver": "50 mm"
+      "driver": "50 mm",
+      "conn": "wired",
+      "plug": "3.5",
+      "gaming": true
     },
     "connectivity": {
       "bluetooth": "none, wired 3.5 mm + USB"
@@ -178126,7 +178138,8 @@
     ],
     "audio": {
       "form": "in-ear",
-      "anc": false
+      "anc": false,
+      "conn": "wireless"
     },
     "connectivity": {
       "bluetooth": "none, wired 3.5 mm"
@@ -178163,7 +178176,8 @@
     ],
     "audio": {
       "form": "tws",
-      "anc": true
+      "anc": true,
+      "conn": "wireless"
     },
     "connectivity": {
       "bluetooth": "5.3"
@@ -178620,7 +178634,9 @@
     ],
     "audio": {
       "form": "over-ear",
-      "anc": false
+      "anc": false,
+      "conn": "wireless",
+      "gaming": true
     },
     "connectivity": {
       "bluetooth": "none, wired 3.5 mm"
@@ -179119,7 +179135,10 @@
     "popularity": 35,
     "accent": "#2A2A2E",
     "audio": {
-      "form": "over-ear"
+      "form": "over-ear",
+      "conn": "wired",
+      "plug": "3.5",
+      "gaming": true
     },
     "connectivity": {
       "bluetooth": "none, wired 3.5 mm"
@@ -179161,7 +179180,8 @@
     "accent": "#2A2A2E",
     "audio": {
       "form": "tws",
-      "anc": true
+      "anc": true,
+      "conn": "wireless"
     },
     "connectivity": {
       "bluetooth": "5.2"
