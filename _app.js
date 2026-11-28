@@ -2655,11 +2655,9 @@ function detailView(p) {
             ${rows.length > 1 || verdict ? `<div class="pp-pills">${rows.length > 1 && rows[rows.length - 1].price > lo
               ? `<span class="hp good">${esc(x('lessDearest').replace('{n}', money(rows[rows.length - 1].price - lo)))}</span>` : ''}${verdict}</div>` : ''}
           </div>
-          ${rows.length > 1 ? `<ol class="ptop3">${rows.slice(0, 3).map((o, i) => `<li><a href="${esc(safeHref(o.url))}" target="_blank" rel="noopener noreferrer" data-shop="${esc(o.shop)}" data-pid="${esc(p.id)}" data-price="${o.price || ''}"><span>${esc(shopName(o.shop))}</span><b class="num">${amd(o.price)}</b></a></li>`).join('')}</ol>` : ''}
           <div class="pcta">
-            ${offs.length ? `<a class="btn" href="#/offers/${esc(p.id)}">${esc(x('allOffers'))} (${offersFor(p).length})</a>` : ''}
+            ${offs.length ? `<a class="btn" href="#/offers/${esc(p.id)}">${esc(x('checkPrices'))}</a>` : ''}
             <button class="btn${offs.length ? ' ghost' : ''}" data-cmp-btn="${esc(p.id)}">${esc(inC ? t('detail.in_compare') : t('detail.add_compare'))}</button>
-            ${offs.length ? `<p class="pnote">${esc(x('priceSrc'))} · ${esc(x('updated'))} ${esc(updatedOn())}</p>` : ''}
           </div>
         </div>
       </div>
@@ -2673,6 +2671,7 @@ function detailView(p) {
       .replace('{n}', offersFor(p).length).replace('{N}', nx(offersFor(p).length, 'offersLbl')).replace('{from}', fromShops(shopCount(offersFor(p)))))} →</a></p>` : ''}`
       : ''}
     </div>${PDP2 && rows.length ? `<a class="p2-more p2-shops" href="#/offers/${esc(p.id)}">${esc(x('allOffers'))}<span>${shopCount(offersFor(p))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
+    ${offs.length ? `<p class="note">${esc(x('priceSrc'))} · ${esc(x('updated'))} ${esc(updatedOn())}</p>` : ''}
 
 
     ${historyHTML(p)}
@@ -3282,8 +3281,8 @@ function paintCmpRes() {
   const cats = [...new Set(all.map(catOf))];
   if (CMP_TAG && !cats.includes(CMP_TAG)) CMP_TAG = '';
   const chip = $('#cmchip');
-  if (chip) chip.innerHTML = CMP_TAG ? `<button class="cmtag on cmchip" data-cmtag-clear="1" aria-label="${esc(catName(CMP_TAG))} ×">${esc(catName(CMP_TAG))}${CMP_BRAND ? ' · ' + esc(CMP_BRAND) : ''}<i aria-hidden="true">×</i></button>` : '';
-  { const inp = $('#cmq'), cw = chip && chip.firstElementChild ? chip.firstElementChild.offsetWidth : 0; if (inp) inp.style.paddingLeft = cw ? (cw + 20) + 'px' : ''; }
+  if (chip) chip.innerHTML = CMP_TAG ? `<button class="cmchip" data-cmtag-clear="1" aria-label="${esc(catName(CMP_TAG))} ×">${esc(catName(CMP_TAG))}${CMP_BRAND ? ' · ' + esc(CMP_BRAND) : ''}<i aria-hidden="true">×</i></button>` : '';
+  { const inp = $('#cmq'), cw = chip && chip.firstElementChild ? chip.firstElementChild.offsetWidth : 0; if (inp) { inp.style.paddingLeft = cw ? (cw + 20) + 'px' : ''; inp.placeholder = cw ? (({hy:'Որոնել',ru:'Поиск',en:'Search'})[st.lang] || 'Search') : t('nav.search_placeholder'); } }
   if (!CMP_TAG) {
     if (q) { const list = cmpCandidates(q); box.innerHTML = list.length ? list.map(cmpRow).join('') : `<p class="cmnone">${esc(x('emptyT'))}</p>`; return; }
     const tags = cats.length > 1 ? `<hr class="cmsep"><div class="cmtags">${cats.map(c => `<button class="cmtag" data-cmtag="${esc(c)}">${esc(catName(c))}</button>`).join('')}</div>` : '';
@@ -3540,7 +3539,7 @@ document.addEventListener('click', e => {
   const act = e.target.closest('[data-act]');
   const tag = e.target.closest('[data-cmtag]');
   if (tag) { CMP_TAG = tag.dataset.cmtag; CMP_BRAND = ''; paintCmpRes(); $('#cmq')?.focus(); return; }
-  if (e.target.closest('[data-cmtag-clear]')) { CMP_TAG = ''; CMP_BRAND = ''; paintCmpRes(); $('#cmq')?.focus(); return; }
+  if (e.target.closest('[data-cmtag-clear]')) { CMP_TAG = ''; CMP_BRAND = ''; if ($('#cmq')) $('#cmq').value = ''; paintCmpRes(); $('#cmq')?.focus(); return; }
   const br = e.target.closest('[data-cmbrand]');
   if (br) { CMP_BRAND = CMP_BRAND === br.dataset.cmbrand ? '' : br.dataset.cmbrand; paintCmpRes(); return; }
   const pair = e.target.closest('[data-pair]');

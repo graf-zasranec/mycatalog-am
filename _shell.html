@@ -1982,14 +1982,6 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 .cmsep{border:0;border-top:1px solid var(--line);margin:10px 0}
 .cmsec{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:14px 6px 4px}
 
-/* product page (review 3.4): top 3 shops under the price, narrower photo so they show without scrolling */
-.ptop3{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:6px}
-.ptop3 a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none;min-height:44px}
-.ptop3 li:first-child a{border-color:var(--brand)}
-.ptop3 a:hover{background:var(--surface)}
-.ptop3 span{color:var(--muted);font-weight:600}
-/* owner 28 Nov: photo big and centred; the top-3 list replaces the shop table on desktop */
-@media(min-width:801px){.product-page .pshotwrap{display:flex;justify-content:center;align-items:center}.product-page .pshotwrap>img{margin-inline:auto;width:min(94%,820px);max-height:600px;height:auto;object-fit:contain}.product-page .pdp-shoplist{display:none}}
 .cmtags{display:flex;flex-wrap:wrap;gap:8px;padding:4px 6px 10px}
 .cmtag{font:600 13px var(--ui);padding:8px 14px;min-height:36px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--text);cursor:pointer}
 .cmtag.on{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -2011,7 +2003,6 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 .bx-filter-quick{display:none!important} /* the bottom Apply stays */
 /* Deals burst keeps one width in every language so the nav does not shift */
 .nav a.nav-deal{min-width:96px;text-align:center}
-@media(max-width:800px){.ptop3{display:none}} /* phones: the PDP2 price bar and shop list already lead */
 
 /* owner 28 Nov: design batch - home pulse line instead of stats, neutral category tiles, wine savings colour */
 .bx-pulse{display:grid;gap:6px;color:rgba(255,255,255,.72);font-size:14px}
@@ -2031,10 +2022,6 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 /* product page header (owner 28 Nov): brand / tier beside the Catalog button; price source beside the buttons */
 .navrow:has(.pbrand){display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .pbrand{font-size:13px;color:var(--muted)}
-.pcta{flex-wrap:wrap;align-items:center}
-.pnote{font-size:12px;color:var(--muted);margin:8px 0 0}
-@media(min-width:801px){.product-page .pgrid{position:relative}.product-page .pside,.product-page .pcta{position:static}.product-page .pcta{display:flex;align-items:center}.product-page .pnote{position:absolute;left:0;margin:0;display:flex;align-items:center;height:var(--pcta-h,48px)}} /* price source far left, on the All offers row whatever the column heights */
-@media(max-width:800px){.product-page .pnote{flex-basis:100%;margin:12px 0 0}} /* phones: price source at the end of the block */
 
 /* owner 28 Nov: desktop header slims down once the page scrolls, like on phones */
 @media(min-width:801px){
@@ -2049,9 +2036,12 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 /* compare picker: chosen category sits inside the search bar */
 .cmqwrap{position:relative;display:flex;align-items:center}
 .cmqwrap #cmq{flex:1}
-#cmchip:not(:empty){position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:1}
-.cmchip{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 10px 4px 14px}
-.cmchip i{font-style:normal;font-size:16px;line-height:1;opacity:.85}
+#cmchip:not(:empty){position:absolute;left:6px;top:50%;transform:translateY(-50%);display:flex;z-index:1}
+.cmchip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 16px;border-radius:999px;border:0;background:var(--brand);color:#fff;font:600 14px/1 var(--ui);white-space:nowrap;cursor:pointer}
+.cmchip:hover{filter:brightness(1.08)}
+.cmchip i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:14px;line-height:1}
+.cmqwrap{margin-bottom:12px}.cmqwrap #cmq{margin:0;height:52px;min-height:52px;box-sizing:border-box}
+@media(max-width:800px){.cmqwrap #cmq{height:48px;min-height:48px;font-size:16px}.cmchip{height:36px;font-size:13px}}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>
