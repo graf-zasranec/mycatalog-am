@@ -2612,14 +2612,10 @@ function detailView(p) {
   const nSpecs = PDP2 ? GROUPS.reduce((n, [, rs]) => n + rs.filter(([k, get]) => specAllowed(k, p) && specVal(get, selectedProduct(p, SEL)) != null).length, 0) : 0;
   const top = rows[0];
   return `<div class="shell product-page${PDP2 ? ' pdp2' : ''}">
-    <div class="navrow">${backLink('#/', t('nav.catalog'))}
+    <div class="navrow">${backLink('#/', t('nav.catalog'))}<span class="pbrand">${esc(p.brand)}${tierLabel(p) ? ' / ' + esc(tierLabel(p)) : ''}${isNew(p) ? ' / ' + esc(x('newBadge')) : ''}</span>
       ${PDP2 ? `<a class="p2-cmp" href="#/compare" aria-label="${esc(t('nav.compare') || 'Compare')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/></svg><b>${st.cmp.length || ''}</b></a>` : ''}</div>
 
     <div class="pstage">
-      <div class="pmeta">
-        <span>${esc(p.brand)}${tierLabel(p) ? ' / ' + esc(tierLabel(p)) : ''}${isNew(p) ? ' / ' + esc(x('newBadge')) : ''}</span>
-        <span>${offs.length ? esc(nx(shopCount(offs), 'shops')) + ' · ' + esc(updatedOn()) : esc(noOffersLabel)}</span>
-      </div>
       <h1 class="pname"><span class="pn">${esc(fullName(p))}</span>${nameTag(p, SEL.size)}</h1>
       <div class="pgrid">
         <div class="pshotwrap" style="--t:${box[0] / 1000};--h:${(box[1] - box[0]) / 1000}"><img src="${esc(shot)}" ${productImageSet(shot)} alt="${esc(fullName(p))}" id="hpShot" fetchpriority="high">${PDP2 ? `<span class="p2-arc" aria-hidden="true"><i style="--c:${swatch(SEL.color || cols[0] || '')}"></i></span>` : ''}${otherShot ? `<span class="shot-note">${esc(x('otherColour'))}</span>` : ''}</div>
@@ -2660,6 +2656,7 @@ function detailView(p) {
             <button class="btn${offs.length ? ' ghost' : ''}" data-cmp-btn="${esc(p.id)}">${esc(inC ? t('detail.in_compare') : t('detail.add_compare'))}</button>
           </div>
         </div>
+        ${offs.length ? `<p class="pnote">${esc(x('priceSrc'))} · ${esc(x('updated'))} ${esc(updatedOn())}</p>` : ''}
       </div>
     </div>
 
@@ -2671,7 +2668,6 @@ function detailView(p) {
       .replace('{n}', offersFor(p).length).replace('{N}', nx(offersFor(p).length, 'offersLbl')).replace('{from}', fromShops(shopCount(offersFor(p)))))} →</a></p>` : ''}`
       : ''}
     </div>${PDP2 && rows.length ? `<a class="p2-more p2-shops" href="#/offers/${esc(p.id)}">${esc(x('allOffers'))}<span>${shopCount(offersFor(p))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
-    ${offs.length ? `<p class="note">${esc(x('priceSrc'))} · ${esc(x('updated'))} ${esc(updatedOn())}</p>` : ''}
 
 
     ${historyHTML(p)}
