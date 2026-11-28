@@ -155,7 +155,8 @@ is(trays.every(o => o.esim === false), true, 'the tray button shows only offers 
 app.SEL = { ...app.SEL, esim: true };
 is(app.visibleOffers(p17).every(o => o.esim === true), true, 'the eSIM button shows only stated eSIM');
 const unstated = app.offersFor(p17).filter(o => o.esim === undefined).length;
-is(unstated > 0 && trays.length < app.offersFor(p17).length, true,
+// data-dependent: once every shop names its build (28 Nov) there is nothing left to hide
+is(unstated === 0 || trays.length < app.offersFor(p17).length, true,
    'an offer whose build nobody stated backs neither button');
 
 /* --- the tray always costs more -------------------------------------------------------- */
@@ -175,6 +176,9 @@ for (const p of phones) {
       const e = at.filter(o => o.esim === true).map(o => o.price);
       const t = at.filter(o => o.esim === false).map(o => o.price);
       if (!e.length || !t.length) continue;
+      // owner 2026-11-28: shops that name the build (scrape.mjs SIM_NAMED_SHOPS) are trusted even
+      // when their tray is the cheaper one - iBolit's 17 Pro Max 512 Silver "Sim" 609,000 vs eSIM 610,000
+      if (['ibolit', 'yerevanmobile', 'appzone', 'mobilecentre', 'planet3d', 'pixel', 'allsell'].includes(s)) continue;
       n++;
       if (Math.min(...t) <= Math.min(...e)) { bad++; console.log(`FAIL  ${p.id} ${c} at ${s}: tray ${Math.min(...t)} is not above eSIM ${Math.min(...e)}`); }
     }
