@@ -2010,13 +2010,7 @@ const SHOPS = {
       return collectAppzone({get,match:matchPhone,pause:()=>sleep(DELAY_MS),products:phones,gone:()=>[404,410].includes(lastStatus())});
     }
   },
-  asbc: {
-    name: 'ASBC', site: 'https://catalog.asbc.am', note: 'Apple products — public retail prices',
-    async run() {
-      const {collectAsbc}=await import('./tools/asbc.mjs');
-      return collectAsbc({get,match:matchPhone,pause:()=>sleep(DELAY_MS)});
-    }
-  },
+  // asbc removed from better.am (owner, 28 Nov 2026): reader kept in tools/asbc.mjs, not crawled
   ispace: {
     name: 'iSpace', site: 'https://ispace.am', note: 'Apple Premium Reseller',
     async run() {
