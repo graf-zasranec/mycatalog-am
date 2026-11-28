@@ -1948,7 +1948,11 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 .bx-deal>img{right:3%!important;left:auto;top:6%!important;width:46%!important;height:88%!important;object-fit:contain;object-position:right center}
 @media(max-width:800px){.bx-deal>img{right:4%!important;top:8%!important;width:42%!important;height:84%!important}}
 /* owner 28 Nov: header search in the nav's type size, slimmer pill */
-@media(min-width:801px){.topnav .srch input{height:38px;font-size:.875rem;font-weight:600;padding-left:38px;border-radius:19px}.topnav .srch input::placeholder{font-size:.875rem;font-weight:500}.topnav .srch{max-width:440px}}
+@media(min-width:801px){.topnav .srch input{height:38px;font-size:.875rem;font-weight:600;padding-left:40px;border-radius:19px}.topnav .srch input::placeholder{font-size:.875rem;font-weight:500}.topnav .srch{max-width:440px;min-width:180px}
+ .topnav .srch-go{top:50%;transform:translateY(-50%);left:4px;width:32px;height:32px}}
+/* 801-1279px: nav + search + language + theme must fit one row; shrink the nav, never push the right side off */
+@media(min-width:801px) and (max-width:1279px){.topnav{flex-wrap:nowrap!important;gap:10px}.topnav .nav a{padding:8px 7px;font-size:.8125rem}.topnav .nav a.nav-deal{padding:8px 12px}.topnav .srch{max-width:none;flex:1 1 auto}.topnav .mast-r,.topnav .langs,.topnav .th{flex-shrink:0}}
+@media(min-width:801px) and (max-width:1023px){.topnav .nav a:not(.nav-deal):nth-child(n+4){display:none}}
 
 @media (min-width:801px) and (max-width:1000px){
   .topnav{height:auto;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
