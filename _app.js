@@ -1831,6 +1831,7 @@ function card(p) {
   return `<article class="pcard" data-id="${esc(p.id)}">
     <div class="pshot">
       ${!rows.length ? `<span class="badge na">${esc(x('notSold'))}</span>`
+        : onDeals() && (typeof DROPS !== 'undefined') && DROPS.find(d => d.id === p.id) ? (d => `<span class="badge dchg dn">↓${Math.round(d.fall / (d.lo + d.fall) * 100)}%</span>`)(DROPS.find(d => d.id === p.id)) // owner 28 Nov: every Deals card says why it is there
         : Math.abs(p.dchg || 0) >= 5 ? `<span class="badge dchg ${p.dchg < 0 ? 'dn' : 'up'}" title="${esc(({hy:'վերջին գնափոփոխությունը, 7 օրվա ընթացքում',ru:'последнее изменение цены, за 7 дней',en:'latest price change, within 7 days'})[st.lang])}">${p.dchg < 0 ? '↓' : '↑'}${String(Math.abs(p.dchg)).replace('.', st.lang === 'en' ? '.' : ',')}%</span>`
         : isNew(p) ? `<span class="badge">${esc(x('newBadge'))}</span>` : ''}
       <button class="fav" data-cmp="${esc(p.id)}" data-cat="${esc(catOf(p))}" aria-pressed="${st.cmp.includes(p.id)}"
@@ -2612,7 +2613,7 @@ function detailView(p) {
   const top = rows[0];
   return `<div class="shell product-page${PDP2 ? ' pdp2' : ''}">
     <div class="navrow">${backLink('#/', t('nav.catalog'))}
-      <nav class="crumb"><span>${esc(p.brand)}</span><span>›</span><span>${esc(p.name)}</span></nav>${PDP2 ? `<a class="p2-cmp" href="#/compare" aria-label="${esc(t('nav.compare') || 'Compare')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/></svg><b>${st.cmp.length || ''}</b></a>` : ''}</div>
+      ${PDP2 ? `<a class="p2-cmp" href="#/compare" aria-label="${esc(t('nav.compare') || 'Compare')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/></svg><b>${st.cmp.length || ''}</b></a>` : ''}</div>
 
     <div class="pstage">
       <div class="pmeta">
