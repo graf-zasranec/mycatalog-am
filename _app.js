@@ -1837,7 +1837,7 @@ function card(p, giftGuide) {
   return `<article class="pcard" data-id="${esc(p.id)}">
     <div class="pshot">
       ${!rows.length ? `<span class="badge na">${esc(x('notSold'))}</span>`
-        : onDeals() && (typeof DROPS !== 'undefined') && DROPS.find(d => d.id === p.id) ? (d => `<span class="badge dchg dn">↓${Math.round(d.fall / (d.lo + d.fall) * 100)}%</span>`)(DROPS.find(d => d.id === p.id)) // owner 28 Nov: every Deals card says why it is there
+        : onDeals() && (typeof DROPS !== 'undefined') && DROPS.find(d => d.id === p.id) ? (d => `<span class="badge dchg dn big">↓${Math.round(d.fall / (d.lo + d.fall) * 100)}%</span>`)(DROPS.find(d => d.id === p.id)) // owner 28 Nov: every Deals card says why it is there
         : Math.abs(p.dchg || 0) >= 5 ? `<span class="badge dchg ${p.dchg < 0 ? 'dn' : 'up'}" title="${esc(({hy:'վերջին գնափոփոխությունը, 7 օրվա ընթացքում',ru:'последнее изменение цены, за 7 дней',en:'latest price change, within 7 days'})[st.lang])}">${p.dchg < 0 ? '↓' : '↑'}${String(Math.abs(p.dchg)).replace('.', st.lang === 'en' ? '.' : ',')}%</span>`
         : isNew(p) ? `<span class="badge">${esc(x('newBadge'))}</span>` : ''}
       <button class="fav" data-cmp="${esc(p.id)}" data-cat="${esc(catOf(p))}" aria-pressed="${st.cmp.includes(p.id)}"
@@ -1872,7 +1872,9 @@ function resClass(r) {
   return L >= 7680 ? '8K' : L >= 6144 ? '6K' : L >= 5120 ? '5K' : L >= 3840 ? '4K'
     : S >= 1440 && L >= 3440 ? 'UWQHD' : S >= 1440 ? '2K' : L >= 1920 ? 'Full HD' : 'HD';
 }
-function cardFacts(p, v) {
+const JUNK_FACT = /^(none|null|undefined|n\/a|-|—)?$/i; // a literal "none" chip showed on Harman Kardon cards
+function cardFacts(p, v) { return cardFacts0(p, v).filter(x => !JUNK_FACT.test(String(x).replace(/<[^>]+>/g, '').trim())); }
+function cardFacts0(p, v) {
   // A TV or monitor is chosen by its screen: the size is on the name already, so the chips are
   // what kind of picture - resolution class, panel, and for monitors the refresh rate.
   if (SIZE_TAG.has(p.category)) {
