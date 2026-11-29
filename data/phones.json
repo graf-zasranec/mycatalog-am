@@ -7906,6 +7906,11 @@
         "ram": 8,
         "storage": 256,
         "priceAmd": 174900
+      },
+      {
+        "ram": 8,
+        "storage": 128,
+        "priceAmd": 178000
       }
     ],
     "display": {
@@ -70929,6 +70934,11 @@
         "ram": 16,
         "storage": 1024,
         "priceAmd": 515600
+      },
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 429000
       }
     ],
     "display": {
@@ -179395,6 +179405,806 @@
     ],
     "sources": [
       "https://intl.nothing.tech/products/cmf-buds-2a"
+    ]
+  },
+  {
+    "id": "lenovo-yoga-slim-9-14ill10",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "Yoga Slim 9 14ILL10",
+    "aliases": [
+      "Lenovo Yoga Slim 9 14ILL10"
+    ],
+    "tier": "flagship",
+    "priceAmd": 899000,
+    "priceAmdMax": 899000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 32,
+        "storage": 1024,
+        "priceAmd": 899000
+      }
+    ],
+    "display": {
+      "size": 14,
+      "resolution": "3840x2400",
+      "type": "OLED",
+      "refresh": 120,
+      "touch": true
+    },
+    "battery": {
+      "capacity": 75
+    },
+    "chipset": {
+      "name": "Intel Core Ultra 7 258V"
+    },
+    "graphics": {
+      "name": "Intel Arc Graphics 140V",
+      "type": "integrated"
+    },
+    "body": {
+      "weight": 1230
+    },
+    "colors": [
+      "Tidal Teal"
+    ],
+    "summaryEn": "Lenovo Yoga Slim 9 14ILL10: 14-inch laptop with Intel Core Ultra 7 258V, 32 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_Slim_9_14ILL10_Spec.pdf",
+      "https://redstore.am/en/product/lenovo-yoga-slim-9-14ill10",
+      "https://redstore.am/en/product/lenovo-yoga-slim-9i-14ill10"
+    ]
+  },
+  {
+    "id": "lenovo-yoga-7-2-in-1-16ahp9-ryzen-7-8840hs",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "Yoga 7 2-in-1 16AHP9 Ryzen 7 8840HS",
+    "aliases": [
+      "LENOVO YOGA 7 16AHP9"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 426900,
+    "priceAmdMax": 426900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 426900
+      }
+    ],
+    "display": {
+      "size": 16,
+      "resolution": "1920x1200",
+      "type": "IPS",
+      "touch": true
+    },
+    "battery": {
+      "capacity": 71
+    },
+    "chipset": {
+      "name": "AMD Ryzen 7 8840HS"
+    },
+    "graphics": {
+      "name": "AMD Radeon 780M",
+      "type": "integrated"
+    },
+    "body": {
+      "weight": 1990
+    },
+    "os": "Windows 11",
+    "colors": [
+      "Arctic Grey"
+    ],
+    "summaryEn": "Lenovo Yoga 7 2-in-1 16AHP9 Ryzen 7 8840HS: 16-inch laptop with AMD Ryzen 7 8840HS, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_7_2_in_1_16AHP9_Spec.pdf",
+      "https://appzone.am/en/Assortment/lenovo-yoga-7-16ahp9/"
+    ]
+  },
+  {
+    "id": "lenovo-thinkpad-e16-gen-3-core-7-240h",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "ThinkPad E16 Gen 3 Core 7 240H",
+    "aliases": [
+      "Lenovo THINKPAD E16 GEN 3"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 403000,
+    "priceAmdMax": 403000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 403000
+      }
+    ],
+    "display": {
+      "size": 16,
+      "resolution": "1920x1200",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core 7 240H"
+    },
+    "graphics": {
+      "name": "Intel Graphics",
+      "type": "integrated"
+    },
+    "body": {
+      "weight": 1650
+    },
+    "os": "Windows 11",
+    "colors": [
+      "Black"
+    ],
+    "summaryEn": "Lenovo ThinkPad E16 Gen 3 Core 7 240H: 16-inch laptop with Intel Core 7 240H, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_E16_Gen_3_Intel_Spec.pdf",
+      "https://appzone.am/en/Assortment/lenovo-thinkpad-e16-gen-3/"
+    ]
+  },
+  {
+    "id": "lenovo-ideapad-slim-3-15iwc11-83rr00lsus",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "IdeaPad Slim 3 15IWC11 83RR00LSUS",
+    "aliases": [
+      "Lenovo IdeaPad Slim 3 Core 5 8GB I 256GB 15IWC11 (83RR00LSUS)"
+    ],
+    "tier": "mid",
+    "priceAmd": 289000,
+    "priceAmdMax": 289000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 8,
+        "storage": 256,
+        "priceAmd": 289000
+      }
+    ],
+    "display": {
+      "size": 15.3,
+      "resolution": "1920x1200",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core 5 320"
+    },
+    "graphics": {
+      "name": "Intel Graphics",
+      "type": "integrated"
+    },
+    "os": "Windows 11 Home",
+    "summaryEn": "Lenovo IdeaPad Slim 3 15IWC11 83RR00LSUS: 15.3-inch laptop with Intel Core 5 320, 8 GB RAM and a 256 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IWC11_Spec.pdf",
+      "https://allsell.am/en/lenovo-ideapad-slim-3-core-5-8gb-i-256gb-15iwc11-83rr00lsus"
+    ]
+  },
+  {
+    "id": "lenovo-ideapad-slim-3-15iwc11-83rr0000us",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "IdeaPad Slim 3 15IWC11 83RR0000US",
+    "aliases": [
+      "Lenovo IdeaPad Slim 3 Core 7 16GB I 512GB 15IWC11 (83RR0000US)"
+    ],
+    "tier": "mid",
+    "priceAmd": 359000,
+    "priceAmdMax": 359000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 359000
+      }
+    ],
+    "display": {
+      "size": 15.3,
+      "resolution": "1920x1200",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core 7 350"
+    },
+    "graphics": {
+      "name": "Intel Graphics",
+      "type": "integrated"
+    },
+    "os": "Windows 11 Home",
+    "summaryEn": "Lenovo IdeaPad Slim 3 15IWC11 83RR0000US: 15.3-inch laptop with Intel Core 7 350, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IWC11_Spec.pdf",
+      "https://allsell.am/en/lenovo-ideapad-slim-3-core-7-16gb-i-512gb-15iwc11-83rr0000us"
+    ]
+  },
+  {
+    "id": "lenovo-legion-5-15irx10-83ly00wvrk",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "Legion 5 15IRX10 i7-14700HX RTX 5070",
+    "aliases": [
+      "Lenovo Legion 5 Core i7 16GB I 512GB 15IRX10 OLED (83LY00WVRK)"
+    ],
+    "tier": "flagship",
+    "priceAmd": 1025000,
+    "priceAmdMax": 1025000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 1025000
+      }
+    ],
+    "display": {
+      "size": 15.1,
+      "resolution": "2560x1600",
+      "type": "OLED",
+      "refresh": 165
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core i7-14700HX"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5070",
+      "type": "dedicated"
+    },
+    "body": {
+      "weight": 1900
+    },
+    "os": "Windows 11 Home",
+    "colors": [
+      "Eclipse Black"
+    ],
+    "summaryEn": "Lenovo Legion 5 15IRX10 i7-14700HX RTX 5070: 15.1-inch laptop with Intel Core i7-14700HX, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15IRX10_Spec.pdf",
+      "https://allsell.am/en/lenovo-legion-5-core-i7-16gb-i-512gb-15irx10-oled-83ly00wvrk"
+    ]
+  },
+  {
+    "id": "lenovo-legion-9-18iax10-ultra-9-275hx",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "Legion 9 18IAX10 Ultra 9 275HX RTX 5080",
+    "aliases": [
+      "Lenovo Legion 9 Core Ultra 9 32GB I 1TB 18IAX10 (83EYCTO1WW)"
+    ],
+    "tier": "flagship",
+    "priceAmd": 2085000,
+    "priceAmdMax": 2085000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 32,
+        "storage": 1024,
+        "priceAmd": 2085000
+      }
+    ],
+    "display": {
+      "size": 18,
+      "resolution": "3840x2400",
+      "type": "IPS"
+    },
+    "battery": {
+      "capacity": 99.9
+    },
+    "chipset": {
+      "name": "Intel Core Ultra 9 275HX"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5080",
+      "type": "dedicated"
+    },
+    "os": "Windows 11 Home",
+    "colors": [
+      "Eclipse Black"
+    ],
+    "summaryEn": "Lenovo Legion 9 18IAX10 Ultra 9 275HX RTX 5080: 18-inch laptop with Intel Core Ultra 9 275HX, 32 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight"
+    ],
+    "sources": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_9_18IAX10_Spec.pdf",
+      "https://allsell.am/en/lenovo-legion-9-core-ultra-9-32gb-i-1tb-18iax10-83eycto1ww"
+    ]
+  },
+  {
+    "id": "lenovo-yoga-7i-2-in-1-14iph11-ultra-5-322",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "Yoga 7i 2-in-1 14IPH11 Ultra 5 322",
+    "aliases": [
+      "Lenovo Yoga 7 14IPH11 Ultra 5 8GB I 512GB"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 372000,
+    "priceAmdMax": 372000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 8,
+        "storage": 512,
+        "priceAmd": 372000
+      }
+    ],
+    "display": {
+      "size": 14,
+      "resolution": "1920x1200",
+      "type": "OLED",
+      "touch": true
+    },
+    "battery": {
+      "capacity": 70
+    },
+    "chipset": {
+      "name": "Intel Core Ultra 5 322"
+    },
+    "graphics": {
+      "name": "Intel Graphics",
+      "type": "integrated"
+    },
+    "os": "Windows 11",
+    "summaryEn": "Lenovo Yoga 7i 2-in-1 14IPH11 Ultra 5 322: 14-inch laptop with Intel Core Ultra 5 322, 8 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight"
+    ],
+    "sources": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_7_2_in_1_14IPH11_Spec.pdf",
+      "https://allsell.am/en/lenovo-yoga-7-14iph11-ultra-5-8gb-i-512gb"
+    ]
+  },
+  {
+    "id": "asus-vivobook-15-f1502va-sb96",
+    "category": "laptop",
+    "brand": "ASUS",
+    "name": "Vivobook 15 F1502VA-SB96 i9-13900H",
+    "aliases": [
+      "Asus Vivobook 15 Core i9 16GB I 1TB F1502VA-SB96"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 439000,
+    "priceAmdMax": 439000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 1024,
+        "priceAmd": 439000
+      }
+    ],
+    "display": {
+      "size": 15.6,
+      "resolution": "1920x1080"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core i9-13900H"
+    },
+    "graphics": {
+      "name": "Intel Graphics",
+      "type": "integrated"
+    },
+    "os": "Windows 11",
+    "summaryEn": "Asus Vivobook 15 F1502VA-SB96 i9-13900H: 15.6-inch laptop with Intel Core i9-13900H, 16 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://allsell.am/en/asus-vivobook-15-core-i9-16gb-i-1tb-f1502va-sb96"
+    ]
+  },
+  {
+    "id": "asus-vivobook-15-f1504ma-wb51",
+    "category": "laptop",
+    "brand": "ASUS",
+    "name": "Vivobook 15 F1504MA-WB51 Core 5 315",
+    "aliases": [
+      "Asus Vivobook 15 F1504MA-WB51 i5-315 8GB I 256GB (90NB17I2-M01D50)"
+    ],
+    "tier": "mid",
+    "priceAmd": 269000,
+    "priceAmdMax": 269000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 8,
+        "storage": 256,
+        "priceAmd": 269000
+      }
+    ],
+    "display": {
+      "size": 15.6,
+      "resolution": "1920x1080",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core 5 315"
+    },
+    "graphics": {
+      "name": "Intel Graphics",
+      "type": "integrated"
+    },
+    "body": {
+      "weight": 1700
+    },
+    "summaryEn": "Asus Vivobook 15 F1504MA-WB51 Core 5 315: 15.6-inch laptop with Intel Core 5 315, 8 GB RAM and a 256 GB SSD.",
+    "unsure": [
+      "popularity",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://allsell.am/en/asus-vivobook-15-f1504ma-wb51-i5-315-8gb-i-256gb-90nb17i2-m01d50",
+      "https://redstore.am/en/product/asus-vivobook-15-f1504ma-wb51c5",
+      "https://redstore.am/en/product/asus-vivobook-15-f1504m"
+    ]
+  },
+  {
+    "id": "asus-zenbook-14-ux3480ka-u1130w",
+    "category": "laptop",
+    "brand": "ASUS",
+    "name": "Zenbook 14 UX3480KA Ryzen AI 5 330",
+    "aliases": [
+      "ASUS Zenbook 14 Ryzen AI 5 16GB I 256GB UX3480KA-U1130W"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 499000,
+    "priceAmdMax": 499000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 256,
+        "priceAmd": 499000
+      }
+    ],
+    "display": {
+      "size": 14,
+      "resolution": "1920x1200",
+      "type": "OLED",
+      "refresh": 60,
+      "touch": true
+    },
+    "battery": {},
+    "chipset": {
+      "name": "AMD Ryzen AI 5 330"
+    },
+    "graphics": {
+      "name": "AMD Radeon Graphics",
+      "type": "integrated"
+    },
+    "os": "Windows 11 Home",
+    "colors": [
+      "Arctic Blue"
+    ],
+    "summaryEn": "Asus Zenbook 14 UX3480KA Ryzen AI 5 330: 14-inch laptop with AMD Ryzen AI 5 330, 16 GB RAM and a 256 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://www.asus.com/laptops/for-home/zenbook/asus-zenbook-14-ux3480-amd/techspec/",
+      "https://allsell.am/en/asus-zenbook-14-ryzen-ai-5-16gb-i-256gb-ux3480ka-u1130w"
+    ]
+  },
+  {
+    "id": "hp-hyperx-omen-15-ga0070wm",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "HyperX OMEN 15-GA0070WM",
+    "aliases": [
+      "HP HyperX Omen 15-ga0070wm Ultra 7 16GB I 1TB RTX 5060 (DK3S0UA#ABA)"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 597000,
+    "priceAmdMax": 597000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 1024,
+        "priceAmd": 597000
+      }
+    ],
+    "display": {
+      "size": 15.3,
+      "resolution": "1920x1200",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 7 255H"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5060",
+      "type": "dedicated"
+    },
+    "os": "Windows 11",
+    "colors": [
+      "Black"
+    ],
+    "summaryEn": "HP HyperX OMEN 15-GA0070WM: 15.3-inch laptop with Intel Core Ultra 7 255H, 16 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://allsell.am/en/hp-omen-15-ga0070wm-ultra-7-255h-16gb-i-1tb-dk3s0ua-aba",
+      "https://redstore.am/en/product/hp-hyperx-omen-15-ga0070wm"
+    ]
+  },
+  {
+    "id": "hp-omnibook-3-16-by0299nr",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "OmniBook 3 16-BY0299NR",
+    "aliases": [
+      "HP OmniBook 3 16-BY0299NR"
+    ],
+    "tier": "budget",
+    "priceAmd": 259000,
+    "priceAmdMax": 259000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 8,
+        "storage": 512,
+        "priceAmd": 259000
+      }
+    ],
+    "display": {
+      "size": 16,
+      "resolution": "1920x1200",
+      "type": "IPS",
+      "touch": true
+    },
+    "battery": {},
+    "chipset": {
+      "name": "AMD Ryzen 3 7320U"
+    },
+    "graphics": {
+      "name": "AMD Radeon 610M",
+      "type": "integrated"
+    },
+    "summaryEn": "HP OmniBook 3 16-BY0299NR: 16-inch laptop with AMD Ryzen 3 7320U, 8 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://redstore.am/en/product/hp-omnibook-3-16-by0299nr"
+    ]
+  },
+  {
+    "id": "hp-omnibook-3-17-dg0099nr",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "OmniBook 3 17-DG0099NR",
+    "aliases": [
+      "HP OmniBook 3 AI 17-DG0099NR"
+    ],
+    "tier": "mid",
+    "priceAmd": 359000,
+    "priceAmdMax": 359000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 8,
+        "storage": 512,
+        "priceAmd": 359000
+      }
+    ],
+    "display": {
+      "size": 17.3,
+      "resolution": "1920x1080",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 5 225U"
+    },
+    "graphics": {
+      "name": "Intel Graphics",
+      "type": "integrated"
+    },
+    "summaryEn": "HP OmniBook 3 17-DG0099NR: 17.3-inch laptop with Intel Core Ultra 5 225U, 8 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://redstore.am/en/product/hp-omnibook-3-ai-17-dg0099nr"
+    ]
+  },
+  {
+    "id": "dell-latitude-5450-ultra-5-135u",
+    "category": "laptop",
+    "brand": "Dell",
+    "name": "Latitude 5450 Ultra 5 135U",
+    "aliases": [
+      "DELL LATITUDE 5450"
+    ],
+    "tier": "mid",
+    "priceAmd": 269000,
+    "priceAmdMax": 269000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 256,
+        "priceAmd": 269000
+      }
+    ],
+    "display": {
+      "size": 14,
+      "resolution": "1920x1080",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 5-135U"
+    },
+    "graphics": {
+      "name": "Intel Graphics",
+      "type": "integrated"
+    },
+    "os": "Windows 11",
+    "summaryEn": "Dell Latitude 5450 Ultra 5 135U: 14-inch laptop with Intel Core Ultra 5-135U, 16 GB RAM and a 256 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://appzone.am/en/Assortment/dell-latitude-5450/"
+    ]
+  },
+  {
+    "id": "honor-magicbook-x16-5301aplp-ryzen-5",
+    "category": "laptop",
+    "brand": "Honor",
+    "name": "MagicBook X16 Ryzen 5 6600H (5301APLP)",
+    "aliases": [
+      "Honor MagicBook X16 GOH-X 5301APLP Ryzen 5 16GB I 1TB"
+    ],
+    "tier": "mid",
+    "priceAmd": 359900,
+    "priceAmdMax": 359900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 1024,
+        "priceAmd": 359900
+      }
+    ],
+    "display": {
+      "size": 16,
+      "resolution": "1920x1200",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "AMD Ryzen 5 6600H"
+    },
+    "graphics": {
+      "name": "AMD Radeon 660M",
+      "type": "integrated"
+    },
+    "summaryEn": "Honor MagicBook X16 Ryzen 5 6600H (5301APLP): 16-inch laptop with AMD Ryzen 5 6600H, 16 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://allsell.am/en/honor-magicbook-x16-goh-x-5301aplp-ryzen-5-16gb-i-1tb"
+    ]
+  },
+  {
+    "id": "acer-aspire-go-15-ag15-21p-r42z",
+    "category": "laptop",
+    "brand": "Acer",
+    "name": "Aspire Go 15 AG15-21P-R42Z",
+    "aliases": [
+      "Acer Aspire Go 15 AG15-21P-R42Z"
+    ],
+    "tier": "budget",
+    "priceAmd": 229000,
+    "priceAmdMax": 229000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 8,
+        "storage": 128,
+        "priceAmd": 229000
+      }
+    ],
+    "display": {
+      "size": 15.6,
+      "resolution": "1920x1080",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "AMD Ryzen 3"
+    },
+    "graphics": {
+      "name": "AMD Radeon 610M",
+      "type": "integrated"
+    },
+    "body": {
+      "weight": 1740
+    },
+    "summaryEn": "Acer Aspire Go 15 AG15-21P-R42Z: 15.6-inch laptop with AMD Ryzen 3, 8 GB RAM and a 128 GB SSD.",
+    "unsure": [
+      "popularity",
+      "battery.capacity",
+      "chipset.name"
+    ],
+    "sources": [
+      "https://redstore.am/en/product/acer-aspire-go-15-ag15-21p-r42z"
     ]
   }
 ]
