@@ -2125,6 +2125,11 @@ html[data-theme="dark"] .pprice .trend.up{background:#3D3108;color:#F6D25C}
 /* review 29 Nov: tap targets - the card + gets a 44px hit area (same look), the tray x stays round */
 .pcard .fav{position:relative}.pcard .fav::after{content:"";position:absolute;inset:-9px}
 .cs-clear{flex:none;width:36px;min-width:36px}
+
+/* 29 Nov owner: brand line stays on the Catalog button's row; too long -> the end is cut, never wraps */
+.navrow:has(.pbrand){flex-wrap:nowrap}
+.navrow .backbtn{flex:none}
+.pbrand{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>

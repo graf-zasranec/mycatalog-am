@@ -2632,7 +2632,7 @@ function detailView(p) {
   const nSpecs = PDP2 ? GROUPS.reduce((n, [, rs]) => n + rs.filter(([k, get]) => specAllowed(k, p) && specVal(get, selectedProduct(p, SEL)) != null).length, 0) : 0;
   const top = rows[0];
   return `<div class="shell product-page${PDP2 ? ' pdp2' : ''}">
-    <div class="navrow">${backLink('#/', t('nav.catalog'))}<span class="pbrand">${esc(p.brand)}${tierLabel(p) ? ' / ' + esc(tierLabel(p)) : ''}${isFold(p) ? ' / ' + esc(foldL(0)) : ''}${isNew(p) ? ' / ' + esc(x('newBadge')) : ''}</span>
+    <div class="navrow">${backLink('#/', t('nav.catalog'))}<span class="pbrand">${esc(p.brand)}${tierLabel(p) && !isFold(p) ? ' / ' + esc(tierLabel(p)) : ''}${isFold(p) ? ' / ' + esc(foldL(0)) : ''}${isNew(p) ? ' / ' + esc(x('newBadge')) : ''}</span>
       ${PDP2 ? `<a class="p2-cmp" href="#/compare" aria-label="${esc(t('nav.compare') || 'Compare')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/></svg><b>${st.cmp.length || ''}</b></a>` : ''}</div>
 
     <div class="pstage">
