@@ -82,11 +82,23 @@
     // starting at once: their controls must not wait for a slow photo.
     const hero = document.querySelector?.('#masthero .bx-deal img');
     const go = () => requestAnimationFrame(() => setTimeout(start, 0));
-    if (!hero || hero.complete) go();
+    if (!hero) go();
     else {
-      let done = false; const once = () => { if (!done) { done = true; go(); } };
-      hero.addEventListener('load', once, { once: true }); hero.addEventListener('error', once, { once: true });
-      setTimeout(once, 1200);
+      let done = false;
+      const once = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(limit);
+        go();
+      };
+      const limit = setTimeout(once, 1200);
+      // A loaded image can still be waiting to decode when the catalogue starts parsing.
+      if (typeof hero.decode === 'function') hero.decode().then(once, once);
+      else if (hero.complete) once();
+      else {
+        hero.addEventListener('load', once, { once: true });
+        hero.addEventListener('error', once, { once: true });
+      }
     }
   }
   // Installable app (owner, 2026-10-16): registered after load so it never delays the first paint.
