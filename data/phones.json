@@ -96879,12 +96879,14 @@
     "brand": "De'Longhi",
     "name": "ECAM470.85 Coffee Machine",
     "aliases": [
-      "DELONGHI ECAM470.85.MB"
+      "DELONGHI ECAM470.85.MB",
+      "ELETTA ULTRA ECAM470.85.MB",
+      "Ավտոմատ սրճեփ մեքենաներ De'Longhi ELETTA ULTRA ECAM470.85.MB"
     ],
     "tier": "upper-mid",
     "priceAmd": 519000,
-    "priceAmdMax": 519000,
-    "popularity": 35,
+    "priceAmdMax": 519900,
+    "popularity": 40,
     "accent": "#5C6470",
     "variants": [
       {
@@ -160860,42 +160862,6 @@
     "appliance": {
       "type": "automatic_coffee"
     }
-  },
-  {
-    "id": "de-longhi-eletta-ultra-ecam470-85-mb",
-    "category": "coffee",
-    "brand": "De'Longhi",
-    "name": "ELETTA ULTRA ECAM470.85.MB",
-    "aliases": [
-      "Ավտոմատ սրճեփ մեքենաներ De'Longhi ELETTA ULTRA ECAM470.85.MB"
-    ],
-    "tier": "upper-mid",
-    "priceAmd": 519900,
-    "priceAmdMax": 519900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 519900
-      }
-    ],
-    "display": {},
-    "battery": {},
-    "summaryEn": "De'Longhi ELETTA ULTRA ECAM470.85.MB.",
-    "unsure": [
-      "popularity",
-      "display",
-      "chipset",
-      "battery.capacity"
-    ],
-    "appliance": {
-      "type": "automatic_coffee"
-    },
-    "colors": [
-      "Silver"
-    ]
   },
   {
     "id": "de-longhi-primadonna-aromatic-ecam630-75-tsm",
