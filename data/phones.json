@@ -181508,5 +181508,50 @@
     "sources": [
       "https://www.logitech.com/en-us/shop/p/mk345-keyboard-mouse-wireless.920-006481"
     ]
+  },
+  {
+    "id": "xiaomi-openwear-stereo",
+    "category": "headphones",
+    "brand": "Xiaomi",
+    "name": "OpenWear Stereo",
+    "aliases": [
+      "Xiaomi OpenWear Stereo",
+      "M2319E1"
+    ],
+    "tier": "mid",
+    "priceAmd": 59000,
+    "priceAmdMax": 59000,
+    "audio": {
+      "type": "Open-ear earbuds",
+      "form": "open",
+      "conn": "wireless"
+    },
+    "body": {
+      "weight": 9.6,
+      "ip": "IP54"
+    },
+    "battery": {
+      "life": "Up to 7.5 hours per charge, 38.5 hours with charging case"
+    },
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 59000
+      }
+    ],
+    "connectivity": {
+      "bluetooth": "5.3",
+      "usb": "USB-C charging case"
+    },
+    "summaryEn": "Open-ear wireless earbuds weighing 9.6 g each, with up to 38.5 hours of listening with the charging case.",
+    "colors": [
+      "Cosmic Gray",
+      "Sandstone Beige"
+    ],
+    "sources": [
+      "https://www.mi.com/global/product/xiaomi-openwear-stereo/specs/",
+      "https://www.mi.com/global/support/faq/details/KA-267973/"
+    ]
   }
 ]
