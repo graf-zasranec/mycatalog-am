@@ -84,7 +84,7 @@ const X = {
     kinds: { console: 'Կոնսոլ', handheld: 'Ձեռքի կոնսոլ', controller: 'Ջոյստիկ', wheel: 'Ղեկ', vr: 'VR ակնոց', drone: 'Դրոն', camera: 'Տեսախցիկ', gimbal: 'Ստաբիլիզատոր', mic: 'Միկրոֆոն', other: 'Այլ' },
     findL: 'Որոնել', showN: 'Ցույց տալ {n}', filtersT: 'Զտիչներ', closeL: 'Փակել',
     atShop: '{shop}', lessDearest: 'ամենաթանկ խանութից {n} ֏ ցածր',
-    histNone: '{c}-ի գնի պատմությունը կսկսվի հաջորդ գիշերային թարմացումից', histLow: 'Ամենացածրը {d}-ից ի վեր', histAbove: '{p}%-ով բարձր ամենացածր գնից ({d})', histLowLine: 'Ամենացածրը {d}-ից՝ {n} ֏ ({d2})', histWhat: 'օրվա ամենացածր գինը՝ {c}', histKeys: 'Սլաքներով կարդացեք ամեն օրը', histLowest: 'Ամենացածր',
+    histNone: '{c}-ի գնի պատմությունը կսկսվի հաջորդ գիշերային թարմացումից', histLow: 'Ամենամատչելին {d}-ից ի վեր', histAbove: '{p}%-ով բարձր ամենացածր գնից ({d})', histLowLine: 'Ամենացածրը {d}-ից՝ {n} ֏ ({d2})', histWhat: 'օրվա ամենացածր գինը՝ {c}', histKeys: 'Սլաքներով կարդացեք ամեն օրը', histLowest: 'Ամենացածր',
     spotT: 'Օրվա առաջարկը', blogSub: 'Գների, համեմատման և տեխնիկայի ընտրության մասին', faqL: 'Հաճախ տրվող հարցեր', allPosts: 'Բոլոր հոդվածները', readL: 'Կարդալ',
     dealUsual: 'սովորական գնից {n} ֏ ցածր', otherColour: 'Լուսանկարում կարող է այլ գույն լինել', sourcesL: 'Աղբյուրներ', dealDrop: '↓ {n} ֏ {d}-ից', prevL: 'Նախորդը', nextL: 'Հաջորդը',
     formF: 'Տեսակ', forms: { tws: 'Անլար (TWS)', 'in-ear': 'Լարով ականջակալներ', full: 'Գլխին՝ ականջների վրա', neckband: 'Պարանոցի շուրջ', open: 'Բաց / սեղմակով' },
@@ -2174,7 +2174,7 @@ function catalogView() {
     <div class="fscrim" data-fsclose="1"></div>
     ${filterBar()}
     <div class="chips" id="chips"></div>
-    <div class="resbar" id="results"><${hd}>${esc(title)}</${hd}><span class="cnt" id="rescnt"></span></div><div class="budget-row" id="budgetrow">${budgetChips()}</div>
+    <div class="resbar" id="results"><${hd}>${esc(title)}</${hd}><span class="cnt" id="rescnt"></span></div>
     <div id="searchhint" aria-live="polite">${searchHint(st.q)}</div>
     <div class="grid" id="gridbox" data-nosnippet></div>
     <div id="pager"></div>
@@ -2576,7 +2576,7 @@ function detailView(p) {
   let verdict = '';
   if (hs.length > 1 && lo != null && hs[hs.length - 1].v === lo) {
     const lowPt = hs.reduce((a, b) => b.v < a.v ? b : a), low = lowPt.v, pct = (lo - low) / low * 100;
-    verdict = lo <= low ? `<span class="hp good"><b>${esc(({hy:'Գնելու համար ամենալավ ժամանակը',ru:'Лучшее время для покупки',en:'Best time to buy'})[st.lang] || '')}</b> · ${esc(x('histLow').replace('{d}', dmy(hs[0].d).slice(0, 5)))}</span>`
+    verdict = lo <= low ? `<span class="hp good">${esc(x('histLow').replace('{d}', dmy(hs[0].d).slice(0, 5)))}</span>`
       : `<span class="hp warn">${esc(x('histAbove').replace('{p}', pct < 10 ? pct.toFixed(1) : Math.round(pct)).replace('{d}', dmy(lowPt.d).slice(0, 5)))}</span>`;
   }
   // Every finish the maker lists. The picture follows the choice where a colour has its own
@@ -2652,7 +2652,7 @@ function detailView(p) {
           ${stors.length ? `<div class="og"><label>${esc(t(storageLabel(p)))}</label>
             <div class="bs">${(() => { const pr = stors.map(sv => { const o = selectionOffers(p, { ...SEL, storage: sv }).map(z => +z.price).filter(z => z > 0); return o.length ? Math.min(...o) : 0; }), got = pr.filter(Boolean), lo = Math.min(...got), hi = Math.max(...got);
               // owner 29 Nov: each size shows its lowest price; cheapest size green, dearest wine
-              return stors.map((sv, i) => `<button data-storage="${sv}" class="${sv === SEL.storage ? 'on' : ''}${sold(p, 'storage', sv) ? '' : ' na'}${pr[i] ? ' hasp' : ''}"${sold(p, 'storage', sv) ? '' : ` title="${esc(x('notSold'))}"`} aria-pressed="${sv === SEL.storage}">${esc(gb(sv, p.variantUnit))}${pr[i] ? `<small class="sp num${got.length > 1 && pr[i] === lo ? ' lo' : got.length > 1 && pr[i] === hi ? ' hi' : ''}">${money(pr[i])} ֏</small>` : ''}</button>`).join(''); })()}</div></div>` : ''}
+              return stors.map((sv, i) => `<button data-storage="${sv}" class="${sv === SEL.storage ? 'on' : ''}${sold(p, 'storage', sv) ? '' : ' na'}${pr[i] ? ' hasp' : ''}"${sold(p, 'storage', sv) ? '' : ` title="${esc(x('notSold'))}"`} aria-pressed="${sv === SEL.storage}">${esc(gb(sv, p.variantUnit))}</button>`).join(''); })()}</div></div>` : ''}
           ${simOpts.length ? `<div class="og"><label>${esc(t('f.sim'))}</label>
             <div class="bs">${simOpts.map(([n, want]) =>
               `<button data-esim="${want ? 1 : 0}" class="${SEL.esim === want ? 'on' : ''}${SEL.esim === want || selectionOffers(p, { ...SEL, esim: want }).length ? '' : ' na'}"${SEL.esim === want || selectionOffers(p, { ...SEL, esim: want }).length ? '' : ` title="${esc(x('notSold'))}"`} aria-pressed="${SEL.esim === want}">${n}</button>`).join('')}</div></div>` : ''}
@@ -2665,7 +2665,7 @@ function detailView(p) {
           ${PDP2 && keys.length ? `<ul class="p2-keys">${keys.map(([k, v]) => `<li><span>${esc(t(k === 'f.storage' ? storageLabel(p) : k))}</span> ${esc(tr(v, st.lang))}</li>`).join('')}</ul>
           <button type="button" class="p2-more" data-p2-specs>${esc(t('detail.full_specs'))}<span>${nSpecs}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}
           <div class="pprice2">
-            <span class="lb">${offs.length ? esc(x('bestPrice')) : esc(noOffersLabel)}${offs.length && cfgLbl ? ' · ' + esc(cfgLbl) : ''}</span>
+            ${offs.length ? '' : `<span class="lb">${esc(noOffersLabel)}</span>`}
             <div class="pp-row"><b class="num">${hasShownPrice ? money(shownPrice) + ' ֏' : '—'}</b>${rows.length ? `<a class="pp-at" href="${esc(safeHref(rows[0].url))}" target="_blank" rel="noopener noreferrer" data-shop="${esc(rows[0].shop)}" data-pid="${esc(p.id)}" data-price="${rows[0].price || ''}">${esc(x('atShop').replace('{shop}', shopName(rows[0].shop)))}</a>` : ''}</div>
             ${rows.length > 1 || verdict ? `<div class="pp-pills">${rows.length > 1 && rows[rows.length - 1].price > lo
               ? `<span class="hp good">${esc(x('lessDearest').replace('{n}', money(rows[rows.length - 1].price - lo)))}</span>` : ''}${verdict}</div>` : ''}
@@ -4041,7 +4041,7 @@ function bxTopAndMore(keys,flags,pool){
   const more=[shop,...rest].filter(Boolean),n=more.length+flags.filter(k=>bxFilterGroupBody(k,pool)).length;
   const active=/bx-filter-active/.test(more.join('')+flagHTML),open=BX_FILTER_OPEN.has('more')?BX_FILTER_OPEN.get('more'):active;
   return `${top.join('')}${n?`<details class="bx-more-filters" data-bx-section="more" ${open?'open':''}><summary>${esc(bxFilterWord('more'))} <span class="num">${n}</span></summary><div class="bx-spec-fields">${more.join('')}</div><div class="bx-flag-fields">${flagHTML}</div></details>`:''}`;}
-function bxFilterFormBody(barHTML){const pool=inView(),bar=barHTML||filterBar(),keys=[...bar.matchAll(/<details[^>]*data-drop="([^"]+)"/g)].map(m=>m[1]).filter(k=>!['brand','price','shop','sort'].includes(k));const flags=[...bar.matchAll(/<button class="toggle[^"]*" data-f="([^"]+)"/g)].map(m=>m[1]);const cats=[...new Set(DATA.filter(hasReal).map(catOf))];return `<form class="bx-filter-form"><div class="bx-filter-head"><h2>${esc(x('filtersT'))}</h2><button type="submit" class="bx-filter-quick">${esc(x('applyF'))}</button><button type="button" class="bx-filter-close" data-fsclose="1" aria-label="${esc(x('closeL'))}">×</button></div><div class="bx-filter-fields">${st.cat?'':bxCategoryChoices(cats)}${bxChipGroup('brand',pool)}<fieldset class="bx-fieldset"><legend>${esc(t('filter.price'))} · ֏</legend><div class="bx-price-inputs"><label>${esc(t('common.from'))}<input name="min" type="number" inputmode="numeric" min="0" step="1" data-bx-min value="${st.pmin!==PMIN?st.pmin:''}" placeholder="${money(PMIN)} ֏"></label><label>${esc(t('common.to'))}<input name="max" type="number" inputmode="numeric" min="0" step="1" data-bx-max value="${st.pmax!==PMAX?st.pmax:''}" placeholder="${money(PMAX)} ֏"></label></div><div class="bx-budgets">${[100000,300000,1000000].map(n=>`<button type="button" data-bx-budget="${n}" title="${esc(bxFilterWord('budget'))} ${money(n)} ֏" aria-label="${esc(bxFilterWord('budget'))} ${money(n)} ֏">≤${n>=1e6?n/1e6+'M':n/1e3+'K'}</button>`).join('')}</div><p class="bx-filter-error" role="alert" hidden></p></fieldset>${bxTopAndMore(keys,flags,pool)}</div><div class="bx-filter-actions"><button type="button" data-rm="all">${esc(t('common.reset'))}</button><button type="submit" class="bx-apply">${esc(x('applyF'))}</button></div></form>`;}
+function bxFilterFormBody(barHTML){const pool=inView(),bar=barHTML||filterBar(),keys=[...bar.matchAll(/<details[^>]*data-drop="([^"]+)"/g)].map(m=>m[1]).filter(k=>!['brand','price','shop','sort'].includes(k));const flags=[...bar.matchAll(/<button class="toggle[^"]*" data-f="([^"]+)"/g)].map(m=>m[1]);const cats=[...new Set(DATA.filter(hasReal).map(catOf))];return `<form class="bx-filter-form"><div class="bx-filter-head"><h2>${esc(x('filtersT'))}</h2><button type="submit" class="bx-filter-quick">${esc(x('applyF'))}</button><button type="button" class="bx-filter-close" data-fsclose="1" aria-label="${esc(x('closeL'))}">×</button></div><div class="bx-filter-fields">${st.cat?'':bxCategoryChoices(cats)}${bxChipGroup('brand',pool)}<fieldset class="bx-fieldset"><legend>${esc(t('filter.price'))} · ֏</legend><div class="bx-price-inputs"><label>${esc(t('common.from'))}<input name="min" type="number" inputmode="numeric" min="0" step="1" data-bx-min value="${st.pmin!==PMIN?st.pmin:''}" placeholder="${money(PMIN)} ֏"></label><label>${esc(t('common.to'))}<input name="max" type="number" inputmode="numeric" min="0" step="1" data-bx-max value="${st.pmax!==PMAX?st.pmax:''}" placeholder="${money(PMAX)} ֏"></label></div><p class="bx-filter-error" role="alert" hidden></p></fieldset>${bxTopAndMore(keys,flags,pool)}</div><div class="bx-filter-actions"><button type="button" data-rm="all">${esc(t('common.reset'))}</button><button type="submit" class="bx-apply">${esc(x('applyF'))}</button></div></form>`;}
 function bxRestoreFilters(force=false){const bar=document.querySelector('#fbar');if(!bar)return;let panel=document.querySelector('.bx-filter-sidebar');const signature=bxFilterSignature();if(panel&&!force&&panel.dataset.signature===signature)return;if(!panel){panel=document.createElement('aside');panel.className='bx-filter-sidebar';panel.setAttribute('aria-label',x('filtersT'));bar.before(panel);}panel.dataset.signature=signature;panel.innerHTML=bxFilterForm();}
 // On a phone the sidebar is a closed sheet (display:none) until "Filters" is tapped. Building it
 // inside the route change was a third of going back to the catalogue on a phone, for a form
