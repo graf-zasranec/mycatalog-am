@@ -181067,5 +181067,56 @@
     "colors": [
       "Black"
     ]
+  },
+  {
+    "id": "hp-elitebook-655-g10-ryzen-5-pro-7530u",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "EliteBook 655 G10 Ryzen 5 PRO 7530U",
+    "aliases": [
+      "HP PROBOOK 655 G10",
+      "HP ProBook 655 G10"
+    ],
+    "tier": "mid",
+    "priceAmd": 289000,
+    "priceAmdMax": 289000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 289000
+      }
+    ],
+    "display": {
+      "size": 15.6,
+      "resolution": "1920x1080",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "AMD Ryzen 5 PRO 7530U"
+    },
+    "graphics": {
+      "name": "AMD Radeon Graphics",
+      "type": "integrated"
+    },
+    "body": {
+      "weight": 1770
+    },
+    "os": "Windows 11",
+    "colors": [
+      "Silver"
+    ],
+    "summaryEn": "HP EliteBook 655 G10: 15.6-inch laptop with AMD Ryzen 5 PRO 7530U, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://support.hp.com/au-en/document/ish_7657563-7657691-16",
+      "https://appzone.am/en/Assortment/hp-probook-655-g10/"
+    ]
   }
 ]
