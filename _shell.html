@@ -2085,28 +2085,9 @@ html[data-theme="dark"] .bs button .sp.lo{color:#87d7b0}html[data-theme="dark"] 
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .hist .hlow,html:not([data-theme="light"]) .hist .hlab.good{fill:#87d7b0}html:not([data-theme="light"]) .hist .hhigh,html:not([data-theme="light"]) .hist .hlab.bad{fill:#F0B8C2}}
 html[data-theme="dark"] .hist .hlow,html[data-theme="dark"] .hist .hlab.good{fill:#87d7b0}html[data-theme="dark"] .hist .hhigh,html[data-theme="dark"] .hist .hlab.bad{fill:#F0B8C2}
 
-/* 29 Nov owner test: calmer home grid. One deal tile + summary, then one even row of categories
-   with the photo on one baseline and "from X" under the name. Phone: even category rail. */
-@media (min-width:801px){
- .bx-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto}
- .bx-deal{grid-column:1/span 4;grid-row:1;min-height:340px}
- .bx-summary{grid-column:5/span 2;grid-row:1}
- .bx-categories{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
- .bx-categories .bx-category{grid-column:auto;min-height:0;height:auto;display:flex;flex-direction:column;align-items:flex-start;padding:12px 14px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
- .bx-categories .bx-category .bx-art{position:static;inset:auto;order:-1;width:100%;height:96px;display:flex;align-items:flex-end;justify-content:center;margin:0 0 10px;transform:none}
- .bx-categories .bx-category .bx-art img{position:static;width:auto;height:auto;max-width:100%;max-height:92px;object-fit:contain;transform:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.14))}
- .bx-categories .bx-category h2{font-size:15px;line-height:1.25;margin:0;white-space:normal}
- .bx-categories .bx-category p{font-size:12.5px;margin:4px 0 0;color:var(--muted)}
- .bx-categories .bx-category p b{color:var(--text);font-variant-numeric:tabular-nums}
- .bx-categories .bx-category :is(.bx-count,.bx-type){display:none}
- .bx-categories .bx-all .bx-art svg{width:44px;height:44px;margin-bottom:24px}
-}
-@media (max-width:800px){
- .bx-categories .bx-category{flex:0 0 100px;width:100px;min-width:100px;height:auto;min-height:88px}
- .bx-categories .bx-category h2{white-space:nowrap;text-align:center;font-size:11.5px;line-height:1.2;max-width:100px}
- .bx-categories .bx-category .bx-art{background:none;border:0;width:52px;height:52px;padding:0}
-}
-
+/* 29 Nov owner: home keeps its grid; only cosmetics - "from" price in tabular ink, photos a bit smaller on one soft shadow */
+.bx-category p b{color:var(--text);font-variant-numeric:tabular-nums}
+@media (min-width:801px){.bx-category .bx-art img{object-fit:contain;transform:scale(.86);transform-origin:50% 100%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.16))}}
 /* 29 Nov owner: price on one line across a row of cards, whatever the number of shop rows below */
 @media (min-width:801px){.pcard .poffers{min-height:76px}.pcard .pbody>.pfoot:last-child{margin-bottom:86px}}
 </style>
