@@ -585,7 +585,9 @@ function histSeries(p, stor, scr, ram = null, cpu = null) {
       : pt.t && multi && !bySize(pt.t) && smallScr && pt.t[base] != null ? pt.t[base]
       : (!pt.t && smallest && smallScr ? pt.lo : null) })).filter(pt => pt.v != null);
 }
+let HPID = null;
 function historyHTML(p) {
+  if (HPID !== p.id) { HPID = p.id; HRANGE = 0; }   // a range picked on one product must not cut another's chart
   if (!(HIST()[p.id] || []).length) { HCUR = null; return ''; }
   const stor = SEL.id === p.id ? SEL.storage : null, scr = SEL.id === p.id ? SEL.size : null;
   const multiScr = new Set((p.variants || []).map(v => v.size).filter(v => v != null)).size > 1;
@@ -2650,9 +2652,7 @@ function detailView(p) {
           ${rams.length > 1 ? `<div class="og"><label>${esc(t('f.ram'))}</label>
             <div class="bs">${rams.map(r => `<button data-ram="${r}" class="${r === SEL.ram ? 'on' : ''}${sold(p, 'ram', r) ? '' : ' na'}"${sold(p, 'ram', r) ? '' : ` title="${esc(x('notSold'))}"`} aria-pressed="${r === SEL.ram}">${esc(gb(r))}</button>`).join('')}</div></div>` : ''}
           ${stors.length ? `<div class="og"><label>${esc(t(storageLabel(p)))}</label>
-            <div class="bs">${(() => { const pr = stors.map(sv => { const o = selectionOffers(p, { ...SEL, storage: sv }).map(z => +z.price).filter(z => z > 0); return o.length ? Math.min(...o) : 0; }), got = pr.filter(Boolean), lo = Math.min(...got), hi = Math.max(...got);
-              // owner 29 Nov: each size shows its lowest price; cheapest size green, dearest wine
-              return stors.map((sv, i) => `<button data-storage="${sv}" class="${sv === SEL.storage ? 'on' : ''}${sold(p, 'storage', sv) ? '' : ' na'}${pr[i] ? ' hasp' : ''}"${sold(p, 'storage', sv) ? '' : ` title="${esc(x('notSold'))}"`} aria-pressed="${sv === SEL.storage}">${esc(gb(sv, p.variantUnit))}</button>`).join(''); })()}</div></div>` : ''}
+            <div class="bs">${stors.map(sv => `<button data-storage="${sv}" class="${sv === SEL.storage ? 'on' : ''}${sold(p, 'storage', sv) ? '' : ' na'}"${sold(p, 'storage', sv) ? '' : ` title="${esc(x('notSold'))}"`} aria-pressed="${sv === SEL.storage}">${esc(gb(sv, p.variantUnit))}</button>`).join('')}</div></div>` : ''}
           ${simOpts.length ? `<div class="og"><label>${esc(t('f.sim'))}</label>
             <div class="bs">${simOpts.map(([n, want]) =>
               `<button data-esim="${want ? 1 : 0}" class="${SEL.esim === want ? 'on' : ''}${SEL.esim === want || selectionOffers(p, { ...SEL, esim: want }).length ? '' : ' na'}"${SEL.esim === want || selectionOffers(p, { ...SEL, esim: want }).length ? '' : ` title="${esc(x('notSold'))}"`} aria-pressed="${SEL.esim === want}">${n}</button>`).join('')}</div></div>` : ''}
@@ -3637,7 +3637,7 @@ document.addEventListener('click', e => {
   if (cbrand) { const b = cbrand.dataset.cqb;
     st.brands = st.brands.includes(b) ? st.brands.filter(z => z !== b) : st.brands.concat(b);
     save(); $('#main').innerHTML = constructView(); return; }
-  if (e.target.closest('[data-cs-clear]')) { st.cmp = []; save(); paintTray(); $$('[data-cmp].on').forEach(b => b.classList.remove('on')); return; }
+  if (e.target.closest('[data-cs-clear]')) { st.cmp = []; save(); paintTray(); render(true); return; }   // re-render so every + and 'In compare' resets
   const hr = e.target.closest('[data-hrange]');
   if (hr) { HRANGE = +hr.dataset.hrange; document.querySelectorAll('[data-hrange]').forEach(b => b.setAttribute('aria-pressed', b === hr)); hIdx = -1; histHide(); paintHist(); return; }
   const bud = e.target.closest('[data-budget]');
@@ -3991,7 +3991,7 @@ function bxDealA(h,cls=''){const p=byId(h.id),config=initialConfig(p),rows=bxHer
 function bxMastHero(){const h=bxHero();const listed=DATA.filter(hasReal).length;return `<section class="bx-grid" aria-label="Better.am"><h1 class="vh">${esc(({hy:'Սարքերի գների համեմատություն Հայաստանում',ru:'Сравнение цен на технику в Армении',en:'Compare electronics prices in Armenia'})[st.lang]||'Better.am')}</h1>
 ${bxDealA(h)}
 
-<section class="bx-summary" aria-label="${esc(bxText('better'))}">${(()=>{const d=bxTopDeals()[0],p=d&&byId(d.id),dr=p&&(typeof DROPS!=='undefined'?DROPS:[]).find(x=>x.id===p.id);const L=({hy:['Թարմացվել է','Այսօրվա ամենամեծ անկումը'],ru:['Обновлено','Самое большое снижение сегодня'],en:['Updated','Biggest drop today']})[st.lang]||['Updated','Biggest drop today'];return `<div class="bx-pulse"><span>${esc(L[0])} ${esc(updatedOn().slice(0,5))}</span>${dr?`<a href="#/p/${esc(p.id)}">${esc(L[1])}: <b>${esc(fullName(p))} −${Math.round(dr.fall/(dr.lo+dr.fall)*100)}%</b></a>`:''}</div>`;})()}<div><h2>${esc(bxText('better'))}</h2><p>${esc(bxText('picks'))}</p></div><div class="bx-suggest">${['Apple','Samsung','Sony','Dyson'].map(q=>`<button type="button" data-bx-search="${q}">${q}</button>`).join('')}</div></section>
+<section class="bx-summary" aria-label="${esc(bxText('better'))}">${(()=>{const d=bxTopDeals()[0],p=d&&byId(d.id),dr=p&&(typeof DROPS!=='undefined'?DROPS:[]).find(x=>x.id===p.id);const L=({hy:['Թարմացվել է','Այսօրվա առաջարկը'],ru:['Обновлено','Самое большое снижение сегодня'],en:['Updated','Biggest drop today']})[st.lang]||['Updated','Biggest drop today'];return `<div class="bx-pulse"><span>${esc(L[0])} ${esc(updatedOn().slice(0,5))}</span>${dr?`<a href="#/p/${esc(p.id)}">${esc(L[1])}: <b>${esc(fullName(p))} −${Math.round(dr.fall/(dr.lo+dr.fall)*100)}%</b></a>`:''}</div>`;})()}<div><h2>${esc(bxText('better'))}</h2><p>${esc(bxText('picks'))}</p></div><div class="bx-suggest">${['Apple','Samsung','Sony','Dyson'].map(q=>`<button type="button" data-bx-search="${q}">${q}</button>`).join('')}</div></section>
 <div class="bx-categories">${BX_DATA.categories.map(c=>{const cat=catOf(byId(c.product)||{category:c.id});const pool=DATA.filter(p=>catOf(p)===cat&&hasReal(p)),min=Math.min(...pool.map(p=>offersFor(p)[0]?.price).filter(v=>v>0));return `<a class="bx-category bx-${c.id}" href="#/c/${esc(cat)}"><h2>${esc(bxText(c.id))}</h2><p>${esc(bxText('from'))} <b>${Number.isFinite(min)?money(min)+' ֏':'—'}</b></p><span class="bx-art">${bxPhoto(c.photo,byId(c.product)?.name||bxText(c.id))}</span><span class="bx-count">${pool.length} ${esc(bxText('models'))}</span><span class="bx-type">${bxIcon(c.id)}</span></a>`;}).join('')}${`<a class="bx-category bx-all" href="#/catalog"><h2>${esc(({hy:'Բոլորը',ru:'Все',en:'All'})[st.lang]||'All')}</h2><span class="bx-art"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span></a>`}</div></section>`;}
 
 function bxObserveHeader(){const h=document.querySelector('.topnav');if(!h)return;const update=()=>document.documentElement.style.setProperty('--bx-header-height',Math.ceil(h.getBoundingClientRect().height)+'px');new ResizeObserver(update).observe(h,{box:'border-box'});update();}

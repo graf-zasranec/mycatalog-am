@@ -124,7 +124,7 @@ const blogList = (spec, ready = false, list = phones) => {
     return true;
   });
   const fall = id => { const d = DROPS.find(x => x.id === id); return d ? d.fall / (d.lo + d.fall) : 0; };
-  hits.sort(q.sort === 'drop' ? (a, b) => fall(b.id) - fall(a.id) : q.sort === 'shops' ? (a, b) => shopsNow(b.id) - shopsNow(a.id) || lowNow(a.id) - lowNow(b.id) : q.sort === 'popular' ? (a, b) => (b.popularity || 0) - (a.popularity || 0) || lowNow(a.id, ready) - lowNow(b.id, ready) : (a, b) => lowNow(a.id, ready) - lowNow(b.id, ready));
+  hits.sort(q.sort === 'drop' ? (a, b) => fall(b.id) - fall(a.id) : q.sort === 'shops' ? (a, b) => shopsNow(b.id) - shopsNow(a.id) || lowNow(a.id, ready) - lowNow(b.id, ready) : q.sort === 'popular' ? (a, b) => (b.popularity || 0) - (a.popularity || 0) || lowNow(a.id, ready) - lowNow(b.id, ready) : (a, b) => lowNow(a.id, ready) - lowNow(b.id, ready));
   return hits.slice(0, n).map(p => p.id);
 };
 
@@ -156,7 +156,8 @@ for (const p of phones) {
   let i = pts.length - 1;
   // A shop leaving (owner removed Vesta/ASBC 28 Nov) can only raise the lowest price, never fake a fall,
   // so earlier days with MORE shops stay in the run; only a new shop arriving starts it again.
-  while (i > 0 && pts[i - 1].shops >= last.shops) i--;
+  // ...and the walk stops at the first day a shop joined, wherever the count ends (review 29 Nov)
+  while (i > 0 && pts[i - 1].shops >= last.shops && pts[i].shops <= pts[i - 1].shops) i--;
   const run = pts.slice(i);
   if (run.length < 7) continue;
   // the LAST day the higher price was seen, so a price that bounced back up and down again is
@@ -1272,7 +1273,7 @@ for (const lang of LANGS) {
 <div style="overflow-x:auto"><table><thead><tr><th>Магазин</th><th>Конфигурация</th><th>Цена</th></tr></thead>
 <tbody>${offs.filter(o => o.inStock !== false).map(o => `<tr><td>${esc(shopName(o.shop))}</td><td>${esc(configLabel(p, o, t))}</td><td>${amd(o.price)}${o.preorder ? ' · Предзаказ' : ''}</td></tr>`).join('')}</tbody></table></div>
 </details></section>` : '';
-    const page = HEAD({ title: guideTitle || fitTitle(t.title(n), n, lang), desc: guideIntro || DESC(p, lang), url, img, ld, lang, path, robots: thinProduct ? 'noindex,follow' : '' }) + `
+    const page = HEAD({ title: guideTitle ? (guideTitle.length > 60 ? guideTitle.replace(/ \| Better\.am$/, '') : guideTitle) : fitTitle(t.title(n), n, lang), desc: guideIntro || DESC(p, lang), url, img, ld, lang, path, robots: thinProduct ? 'noindex,follow' : '' }) + `
 <header><a href="${R}${app}">Better.am</a></header>
 <nav class="bc" aria-label="Breadcrumb"><a href="${R}${app}">Better.am</a> › <a href="${R}${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a> › <span>${esc(n)}</span></nav>
 <main>
