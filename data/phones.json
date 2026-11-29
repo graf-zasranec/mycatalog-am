@@ -181185,5 +181185,59 @@
     "sources": [
       "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx5060-o8g/techspec/"
     ]
+  },
+  {
+    "id": "logitech-m190",
+    "category": "accessory",
+    "brand": "Logitech",
+    "name": "Wireless Mouse M190",
+    "aliases": [
+      "Logitech M190",
+      "Wireless Mouse M190"
+    ],
+    "tier": "budget",
+    "priceAmd": 7900,
+    "priceAmdMax": 7900,
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 7900
+      }
+    ],
+    "connectivity": {
+      "usb": "USB receiver"
+    },
+    "summaryEn": "Full-size wireless optical mouse with a USB receiver.",
+    "sources": [
+      "https://www.logitech.com/en-us/shop/p/m190-wireless-mouse"
+    ]
+  },
+  {
+    "id": "logitech-mk270",
+    "category": "accessory",
+    "brand": "Logitech",
+    "name": "MK270 Wireless Keyboard and Mouse Combo",
+    "aliases": [
+      "Logitech MK270",
+      "MK270 Wireless Keyboard and Mouse Combo"
+    ],
+    "tier": "budget",
+    "priceAmd": 11200,
+    "priceAmdMax": 11200,
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 11200
+      }
+    ],
+    "connectivity": {
+      "usb": "USB receiver"
+    },
+    "summaryEn": "Full-size wireless keyboard and mouse set with a USB receiver. Up to 36 months of keyboard battery life and 12 months for the mouse.",
+    "sources": [
+      "https://www.logitech.com/en-us/shop/p/mk270-wireless-keyboard-mouse"
+    ]
   }
 ]
