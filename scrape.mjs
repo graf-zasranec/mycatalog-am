@@ -943,6 +943,15 @@ function expandHandColours(r) {
     .map(c => (al[c] && own.includes(al[c]) ? al[c] : colorOf(c, own)) || null).filter(Boolean))];
   return got.length ? got.map(color => ({ ...r, color })) : [{ ...r, color: '' }];
 }
+// Eldorado's reader writes the shop's own word ("Grey", "Green") and the crawl then drops any
+// colour that is not one of the product's names, so the Honor 400 Pro "Lunar Grey" and the Poco
+// X7 Pro "Green" (Nebula Green) lost their colour (29 Nov 2026: ~50 multi-colour offers). Map it
+// onto the catalogue's name, then try the title, then the hand aliases; else keep the raw word.
+function eldoradoColour(id, r) {
+  const own = (phoneById[id] || {}).colors || [];
+  if (!own.length) return r.color;
+  return (r.color && (colorLoose(r.color, own) || aliasColour(id, r.color))) || colorOf(r.title || '', own) || r.color;
+}
 function colorOf(text, colors) {
   const h = String(text).toLowerCase();
   let hit = null;
@@ -1564,6 +1573,11 @@ if (process.argv[2] === '--selftest') {
     if (colorLoose('Jetblack', ['Jet Black', 'Silver']) !== 'Jet Black' || colorLoose('Levender', ['Lavender', 'Black']) !== 'Lavender'
         || colorLoose('Cosmic Orange', ['Cosmic Orange']) !== 'Cosmic Orange' || colorLoose('Purple Fog', ['Midnight', 'Blue']) !== null) {
       bad++; console.log('FAIL colorLoose');
+    }
+    // Eldorado writes the shop's short word; eldoradoColour maps it with colorLoose (29 Nov 2026)
+    if (colorLoose('Grey', ['Black', 'Lunar Gray']) !== 'Lunar Gray' || colorLoose('Green', ['Nebula Green', 'Obsidian Black', 'Poco Yellow']) !== 'Nebula Green'
+        || colorLoose('Pink', ['White', 'Black']) !== null) {
+      bad++; console.log('FAIL Eldorado shop colour words');
     }
     const named = istyleVariants('&quot;variants&quot;:' + JSON.stringify([{ id: 8, price_override: 469000, is_active: true, stock: 3,
       attribute_values: [{ id: 6, attribute: { name: { en: 'Color' } }, value: { en: '#E48448' }, color_label: { en: 'Cosmic Orange' } },
@@ -2923,7 +2937,7 @@ const SHOPS = {
         if (!id || !r.price || r.price <= 0 || !safeUrl(r.url) || !/^\d{4}-\d{2}-\d{2}$/.test(r.checked || '')) continue;
         out.push({ id, price: r.price, title: r.title, url: r.url,
           storage: phoneById[id]?.variantUnit === 'mm' ? storageOf(r.title) : (r.storage ?? storageOf(r.title)),
-          ram: r.ram ?? ramOf(r.title), color: r.color || undefined, seen: r.checked, checkedAt: r.checkedAt, inStock: r.inStock !== false,
+          ram: r.ram ?? ramOf(r.title), color: eldoradoColour(id, r) || undefined, seen: r.checked, checkedAt: r.checkedAt, inStock: r.inStock !== false,
           ...(r.preorder ? { preorder: true } : {}) });
       }
       return out;
