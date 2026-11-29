@@ -181146,5 +181146,44 @@
     "sources": [
       "https://www.logitech.com/en-us/shop/p/m185-wireless-mouse.910-003922"
     ]
+  },
+  {
+    "id": "asus-prime-rtx-5060-8gb-oc",
+    "category": "component",
+    "brand": "ASUS",
+    "name": "Prime GeForce RTX 5060 8GB OC",
+    "aliases": [
+      "PRIME-RTX5060-O8G",
+      "90YV0N10-M0NA00",
+      "ASUS Prime GeForce RTX 5060 8GB GDDR7 OC"
+    ],
+    "tier": "mid",
+    "priceAmd": 269900,
+    "priceAmdMax": 269900,
+    "popularity": 28,
+    "accent": "#5C6470",
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5060",
+      "type": "discrete"
+    },
+    "variants": [
+      {
+        "ram": null,
+        "storage": 8,
+        "priceAmd": 269900
+      }
+    ],
+    "battery": {},
+    "summaryEn": "Triple-fan GeForce RTX 5060 graphics card with 8 GB of GDDR7, three DisplayPort 2.1b ports and one HDMI 2.1b port.",
+    "unsure": [
+      "popularity"
+    ],
+    "variantUnit": "vram",
+    "colors": [
+      "Black"
+    ],
+    "sources": [
+      "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx5060-o8g/techspec/"
+    ]
   }
 ]
