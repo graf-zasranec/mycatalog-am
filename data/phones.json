@@ -181449,5 +181449,64 @@
     "sources": [
       "https://www.samsung.com/kz_ru/monitors/gaming/odyssey-3d-g90xf-27-inch-165hz-uhd-ls27fg900xixci/"
     ]
+  },
+  {
+    "id": "logitech-g-pro-x-tkl-lightspeed",
+    "category": "accessory",
+    "brand": "Logitech",
+    "name": "G PRO X TKL LIGHTSPEED (English International)",
+    "aliases": [
+      "Logitech G PRO X TKL LIGHTSPEED",
+      "920-012136",
+      "920-012148"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 83000,
+    "priceAmdMax": 83000,
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 83000
+      }
+    ],
+    "summaryEn": "Tenkeyless mechanical gaming keyboard with LIGHTSPEED wireless connectivity and an English International QWERTY layout.",
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "sources": [
+      "https://www.logitechg.com/en-eu/shop/p/pro-x-tkl-wireless-keyboard.920-012136",
+      "https://www.logitechg.com/en-eu/shop/p/pro-x-tkl-wireless-keyboard.920-012148"
+    ]
+  },
+  {
+    "id": "logitech-mk345-us",
+    "category": "accessory",
+    "brand": "Logitech",
+    "name": "MK345 Comfort Wireless Combo (English US)",
+    "aliases": [
+      "920-006481"
+    ],
+    "tier": "budget",
+    "priceAmd": 19900,
+    "priceAmdMax": 19900,
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 19900
+      }
+    ],
+    "connectivity": {
+      "usb": "USB receiver"
+    },
+    "summaryEn": "Wireless full-size keyboard and mouse combo with English US QWERTY key legends.",
+    "colors": [
+      "Black"
+    ],
+    "sources": [
+      "https://www.logitech.com/en-us/shop/p/mk345-keyboard-mouse-wireless.920-006481"
+    ]
   }
 ]
