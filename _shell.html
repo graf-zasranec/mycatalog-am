@@ -2052,6 +2052,63 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 html .badge.dchg.up{background:#FFEFB8;color:#5C4200}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .badge.dchg.up{background:#3D3108;color:#F6D25C}}
 html[data-theme="dark"] .badge.dchg.up{background:#3D3108;color:#F6D25C}
+
+/* 29 Nov owner: budget chips above the list, popular picks in empty results, fuller empty Compare */
+.budget-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.budget-row .chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 14px;font:600 13px var(--ui);min-height:36px;cursor:pointer;font-variant-numeric:tabular-nums}
+.budget-row .chip.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.empty .empty-pop-h{margin:28px 0 0;font-size:1rem}
+.cmp-empty-st{max-width:none}
+.cmp-slots{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.cmp-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:200px;border:2px dashed var(--line2);border-radius:20px;background:transparent;color:var(--save-fg);font:700 15px var(--ui);cursor:pointer}
+.cmp-slot svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cmp-slot:hover{background:var(--surface)}
+.cmp-pair{flex-wrap:wrap}.cmp-pi{display:flex;gap:4px}.cmp-pt{flex:1;min-width:0}
+.cmp-pp{flex-basis:100%;font-size:13px;color:var(--muted)}.cmp-pp b{display:block;color:var(--save-fg);font-weight:700}.cmp-pp{white-space:normal}
+@media (max-width:600px){.cmp-slot{min-height:140px}}
+
+/* 29 Nov owner: lowest price under each storage size; cheapest green, dearest wine */
+.bs button.hasp{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding-block:6px;height:auto;min-height:48px}
+.bs button .sp{font-size:11.5px;font-weight:600;opacity:.75;font-variant-numeric:tabular-nums;margin-top:2px}
+.bs button .sp.lo{color:#1f6b49;opacity:1}.bs button .sp.hi{color:#6E2433;opacity:1}
+.bs button.on .sp,.bs button.on .sp.lo,.bs button.on .sp.hi{color:inherit;opacity:.85}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .bs button .sp.lo{color:#87d7b0}html:not([data-theme="light"]) .bs button .sp.hi{color:#F0B8C2}}
+html[data-theme="dark"] .bs button .sp.lo{color:#87d7b0}html[data-theme="dark"] .bs button .sp.hi{color:#F0B8C2}
+
+/* 29 Nov owner: history ranges; lowest green, highest wine */
+.hist-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hrange{display:inline-flex;margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.hrange button{border:0;background:none;color:var(--muted);font:700 12.5px var(--ui);padding:6px 12px;border-radius:999px;min-height:32px;cursor:pointer}
+.hrange button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.hist .hlow{fill:#1f6b49}.hist .hlab.good{fill:#1f6b49}
+.hist .hhigh{fill:#6E2433}.hist .hlab.bad{fill:#6E2433;font-weight:700}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .hist .hlow,html:not([data-theme="light"]) .hist .hlab.good{fill:#87d7b0}html:not([data-theme="light"]) .hist .hhigh,html:not([data-theme="light"]) .hist .hlab.bad{fill:#F0B8C2}}
+html[data-theme="dark"] .hist .hlow,html[data-theme="dark"] .hist .hlab.good{fill:#87d7b0}html[data-theme="dark"] .hist .hhigh,html[data-theme="dark"] .hist .hlab.bad{fill:#F0B8C2}
+
+/* 29 Nov owner test: calmer home grid. One deal tile + summary, then one even row of categories
+   with the photo on one baseline and "from X" under the name. Phone: even category rail. */
+@media (min-width:801px){
+ .bx-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto}
+ .bx-deal{grid-column:1/span 4;grid-row:1;min-height:340px}
+ .bx-summary{grid-column:5/span 2;grid-row:1}
+ .bx-categories{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+ .bx-categories .bx-category{grid-column:auto;min-height:0;height:auto;display:flex;flex-direction:column;align-items:flex-start;padding:12px 14px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+ .bx-categories .bx-category .bx-art{position:static;inset:auto;order:-1;width:100%;height:96px;display:flex;align-items:flex-end;justify-content:center;margin:0 0 10px;transform:none}
+ .bx-categories .bx-category .bx-art img{position:static;width:auto;height:auto;max-width:100%;max-height:92px;object-fit:contain;transform:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.14))}
+ .bx-categories .bx-category h2{font-size:15px;line-height:1.25;margin:0;white-space:normal}
+ .bx-categories .bx-category p{font-size:12.5px;margin:4px 0 0;color:var(--muted)}
+ .bx-categories .bx-category p b{color:var(--text);font-variant-numeric:tabular-nums}
+ .bx-categories .bx-category :is(.bx-count,.bx-type){display:none}
+ .bx-categories .bx-all .bx-art svg{width:44px;height:44px;margin-bottom:24px}
+}
+@media (max-width:800px){
+ .bx-categories .bx-category{flex:0 0 100px;width:100px;min-width:100px;height:auto;min-height:88px}
+ .bx-categories .bx-category h2{white-space:nowrap;text-align:center;font-size:11.5px;line-height:1.2;max-width:100px}
+ .bx-categories .bx-category .bx-art{background:none;border:0;width:52px;height:52px;padding:0}
+}
+
+/* 29 Nov owner: price on one line across a row of cards, whatever the number of shop rows below */
+@media (min-width:801px){.pcard .poffers{min-height:76px}.pcard .pbody>.pfoot:last-child{margin-bottom:86px}}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>

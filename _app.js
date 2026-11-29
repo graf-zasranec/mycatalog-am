@@ -103,7 +103,7 @@ const X = {
     shops: 'խանութ', offersTitle: 'Գներ Հայաստանի խանութներում', bestPrice: 'Լավագույն գին', bestShort: 'Լավագույն', checkPrices: 'Ստուգել գները', cwTitle: 'Համեմատել՝', cwNewer: 'Նոր մոդել', cwOlder: 'Նախորդ մոդել', cwStronger: 'Ավելի հզոր', cwAlt: 'Այլընտրանք', nfT: 'Ապրանքը չի գտնվել', nfS: 'Հղումը հին է կամ սխալ։ Փորձի՛ր որոնումը կամ նայի՛ր այս ապրանքները։', nfCats: 'Բաժիններ', cmpPrice: 'Գինը', cwCheaper: 'Ավելի ցածր գին', cwStepup: 'Ավելի բարձր դաս', cwBigger: 'Ավելի մեծ էկրան', cwSmaller: 'Ավելի փոքր էկրան',  pgPrev: 'Նախորդ էջ', pgNext: 'Հաջորդ էջ', 
     goShop: 'Դեպի խանութ', noOffers: 'Առցանց առաջարկներ չեն գտնվել', estimated: 'Գնահատված գին', notSold: 'Հասանելի չէ',
     checkColorHint: 'Խանութը այս գույնի համար առանձին էջ չունի. հղումը տանում է նույն մոդելին', updated: 'Թարմացվել է', priceSrc: 'Գները վերցված են խանութների կայքերից', disclaim: 'Մենք միայն ցույց ենք տալիս խանութների էջերը. վաճառող չենք և պատասխանատվություն չենք կրում', from: '-ից',
-    sorts: { brand: 'Ապրանքանիշ (Ա–Ֆ)', battery: 'Մարտկոց', screen: 'Էկրանի չափ', savings: 'Խնայողություն', shops: 'Խանութների քանակ', ram: 'Օպերատիվ հիշողություն', storage: 'Հիշողություն' },
+    sorts: { drop: 'Ամենամեծ զեղչը', brand: 'Ապրանքանիշ (Ա–Ֆ)', battery: 'Մարտկոց', screen: 'Էկրանի չափ', savings: 'Խնայողություն', shops: 'Խանութների քանակ', ram: 'Օպերատիվ հիշողություն', storage: 'Հիշողություն' },
     variantUnknown: 'տարբերակը նշված չէ', pickCapacity: 'Ընտրի՛ր ծավալը՝ խնայողությունը տեսնելու համար', inStock: 'Առկա է', outOfStock: 'Առկա չէ', allOffers: 'Բոլոր առաջարկները', shopLbl: 'Խանութ', histT: 'Գնի պատմություն', trackSince: 'Հետևում ենք', noHist: 'Դեռ մեկ չափում կա. գրաֆիկը կհայտնվի մի քանի օրից', savingsT: 'Ամենամեծ խնայողությունը', models: 'մոդել', offersLbl: 'առաջարկ', country: 'Հայաստան', saveUpTo: 'Խնայում ես մինչև', diffs: 'տարբերություն', same: 'նույնը', pickVariant: 'Ընտրի՛ր տարբերակը', preorder: 'Նախապատվեր', soonT: 'Շուտով'
   },
   ru: {
@@ -141,7 +141,7 @@ const X = {
     shops: 'магазина', offersTitle: 'Цены в магазинах Армении', bestPrice: 'Лучшая цена', bestShort: 'Лучшая', checkPrices: 'Проверить цены', cwTitle: 'Сравнить с', cwNewer: 'Новая модель', cwOlder: 'Предыдущая модель', cwStronger: 'Мощнее', cwAlt: 'Альтернатива', nfT: 'Товар не найден', nfS: 'Ссылка устарела или неверна. Попробуйте поиск или посмотрите эти товары.', nfCats: 'Разделы', cmpPrice: 'Цена', cwCheaper: 'Дешевле', cwStepup: 'Классом выше', cwBigger: 'Экран больше', cwSmaller: 'Экран меньше',  pgPrev: 'Предыдущая страница', pgNext: 'Следующая страница', 
     goShop: 'В магазин', noOffers: 'Онлайн-предложений не найдено', estimated: 'Оценочная цена', notSold: 'Недоступно',
     checkColorHint: 'У магазина нет отдельной страницы для этого цвета: ссылка ведёт на ту же модель', updated: 'Обновлено', priceSrc: 'Цены взяты с сайтов магазинов', disclaim: 'Мы лишь показываем страницы магазинов: не продавец и ответственности не несём', from: 'от ',
-    sorts: { brand: 'Бренд (А–Я)', battery: 'Батарея', screen: 'Диагональ', savings: 'Экономия', shops: 'Число магазинов', ram: 'Оперативная память', storage: 'Память' },
+    sorts: { drop: 'Наибольшая скидка', brand: 'Бренд (А–Я)', battery: 'Батарея', screen: 'Диагональ', savings: 'Экономия', shops: 'Число магазинов', ram: 'Оперативная память', storage: 'Память' },
     variantUnknown: 'версия не указана', pickCapacity: 'Выберите объём, чтобы увидеть выгоду', inStock: 'В наличии', outOfStock: 'Нет в наличии', allOffers: 'Все предложения', shopLbl: 'Магазин', histT: 'История цены', trackSince: 'Отслеживаем с', noHist: 'Пока одно измерение. График появится через несколько дней', savingsT: 'Наибольшая выгода', models: 'моделей', offersLbl: 'предложений', country: 'Армения', saveUpTo: 'Экономия до', diffs: 'отличий', same: 'одинаково', pickVariant: 'Выберите версию', preorder: 'Предзаказ', soonT: 'Скоро'
   },
   en: {
@@ -176,7 +176,7 @@ const X = {
     shops: 'shops', offersTitle: 'Prices in Armenian shops', bestPrice: 'Best price', bestShort: 'Best', checkPrices: 'Check prices', cwTitle: 'Compare with', cwNewer: 'Newer model', cwOlder: 'Previous model', cwStronger: 'More powerful', cwAlt: 'Alternative', nfT: 'Product not found', nfS: 'The link is old or wrong. Try the search, or look at these instead.', nfCats: 'Sections', cmpPrice: 'Price', cwCheaper: 'Cheaper', cwStepup: 'Step up', cwBigger: 'Bigger screen', cwSmaller: 'Smaller screen',  pgPrev: 'Previous page', pgNext: 'Next page', 
     goShop: 'Go to shop', noOffers: 'No online offers found', estimated: 'Estimated price', notSold: 'Not available',
     checkColorHint: 'The shop publishes no page for this colour: the link goes to the same model', updated: 'Updated', priceSrc: 'Prices taken from the shops’ own sites', disclaim: 'We only show the shops’ own pages: not a seller, and no responsibility taken', from: 'from ',
-    sorts: { brand: 'Brand (A–Z)', battery: 'Battery', screen: 'Screen size', savings: 'Biggest saving', shops: 'Most shops', ram: 'RAM', storage: 'Storage' },
+    sorts: { drop: 'Biggest drop', brand: 'Brand (A–Z)', battery: 'Battery', screen: 'Screen size', savings: 'Biggest saving', shops: 'Most shops', ram: 'RAM', storage: 'Storage' },
     variantUnknown: 'variant not stated', pickCapacity: 'Pick a capacity to see the saving', inStock: 'In stock', outOfStock: 'Out of stock', allOffers: 'All offers', shopLbl: 'Shop', histT: 'Price history', trackSince: 'Tracking since', noHist: 'Only one reading so far. The chart appears after a few days', savingsT: 'Where you save most', models: 'models', offersLbl: 'offers', country: 'Armenia', saveUpTo: 'Save up to', diffs: 'differences', same: 'identical', pickVariant: 'Pick a variant', preorder: 'Pre-order', soonT: 'Coming soon'
   }
 };
@@ -601,7 +601,7 @@ function historyHTML(p) {
     ? `<span class="hp good">${esc(x('histLow').replace('{d}', dmy(S[0].d).slice(0, 5)))}</span>`
     : `<span class="hp warn">${esc(x('histAbove').replace('{p}', pct < 10 ? pct.toFixed(1) : Math.round(pct)).replace('{d}', dmy(low.d).slice(0, 5)))}</span>`;
   return head + `<div class="hist">
-      <div class="hist-top"><b class="num">${amd(now.v)}</b>${pill}</div>
+      <div class="hist-top"><b class="num">${amd(now.v)}</b>${pill}${S[S.length - 1].t - S[0].t > 864e5 * 35 ? `<span class="hrange" role="group">${[[30, ({hy:'1 ամիս',ru:'1 мес',en:'1 mo'})[st.lang]], [90, ({hy:'3 ամիս',ru:'3 мес',en:'3 mo'})[st.lang]], [0, ({hy:'Բոլորը',ru:'Всё',en:'All'})[st.lang]]].map(([d, l]) => `<button type="button" data-hrange="${d}" aria-pressed="${HRANGE === d}">${esc(l)}</button>`).join('')}</span>` : ''}</div>
       <p class="hist-sub">${esc(x('histLowLine').replace('{d}', dmy(S[0].d).slice(0, 5)).replace('{n}', money(low.v)).replace('{d2}', dmy(low.d).slice(0, 5)))}
         · ${esc(x('histWhat').replace('{c}', cfg))}</p>
       <div class="hist-c"><svg id="hsvg" role="img" tabindex="0"
@@ -611,11 +611,11 @@ function historyHTML(p) {
 }
 // Drawn after the page is in place, at the width it actually has, so a dot is a circle and the
 // text is the size it says - the old chart stretched one fixed drawing to fit and squashed both.
-let HX = null, hIdx = -1;
+let HX = null, hIdx = -1, HRANGE = 0;   // owner 29 Nov: 1 / 3 months / all
 function paintHist() {
   const svg = $('#hsvg'); HX = null;
   if (!svg || !HCUR) return;
-  const S = HCUR.S, W = Math.max(280, svg.clientWidth), H = 210, m = { l: 62, r: 14, t: 22, b: 26 };
+  const S0 = HCUR.S, cut = HRANGE ? S0[S0.length - 1].t - HRANGE * 864e5 : -Infinity, S1 = S0.filter(v => v.t >= cut), S = S1.length > 1 ? S1 : S0, W = Math.max(280, svg.clientWidth), H = 210, m = { l: 62, r: 14, t: 22, b: 26 };
   const vals = S.map(v => v.v);
   let lo = Math.min(...vals), hi = Math.max(...vals);
   const pad = Math.max((hi - lo) * 0.18, lo * 0.02);
@@ -647,6 +647,9 @@ function paintHist() {
   const low = S.reduce((a, b) => b.v < a.v ? b : a), now = S[S.length - 1];
   if (low !== now) g += `<circle class="hlow" cx="${X(low.t).toFixed(1)}" cy="${Y(low.v).toFixed(1)}" r="5"/>`
     + `<text class="hlab good" x="${X(low.t).toFixed(1)}" y="${(Y(low.v) + 19).toFixed(1)}" text-anchor="middle">${esc(x('histLowest'))} ${money(low.v)}</text>`;
+  const high = S.reduce((a, b) => b.v > a.v ? b : a);
+  if (high !== now && high !== low) g += `<circle class="hhigh" cx="${X(high.t).toFixed(1)}" cy="${Y(high.v).toFixed(1)}" r="5"/>`
+    + `<text class="hlab bad" x="${X(high.t).toFixed(1)}" y="${(Y(high.v) - 10).toFixed(1)}" text-anchor="middle">${esc(({hy:'ամենաթանկը',ru:'дороже всего',en:'highest'})[st.lang] || '')} ${money(high.v)}</text>`;
   g += `<circle class="hnow" cx="${X(now.t).toFixed(1)}" cy="${Y(now.v).toFixed(1)}" r="5.5"/>`
     + `<line class="hx" id="hx" y1="${m.t - 8}" y2="${H - m.b}" visibility="hidden"/>`
     + `<circle class="hd" id="hd" r="4.5" visibility="hidden"/>`;
@@ -1201,16 +1204,19 @@ const SORTS = {
   battery: (a, b) => (b.battery?.capacity || 0) - (a.battery?.capacity || 0),
   screen: (a, b) => (b.display?.size || 0) - (a.display?.size || 0),
   savings: (a, b) => spreadOf(b) - spreadOf(a),
+  drop: (a, b) => dropPct(b) - dropPct(a) || b.popularity - a.popularity,
   shops: (a, b) => shopCount(offersFor(b)) - shopCount(offersFor(a)),
   ram: (a, b) => topOf(b, 'ram') - topOf(a, 'ram'),
   storage: (a, b) => topOf(b, 'storage') - topOf(a, 'storage')
 };
+// Deals: biggest real drop first (owner 29 Nov); same % as the card badge
+const dropPct = p => { const d = typeof DROPS !== 'undefined' && DROPS.find(x => x.id === p.id); return d ? d.fall / (d.lo + d.fall) : 0; };
 const topOf = (p, k) => Math.max(0, ...(p.variants || []).map(v => v[k] || 0));
 // A sort is only worth offering when the items on screen actually carry the number: "Battery"
 // on a page of desktops sorts nothing, it just puts a dead option in the menu.
 const SORT_NEEDS = { battery: p => p.battery?.capacity, screen: p => p.display?.size,
-  ram: p => topOf(p, 'ram'), storage: p => topOf(p, 'storage'), savings: p => spreadOf(p) };
-const SORT_ALL = ['popular', 'price_asc', 'price_desc', 'savings', 'shops', 'newest', 'brand', 'ram', 'storage', 'battery', 'screen'];
+  ram: p => topOf(p, 'ram'), storage: p => topOf(p, 'storage'), savings: p => spreadOf(p), drop: () => onDeals() };   // the menu is built before DROPS loads; every Deals item is a drop
+const SORT_ALL = ['popular', 'drop', 'price_asc', 'price_desc', 'savings', 'shops', 'newest', 'brand', 'ram', 'storage', 'battery', 'screen'];
 if (!SORT_ALL.includes(st.sort)) st.sort = D.sort;   // a sort key we removed must not survive in saved state
 const sortKeys = () => { const v = inView(); return SORT_ALL.filter(k => !SORT_NEEDS[k] || v.some(SORT_NEEDS[k])); };
 const sortLabel = k => (X[st.lang].sorts && X[st.lang].sorts[k]) || t('sort.' + k);
@@ -2168,7 +2174,7 @@ function catalogView() {
     <div class="fscrim" data-fsclose="1"></div>
     ${filterBar()}
     <div class="chips" id="chips"></div>
-    <div class="resbar" id="results"><${hd}>${esc(title)}</${hd}><span class="cnt" id="rescnt"></span></div>
+    <div class="resbar" id="results"><${hd}>${esc(title)}</${hd}><span class="cnt" id="rescnt"></span></div><div class="budget-row" id="budgetrow">${budgetChips()}</div>
     <div id="searchhint" aria-live="polite">${searchHint(st.q)}</div>
     <div class="grid" id="gridbox" data-nosnippet></div>
     <div id="pager"></div>
@@ -2221,7 +2227,10 @@ function pager(total) {
 // signature here instead of a reset in each of the nine handlers that can change it.
 let qT;
 let lastSig = null;
+// owner 29 Nov: the filter's budget chips, also above the list; same price filter, tap again to clear
+const budgetChips = () => [100000, 300000, 1000000].map(n => `<button type="button" class="chip${st.pmax === n && st.pmin === PMIN ? ' on' : ''}" data-budget="${n}" aria-pressed="${st.pmax === n && st.pmin === PMIN}">≤ ${money(n)} ֏</button>`).join('');
 function refresh() {
+  { const br = $('#budgetrow'); if (br) br.innerHTML = budgetChips(); }
   setTimeout(hydrateCardPhotos,0);
   const all = results(), box = $('#gridbox');
   const hint = $('#searchhint'); if (hint) hint.innerHTML = searchHint(st.q);
@@ -2240,7 +2249,8 @@ function refresh() {
   const html = all.length ? r.map(card).join('')
     : `<div class="empty"><b>${esc(x('emptyT'))}</b>${ch.length ? esc(x('emptyS')) : ''}${
         ch.length || st.q ? `<button class="btn ghost" data-rm="all" style="margin-top:14px">${esc(t('common.reset'))}</button>` : ''}${
-        lost ? `<div class="nfcats"><span>${esc(x('nfCats'))}</span>${bigCats().map(c => `<a class="chip" href="#/c/${esc(c)}">${esc(catName(c))}</a>`).join('')}</div>` : ''}</div>`;
+        lost ? `<div class="nfcats"><span>${esc(x('nfCats'))}</span>${bigCats().map(c => `<a class="chip" href="#/c/${esc(c)}">${esc(catName(c))}</a>`).join('')}</div>` : ''}<h3 class="empty-pop-h">${esc(({hy:'Հանրաճանաչ',ru:'Популярное',en:'Popular'})[st.lang] || 'Popular')}</h3></div>${
+        DATA.filter(p => hasReal(p) && (!st.cat || catOf(p) === st.cat)).sort(SORTS.popular).slice(0, 4).map(card).join('')}`;
   placeGrid(box, html, new Set(r.map(p => p.id)));
   // filters over an empty result have nothing to narrow
   const fb = $('.fbar'), fm = $('[data-fmore]'); if (fb) fb.hidden = lost; if (fm) fm.hidden = lost;
@@ -2640,7 +2650,9 @@ function detailView(p) {
           ${rams.length > 1 ? `<div class="og"><label>${esc(t('f.ram'))}</label>
             <div class="bs">${rams.map(r => `<button data-ram="${r}" class="${r === SEL.ram ? 'on' : ''}${sold(p, 'ram', r) ? '' : ' na'}"${sold(p, 'ram', r) ? '' : ` title="${esc(x('notSold'))}"`} aria-pressed="${r === SEL.ram}">${esc(gb(r))}</button>`).join('')}</div></div>` : ''}
           ${stors.length ? `<div class="og"><label>${esc(t(storageLabel(p)))}</label>
-            <div class="bs">${stors.map(sv => `<button data-storage="${sv}" class="${sv === SEL.storage ? 'on' : ''}${sold(p, 'storage', sv) ? '' : ' na'}"${sold(p, 'storage', sv) ? '' : ` title="${esc(x('notSold'))}"`} aria-pressed="${sv === SEL.storage}">${esc(gb(sv, p.variantUnit))}</button>`).join('')}</div></div>` : ''}
+            <div class="bs">${(() => { const pr = stors.map(sv => { const o = selectionOffers(p, { ...SEL, storage: sv }).map(z => +z.price).filter(z => z > 0); return o.length ? Math.min(...o) : 0; }), got = pr.filter(Boolean), lo = Math.min(...got), hi = Math.max(...got);
+              // owner 29 Nov: each size shows its lowest price; cheapest size green, dearest wine
+              return stors.map((sv, i) => `<button data-storage="${sv}" class="${sv === SEL.storage ? 'on' : ''}${sold(p, 'storage', sv) ? '' : ' na'}${pr[i] ? ' hasp' : ''}"${sold(p, 'storage', sv) ? '' : ` title="${esc(x('notSold'))}"`} aria-pressed="${sv === SEL.storage}">${esc(gb(sv, p.variantUnit))}${pr[i] ? `<small class="sp num${got.length > 1 && pr[i] === lo ? ' lo' : got.length > 1 && pr[i] === hi ? ' hi' : ''}">${money(pr[i])} ֏</small>` : ''}</button>`).join(''); })()}</div></div>` : ''}
           ${simOpts.length ? `<div class="og"><label>${esc(t('f.sim'))}</label>
             <div class="bs">${simOpts.map(([n, want]) =>
               `<button data-esim="${want ? 1 : 0}" class="${SEL.esim === want ? 'on' : ''}${SEL.esim === want || selectionOffers(p, { ...SEL, esim: want }).length ? '' : ' na'}"${SEL.esim === want || selectionOffers(p, { ...SEL, esim: want }).length ? '' : ` title="${esc(x('notSold'))}"`} aria-pressed="${SEL.esim === want}">${n}</button>`).join('')}</div></div>` : ''}
@@ -3172,8 +3184,8 @@ function compareView() {
     const pairs = [['apple-iphone-18-pro','apple-iphone-17-pro'],['apple-iphone-17','samsung-galaxy-s26'],['apple-airpods-pro-3','sony-wf-1000xm5-wireless-headphones'],['apple-macbook-air-13-m5','apple-macbook-air-13-m4']].filter(pr => pr.every(id => byId(id) && hasReal(byId(id))));
     return `<div class="shell"><div class="navrow">${backLink('#/', t('nav.catalog'))}</div>
       <div class="cmp-empty-st"><h1 class="sh">${esc(t('compare.title'))}</h1><p>${esc(L[0])}</p>
-      <button class="btn addbtn" data-act="openadd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>${esc(addLabel())}</button>
-      ${pairs.length ? `<h2>${esc(L[1])}</h2><div class="cmp-pairs">${pairs.map(pr => `<button class="cmp-pair" data-pair="${esc(pr.join(','))}">${pr.map(id => `<img src="${esc(THUMB(id))}" alt="" loading="lazy">`).join('')}<span>${pr.map(id => esc(byId(id).name)).join(' <i>vs</i> ')}</span></button>`).join('')}</div>` : ''}</div>
+      <div class="cmp-slots">${[0, 1].map(() => `<button class="cmp-slot" data-act="openadd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>${esc(addLabel())}</button>`).join('')}</div>
+      ${pairs.length ? `<h2>${esc(L[1])}</h2><div class="cmp-pairs">${pairs.map(pr => { const pa = catalogPrice(byId(pr[0])), pb = catalogPrice(byId(pr[1])); return `<button class="cmp-pair" data-pair="${esc(pr.join(','))}"><span class="cmp-pi">${pr.map(id => `<img src="${esc(THUMB(id))}" alt="" loading="lazy">`).join('')}</span><span class="cmp-pt">${pr.map(id => esc(byId(id).name)).join(' <i>vs</i> ')}</span><span class="cmp-pp num">${pa ? money(pa) + ' ֏' : '—'} · ${pb ? money(pb) + ' ֏' : '—'}${pa && pb ? ` <b>${esc(({hy:'տարբերություն',ru:'разница',en:'difference'})[st.lang] || '')} ${money(Math.abs(pa - pb))} ֏</b>` : ''}</span></button>`; }).join('')}</div>` : ''}</div>
       ${cmpModalHTML([])}</div>`;
   }
   return `<div class="shell">
@@ -3620,6 +3632,11 @@ document.addEventListener('click', e => {
   if (cbrand) { const b = cbrand.dataset.cqb;
     st.brands = st.brands.includes(b) ? st.brands.filter(z => z !== b) : st.brands.concat(b);
     save(); $('#main').innerHTML = constructView(); return; }
+  const hr = e.target.closest('[data-hrange]');
+  if (hr) { HRANGE = +hr.dataset.hrange; document.querySelectorAll('[data-hrange]').forEach(b => b.setAttribute('aria-pressed', b === hr)); hIdx = -1; histHide(); paintHist(); return; }
+  const bud = e.target.closest('[data-budget]');
+  if (bud) { const n = +bud.dataset.budget, on = st.pmax === n && st.pmin === PMIN;
+    st.pmin = PMIN; st.pmax = on ? PMAX : n; save(); refresh(); return; }
   const rm = e.target.closest('[data-rm]');
   if (rm) {
     const k = rm.dataset.rm;
