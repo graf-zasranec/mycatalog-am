@@ -927,6 +927,12 @@ function colorLoose(label, colors) {
 // by tools/nbc-import.mjs from Notebook Centre's colour picker, 28 Nov 2026) is one offer per
 // colour. Only names that map onto the product's own colours (directly or via
 // data/color-aliases.json) become rows; if none map, one row with no colour stays.
+// Yerevan Mobile's spec block on a page with no picker (Poco F9 Pro, 28 Nov 2026):
+//   <div class="type_block">Color</div> <div class="result_block">Black</div>
+function ymSpecColour(html) {
+  const m = /<div class="type_block">\s*Colou?r\s*<\/div>\s*<div class="result_block">\s*([^<]{2,40}?)\s*<\/div>/i.exec(String(html || ''));
+  return m && !/[,/]|\band\b/i.test(m[1]) ? m[1] : null;
+}
 let HAND_ALIASES;
 // data/color-aliases.json at the reader, for shops whose generic names would otherwise be dropped
 // as duplicates before the alias pass runs (3DPlanet Pixels: same price, colour unmapped).
@@ -1831,6 +1837,16 @@ if (process.argv[2] === '--selftest') {
       [{ id: mb.id, title: 'x', url: 'https://s/ipad-128gb-512gb' }, null],
     ]) { const got = extraRam(o); if (got !== want) { bad++; console.log(`FAIL extraRam ${o.title} ${o.url} got ${got} want ${want}`); } }
   }
+  for (const [text, id, cols, want] of [
+    ['Kenwood KZM35.000GR Go stand mixer', 'kenwood-x', ['Blue', 'Green'], 'Green'], ['Kenwood HMP30.A0WH', 'kenwood-x', ['Black', 'White'], 'White'],
+    ['KENWOOD FDP23.380GY', 'kenwood-x', ['Grey', 'Red'], 'Grey'], ['DeLonghi ECAM320.60.B Magnifica Plus', 'de-longhi-x', ['Black', 'White'], 'Black'],
+    ['DeLonghi EC685.M', 'de-longhi-x', ['Black', 'Metal'], 'Metal'], ['Sony WH-1000XM6/BME', 'sony-x', ['Black', 'Platinum Silver'], 'Black'],
+    ['Canon EOS R50 BK RF-S 18-45', 'canon-x', ['Black', 'White'], 'Black'], ['Kenwood KMX760ABC', 'kenwood-x', ['Black'], null],
+    ['DeLonghi ECAM320.60.B', 'sony-x', ['Black'], null]]) {
+    const got = makerCodeColour(text, id, cols); if (got !== want) { bad++; console.log(`FAIL makerCodeColour ${text} got ${got} want ${want}`); }
+  }
+  if (ymSpecColour('<li><div class="type_block">Color</div>\n   <div class="result_block">Black</div></li>') !== 'Black'
+      || ymSpecColour('<div class="type_block">Color</div><div class="result_block">Black, White</div>') !== null) { bad++; console.log('FAIL ymSpecColour'); }
   // slugConfig: AllSell's slugs carry RAM and storage (28 Nov 2026)
   for (const [u, want] of [
     ['https://allsell.am/en/samsung-galaxy-a07-black-4gb-64', '4/64'],
@@ -2047,6 +2063,22 @@ function extraRam(o) {
   const r = ramOf(String(o.url || '').replace(/^[a-z]+:\/\/[^/]+/i, '').replace(/[?#].*$/, '').replace(/[-_/.]+/g, ' '));
   return r && r <= 32 ? r : null;
 }
+// Other makers put the colour code in the model number too (28 Nov 2026):
+// Kenwood KZM35.000GR / HMP30.A0WH / FDP23.380GY, De'Longhi ECAM320.60.B / EC685.M,
+// Sony WH-1000XM6/BME / WH-CH720N/BCE, Canon "EOS R50 BK". Only onto the product's own colours.
+function makerCodeColour(text, id, colors) {
+  if (!colors || !colors.length) return null;
+  const t = String(text || ''), hit = new Set();
+  const take = (re, map) => { for (const m of t.matchAll(re)) { const c = map[m[1].toLowerCase()]; if (c) hit.add(c); } };
+  if (/^kenwood-/.test(id)) take(/\b[A-Z]{2,4}\d{2,3}[A-Z]?\.[A-Z0-9]{2,3}(WH|BK|SI|GR|GY|RD|BL|CP)\b/gi,
+    { wh: 'White', bk: 'Black', si: 'Silver', gr: 'Green', gy: 'Grey', rd: 'Red', bl: 'Blue', cp: 'Copper' });
+  else if (/^de-longhi-/.test(id)) take(/\b(?:EC|ECAM|EXAM|ETAM)\d{3,4}(?:\.\d{2})?\.(B|M|W|R)\b/gi, { b: 'Black', m: 'Metal', w: 'White', r: 'Red' });
+  else if (/^sony-/.test(id)) take(/\/(B)(?:ME|CE|M|C)\b/g, { b: 'Black' });
+  else if (/^canon-/.test(id)) take(/\b(BK|WH)\b/g, { bk: 'Black', wh: 'White' });
+  if (hit.size !== 1) return null;
+  const c = [...hit][0];
+  return colors.find(x => x.toLowerCase() === c.toLowerCase()) || (c === 'Grey' && colors.find(x => x === 'Gray')) || null;
+}
 // AllSell slugs spell the configuration: ".../samsung-galaxy-a37-white-128-6gb",
 // ".../samsung-galaxy-a07-black-4gb-64", ".../iphone-17-pro-blue-dark-256-12gb-esim-esim". Read
 // only when the slug has exactly one "<n>gb" (RAM) and exactly one bare capacity >= 32 (storage),
@@ -2082,6 +2114,7 @@ const enrich = (o, {allowSoleColor = true} = {}) => ({
   color: caseColorOf(o.title, (phoneById[o.id] || {}).colors) ?? o.color ?? colorOf(watchCaseText(o.title, o.id) + ' ' + watchCaseText(urlWords(o.url), o.id), (phoneById[o.id] || {}).colors)
     ?? (o.image ? colorFromImage(o.image, (phoneById[o.id] || {}).colors) : null)
     ?? jblSkuColour(o.title + ' ' + String(o.url || '').split('/').pop(), o.id, (phoneById[o.id] || {}).colors)
+    ?? makerCodeColour(o.title, o.id, (phoneById[o.id] || {}).colors)
     ?? (allowSoleColor ? soleValue((phoneById[o.id] || {}).colors) : null)
     ?? colorWords(urlWords(o.url))
 });
@@ -3075,9 +3108,11 @@ const SHOPS = {
           const matteGlass = id === 'xiaomi-redmi-pad-2-pro'
             && new URL(url).pathname === '/en/xiaomi-redmi-pad-2-pro-matte-glass-version.html'
             && /^Xiaomi Redmi Pad 2 Pro Matte Glass Version$/i.test(title);
+          const ymCol = ymSpecColour(page);
           if (cartState === true) out.push({ id, price, title, url,
             storage: matteGlass ? 256 : storageOf(title) ?? storageOf(url),
-            ram: matteGlass ? 8 : ramOf(title), ramFromPage: matteGlass || undefined, inStock: true });
+            ram: matteGlass ? 8 : ramOf(title), ramFromPage: matteGlass || undefined, inStock: true,
+            ...(ymCol ? { color: colorOf(ymCol, (phoneById[id] || {}).colors) || aliasColour(id, ymCol), colorRaw: ymCol } : {}) });
         }
       }
       // The grids are first pages only (no ?p=), so most products never showed up in them and
