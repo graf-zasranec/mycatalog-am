@@ -181239,5 +181239,71 @@
     "sources": [
       "https://www.logitech.com/en-us/shop/p/mk270-wireless-keyboard-mouse"
     ]
+  },
+  {
+    "id": "logitech-mk235",
+    "category": "accessory",
+    "brand": "Logitech",
+    "name": "MK235 Wireless Keyboard and Mouse Combo",
+    "aliases": [
+      "Logitech MK235",
+      "Logiteck Combo W/L MK235"
+    ],
+    "tier": "budget",
+    "priceAmd": 12400,
+    "priceAmdMax": 12400,
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 12400
+      }
+    ],
+    "connectivity": {
+      "usb": "USB receiver"
+    },
+    "summaryEn": "Full-size wireless keyboard and mouse set. Logitech rates the receiver range at up to 10 m.",
+    "sources": [
+      "https://www.logitech.com/en-us/shop/p/mk235-durable-keyboard-mouse.920-007897"
+    ]
+  },
+  {
+    "id": "samsung-ls34c650vaixci",
+    "category": "monitor",
+    "brand": "Samsung",
+    "name": "34″ ViewFinity S6 S65VC (LS34C650VAIXCI)",
+    "aliases": [
+      "LS34C650VAIXCI",
+      "Samsung ViewFinity S6 S65VC 34"
+    ],
+    "tier": "mid",
+    "priceAmd": 167900,
+    "priceAmdMax": 167900,
+    "popularity": 30,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 167900
+      }
+    ],
+    "display": {
+      "size": 34,
+      "type": "VA",
+      "resolution": "3440 x 1440",
+      "refresh": 100
+    },
+    "battery": {},
+    "summaryEn": "34-inch curved ultrawide VA monitor with a 3440 × 1440 display and up to 100 Hz refresh.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.samsung.com/ru/monitors/high-resolution/viewfinity-s6-s65vc-34-inch-ultra-wqhd-ls34c650vaixci/"
+    ],
+    "colors": [
+      "Black"
+    ]
   }
 ]
