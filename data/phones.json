@@ -156559,9 +156559,11 @@
     "id": "samsung-ms23t5018ac-bw",
     "category": "kitchen",
     "brand": "Samsung",
-    "name": "MS23T5018AC/BW",
+    "name": "Bespoke MW5000T MS23T5018",
     "aliases": [
-      "Միկրոալիքային վառարան SAMSUNG MS23T5018AC/BW"
+      "Միկրոալիքային վառարան SAMSUNG MS23T5018AC/BW",
+      "MS23T5018AC/BW",
+      "MS23T5018AK/BW"
     ],
     "tier": "budget",
     "priceAmd": 79000,
@@ -156577,7 +156579,7 @@
     ],
     "display": {},
     "battery": {},
-    "summaryEn": "Samsung MS23T5018AC/BW.",
+    "summaryEn": "23 L countertop solo microwave with an 800 W microwave output and six power levels.",
     "unsure": [
       "popularity",
       "display",
@@ -156585,10 +156587,17 @@
       "battery.capacity"
     ],
     "appliance": {
-      "type": "microwave"
+      "type": "microwave",
+      "volume": 23,
+      "power": 800
     },
     "colors": [
+      "Charcoal Gray",
       "Black"
+    ],
+    "sources": [
+      "https://www.samsung.com/ru/microwave-ovens/solo/mw5000t-ms23t5018ac-bw/",
+      "https://www.samsung.com/ru/microwave-ovens/solo/mw5000t-ms23t5018ak-bw/"
     ]
   },
   {
@@ -181404,6 +181413,41 @@
         "storage": null,
         "priceAmd": 6900
       }
+    ]
+  },
+  {
+    "id": "samsung-ls27fg900xixci",
+    "category": "monitor",
+    "brand": "Samsung",
+    "name": "27″ Odyssey 3D G90XF (LS27FG900XIXCI)",
+    "aliases": [
+      "LS27FG900XIXCI",
+      "Samsung Odyssey 3D G90XF 27"
+    ],
+    "tier": "flagship",
+    "priceAmd": 385000,
+    "priceAmdMax": 385000,
+    "popularity": 30,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 385000
+      }
+    ],
+    "display": {
+      "size": 27,
+      "type": "IPS",
+      "resolution": "3840 x 2160",
+      "refresh": 165
+    },
+    "summaryEn": "27-inch 4K IPS monitor with up to 165 Hz refresh and glasses-free 3D for supported content.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.samsung.com/kz_ru/monitors/gaming/odyssey-3d-g90xf-27-inch-165hz-uhd-ls27fg900xixci/"
     ]
   }
 ]
