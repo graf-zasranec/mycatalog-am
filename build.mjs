@@ -1183,7 +1183,7 @@ const productCSSLink = `<link rel="stylesheet" href="/${productCSSFile}?v=${prod
 // Reopening Home reuses the same content-hashed stylesheet as product pages.
 const sharedHome=interactiveHome.replace(/<style>[\s\S]*?<\/style>/g,'').replace('</head>',productCSSLink+'</head>');
 
-function interactiveProduct(page, lang, product, relLinks = '') {
+function interactiveProduct(page, lang, product, relLinks = '', priceGuide = '') {
   const rendered = renderProduct(product, lang);
   const image = rendered.main.match(/<img[^>]*id="hpShot"[^>]*>/)?.[0];
   const photo = image?.match(/src="([^"]+)"/)?.[1];
@@ -1209,7 +1209,7 @@ function interactiveProduct(page, lang, product, relLinks = '') {
     .replace(/<main id="main"[\s\S]*?<\/main>/, `<main id="main" tabindex="-1" data-prerender-product="${product.id}" data-prerender-lang="${lang}">${content}</main>`)
     .replace(/(<nav class="nav" id="nav">)[\s\S]*?<\/nav>/, `$1${rendered.nav}</nav>`)
     .replace(/(<span class="langs" id="langs">)[\s\S]*?<\/span>/, `$1${rendered.langs}</span>`)
-    .replace('<footer class="ft">', `<footer class="ft"><nav class="shell" aria-label="${esc(catLabel(catOf(product), lang))}">${relLinks}</nav>`);
+    .replace('<footer class="ft">', `${priceGuide}<footer class="ft"><nav class="shell" aria-label="${esc(catLabel(catOf(product), lang))}">${relLinks}</nav>`);
   return head + '</head>' + emptyDiv(body, 'id="masthero"');
 }
 // The home masthead (cover, stats bar, savings strip) is nested divs; a lazy regex stopped at the
@@ -1230,6 +1230,9 @@ function emptyDiv(html, marker) {
 let shared = 0;
 const sitemapRows = [];
 const SECTIONS_H = { hy: 'Բաժիններ', ru: 'Разделы', en: 'Sections' };
+const RU_APPLE_PRICES = new Set(['apple-macbook-pro-14-m5', 'apple-macbook-neo-13', 'apple-iphone-duo', 'apple-ipad-a16']);
+const ruAppleLinks = cat => phones.filter(p => RU_APPLE_PRICES.has(p.id) && (!cat || catOf(p) === cat) && lowNow(p.id, true) != null)
+  .map(p => `<a href="/ru/p/${p.id}/">${esc(nameOf(p))} — от ${amd(lowNow(p.id, true))}</a>`).join('');
 const SECTION_N = { hy: n => `${n} մոդել`, ru: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'модель' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'модели' : 'моделей'}`, en: n => `${n} model${n === 1 ? '' : 's'}` };
 const DEAL_LINK = { hy: 'Զեղչեր', ru: 'Скидки', en: 'Deals' };
 const cats = [...new Set(phones.map(catOf))];
@@ -1261,7 +1264,15 @@ for (const lang of LANGS) {
     // A page with one shop or none compares nothing; it stays reachable but out of the index until a
     // second shop sells it (audit 2026-11-28: such pages were "Discovered - currently not indexed").
     const thinProduct = shopsOf(p) < 1; // owner 28 Nov: only pages with no shop are hidden; a one-shop page still answers "<model> price"
-    const page = HEAD({ title: fitTitle(t.title(n), n, lang), desc: DESC(p, lang), url, img, ld, lang, path, robots: thinProduct ? 'noindex,follow' : '' }) + `
+    const guideLow = lang === 'ru' && RU_APPLE_PRICES.has(p.id) ? lowNow(p.id, true) : null;
+    const guideTitle = guideLow == null ? null : `${n} — цена в Армении от ${amd(guideLow)} | Better.am`;
+    const guideIntro = guideLow == null ? null : `${n} в Армении от ${amd(guideLow)}. Сравните предложения по конфигурациям и магазинам.`;
+    const priceGuide = guideIntro ? `<section class="shell" aria-labelledby="apple-price-guide"><details><summary id="apple-price-guide" class="sh">Цены по конфигурациям</summary>
+<p>${esc(guideIntro)}</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Магазин</th><th>Конфигурация</th><th>Цена</th></tr></thead>
+<tbody>${offs.filter(o => o.inStock !== false).map(o => `<tr><td>${esc(shopName(o.shop))}</td><td>${esc(configLabel(p, o, t))}</td><td>${amd(o.price)}${o.preorder ? ' · Предзаказ' : ''}</td></tr>`).join('')}</tbody></table></div>
+</details></section>` : '';
+    const page = HEAD({ title: guideTitle || fitTitle(t.title(n), n, lang), desc: guideIntro || DESC(p, lang), url, img, ld, lang, path, robots: thinProduct ? 'noindex,follow' : '' }) + `
 <header><a href="${R}${app}">Better.am</a></header>
 <nav class="bc" aria-label="Breadcrumb"><a href="${R}${app}">Better.am</a> › <a href="${R}${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a> › <span>${esc(n)}</span></nav>
 <main>
@@ -1281,7 +1292,7 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
 </main></body></html>
 `;
     fs.mkdirSync(pre + path, { recursive: true });
-    writePage(`${pre}${path}index.html`, interactiveProduct(page, lang, p, relLinks));
+    writePage(`${pre}${path}index.html`, interactiveProduct(page, lang, p, relLinks, priceGuide));
     if (!thinProduct) sitemapRows.push([url, movedOn(p), 0.7, 'products']);
     shared++;
   }
@@ -1340,6 +1351,7 @@ ${TOP(lang, path)}
 <main>
 <h1>${esc(label)}</h1>
 <p class="lead">${esc(seo ? seo.intro : desc)}</p>
+${!trail.length && lang === 'ru' && ruAppleLinks(path.split('/')[1]) ? `<nav class="tn" aria-label="Цены Apple">${ruAppleLinks(path.split('/')[1])}</nav>` : ''}
 <a class="go" href="${R}${app}#/${appHash}">${t.cgo}</a>
 ${others.length ? `<p class="lead" style="margin:18px 0 0">${t.others}</p><ul class="pills" style="margin-top:6px">${others.map(([n, u]) => `<li><a href="${R}${pre}${u}">${esc(n)}</a></li>`).join('')}</ul>` : ''}
 ${sections.length ? `<h2>${SECTIONS_H[lang]}</h2>
@@ -1581,6 +1593,7 @@ for (const lang of ['ru','en']) {
     .replace(/<main id="main"[\s\S]*?<\/main>/,'<main id="main" tabindex="-1" data-prerender="'+lang+'">'+links(rendered.main)+'</main>')
     .replace(/(<nav class="nav" id="nav">)[\s\S]*?<\/nav>/,'$1'+links(rendered.nav)+'</nav>')
     .replace(/(<span class="langs" id="langs">)[\s\S]*?<\/span>/,'$1'+rendered.langs+'</span>')
+    .replace('<footer class="ft">', `${lang === 'ru' ? `<nav class="shell tn" aria-label="Цены Apple">${ruAppleLinks()}</nav>` : ''}<footer class="ft">`)
     .replace(/(<div class="shell" id="foot">)[\s\S]*?<\/div><\/footer>/,'$1'+links(rendered.foot)+'</div></footer>');
   writePage(pre+'index.html',head+'</head>'+body);sitemapRows.push([url,lastMoved(phones),1]);
 }
