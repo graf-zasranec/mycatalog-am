@@ -1838,7 +1838,7 @@ function card(p, giftGuide) {
     <div class="pshot">
       ${!rows.length ? `<span class="badge na">${esc(x('notSold'))}</span>`
         : onDeals() && (typeof DROPS !== 'undefined') && DROPS.find(d => d.id === p.id) ? (d => `<span class="badge dchg dn big">↓${Math.round(d.fall / (d.lo + d.fall) * 100)}%</span>`)(DROPS.find(d => d.id === p.id)) // owner 28 Nov: every Deals card says why it is there
-        : Math.abs(p.dchg || 0) >= 5 ? `<span class="badge dchg ${p.dchg < 0 ? 'dn' : 'up'}" title="${esc(({hy:'վերջին գնափոփոխությունը, 7 օրվա ընթացքում',ru:'последнее изменение цены, за 7 дней',en:'latest price change, within 7 days'})[st.lang])}">${p.dchg < 0 ? '↓' : '↑'}${String(Math.abs(p.dchg)).replace('.', st.lang === 'en' ? '.' : ',')}%</span>`
+        : Math.abs(p.dchg || 0) >= 5 ? `<span class="badge dchg ${p.dchg < 0 ? 'dn' : 'up'}" title="${esc(({hy:'վերջին գնափոփոխությունը, 7 օրվա ընթացքում',ru:'последнее изменение цены, за 7 дней',en:'latest price change, within 7 days'})[st.lang])}">${p.dchg < 0 ? '↓' : '▲ '}${String(Math.abs(p.dchg)).replace('.', st.lang === 'en' ? '.' : ',')}%</span>`
         : isNew(p) ? `<span class="badge">${esc(x('newBadge'))}</span>` : ''}
       <button class="fav" data-cmp="${esc(p.id)}" data-cat="${esc(catOf(p))}" aria-pressed="${st.cmp.includes(p.id)}"
         aria-label="${esc(t('detail.add_compare'))}: ${esc(fullName(p))}">

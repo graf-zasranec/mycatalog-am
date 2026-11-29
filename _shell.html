@@ -2047,6 +2047,11 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 .orow.best,.orow.best:hover{background:var(--save-bg)}.orow.best .od{background:var(--save-fg);color:var(--bg)}.orow.best .rk{color:var(--save-fg)}
 .pcard h2 .ny,.pcard .pbody h2 .ny{background:none!important;box-shadow:none!important;padding:0!important;color:var(--muted)!important;font-weight:600}
 .badge.dchg.big{font-size:15px;padding:4px 10px}
+
+/* 29 Nov owner: a price rise is a yellow warning, never wine (wine = cheaper) */
+html .badge.dchg.up{background:#FFEFB8;color:#5C4200}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .badge.dchg.up{background:#3D3108;color:#F6D25C}}
+html[data-theme="dark"] .badge.dchg.up{background:#3D3108;color:#F6D25C}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>
