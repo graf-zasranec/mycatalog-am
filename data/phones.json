@@ -181028,5 +181028,44 @@
     "colors": [
       "Black"
     ]
+  },
+  {
+    "id": "samsung-ue98u9000huxpy",
+    "category": "tv",
+    "brand": "Samsung",
+    "name": "Crystal UHD U9000H (UE98U9000HUXPY)",
+    "aliases": [
+      "UE98U9000HUXPY"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 999900,
+    "priceAmdMax": 999900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 999900
+      }
+    ],
+    "display": {
+      "size": 98,
+      "type": "LED",
+      "resolution": "3840 x 2160",
+      "refresh": 120
+    },
+    "battery": {},
+    "summaryEn": "98-inch 4K Crystal UHD TV with One UI Tizen.",
+    "unsure": [
+      "popularity"
+    ],
+    "os": "Tizen",
+    "sources": [
+      "https://www.samsung.com/ru/tvs/uhd-4k-tv/u9000h-98-inch-crystal-uhd-4k-smart-tv-ue98u9000huxpy/"
+    ],
+    "colors": [
+      "Black"
+    ]
   }
 ]
