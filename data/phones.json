@@ -9135,48 +9135,6 @@
     ]
   },
   {
-    "id": "asus-rog-strix-scare-16-g635lx-ds96",
-    "category": "laptop",
-    "brand": "ASUS",
-    "name": "Rog Strix Scare 16 G635LX-DS96",
-    "tier": "flagship",
-    "priceAmd": 2199000,
-    "priceAmdMax": 2199000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 16,
-      "type": "Mini-LED",
-      "resolution": "2560x1600",
-      "refresh": 240,
-      "touch": false
-    },
-    "chipset": {
-      "name": "Intel Core Ultra 9-275HX"
-    },
-    "graphics": {
-      "name": "Nvidia Geforce RTX 5090 24GB",
-      "type": "discrete"
-    },
-    "body": {
-      "weight": 2650
-    },
-    "os": "Windows 11",
-    "released": "2025",
-    "summaryEn": "A 16-inch laptop with Intel Core Ultra 9-275HX and Nvidia Geforce RTX 5090 24GB.",
-    "variants": [
-      {
-        "ram": 32,
-        "storage": 1024,
-        "priceAmd": 2199000
-      }
-    ],
-    "battery": {},
-    "unsure": [
-      "popularity"
-    ]
-  },
-  {
     "id": "asus-rog-zephyrus-gu605cp-g16",
     "category": "laptop",
     "brand": "ASUS",
@@ -47553,39 +47511,6 @@
     "colors": [
       "Black"
     ]
-  },
-  {
-    "id": "samsung-ue98du9000uxru",
-    "category": "tv",
-    "brand": "Samsung",
-    "name": "Crystal UHD DU9000 (UE98DU9000UXRU)",
-    "aliases": [
-      "UE98DU9000UXRU"
-    ],
-    "tier": "flagship",
-    "priceAmd": 1552000,
-    "priceAmdMax": 1552000,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 1552000
-      }
-    ],
-    "display": {
-      "size": 98,
-      "type": "LED",
-      "resolution": "3840 x 2160",
-      "refresh": 120
-    },
-    "battery": {},
-    "summaryEn": "Samsung UE98DU9000UXRU.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Tizen"
   },
   {
     "id": "sennheiser-accentum-plus",
