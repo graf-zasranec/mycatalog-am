@@ -181344,5 +181344,66 @@
     "colors": [
       "Silver"
     ]
+  },
+  {
+    "id": "samsung-ls24d300gaixci",
+    "category": "monitor",
+    "brand": "Samsung",
+    "name": "24″ Essential S3 S30GD (LS24D300GAIXCI)",
+    "aliases": [
+      "LS24D300GAIXCI"
+    ],
+    "tier": "budget",
+    "priceAmd": 42900,
+    "priceAmdMax": 42900,
+    "display": {
+      "size": 24,
+      "type": "IPS",
+      "resolution": "1920 x 1080",
+      "refresh": 100
+    },
+    "summaryEn": "24-inch Full HD IPS monitor with refresh rates up to 100 Hz.",
+    "colors": [
+      "Black"
+    ],
+    "sources": [
+      "https://www.samsung.com/uz_ru/monitors/full-hd-1080p/essential-monitor-s3-s30gd-24-inch-fhd-ips-100hz-ls24d300gaixci/"
+    ],
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 42900
+      }
+    ]
+  },
+  {
+    "id": "logitech-m170-m171",
+    "category": "accessory",
+    "brand": "Logitech",
+    "name": "Wireless Mouse M170 / M171",
+    "aliases": [
+      "Logitech M170",
+      "Logitech M171",
+      "Logiteck Wireless Mouse M171"
+    ],
+    "tier": "budget",
+    "priceAmd": 6900,
+    "priceAmdMax": 6900,
+    "connectivity": {
+      "usb": "USB receiver"
+    },
+    "summaryEn": "Ambidextrous wireless optical mouse with a USB receiver. Logitech publishes shared specifications for the M170 and M171.",
+    "sources": [
+      "https://support.logi.com/hc/en-ch/articles/360023301394-M170-M171-B170-Technical-Specifications",
+      "https://www.logitech.com/en-us/shop/p/m171-wireless-mouse"
+    ],
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 6900
+      }
+    ]
   }
 ]
