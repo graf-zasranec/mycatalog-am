@@ -2703,8 +2703,14 @@ function detailView(p) {
 // links every product page to its neighbours, which is how a crawler finds pages beyond the home.
 function similarHTML(p) {
   const base = catalogPrice(p) || 0, cat = catOf(p);
-  const near = DATA.filter(q => q.id !== p.id && catOf(q) === cat && hasReal(q))
-    .sort((a, b) => Math.abs(catalogPrice(a) - base) - Math.abs(catalogPrice(b) - base)).slice(0, 4);
+  // owner 29 Nov: same section, same tier (a flagship suggests flagships), same form (a regular phone
+  // never suggests a foldable and back), price within ±30%; widen step by step only if too few
+  const tier = p => TIER_ALIAS[p.tier] || p.tier || '', fold = isFold(p);
+  const pool = DATA.filter(q => q.id !== p.id && catOf(q) === cat && hasReal(q) && isFold(q) === fold);
+  const inRange = q => base && Math.abs(catalogPrice(q) - base) / base <= 0.3;
+  const steps = [q => tier(q) === tier(p) && inRange(q), q => tier(q) === tier(p), inRange, () => true];
+  const near = [];
+  for (const f of steps) { for (const q of pool.filter(f).sort((a, b) => Math.abs(catalogPrice(a) - base) - Math.abs(catalogPrice(b) - base))) if (near.length < 4 && !near.includes(q)) near.push(q); if (near.length >= 4) break; }
   return near.length ? `<h2 class="sh">${esc(({ hy: 'Նմանատիպ մոդելներ', ru: 'Похожие модели', en: 'Similar models' })[st.lang] || 'Similar models')}</h2>
     <div class="grid">${near.map(card).join('')}</div>` : '';
 }
