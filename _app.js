@@ -1823,15 +1823,16 @@ function dealPct(p) {
   const pct = Math.round((1 - c.price / med) * 100); return pct >= 10 && pct < 60 ? pct : 0;
 }
 // Card badge: only price moves of 5% or more either way (owner 23 Nov); smaller ones are noise.
-function card(p) {
+function card(p, giftGuide) {
   // A card used to say "3 shops" and stop there, which is the one thing a price-comparison
   // card must not do: it names a spread without showing it. Now the big number carries the shop
   // it belongs to and the next two shops sit under it with their own prices.
-  const rows = shopRows(p, 3);
+  const giftOffer = giftGuide === true ? offersFor(p).find(o => !o.preorder && o.inStock !== false) : null;
+  const rows = giftOffer ? [[giftOffer.shop, giftOffer.price]] : shopRows(p, 3);
   const rest = rows.slice(1);
   const more = shopCount(catalogOffers(p)) - rows.length;
   // show the configuration the displayed price actually belongs to, not simply the first variant
-  const cheapest = catalogOffers(p)[0];
+  const cheapest = giftOffer || catalogOffers(p)[0];
   const v = cheapest ? offerConfig(p, cheapest) : catalogVariants(p)[0] || {};
   return `<article class="pcard" data-id="${esc(p.id)}">
     <div class="pshot">
@@ -1849,7 +1850,7 @@ function card(p) {
       <h2><a href="#/p/${esc(p.id)}">${esc(fullName(p))}</a>${nameTag(p)}</h2>
       <span class="product-brand">${esc(p.brand)}</span>
       <ul class="sc">${cardFacts(p, v).map(fx => `<li>${fx}</li>`).join('')}</ul>
-      <div class="pfoot"><span class="pprice num">${amd(catalogPrice(p))}
+      <div class="pfoot"><span class="pprice num">${amd(giftOffer?.price ?? catalogPrice(p))}
         <span class="price-shop">${rows.length ? esc(shopName(rows[0][0])) : esc(x('estimated'))}</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></div>
       ${rest.length ? `<ul class="poffers">${rest.map(([sh, pr]) =>
@@ -2707,7 +2708,7 @@ const livePrice = id => { const p = byId(id); return p && hasReal(p) ? bestOf(p)
 const LIVE = s => s.replace(/\{\{price:([\w-]+)\}\}/g, (m, id) => livePrice(id) != null ? amd(livePrice(id)) : '—')
   .replace(/\{\{diff:([\w-]+)\|([\w-]+)\}\}/g, (m, a, b) =>
     livePrice(a) != null && livePrice(b) != null ? amd(Math.abs(livePrice(b) - livePrice(a))) : '—');
-function postBody(list) {
+function postBody(list, giftGuide) {
   let html = '', inList = false;
   for (const s of list) {
     const li = s.startsWith('- ');
@@ -2715,7 +2716,7 @@ function postBody(list) {
     if (!li && inList) html += '</ul>';
     inList = li;
     // "!items:<id>,..." is a live price list build.mjs resolved from the article's "!list:" query
-    if (s.startsWith('!items:')) { const ps = s.slice(7).split(',').map(byId).filter(p => p && hasReal(p)); if (ps.length) html += `<div class="grid post-grid">${ps.map(card).join('')}</div>`; continue; }
+    if (s.startsWith('!items:')) { const ps = s.slice(7).split(',').map(byId).filter(p => p && hasReal(p)); if (ps.length) html += `<div class="grid post-grid">${ps.map(p => card(p, giftGuide)).join('')}</div>`; continue; }
     if (s.startsWith('### ')) { html += `<h3>${esc(s.slice(4))}</h3>`; continue; }
     // "!fig:<path>|<caption>" is a picture from images/blog with its caption
     const fig = /^!fig:(images\/blog\/[\w.-]+)\|(.*)$/.exec(s);
@@ -2741,7 +2742,7 @@ function postView(a) {
       <h1>${esc(T.title)}</h1>
       <p class="post-lead">${LIVE(esc(T.lead))}</p>
       ${a.cover ? `<img class="post-cover" src="${esc(a.cover)}" alt="${esc(T.title)}" decoding="async" fetchpriority="high">` : ''}
-      ${postBody(T.body)}
+      ${postBody(T.body, a.giftGuide)}
       ${(T.faq || []).length ? `<h2>${esc(x('faqL'))}</h2>${T.faq.map(f => `<h3>${esc(f.q)}</h3><p>${LIVE(esc(f.a))}</p>`).join('')}` : ''}
       ${(a.sources || []).length ? `<p class="post-src">${esc(x('sourcesL'))}: ${a.sources.filter(s => /^https:\/\//.test(s.url)).map(s =>
         `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(s.name)}</a>`).join(' · ')}</p>` : ''}

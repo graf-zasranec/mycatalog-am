@@ -103,16 +103,16 @@ for (const p of phones) if ((p.unsure || []).includes('popularity'))
 // Keys: cat, brand, type (appliance.type), size (display inches), min, max (AMD), q (regex on the
 // name and aliases), shops (at least this many shops), n (default 8),
 // sort=price|shops|drop (shops: most shops first; drop: the real price drops, biggest first).
-const lowNow = id => { const l = (PRICES.offers[id] || []).filter(o => o.inStock !== false && o.price > 0); return l.length ? Math.min(...l.map(o => o.price)) : null; };
+const lowNow = (id, ready = false) => { const l = (PRICES.offers[id] || []).filter(o => o.inStock !== false && o.price > 0 && (!ready || !o.preorder)); return l.length ? Math.min(...l.map(o => o.price)) : null; };
 const shopsNow = id => new Set((PRICES.offers[id] || []).filter(o => o.inStock !== false).map(o => o.shop)).size;
 const GUIDES_H = { hy: 'Գների ուղեցույցներ', ru: 'Гиды по ценам', en: 'Price guides' };
-const blogList = (spec, list = phones) => {
+const blogList = (spec, ready = false, list = phones) => {
   const q = Object.fromEntries(new URLSearchParams(spec));
   const re = q.q ? new RegExp(q.q, 'i') : null, n = +q.n || 8;
   const hits = list.filter(p => {
-    const lo = lowNow(p.id);
-    if (lo == null) return false;
-    if (q.cat && (p.category === 'earbuds' ? 'headphones' : p.category) !== q.cat) return false;
+    const lo = lowNow(p.id, ready);
+    if (lo == null || (ready && !productImage(p))) return false;
+    if (q.cat && !q.cat.split(',').includes(p.category === 'earbuds' ? 'headphones' : p.category)) return false;
     if (q.brand && !q.brand.split(',').some(b => b.toLowerCase() === String(p.brand).toLowerCase())) return false;
     if (q.type && !q.type.split(',').includes(p.appliance?.type)) return false;
     if (q.size && Math.round(p.display?.size || 0) !== +q.size) return false;
@@ -124,7 +124,7 @@ const blogList = (spec, list = phones) => {
     return true;
   });
   const fall = id => { const d = DROPS.find(x => x.id === id); return d ? d.fall / (d.lo + d.fall) : 0; };
-  hits.sort(q.sort === 'drop' ? (a, b) => fall(b.id) - fall(a.id) : q.sort === 'shops' ? (a, b) => shopsNow(b.id) - shopsNow(a.id) || lowNow(a.id) - lowNow(b.id) : (a, b) => lowNow(a.id) - lowNow(b.id));
+  hits.sort(q.sort === 'drop' ? (a, b) => fall(b.id) - fall(a.id) : q.sort === 'shops' ? (a, b) => shopsNow(b.id) - shopsNow(a.id) || lowNow(a.id) - lowNow(b.id) : q.sort === 'popular' ? (a, b) => (b.popularity || 0) - (a.popularity || 0) || lowNow(a.id, ready) - lowNow(b.id, ready) : (a, b) => lowNow(a.id, ready) - lowNow(b.id, ready));
   return hits.slice(0, n).map(p => p.id);
 };
 
@@ -193,9 +193,6 @@ DROPS.sort((a, b) => b.pop - a.pop);
     if (Math.abs(pct) < 50) { p.dchg = Math.abs(pct) < 1 ? Math.round(pct * 10) / 10 : Math.round(pct); }
   }
 }
-// the blog's live lists (blogList, above) - resolved here because sort=drop needs DROPS
-for (const a of BLOG) for (const lang of ['hy', 'ru', 'en']) if (a[lang]?.body)
-  a[lang].body = a[lang].body.map(s => s.startsWith('!list:') ? '!items:' + blogList(s.slice(6)).join(',') : s);
 
 // A configuration a shop actually sells is a real configuration. phones.json carries the spec
 // sheet, which lags: the MacBook Pro 14 sells at 512 GB, the Pixel 11 Pro XL at 12/256, and
@@ -308,6 +305,11 @@ function cutMap(inline, small) {
 const productImages = cutMap(false);
 const productImage = p => (p.colors || []).map(c => productImages[p.id]?.[colourSlug(c)]).find(Boolean)
   || productImages[p.id]?.main || Object.values(productImages[p.id] || {})[0] || null;
+
+// the blog's live lists (blogList, above) - resolved here after price and image data are available
+for (const a of BLOG) for (const lang of ['hy', 'ru', 'en']) if (a[lang]?.body)
+  a[lang].body = a[lang].body.map(s => s.startsWith('!list:') ? '!items:' + blogList(s.slice(6), a.giftGuide).join(',') : s);
+
 
 // The photo backlog, published. Every build writes what still needs a picture to a file that
 // goes live with the site, so whoever is finding images can read the current list over HTTP
@@ -1389,18 +1391,18 @@ const LIVE = s => s.replace(/\{\{price:([\w-]+)\}\}/g, (m, id) => livePrice(id) 
 const SHOPS_W = { hy: n => `${n} խանութ`, ru: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'магазин' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'магазина' : 'магазинов'}`, en: n => `${n} shop${n === 1 ? '' : 's'}` };
 const FROM_W = { hy: 'սկսած', ru: 'от', en: 'from' };
 // "!items:<id>,..." (resolved from !list above) as the same cards as the price-drops page
-const itemsHTML = (ids, lang, root) => {
+const itemsHTML = (ids, lang, root, giftGuide) => {
   const ps = ids.split(',').map(id => phones.find(p => p.id === id)).filter(p => p && offersOf(p).length);
-  return ps.length ? `<ul class="pg">${ps.map(p => `<li><a class="cd" href="${root}${PRE[lang]}p/${p.id}/">${cardImg(p)}<b>${esc(nameOf(p))}</b><span class="pr">${FROM_W[lang]} ${amd(offersOf(p)[0].price)}</span><span class="sh">${SHOPS_W[lang](new Set(offersOf(p).map(o => o.shop)).size)}</span></a></li>`).join('\n')}</ul>\n` : '';
+  return ps.length ? `<ul class="pg">${ps.map(p => `<li><a class="cd" href="${root}${PRE[lang]}p/${p.id}/">${cardImg(p)}<b>${esc(nameOf(p))}</b><span class="pr">${FROM_W[lang]} ${amd(giftGuide ? lowNow(p.id, true) : offersOf(p)[0].price)}</span>${giftGuide ? '' : `<span class="sh">${SHOPS_W[lang](new Set(offersOf(p).map(o => o.shop)).size)}</span>`}</a></li>`).join('\n')}</ul>\n` : '';
 };
-const bodyHTML = (list, lang = 'hy', root = '../../') => {
+const bodyHTML = (list, lang = 'hy', root = '../../', giftGuide = false) => {
   let html = '', inList = false;
   for (const s of list) {
     const li = s.startsWith('- ');
     if (li && !inList) html += '<ul>';
     if (!li && inList) html += '</ul>\n';
     inList = li;
-    if (s.startsWith('!items:')) { html += itemsHTML(s.slice(7), lang, root); continue; }
+    if (s.startsWith('!items:')) { html += itemsHTML(s.slice(7), lang, root, giftGuide); continue; }
     if (s.startsWith('### ')) { html += `<h3>${esc(s.slice(4))}</h3>\n`; continue; }
     const fig = /^!fig:(images\/blog\/[\w.-]+)\|(.*)$/.exec(s);
     if (fig) { html += `<figure style="margin:20px 0"><img src="../../${fig[1]}" alt="${esc(fig[2])}" style="width:100%;height:auto;border-radius:12px"><figcaption style="font-size:13px;color:#626974;margin-top:6px">${esc(fig[2])}</figcaption></figure>\n`; continue; }
@@ -1470,7 +1472,7 @@ ${TOP(lang, 'b/')}
     fs.mkdirSync(`${pre}b/${a.id}`, { recursive: true });
     const og = `images/blog/${a.id}.jpg`;
     // bodyHTML writes figure paths for a page two folders deep
-    const body = bodyHTML(A.body, lang, R2).replaceAll('src="../../', `src="${R2}`)
+    const body = bodyHTML(A.body, lang, R2, a.giftGuide).replaceAll('src="../../', `src="${R2}`)
       + ((A.faq || []).length ? `<h2>${FAQ_W[lang]}</h2>\n` + A.faq.map(f => `<h3>${esc(f.q)}</h3>\n<p>${LIVE(esc(f.a))}</p>\n`).join('') : '');
     if ((A.faq || []).length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: A.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: LIVE(f.a) } })) });
     const items = A.body.filter(s => s.startsWith('!items:')).flatMap(s => s.slice(7).split(',')).filter(Boolean);
