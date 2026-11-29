@@ -41,7 +41,7 @@ for(const engine of await installed((process.env.FILTER_ENGINES||'chromium,webki
   assert.ok(await form.locator('[data-bx-min]').isVisible()&&await form.locator('[data-bx-max]').isVisible(),'price controls stay directly accessible');checks++;
   await form.locator('[data-bx-max]').fill('1000000');
   await form.locator('[data-bx-min]').fill('1200000');
-  await form.locator(width<800?'.bx-apply':'.bx-filter-quick').click();
+  await form.locator('.bx-apply').click(); // the top quick Apply is hidden since 28 Nov (one Apply button)
   assert.ok(await form.locator('[data-bx-max]').evaluate(el=>!el.validity.valid),'reversed price blocks Apply');checks++;
   await page.goto(base+(lang==='hy'?'/':`/${lang}/`));
   await page.waitForFunction(()=>document.documentElement.dataset.appReady==='true');
@@ -50,7 +50,7 @@ for(const engine of await installed((process.env.FILTER_ENGINES||'chromium,webki
   const cards=await page.locator('.pcard').evaluateAll(es=>es.map(e=>e.dataset.id));
   const shop=form.locator('[data-bx-set="shop"] input').first();const shopValue=await shop.inputValue();await shop.check();
   assert.deepEqual(await page.locator('.pcard').evaluateAll(es=>es.map(e=>e.dataset.id)),cards,'shop remains draft until Apply');checks++;
-  await form.locator(width<800?'.bx-apply':'.bx-filter-quick').click();
+  await form.locator('.bx-apply').click(); // the top quick Apply is hidden since 28 Nov (one Apply button)
   await page.waitForFunction(value=>JSON.parse(localStorage.getItem('better.v2'))?.shops?.includes(value),shopValue);checks++;
   assert.deepEqual(errors,[],`${engine}/${width}/${lang}: no runtime errors`);checks++;
   await ctx.close();console.log(`${engine} ${width}px ${lang}: filters OK`);
