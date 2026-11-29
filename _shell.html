@@ -2090,6 +2090,22 @@ html[data-theme="dark"] .hist .hlow,html[data-theme="dark"] .hist .hlab.good{fil
 @media (min-width:801px){.bx-category .bx-art img{object-fit:contain;transform:scale(.86);transform-origin:50% 100%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.16))}}
 /* 29 Nov owner: price on one line across a row of cards, whatever the number of shop rows below */
 @media (min-width:801px){.pcard .poffers{min-height:76px}.pcard .pbody>.pfoot:last-child{margin-bottom:86px}}
+
+/* 29 Nov owner batch 3 */
+.pprice .trend{font-style:normal;font-size:12px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:6px;vertical-align:2px;font-variant-numeric:tabular-nums}
+.pprice .trend.dn{background:var(--save-bg);color:var(--save-fg)}
+.pprice .trend.up{background:#FFEFB8;color:#5C4200}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .pprice .trend.up{background:#3D3108;color:#F6D25C}}
+html[data-theme="dark"] .pprice .trend.up{background:#3D3108;color:#F6D25C}
+.compare-selection:not([hidden]){display:flex;align-items:center;gap:8px}
+.cs-thumbs{display:flex;gap:4px;padding-left:4px}.cs-thumbs img{width:40px;height:40px;object-fit:contain;border-radius:10px;background:var(--surface2)}
+.cs-clear{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:18px;line-height:1;cursor:pointer}
+.pdp2 .pshotwrap{background:var(--surface2);border-radius:28px}
+.nav a.nav-deal::before{clip-path:none;border-radius:999px;inset:0;background:var(--brand);animation:none}
+.nav a.nav-deal i{display:none}
+.nav-deal span{animation:none;background:none;-webkit-text-fill-color:#fff;color:#fff}
+.mico.mdeal::before{clip-path:none;border-radius:50%;inset:6px;background:var(--brand);animation:none}
+.how-links a{color:var(--save-fg);font-weight:600}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>

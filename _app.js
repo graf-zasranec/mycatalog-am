@@ -1475,7 +1475,7 @@ function paintTray() {
   if (selection) {
     const show = st.cmp.length > 0 && location.hash !== '#/compare';
     selection.hidden = !show;
-    selection.innerHTML = `<a class="btn primary" href="#/compare">${esc(t('nav.compare'))} <span>${st.cmp.length}</span> →</a>`;
+    selection.innerHTML = `<span class="cs-thumbs">${st.cmp.slice(0, 4).map(id => byId(id) ? `<img src="${esc(THUMB(id))}" alt="${esc(byId(id).name)}">` : '').join('')}</span><a class="btn primary" href="#/compare">${esc(t('nav.compare'))} <span>${st.cmp.length}</span> →</a><button type="button" class="cs-clear" data-cs-clear="1" aria-label="${esc(t('common.reset'))}">×</button>`;
     document.body.classList.toggle('has-compare-selection', show);
   }
   const lock = st.cmp.length ? catOf(byId(st.cmp[0])) : '';
@@ -1856,7 +1856,7 @@ function card(p, giftGuide) {
       <h2><a href="#/p/${esc(p.id)}">${esc(fullName(p))}</a>${nameTag(p)}</h2>
       <span class="product-brand">${esc(p.brand)}</span>
       <ul class="sc">${cardFacts(p, v).map(fx => `<li>${fx}</li>`).join('')}</ul>
-      <div class="pfoot"><span class="pprice num">${amd(giftOffer?.price ?? catalogPrice(p))}
+      <div class="pfoot"><span class="pprice num">${amd(giftOffer?.price ?? catalogPrice(p))}${Math.abs(p.dchg || 0) >= 1 && !onDeals() ? `<em class="trend ${p.dchg < 0 ? 'dn' : 'up'}" title="${esc(({hy:'7 օրում',ru:'за 7 дней',en:'in 7 days'})[st.lang] || '')}">${p.dchg < 0 ? '↓' : '▲'}${Math.round(Math.abs(p.dchg))}%</em>` : ''}
         <span class="price-shop">${rows.length ? esc(shopName(rows[0][0])) : esc(x('estimated'))}</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></div>
       ${rest.length ? `<ul class="poffers">${rest.map(([sh, pr]) =>
@@ -2576,7 +2576,7 @@ function detailView(p) {
   let verdict = '';
   if (hs.length > 1 && lo != null && hs[hs.length - 1].v === lo) {
     const lowPt = hs.reduce((a, b) => b.v < a.v ? b : a), low = lowPt.v, pct = (lo - low) / low * 100;
-    verdict = lo <= low ? `<span class="hp good">${esc(x('histLow').replace('{d}', dmy(hs[0].d).slice(0, 5)))}</span>`
+    verdict = lo <= low ? `<span class="hp good"><b>${esc(({hy:'Գնելու համար ամենալավ ժամանակը',ru:'Лучшее время для покупки',en:'Best time to buy'})[st.lang] || '')}</b> · ${esc(x('histLow').replace('{d}', dmy(hs[0].d).slice(0, 5)))}</span>`
       : `<span class="hp warn">${esc(x('histAbove').replace('{p}', pct < 10 ? pct.toFixed(1) : Math.round(pct)).replace('{d}', dmy(lowPt.d).slice(0, 5)))}</span>`;
   }
   // Every finish the maker lists. The picture follows the choice where a colour has its own
@@ -2686,7 +2686,7 @@ function detailView(p) {
       .replace('{n}', offersFor(p).length).replace('{N}', nx(offersFor(p).length, 'offersLbl')).replace('{from}', fromShops(shopCount(offersFor(p)))))} →</a></p>` : ''}`
       : ''}
     </div>${PDP2 && rows.length ? `<a class="p2-more p2-shops" href="#/offers/${esc(p.id)}">${esc(x('allOffers'))}<span>${shopCount(offersFor(p))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
-    ${offs.length ? `<p class="note">${esc(x('priceSrc'))} · ${esc(x('updated'))} ${esc(updatedOn())}</p>` : ''}
+    ${offs.length ? `<p class="note">${esc(x('priceSrc'))} · ${esc(x('updated'))} ${esc(updatedOn())}</p><p class="note how-links"><a href="#/how">${esc((HOW_T[st.lang] || HOW_T.en)[0])}</a> · <a href="${esc(reportHref(fullName(p)))}">${esc((HOW_T[st.lang] || HOW_T.en)[5])}</a></p>` : ''}
 
 
     ${historyHTML(p)}
@@ -2766,6 +2766,10 @@ function postView(a) {
       `<a href="#/blog/${esc(b.id)}"><time class="num">${esc(dmy(b.date))}</time><span>${esc(postText(b).title)}</span></a>`).join('')}</div></aside>
   </div>`;
 }
+const HOW_T = {"hy": ["Ինչպես ենք ստուգում գները", "Ամեն գիշեր մենք կարդում ենք Հայաստանի խանութների կայքերը և պահում ենք միայն առկա ապրանքների գները։", "Համեմատում ենք նույն մոդելը նույն տարբերակով՝ հիշողություն, գույն և SIM։", "Գների պատմությունը ցույց է տալիս, թե ինչպես է փոխվել ամենամատչելի գինը ամեն օր։", "Մենք խանութ չենք և ոչինչ չենք վաճառում։ Գինը կարող է փոխվել, ուստի գնելուց առաջ ստուգեք այն խանութի կայքում։", "Սխալ գի՞ն եք տեսել", "Գրեք մեզ, և մենք կուղղենք։"], "ru": ["Как мы проверяем цены", "Каждую ночь мы читаем сайты магазинов Армении и сохраняем цены только на товары в наличии.", "Сравниваем одну и ту же модель в одной комплектации: память, цвет и SIM.", "История цен показывает, как каждый день менялась самая низкая цена.", "Мы не магазин и ничего не продаём. Цена может измениться, поэтому перед покупкой проверьте её на сайте магазина.", "Видите неверную цену?", "Напишите нам, и мы исправим."], "en": ["How we check prices", "Every night we read the websites of shops in Armenia and keep prices only for products in stock.", "We compare the same model in the same configuration: storage, colour and SIM.", "Price history shows how the lowest price changed each day.", "We are not a shop and sell nothing. Prices can change, so check the shop's website before you buy.", "Seen a wrong price?", "Write to us and we'll fix it."]};
+const reportHref = name => { const c = t('contact.email'); return /_HERE$/.test(c) || /^https?:/i.test(c) ? '#/contact' : 'mailto:' + c + '?subject=' + encodeURIComponent((HOW_T[st.lang] || HOW_T.en)[5] + ' ' + (name || '')); };
+function howView() { const L = HOW_T[st.lang] || HOW_T.en;
+  return `<div class="shell"><div class="navrow">${backLink('#/', t('nav.catalog'))}</div><article class="doc"><h1>${esc(L[0])}</h1>${L.slice(1, 5).map(p => `<p>${esc(p)}</p>`).join('')}<h2>${esc(L[5])}</h2><p>${esc(L[6])} <a href="${esc(reportHref(''))}">${esc(t('contact.email'))}</a></p></article></div>`; }
 function docView(key, paras) {
   return `<div class="shell"><div class="navrow">${backLink('#/', t('nav.catalog'))}</div>
     <article class="doc"><h1>${esc(t(key + '.title'))}</h1>
@@ -3427,6 +3431,7 @@ function render(keepScroll) {
   else if (m || h.startsWith('/offers/')) { main.innerHTML = notFoundView(); document.title = x('nfT') + ' | Better.am'; window.scrollTo(0, 0); }
   else if (h === '/privacy') { main.innerHTML = docView('privacy', ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p13', 'p14', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12']); document.title = t('privacy.title') + ' | Better.am'; window.scrollTo(0, 0); }
   else if (h === '/terms') { main.innerHTML = docView('terms', Array.from({ length: 9 }, (_, i) => 'p' + (i + 1))); document.title = t('terms.title') + ' | Better.am'; window.scrollTo(0, 0); }
+  else if (h === '/how') { main.innerHTML = howView(); document.title = (HOW_T[st.lang] || HOW_T.en)[0] + ' | Better.am'; window.scrollTo(0, 0); }
   else if (h === '/contact') { main.innerHTML = docView('contact', ['p1', 'p2']); document.title = t('contact.title') + ' | Better.am'; window.scrollTo(0, 0); }
   else if (h === '/blog' || h.startsWith('/blog/')) {
     const a = h.startsWith('/blog/') && BLOG.find(b => b.id === h.slice(6));
@@ -3462,7 +3467,7 @@ function render(keepScroll) {
   document.documentElement.classList.remove('route-pending');
   const mh = $('#masthero');
   // the hero belongs to the front page only, not to a single category
-  const home = !m && !mc && !['/catalog', '/construct', '/compare', '/privacy', '/terms', '/contact', '/search', '/blog', '/deals'].includes(h) && !h.startsWith('/offers/') && !h.startsWith('/blog/');
+  const home = !m && !mc && !['/catalog', '/construct', '/compare', '/privacy', '/terms', '/contact', '/how', '/search', '/blog', '/deals'].includes(h) && !h.startsWith('/offers/') && !h.startsWith('/blog/');
   mh.hidden = !home;
   if (!initialHome) mh.innerHTML = home ? mastHero() : '';
   if (home) requestAnimationFrame(dealEdges);
@@ -3632,6 +3637,7 @@ document.addEventListener('click', e => {
   if (cbrand) { const b = cbrand.dataset.cqb;
     st.brands = st.brands.includes(b) ? st.brands.filter(z => z !== b) : st.brands.concat(b);
     save(); $('#main').innerHTML = constructView(); return; }
+  if (e.target.closest('[data-cs-clear]')) { st.cmp = []; save(); paintTray(); $$('[data-cmp].on').forEach(b => b.classList.remove('on')); return; }
   const hr = e.target.closest('[data-hrange]');
   if (hr) { HRANGE = +hr.dataset.hrange; document.querySelectorAll('[data-hrange]').forEach(b => b.setAttribute('aria-pressed', b === hr)); hIdx = -1; histHide(); paintHist(); return; }
   const bud = e.target.closest('[data-budget]');
