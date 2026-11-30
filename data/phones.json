@@ -181553,5 +181553,60 @@
       "https://www.mi.com/global/product/xiaomi-openwear-stereo/specs/",
       "https://www.mi.com/global/support/faq/details/KA-267973/"
     ]
+  },
+  {
+    "id": "logitech-mx-anywhere-3s",
+    "category": "accessory",
+    "brand": "Logitech",
+    "name": "MX Anywhere 3S",
+    "aliases": [
+      "910-006929",
+      "910-006930"
+    ],
+    "tier": "mid",
+    "priceAmd": 22500,
+    "priceAmdMax": 45000,
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 22500
+      }
+    ],
+    "colors": [
+      "Graphite",
+      "Pale Grey"
+    ],
+    "summaryEn": "Compact wireless mouse with MagSpeed scrolling and an 8,000 DPI sensor.",
+    "sources": [
+      "https://www.logitech.com/en-eu/shop/p/mx-anywhere-3s.910-006929",
+      "https://www.logitech.com/en-eu/shop/p/mx-anywhere-3s.910-006930"
+    ]
+  },
+  {
+    "id": "logitech-mx-master-4",
+    "category": "accessory",
+    "brand": "Logitech",
+    "name": "MX Master 4",
+    "aliases": [
+      "910-007562"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 69000,
+    "priceAmdMax": 69000,
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 69000
+      }
+    ],
+    "colors": [
+      "Graphite"
+    ],
+    "summaryEn": "Wireless mouse with haptic feedback, an Actions Ring and MagSpeed scrolling.",
+    "sources": [
+      "https://www.logitech.com/en-eu/shop/p/mx-master-4.910-007562"
+    ]
   }
 ]
