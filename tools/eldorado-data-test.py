@@ -103,6 +103,27 @@ class EldoradoDataTests(unittest.TestCase):
             self.assertNotIn('id', rows[exact])
             self.assertEqual(list(rows), [exact])
 
+    def test_link_pin_seeds_unlisted_exact_product_without_seeding_its_price(self):
+        spec = importlib.util.spec_from_file_location('eldorado_fetch_pin_test', Path(__file__).with_name('eldorado-fetch.py'))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'data').mkdir()
+            url = 'https://eldorado.am/en/sony-playstation-5-pro-2tb'
+            (root / 'data/links.csv').write_text(
+                'id,shop,shopTitle,price,url\n'
+                f'sony-ps5-pro,eldorado,Sony PlayStation 5 Pro 2TB,449000,{url}\n'
+                'phony,eldorado,Other product,2000,https://eldorado.am.evil.test/en/other\n'
+                'phony,eldorado,Category,3000,https://eldorado.am/en/catalog/product/view/1\n',
+                encoding='utf-8')
+            with patch.object(module, 'ROOT', root):
+                rows = module.known_offers()
+            self.assertEqual(list(rows), [url])
+            self.assertEqual(rows[url]['id'], 'sony-ps5-pro')
+            self.assertEqual(rows[url]['price'], 0)
+            self.assertFalse(rows[url]['detailVerified'])
+
     def test_failed_refresh_preserves_cache_and_its_old_date(self):
         self.run_refresh('', 1, 39900, '2026-10-10')
 

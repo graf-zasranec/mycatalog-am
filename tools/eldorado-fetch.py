@@ -170,6 +170,21 @@ def known_offers():
                                           checked=fields[8] if len(fields) > 8 else None, detailVerified=False)
                 except ValueError:
                     pass
+    # Pins can be the first record of an offer outside a category listing.
+    path = ROOT / 'data/links.csv'
+    if path.exists():
+        with path.open(encoding='utf-8', newline='') as stream:
+            for fields in csv.DictReader(stream):
+                if fields.get('shop') != 'eldorado' or fields.get('id') in (None, '', '-'):
+                    continue
+                url = fields.get('url') or ''
+                parsed = urlparse(url)
+                if (parsed.scheme != 'https' or parsed.netloc != 'eldorado.am'
+                        or not re.fullmatch(r'/(?:en|am|ru)/[^/]+/?', parsed.path)
+                        or parsed.query or parsed.fragment):
+                    continue
+                rows.setdefault(url, dict(id=fields['id'], url=url, title=fields.get('shopTitle') or '',
+                                          price=0, checked=None, detailVerified=False))
     # A newly imported model can have only an exact merchant source URL: it
     # has not entered prices/listings yet and aisle discovery may miss it.
     # These are verification seeds, never offers or model identity pins.
