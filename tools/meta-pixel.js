@@ -57,7 +57,8 @@
   });
   window.addEventListener('hashchange', view);
   if (accepted) {
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, {once:true});
+    const afterLoad = () => setTimeout(schedule, 3000);
+    if (document.readyState === 'complete') afterLoad();
+    else window.addEventListener('load', afterLoad, {once:true});
   }
 })();

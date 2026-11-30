@@ -573,16 +573,20 @@ const HEAD_CLOSE = `</head><body>
 // The shell ships a placeholder <title> so the file opens sensibly on its own; the build puts
 // the real one in. _app.js overwrites document.title per route, so this is what a crawler and
 // the first paint see, and it is the line a search result prints.
+function preloadImage(tag, media) {
+    const attr = key => tag?.match(new RegExp(`\\b${key}="([^"]+)"`))?.[1];
+    const set = attr('srcset')?.replace(/(^|,\s*)(images\/)/g, '$1/$2');
+    const sizes = attr('sizes');
+    const single = set && !/\s/.test(set);
+    const src = (single ? set : attr('src'))?.replace(/^images\//, '/images/');
+    if (!set && !src) return '';
+    return `<link rel="preload" as="image"${media ? ` media="${media}"` : ''}${set && !single ? ` imagesrcset="${set}"${sizes ? ` imagesizes="${sizes}"` : ''}` : ` href="${src}"`} fetchpriority="high">`;
+}
+
 function seoTitle(shell) {
   // Font declarations are tiny; inline them so first paint needs no CSS round trip.
-  // A late font swap can re-wrap the headline and move the whole mobile hero.
-  const fonts = rd('fonts/fonts.css').replace(/url\(([^)]+)\)/g, 'url(/fonts/$1)')
-    .replaceAll('font-display:swap', 'font-display:optional').replaceAll('font-display: swap', 'font-display: optional');
-  // The visible РУС language button needs Cyrillic on every locale. Without
-  // this hint its font starts only after the stylesheet, adding a critical hop
-  // on mobile even though the other above-the-fold fonts are already preloaded.
-  const preload = ['noto-sans-armenian-armenian-16.woff2', 'manrope-latin-15.woff2', 'manrope-cyrillic-13.woff2', 'fraunces-text-19.woff2']
-    .map(f => `<link rel="preload" href="/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('');
+  const fonts = rd('fonts/fonts.css').replace(/url\(([^)]+)\)/g, 'url(/fonts/$1)');
+  const preload = '<link rel="preload" href="/fonts/noto-sans-armenian-armenian-16.woff2" as="font" type="font/woff2" crossorigin>';
   return shell.replace('<title>Better.am</title>', `<title>${SEO.title}</title>`)
     // every photo comes from img.better.am: open that connection while the HTML is still parsing
     .replace('<link rel="stylesheet" href="fonts/fonts.css">', `<link rel="preconnect" href="https://img.better.am">${preload}<style>${fonts}</style>`)
@@ -660,12 +664,9 @@ function build({ inline, standalone }) {
     .replace(/href="#\/c\/([^"#]+)"/g, 'href="/c/$1/" data-route="#/c/$1"')
     .replace(/href="#\/blog(?:\/([^"#]+))?"/g, (_, id) => `href="/b/${id ? id + '/' : ''}" data-route="#/blog${id ? '/' + id : ''}"`);
   const heroImage = initial.hero.match(/<img\b[^>]*fetchpriority="high"[^>]*>/)?.[0] || '';
-  // Preload is parsed before locale pages' <base>; use root paths from first fetch.
-  // A deal whose product has no thumbnail has a plain src and no srcset; it is still the page's
-  // largest paint, so it is preloaded on its own rather than not at all.
-  const heroSrcset = (heroImage.match(/\bsrcset="([^"]+)"/)?.[1] || heroImage.match(/\bsrc="([^"]+)"/)?.[1])?.replace(/(^|,\s*)(images\/)/g, '$1/$2');
-  const heroSizes = heroImage.match(/\bsizes="([^"]+)"/)?.[1];
-  const heroPreload = heroSrcset ? `<link rel="preload" as="image" imagesrcset="${heroSrcset}"${heroSizes ? ` imagesizes="${heroSizes}"` : ''} fetchpriority="high">` : '';
+  const mobileSource = initial.hero.match(/<picture class="bx-deal-picture">(<source[^>]*>)/)?.[1];
+  const heroPreload = preloadImage(mobileSource, '(max-width:800px)') +
+    preloadImage(heroImage, mobileSource ? '(width > 800px)' : '');
   // The shell is a head fragment; HEAD_CLOSE is added after splitShell below.
   // Put the responsive hero preload before the title rather than a missing </head>.
   const shell = seoTitle(rd('_shell.html')).replace('<title>', `${heroPreload}<title>`)
@@ -1187,10 +1188,9 @@ const sharedHome=interactiveHome.replace(/<style>[\s\S]*?<\/style>/g,'').replace
 function interactiveProduct(page, lang, product, relLinks = '', priceGuide = '') {
   const rendered = renderProduct(product, lang);
   const image = rendered.main.match(/<img[^>]*id="hpShot"[^>]*>/)?.[0];
-  const photo = image?.match(/src="([^"]+)"/)?.[1];
-  const set = image?.match(/srcset="([^"]+)"/)?.[1];
-  const sizes = image?.match(/sizes="([^"]+)"/)?.[1];
-  const preload = photo ? `<link rel="preload" as="image" href="${imgUrl(photo)}"${set ? ` imagesrcset="${set}" imagesizes="${sizes}"` : ''} fetchpriority="high">` : '';
+  const mobileSource = rendered.main.match(/<picture class="pdp-photo">(<source[^>]*>)/)?.[1];
+  const preload = preloadImage(mobileSource, '(max-width:760px)') +
+    preloadImage(image, mobileSource ? '(width > 760px)' : '');
   const detailUrl = detailUrlsById.get(product.id);
   const detailPreload = detailUrl ? `<link rel="preload" as="script" href="/${detailUrl}" fetchpriority="low">` : '';
   const seoTags = /<title>[\s\S]*?<\/title>|<meta (?:name="(?:description|robots|twitter:[^"]+)"|property="og:[^"]+")[^>]*>|<link rel="(?:canonical|alternate)"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
@@ -1198,10 +1198,12 @@ function interactiveProduct(page, lang, product, relLinks = '', priceGuide = '')
   const head = interactiveHome.split('</head>')[0].replace(seoTags, '')
     .replace(/<style>[\s\S]*?<\/style>/g, '')
     .replace(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/g, '')
+    .replace('<meta name="viewport" content="width=device-width,initial-scale=1">', `<meta name="viewport" content="width=device-width,initial-scale=1">${preload}`)
     .replace(/(href|src)="((?:images|data)\/)/g, '$1="/$2')
     .replace('<html lang="hy">', `<html lang="${lang}">`)
+    .replace('noto-sans-armenian-armenian-16.woff2', lang === 'en' ? 'manrope-latin-15.woff2' : lang === 'ru' ? 'manrope-cyrillic-13.woff2' : 'noto-sans-armenian-armenian-16.woff2')
     .replace("base-uri 'none'", "base-uri 'self'")
-    + '<base href="/">' + preload + detailPreload + productCSSLink + (productHead.match(seoTags) || []).join('\n');
+    + '<base href="/">' + detailPreload + productCSSLink + (productHead.match(seoTags) || []).join('\n');
   const content = rendered.main
     .replace(/(href|src)="(?:\.\.\/)+/g, '$1="/');
   const seedUrl=productSeedUrls.get(product.category||'phone');
@@ -1587,7 +1589,7 @@ for (const lang of ['ru','en']) {
   const rendered=renderProduct(null,lang);
   const seoTags=/<title>[\s\S]*?<\/title>|<meta (?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")[^>]*>|<link rel="(?:canonical|alternate)"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
   const translatedHead=HEAD({title,desc:lang==='ru'?'Сравните реальные цены на электронику в магазинах Армении.':'Compare real electronics prices across Armenian shops.',url,img:SITE+SEO.img,ld:[homeListLD(lang),{'@context':'https://schema.org','@type':'WebSite','@id':SITE+'#website',name:'Better.am',alternateName:'better.am',url:SITE,inLanguage:lang},{'@context':'https://schema.org','@type':'Organization','@id':SITE+'#organization',name:'Better.am',url:SITE,logo:SITE+'images/brand-icon-512.png',sameAs:['https://www.instagram.com/better__am/']}],lang,path:''}).split('</head>')[0];
-  let head=sharedHome.split('</head>')[0].replace(seoTags,'').replace('<html lang="hy">','<html lang="'+lang+'">').replace("base-uri 'none'","base-uri 'self'")+'<base href="/">'+(translatedHead.match(seoTags)||[]).join('\n');
+  let head=sharedHome.split('</head>')[0].replace(seoTags,'').replace('<html lang="hy">','<html lang="'+lang+'">').replace('noto-sans-armenian-armenian-16.woff2',lang==='en'?'manrope-latin-15.woff2':'manrope-cyrillic-13.woff2').replace("base-uri 'none'","base-uri 'self'")+'<base href="/">'+(translatedHead.match(seoTags)||[]).join('\n');
   const links=html=>html.replace(/href="#\/p\/([^"#]+)"/g,(_,id)=>'href="/'+pre+'p/'+id+'/" data-route="#/p/'+id+'"').replace(/href="#\/c\/([^"#]+)"/g,(_,cat)=>'href="/'+pre+'c/'+cat+'/" data-route="#/c/'+cat+'"').replace(/href="#\/blog(?:\/([^"#]+))?"/g,(_,id)=>'href="/'+pre+'b/'+(id?id+'/':'')+'" data-route="#/blog'+(id?'/'+id:'')+'"');
   let body=emptyDiv(sharedHome.slice(sharedHome.indexOf('</head>')+7),'id="masthero"');
   body=body.replace(/(<div[^>]*id="masthero"[^>]*>)\s*<\/div>/,(_,open)=>open.replace(/\s+hidden\b/,'')+links(rendered.hero)+'</div>')

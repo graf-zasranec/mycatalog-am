@@ -52,9 +52,15 @@ const IMG = id => (typeof IMGDATA !== 'undefined' && IMGDATA[id]) || NOPHOTO;
 // happens for a shot already at or under 600 px.
 const THUMB = id => (typeof THUMBDATA !== 'undefined' && THUMBDATA[id]) || IMG(id);
 const HERO_PREVIEWS = typeof HEROPREVIEWS !== 'undefined' ? HEROPREVIEWS : {};
-function productImageSet(src) {
+function productImage(src, alt) {
   const preview = HERO_PREVIEWS[src];
-  return preview ? `srcset="${esc(preview.src)} ${preview.width}w, ${esc(src)} ${preview.fullWidth}w" sizes="(max-width:760px) calc(100vw - 40px), 520px"` : '';
+  const candidates = preview
+    ? `srcset="${esc(preview.src)} ${preview.width}w, ${esc(src)} ${preview.fullWidth}w" sizes="520px"`
+    : '';
+  const image = `<img src="${esc(src)}" ${candidates} alt="${esc(alt)}" id="hpShot" fetchpriority="high" loading="eager">`;
+  return preview
+    ? `<picture class="pdp-photo"><source media="(max-width:760px)" srcset="${esc(preview.src)}">${image}</picture>`
+    : image;
 }
 function thumbSet(id, sizes) {
   const src = THUMB(id);
@@ -2638,7 +2644,7 @@ function detailView(p) {
     <div class="pstage">
       <h1 class="pname"><span class="pn">${esc(fullName(p))}</span>${nameTag(p, SEL.size)}</h1>
       <div class="pgrid">
-        <div class="pshotwrap" style="--t:${box[0] / 1000};--h:${(box[1] - box[0]) / 1000}"><img src="${esc(shot)}" ${productImageSet(shot)} alt="${esc(fullName(p))}" id="hpShot" fetchpriority="high">${PDP2 ? `<span class="p2-arc" aria-hidden="true"><i style="--c:${swatch(SEL.color || cols[0] || '')}"></i></span>` : ''}${otherShot ? `<span class="shot-note">${esc(x('otherColour'))}</span>` : ''}</div>
+        <div class="pshotwrap" style="--t:${box[0] / 1000};--h:${(box[1] - box[0]) / 1000}">${productImage(shot, fullName(p))}${PDP2 ? `<span class="p2-arc" aria-hidden="true"><i style="--c:${swatch(SEL.color || cols[0] || '')}"></i></span>` : ''}${otherShot ? `<span class="shot-note">${esc(x('otherColour'))}</span>` : ''}</div>
         <div class="pside">
           <!-- colours first, then RAM, then storage (owner, 2026-09-26) -->
           ${cols.length > 1 ? `<div class="og"><label>${esc(t('sec.colors'))}<b id="colName">${esc(tr(SEL.color || cols[0], st.lang))}</b></label>
@@ -3477,7 +3483,7 @@ function render(keepScroll) {
   mh.hidden = !home;
   if (!initialHome) mh.innerHTML = home ? mastHero() : '';
   if (home) requestAnimationFrame(dealEdges);
-  bxRotate();
+  bxScheduleRotation(home);
   if (restoreY !== null) window.scrollTo(0, restoreY);
   paintHist();
   canonicalLinks();
@@ -3969,7 +3975,17 @@ const BX_DATA={"hero":{"id":"apple-iphone-18-pro","photo":"images/bento/apple-ip
 const BX_ASSETS={"images/bento/apple-iphone-18-pro-800-c9939905a9.webp":[{"src":"images/bento/apple-iphone-18-pro-96-14437ada47.webp","width":96,"bytes":2262},{"src":"images/bento/apple-iphone-18-pro-160-f592f5865e.webp","width":160,"bytes":3646},{"src":"images/bento/apple-iphone-18-pro-320-c9d42a02fb.webp","width":320,"bytes":8440},{"src":"images/bento/apple-iphone-18-pro-480-5f61deeda0.webp","width":480,"bytes":15170},{"src":"images/bento/apple-iphone-18-pro-800-c9939905a9.webp","width":800,"bytes":59686}],"images/bento/samsung-galaxy-s26-ultra-800-1e8ce53916.webp":[{"src":"images/bento/samsung-galaxy-s26-ultra-96-3dabb31680.webp","width":96,"bytes":2468},{"src":"images/bento/samsung-galaxy-s26-ultra-160-924bf39e54.webp","width":160,"bytes":3850},{"src":"images/bento/samsung-galaxy-s26-ultra-320-bdd1a15b5e.webp","width":320,"bytes":8518},{"src":"images/bento/samsung-galaxy-s26-ultra-480-b9ecf708bb.webp","width":480,"bytes":13680},{"src":"images/bento/samsung-galaxy-s26-ultra-800-1e8ce53916.webp","width":800,"bytes":25214}],"images/bento/apple-macbook-air-13-m5-800-d723dc514a.webp":[{"src":"images/bento/apple-macbook-air-13-m5-96-76648fcfbb.webp","width":96,"bytes":2746},{"src":"images/bento/apple-macbook-air-13-m5-160-d0e7b51517.webp","width":160,"bytes":5270},{"src":"images/bento/apple-macbook-air-13-m5-320-3eb014bad1.webp","width":320,"bytes":12812},{"src":"images/bento/apple-macbook-air-13-m5-480-b6abf1b9c3.webp","width":480,"bytes":21040},{"src":"images/bento/apple-macbook-air-13-m5-800-d723dc514a.webp","width":800,"bytes":38356}],"images/bento/lg-oled55c6rla-800-0a76bd0558.webp":[{"src":"images/bento/lg-oled55c6rla-96-b3f7b72550.webp","width":96,"bytes":2068},{"src":"images/bento/lg-oled55c6rla-160-3482a6988b.webp","width":160,"bytes":3836},{"src":"images/bento/lg-oled55c6rla-320-142cd299f3.webp","width":320,"bytes":9786},{"src":"images/bento/lg-oled55c6rla-480-fa24319944.webp","width":480,"bytes":16148},{"src":"images/bento/lg-oled55c6rla-800-0a76bd0558.webp","width":800,"bytes":31224}],"images/bento/sony-wh-1000xm6-800-eaf270cb6b.webp":[{"src":"images/bento/sony-wh-1000xm6-96-7e9b10b27a.webp","width":96,"bytes":2898},{"src":"images/bento/sony-wh-1000xm6-160-72cc8d39ea.webp","width":160,"bytes":4982},{"src":"images/bento/sony-wh-1000xm6-320-333511c4fd.webp","width":320,"bytes":10356},{"src":"images/bento/sony-wh-1000xm6-480-f728fc0fae.webp","width":480,"bytes":16108},{"src":"images/bento/sony-wh-1000xm6-800-eaf270cb6b.webp","width":800,"bytes":28488}],"images/bento/kitchenaid-5ksm175ps-800-65fbccbfc6.webp":[{"src":"images/bento/kitchenaid-5ksm175ps-96-b1a1efa912.webp","width":96,"bytes":4550},{"src":"images/bento/kitchenaid-5ksm175ps-160-44f0a5c6ef.webp","width":160,"bytes":8140},{"src":"images/bento/kitchenaid-5ksm175ps-320-ab99cc07ad.webp","width":320,"bytes":17690},{"src":"images/bento/kitchenaid-5ksm175ps-480-7fcd8b9c26.webp","width":480,"bytes":28100},{"src":"images/bento/kitchenaid-5ksm175ps-800-65fbccbfc6.webp","width":800,"bytes":44500}],"images/bento/dyson-v12-complete-800-06c74d8a58.webp":[{"src":"images/bento/dyson-v12-complete-96-068a369686.webp","width":96,"bytes":1496},{"src":"images/bento/dyson-v12-complete-160-376e225365.webp","width":160,"bytes":2596},{"src":"images/bento/dyson-v12-complete-320-15053eee24.webp","width":320,"bytes":5316},{"src":"images/bento/dyson-v12-complete-480-cd1d818123.webp","width":480,"bytes":8436},{"src":"images/bento/dyson-v12-complete-800-06c74d8a58.webp","width":800,"bytes":15636}],"images/bento/apple-watch-series-11-800-2e01847c5f.webp":[{"src":"images/bento/apple-watch-series-11-96-26173371eb.webp","width":96,"bytes":3894},{"src":"images/bento/apple-watch-series-11-160-3782fe62d5.webp","width":160,"bytes":6520},{"src":"images/bento/apple-watch-series-11-320-ee76288007.webp","width":320,"bytes":13844},{"src":"images/bento/apple-watch-series-11-480-66b7c678ef.webp","width":480,"bytes":22294},{"src":"images/bento/apple-watch-series-11-800-2e01847c5f.webp","width":800,"bytes":39018}]};
 const bxText=k=>(BX_WORDS[st.lang]||BX_WORDS.en)[k]||BX_WORDS.en[k]||k;
 function bxIcon(kind){const paths={phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/>',laptop:'<rect x="4" y="3" width="16" height="13" rx="1.5"/><path d="m4 16-2 4h20l-2-4"/>',tv:'<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8m-4-4v4"/>',headphones:'<path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="12" width="5" height="9" rx="2"/><rect x="17" y="12" width="5" height="9" rx="2"/>',kitchen:'<path d="M5 3v5m3-5v5M2 3v5c0 3 6 3 6 0M5 10v11m13-8h3V3c-4 0-6 8-3 10Zm0 0v8"/>',vacuum:'<path d="m15 3-6 15m-4 0h9l2 4H3Zm9-14 4 2 2-4-4-2Z"/>',watch:'<rect x="6" y="6" width="12" height="12" rx="3"/><path d="m8 6 1-4h6l1 4m-8 12 1 4h6l1-4m-4-8v3l2 1"/>'};return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[kind]||paths.phone}</svg>`;}
-function bxPhoto(src,alt,hero=false){const a=BX_ASSETS[src]||[],fallback=a.find(x=>x.width>=480)||a.at(-1);return `<img src="${esc(fallback?.src||src)}" ${a.length?`srcset="${a.map(x=>`${esc(x.src)} ${x.width}w`).join(',')}" sizes="${hero?'(max-width:800px) 54vw,500px':'(max-width:800px) 48px,380px'}"`:''} alt="${esc(alt)}" width="800" height="800" decoding="async" ${hero?'fetchpriority="high"':'loading="lazy"'}>`;}
+function bxPhoto(src, alt, hero = false) {
+  const assets = BX_ASSETS[src] || [];
+  const fallback = assets.find(x => x.width >= 480) || assets.at(-1);
+  const srcset = items => items.map(x => `${esc(x.src)} ${x.width}w`).join(', ');
+  const sizes = hero ? '(max-width:800px) 42vw, 500px' : '(max-width:800px) 48px, 380px';
+  const img = `<img src="${esc(fallback?.src || src)}" ${assets.length ? `srcset="${srcset(assets)}" sizes="${sizes}"` : ''} alt="${esc(alt)}" width="800" height="800" decoding="async" ${hero ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'}>`;
+  const mobile = hero ? assets.filter(x => x.width <= 400) : [];
+  return mobile.length
+    ? `<picture class="bx-deal-picture"><source media="(max-width:800px)" srcset="${srcset(mobile)}" sizes="42vw">${img}</picture>`
+    : img;
+}
 function bxHeroFor(id){
   if(!id||id===BX_DATA.hero.id)return BX_DATA.hero;
   const photo=IMG(id), thumb=THUMB(id);
@@ -3990,7 +4006,22 @@ function bxHeroFor(id){
 function bxTopDeals(){const src=typeof DROPS!=='undefined'?DROPS:[];const l=src.filter(d=>byId(d.id)&&IMG(d.id)!==NOPHOTO&&offersFor(byId(d.id)).length&&offersFor(byId(d.id))[0].price===d.lo).sort((a,b)=>b.fall/(b.lo+b.fall)-a.fall/(a.lo+a.fall)).slice(0,5).map(d=>bxHeroFor(d.id));return l.length?l:[BX_DATA.hero];} // owner 28 Nov: the 5 biggest real price drops, by percent
 function bxHero(){return bxTopDeals()[0];}
 function bxHeroOffers(id=bxHero().id){const p=byId(id);if(!p)return[];const list=selectionOffers(p,initialConfig(p)).slice().sort((a,b)=>a.price-b.price);return [...new Map(list.slice().reverse().map(o=>[o.shop,o])).values()].sort((a,b)=>a.price-b.price);}
-let BX_TIMER=0;
+let BX_TIMER = 0;
+let bxRotationGeneration = 0;
+function bxScheduleRotation(home) {
+  clearInterval(BX_TIMER);
+  const generation = ++bxRotationGeneration;
+  if (!home) return;
+  const queue = () => setTimeout(() => {
+    if (generation === bxRotationGeneration) bxRotate();
+  }, 3000);
+  if (document.readyState === 'complete') {
+    const loadedAt = performance.getEntriesByType('navigation')[0]?.loadEventEnd;
+    setTimeout(() => {
+      if (generation === bxRotationGeneration) bxRotate();
+    }, Math.max(0, 3000 - (loadedAt ? performance.now() - loadedAt : 0)));
+  } else window.addEventListener('load', queue, { once: true });
+}
 // Swap the tile every few seconds; pauses on hover/focus and in background tabs; reduced motion swaps without the animation.
 function bxRotate(){clearInterval(BX_TIMER);const list=bxTopDeals();if(list.length<2)return;let i=0;BX_TIMER=setInterval(()=>{const el=document.querySelector('.bx-deal');if(!el){clearInterval(BX_TIMER);return}if(document.hidden||el.matches(':hover,:focus-within'))return;const n=(i+1)%list.length,t=document.createElement('div');t.innerHTML=bxDealA(list[n],' bx-in');const nu=t.firstElementChild,img=nu.querySelector('img');(img?.decode?img.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(!el.isConnected)return;i=n;nu.style.cssText=`position:absolute;left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px;margin:0;z-index:2`;el.parentElement.appendChild(nu);const o={duration:1400,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'};let done=0;const fin=()=>{if(done++)return;nu.removeAttribute('style');nu.classList.remove('bx-in');nu.getAnimations().forEach(x=>x.cancel());if(el.isConnected)el.replaceWith(nu);else nu.remove();};if(nu.animate){el.animate([{opacity:1},{opacity:0}],{...o,duration:700});nu.animate([{opacity:0},{opacity:0,offset:.35},{opacity:1}],o).finished.then(fin,fin);setTimeout(fin,1700);}else fin();});},6000);}
 function bxDealA(h,cls=''){const p=byId(h.id),config=initialConfig(p),rows=bxHeroOffers(h.id),lo=rows[0]?.price,sorted=rows.map(o=>o.price),mid=sorted.length?(sorted[Math.floor((sorted.length-1)/2)]+sorted[Math.ceil((sorted.length-1)/2)])/2:0;const saving=lo?Math.round(mid-lo):0;return `<a class="bx-deal${cls}" href="#/p/${esc(h.id)}" data-bx-deal="${esc(h.id)}">${(()=>{const d=(typeof DROPS!=='undefined'?DROPS:[]).find(x=>x.id===h.id);return d?`<span class="bx-save">−${Math.round(d.fall/(d.lo+d.fall)*100)}%</span><span class="bx-baseline"><s>${money(d.lo+d.fall)} ֏</s></span>`:''})()}${bxPhoto(h.photo,fullName(p),true)}<div class="bx-deal-copy"><h2>${esc(fullName(p))}</h2><p class="bx-config">${[config.storage!=null?gb(config.storage):'',config.ram!=null?gb(config.ram):'',config.esim===true?'eSIM':config.esim===false?'Nano-SIM':''].filter(Boolean).map(esc).join(' · ')}</p><p class="bx-price">${lo?money(lo)+' ֏':'—'}</p><p class="bx-deal-date">${esc(bxText('deal'))} · ${esc(updatedOn().slice(0,5))}</p><div class="bx-bars">${rows.slice(0,2).map((o,i)=>`<div><span>${esc(shopName(o.shop))}</span><i><b style="width:${Math.round(lo/o.price*100)}%"></b></i><strong>${money(o.price)}</strong></div>`).join('')}</div></div></a>`;}

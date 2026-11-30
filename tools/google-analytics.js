@@ -48,8 +48,9 @@
     if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 });
     else setTimeout(load, 0);
   }));
-  if (document.readyState === 'complete') schedule();
-  else window.addEventListener('load', schedule, { once: true });
+  const afterLoad = () => setTimeout(schedule, 3000);
+  if (document.readyState === 'complete') afterLoad();
+  else window.addEventListener('load', afterLoad, { once: true });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') load(); });
   const labels = {
     hy: ['Ընտրովի վիճակագրություն', 'Թույլատրե՞լ Google Analytics-ի վիճակագրական cookie-ները՝ կայքը բարելավելու համար։ Գովազդային հետևում չենք միացնում։', 'Թույլատրել', 'Չթույլատրել'],

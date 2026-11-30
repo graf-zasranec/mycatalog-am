@@ -76,28 +76,32 @@
   // starts at once: on a slow phone the wait held its first content back by about half a second.
   if (document.documentElement.classList.contains('route-pending')) start();
   else {
-    // The front page's largest paint is the deal-tile photo. Half a megabyte of catalogue code
-    // downloading and parsing beside it pushed that paint (PageSpeed's LCP) back by seconds on a
-    // phone, so the home page waits for the photo - never more than 1.2 s. Product pages keep
-    // starting at once: their controls must not wait for a slow photo.
+    // Give the prerendered mobile home photo the network and a paint before loading
+    // the catalogue. An early interaction can start the app without waiting for the image.
     const hero = document.querySelector?.('#masthero .bx-deal img');
     const go = () => requestAnimationFrame(() => setTimeout(start, 0));
-    if (!hero) go();
+    if (!hero || !matchMedia('(max-width:800px)').matches) go();
     else {
-      let done = false;
+      const intentEvents = ['pointerdown', 'keydown', 'focusin', 'scroll'];
+      let started = false;
       const once = () => {
-        if (done) return;
-        done = true;
+        if (started) return;
+        started = true;
         clearTimeout(limit);
+        for (const event of intentEvents) window.removeEventListener(event, once, true);
         go();
       };
-      const limit = setTimeout(once, 1200);
-      // A loaded image can still be waiting to decode when the catalogue starts parsing.
-      if (typeof hero.decode === 'function') hero.decode().then(once, once);
-      else if (hero.complete) once();
+      const limit = setTimeout(once, 2500);
+      for (const event of intentEvents) window.addEventListener(event, once, {once:true, capture:true, passive:true});
+      const idle = () => {
+        if ('requestIdleCallback' in window) requestIdleCallback(once, {timeout:500});
+        else setTimeout(once, 0);
+      };
+      if (typeof hero.decode === 'function') hero.decode().then(idle, idle);
+      else if (hero.complete) idle();
       else {
-        hero.addEventListener('load', once, { once: true });
-        hero.addEventListener('error', once, { once: true });
+        hero.addEventListener('load', idle, {once:true});
+        hero.addEventListener('error', idle, {once:true});
       }
     }
   }
