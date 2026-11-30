@@ -1863,7 +1863,7 @@ function card(p, giftGuide) {
       <span class="product-brand">${esc(p.brand)}</span>
       <ul class="sc">${cardFacts(p, v).map(fx => `<li>${fx}</li>`).join('')}</ul>
       <div class="pfoot"><span class="pprice num">${amd(giftOffer?.price ?? catalogPrice(p))}${onDeals() && dropPct(p) ? `<em class="trend dn">↓${Math.round(dropPct(p) * 100)}%</em>` : Math.abs(p.dchg || 0) >= 1 ? `<em class="trend ${p.dchg < 0 ? 'dn' : 'up'}" title="${esc(({hy:'7 օրում',ru:'за 7 дней',en:'in 7 days'})[st.lang] || '')}">${p.dchg < 0 ? '↓' : '▲'}${Math.round(Math.abs(p.dchg))}%</em>` : ''}
-        <span class="price-shop">${rows.length ? esc(shopName(rows[0][0])) : esc(x('estimated'))}</span></span>
+        <span class="price-shop">${rows.length ? esc(shopName(rows[0][0])) : esc(x('estimated'))}${rows.length && suspicious(p, offersFor(p)[0]) ? `<br>${suspTag()}` : ''}</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></div>
       ${rest.length ? `<ul class="poffers">${rest.map(([sh, pr]) =>
         `<li><span>${esc(shopName(sh))}</span><b class="num">${money(pr)} ֏</b></li>`).join('')}${
@@ -2962,6 +2962,19 @@ const offerAxisVaries = (p, key) => {
   const vals = [...((p.variants || []).map(v => v[key])), ...(offersFor(p) || []).map(o => o[key])];
   return new Set(vals.filter(v => v != null)).size > 1;
 };
+// owner 30 Nov: a price far under what the other shops ask (Eldorado PS5 Pro 449 000 vs 699 000+) gets a
+// yellow "suspicious price, check it's in stock" tag. Same capacity only; needs 2+ other shops; 30% under their median.
+const SUSP_L = { hy: 'Կասկածելի գին՝ ստուգեք առկայությունը', ru: 'Подозрительная цена — проверьте наличие', en: 'Suspicious price — check availability' };
+function suspicious(p, o) {
+  if (!p || !o || !(o.price > 0)) return false;
+  const best = new Map();
+  for (const q of offersFor(p)) if (q.shop !== o.shop && (o.storage == null || q.storage == null || q.storage === o.storage)) best.set(q.shop, Math.min(best.get(q.shop) ?? Infinity, +q.price));
+  const v = [...best.values()].sort((a, b) => a - b);
+  if (v.length < 2) return false;
+  const med = v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
+  return o.price < med * 0.7;
+}
+const suspTag = () => ` <i class="susp">${esc(SUSP_L[st.lang] || SUSP_L.en)}</i>`;
 function offerRow(o, lo, i, unit, cls, of, withColor) {
   // A row with no link was still an <a>, and safeHref turns a missing url into "#" - so it looked
   // clickable and clicking it threw you back to the front page. A price somebody read off a shelf
@@ -2991,7 +3004,7 @@ function offerRow(o, lo, i, unit, cls, of, withColor) {
       ].filter(Boolean).join(' · ')}${!(of && simChoice(of)) ? ''
         : o.esim === true ? ' <i class="esim">eSIM</i>'
         : o.esim === false ? ' <i class="esim nano">Nano-SIM</i>' : ''}${o.checkColor || (!o.color && ((of && of.colors) || []).length > 1)
-        ? ` <i class="chk" title="${esc(x('checkColorHint'))}">${esc(t('offer.check_color'))}</i>` : ''}${o.preorder ? ` <i class="esim po">${esc(x('preorder'))}</i>` : ''}${seenTag(o)}</span>
+        ? ` <i class="chk" title="${esc(x('checkColorHint'))}">${esc(t('offer.check_color'))}</i>` : ''}${o.preorder ? ` <i class="esim po">${esc(x('preorder'))}</i>` : ''}${suspicious(of, o) ? suspTag() : ''}${seenTag(o)}</span>
     <span class="pr num">${money(o.price)} ֏</span>
     <!-- No stock line. "In stock" was the shop's word for it on the day we read the page and
          "stock not known" said nothing at all, so the column was two thirds noise. What a reader

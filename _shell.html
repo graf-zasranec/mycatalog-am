@@ -2134,6 +2134,12 @@ html[data-theme="dark"] .pprice .trend.up{background:#3D3108;color:#F6D25C}
 
 /* 29 Nov owner: the big blurred shadow showed as a dark silhouette on the photo stage */
 .pshotwrap img{filter:none}
+
+/* 30 Nov owner: suspicious price tag, same yellow as price rises */
+.susp{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#FFEFB8;color:#5C4200;white-space:nowrap}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .susp{background:#3D3108;color:#F6D25C}}
+html[data-theme="dark"] .susp{background:#3D3108;color:#F6D25C}
+.price-shop .susp{display:inline-block;margin-top:3px;font-size:11px}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>
