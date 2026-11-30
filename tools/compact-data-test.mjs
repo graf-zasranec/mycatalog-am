@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {pack, unpack, groupCatalogue, restoreCatalogue} from './compact-data.mjs';
+import {pack, unpack, groupCatalogue, restoreCatalogue, unpackCatalogueBundle, restoreCatalogueBundle} from './compact-data.mjs';
 for (const f of ['phones', 'prices', 'blog', 'thumbnails']) {
   const data = JSON.parse(fs.readFileSync(`data/${f}.json`));
   assert.deepEqual(unpack(pack(data)), data, `Lossless ${f}`);
@@ -25,3 +25,12 @@ console.log('COMPACT DATA: lossless catalogue, prices, blog, photos and edge cas
   assert.ok(!JSON.stringify(g.rows).includes('img.better.am'),'host not repeated per photo');
   assert.deepEqual(restoreCatalogue(unpack(pack(g))),{DATA:ps,...m},'absolute photo paths round-trip');
 }
+
+// The large boot path yields between batches and must produce identical data.
+const largeRows=Array.from({length:512},(_,i)=>({...products[i%products.length],id:`test-${i}`}));
+const grouped=groupCatalogue(largeRows,{IMGDATA:Object.fromEntries(largeRows.map(p=>[p.id,`images/cut/${p.id}__main.webp`]))});
+const groupedPacked=pack(grouped);
+assert.deepEqual(await unpackCatalogueBundle(groupedPacked),unpack(groupedPacked));
+assert.deepEqual(await restoreCatalogueBundle(await unpackCatalogueBundle(groupedPacked)),restoreCatalogue(grouped));
+const largePrices={offers:Object.fromEntries(largeRows.map(p=>[p.id,[{shop:'example',price:19000,inStock:true}]]))};
+assert.deepEqual(await unpackCatalogueBundle(pack(largePrices)),largePrices);

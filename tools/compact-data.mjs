@@ -32,6 +32,37 @@ export function unpack([schemas, strings, data]) {
   return read(data);
 }
 
+// Decode the large top-level collections in short tasks. Their individual
+// records still use the same lossless decoder as product detail chunks.
+export async function unpackCatalogueBundle([schemas, strings, data], unpackValue = unpack) {
+  const read = node => unpackValue([schemas, strings, node]);
+  const yieldTask = () => globalThis.scheduler?.yield?.() ?? new Promise(resolve => setTimeout(resolve, 0));
+  let deadline = performance.now() + 8;
+  const output = {};
+  for (const [index, key] of schemas[data[0]].entries()) {
+    const node = data[index + 1];
+    if (!Array.isArray(node) || node.length < 128 || node[0] < -1) {
+      output[key] = read(node);
+      continue;
+    }
+    const array = node[0] === -1;
+    const collection = array ? [] : {};
+    for (let i = 1; i < node.length; i++) {
+      if (array) collection.push(read(node[i]));
+      else Object.defineProperty(collection, schemas[node[0]][i - 1], {
+        value: read(node[i]), enumerable: true, writable: true, configurable: true,
+      });
+      if (i % 16 === 0 && performance.now() >= deadline) {
+        await yieldTask();
+        deadline = performance.now() + 8;
+      }
+    }
+    output[key] = collection;
+  }
+  return output;
+}
+export const unpackCatalogueSource = `const betterUnpackBundle=${unpackCatalogueBundle.toString()};\n`;
+
 export const unpackSource = `const betterUnpack=${unpack.toString()};\n`;
 
 // Keep each model beside its image paths: gzip can reuse the model name in the
@@ -84,5 +115,23 @@ export function restoreCatalogue({rows, extra, paths}) {
   });
   return {DATA, ...maps};
 }
+
+export async function restoreCatalogueBundle({rows, extra, paths}, restore = restoreCatalogue) {
+  const result = restore({rows: [], extra, paths});
+  let deadline = performance.now() + 8;
+  for (let i = 0; i < rows.length; i += 64) {
+    const {DATA, ...maps} = restore({rows: rows.slice(i, i + 64), extra: Object.fromEntries(
+      Object.keys(extra).map(key => [key, {}])
+    ), paths});
+    result.DATA.push(...DATA);
+    for (const [key, map] of Object.entries(maps)) Object.assign(result[key], map);
+    if (performance.now() >= deadline) {
+      await (globalThis.scheduler?.yield?.() ?? new Promise(resolve => setTimeout(resolve, 0)));
+      deadline = performance.now() + 8;
+    }
+  }
+  return result;
+}
+export const restoreCatalogueBundleSource = `const betterRestoreBundle=${restoreCatalogueBundle.toString()};\n`;
 
 export const catalogueSource = `const betterCatalogue=${restoreCatalogue.toString()};\n`;

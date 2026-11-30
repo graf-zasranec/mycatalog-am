@@ -55,7 +55,10 @@
       // The prerendered photo loads independently at high priority. A slow image
       // must not delay working colour, configuration and shop controls.
       if(seeded) await append(seedUrl);
-      else await Promise.all([append(urls[0]), append(urls[1])]);
+      else {
+        await Promise.all([append(urls[0]), append(urls[1])]);
+        await Promise.all([globalThis.betterProductsReady, globalThis.betterPricesReady]);
+      }
       const m = location.hash.match(/^#\/(?:p|offers)\/([a-z0-9-]+)$/) || location.pathname.match(/\/p\/([a-z0-9-]+)\/?$/);
       const p = m && DATA.find(p => p.id === m[1]);
       if (p && DETAIL_CHUNKS[p._detailChunk]) await append(DETAIL_CHUNKS[p._detailChunk]);

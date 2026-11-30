@@ -15,7 +15,7 @@ import { photoQuality } from './tools/photo-quality.mjs';
 import { megabytePhoneMemory } from './tools/spec-values.mjs';
 import { goatScript } from './tools/analytics.mjs';
 import { prerender, productRenderer } from './tools/prerender.mjs';
-import { pack, unpackSource, groupCatalogue, catalogueSource } from './tools/compact-data.mjs';
+import { pack, unpackSource, groupCatalogue, catalogueSource, unpackCatalogueSource, restoreCatalogueBundleSource } from './tools/compact-data.mjs';
 import { catalogueIndex } from './tools/catalogue-index.mjs';
 import { canonicalColors, canonicalColorPhotos } from './tools/canonical-colors.mjs';
 import { assertCaseStableBrands } from './tools/brand-integrity.mjs';
@@ -719,8 +719,9 @@ function build({ inline, standalone }) {
   const coreProducts = lazy ? fullProducts.map(catalogueIndex) : fullProducts;
   const catalogue = lazy ? groupCatalogue(coreProducts, {IMGDATA:main,THUMBDATA:thumb,
     COLORIMG:pick(colors,firstIds),COLORTHUMB:pick(colorThumbs,firstIds),PBOX:detailExtras.photoBoxes}) : null;
-  const products = (lazy ? unpackSource + catalogueSource
-      + `const {DATA,IMGDATA,THUMBDATA,COLORIMG,COLORTHUMB,PBOX}=betterCatalogue(${compactJ(catalogue)});\n`
+  const products = (lazy ? unpackSource + unpackCatalogueSource + catalogueSource + restoreCatalogueBundleSource
+      + `let DATA, IMGDATA, THUMBDATA, COLORIMG, COLORTHUMB, PBOX;\n`
+      + `window.betterProductsReady=betterUnpackBundle(${J(pack(catalogue))},betterUnpack).then(data=>betterRestoreBundle(data,betterCatalogue)).then(data=>({DATA,IMGDATA,THUMBDATA,COLORIMG,COLORTHUMB,PBOX}=data));\n`
       + `const DETAIL_CHUNKS=${J(chunkUrls)};\nconst HEROPREVIEWS={};\n`
       : `const DATA=${J(coreProducts)};\nconst PBOX=${J(detailExtras.photoBoxes)};\n`)
     + (lazy ? `let COMPARE_WITH={};\nconst DETAIL_DATA_URL=${J(extrasUrl)};\n`
@@ -735,7 +736,9 @@ function build({ inline, standalone }) {
       const {checkedAt, ...listing} = offer;
       return listing;
     })])) };
-  const prices = `const PRICES=${compactJ(browserPrices)};\nconst DROPS=${J(DROPS)};\n`;
+  const prices = lazy
+    ? `let PRICES;\nwindow.betterPricesReady=betterUnpackBundle(${J(pack(browserPrices))},betterUnpack).then(data=>PRICES=data);\nconst DROPS=${J(DROPS)};\n`
+    : `const PRICES=${J(browserPrices)};\nconst DROPS=${J(DROPS)};\n`;
   if(lazy){
     fs.mkdirSync('data/startup',{recursive:true});
     const maps={IMGDATA:main,THUMBDATA:thumb,COLORIMG:pick(colors,firstIds),COLORTHUMB:pick(colorThumbs,firstIds),PBOX:detailExtras.photoBoxes};
