@@ -96,10 +96,10 @@
       };
       const limit = setTimeout(once, 2500);
       for (const event of intentEvents) window.addEventListener(event, once, {once:true, capture:true, passive:true});
-      const idle = () => {
+      const idle = () => requestAnimationFrame(() => {
         if ('requestIdleCallback' in window) requestIdleCallback(once, {timeout:500});
         else setTimeout(once, 0);
-      };
+      });
       if (typeof hero.decode === 'function') hero.decode().then(idle, idle);
       else if (hero.complete) idle();
       else {

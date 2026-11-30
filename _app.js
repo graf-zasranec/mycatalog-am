@@ -3980,7 +3980,7 @@ function bxPhoto(src, alt, hero = false) {
   const fallback = assets.find(x => x.width >= 480) || assets.at(-1);
   const srcset = items => items.map(x => `${esc(x.src)} ${x.width}w`).join(', ');
   const sizes = hero ? '(max-width:800px) 42vw, 500px' : '(max-width:800px) 48px, 380px';
-  const img = `<img src="${esc(fallback?.src || src)}" ${assets.length ? `srcset="${srcset(assets)}" sizes="${sizes}"` : ''} alt="${esc(alt)}" width="800" height="800" decoding="async" ${hero ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'}>`;
+  const img = `<img src="${esc(fallback?.src || src)}" ${assets.length ? `srcset="${srcset(assets)}" sizes="${sizes}"` : ''} alt="${esc(alt)}" width="800" height="800" ${hero ? 'fetchpriority="high" loading="eager" decoding="sync"' : 'loading="lazy" decoding="async"'}>`;
   const mobile = hero ? assets.filter(x => x.width <= 400) : [];
   return mobile.length
     ? `<picture class="bx-deal-picture"><source media="(max-width:800px)" srcset="${srcset(mobile)}" sizes="42vw">${img}</picture>`
