@@ -1851,8 +1851,6 @@ function card(p, giftGuide) {
   return `<article class="pcard" data-id="${esc(p.id)}">
     <div class="pshot">
       ${!rows.length ? `<span class="badge na">${esc(x('notSold'))}</span>`
-        : onDeals() && (typeof DROPS !== 'undefined') && DROPS.find(d => d.id === p.id) ? (d => `<span class="badge dchg dn big">↓${Math.round(d.fall / (d.lo + d.fall) * 100)}%</span>`)(DROPS.find(d => d.id === p.id)) // owner 28 Nov: every Deals card says why it is there
-        : Math.abs(p.dchg || 0) >= 5 ? `<span class="badge dchg ${p.dchg < 0 ? 'dn' : 'up'}" title="${esc(({hy:'վերջին գնափոփոխությունը, 7 օրվա ընթացքում',ru:'последнее изменение цены, за 7 дней',en:'latest price change, within 7 days'})[st.lang])}">${p.dchg < 0 ? '↓' : '▲ '}${String(Math.abs(p.dchg)).replace('.', st.lang === 'en' ? '.' : ',')}%</span>`
         : isNew(p) ? `<span class="badge">${esc(x('newBadge'))}</span>` : ''}
       <button class="fav" data-cmp="${esc(p.id)}" data-cat="${esc(catOf(p))}" aria-pressed="${st.cmp.includes(p.id)}"
         aria-label="${esc(t('detail.add_compare'))}: ${esc(fullName(p))}">
@@ -1864,7 +1862,7 @@ function card(p, giftGuide) {
       <h2><a href="#/p/${esc(p.id)}">${esc(fullName(p))}</a>${nameTag(p)}</h2>
       <span class="product-brand">${esc(p.brand)}</span>
       <ul class="sc">${cardFacts(p, v).map(fx => `<li>${fx}</li>`).join('')}</ul>
-      <div class="pfoot"><span class="pprice num">${amd(giftOffer?.price ?? catalogPrice(p))}${Math.abs(p.dchg || 0) >= 1 && !onDeals() ? `<em class="trend ${p.dchg < 0 ? 'dn' : 'up'}" title="${esc(({hy:'7 օրում',ru:'за 7 дней',en:'in 7 days'})[st.lang] || '')}">${p.dchg < 0 ? '↓' : '▲'}${Math.round(Math.abs(p.dchg))}%</em>` : ''}
+      <div class="pfoot"><span class="pprice num">${amd(giftOffer?.price ?? catalogPrice(p))}${onDeals() && dropPct(p) ? `<em class="trend dn">↓${Math.round(dropPct(p) * 100)}%</em>` : Math.abs(p.dchg || 0) >= 1 ? `<em class="trend ${p.dchg < 0 ? 'dn' : 'up'}" title="${esc(({hy:'7 օրում',ru:'за 7 дней',en:'in 7 days'})[st.lang] || '')}">${p.dchg < 0 ? '↓' : '▲'}${Math.round(Math.abs(p.dchg))}%</em>` : ''}
         <span class="price-shop">${rows.length ? esc(shopName(rows[0][0])) : esc(x('estimated'))}</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></div>
       ${rest.length ? `<ul class="poffers">${rest.map(([sh, pr]) =>
