@@ -1624,20 +1624,37 @@ const sitemapLastmod = (url, knownDate) => {
   const modified = knownDate || (previousPages[key] ? generatedPages[key]?.modified : null);
   return modified ? `<lastmod>${modified}</lastmod>` : '';
 };
+const langOf = u => /^\/(ru|en)\//.exec(new URL(u).pathname)?.[1] || 'hy';
+const localPath = u => new URL(u).pathname.replace(/^\/(?:ru|en)\//, '/').slice(1);
+const sitemapKind = u => {
+  const path = localPath(u);
+  if (path.startsWith('p/')) return 'products';
+  if (path.startsWith('b/')) return 'blog';
+  if (!path || path.startsWith('c/') || path === 'deals/') return 'categories';
+  return null;
+};
+const homeMoved = lastMoved(phones);
+const indexableRows = [[SITE, homeMoved, 1], ...sitemapRows].filter(([u]) => sitemapKind(u));
+const indexableUrls = new Set(indexableRows.map(([url]) => url));
 const urlset = rows => `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${rows.map(([u, d, pr]) => ` <url><loc>${u}</loc>${sitemapLastmod(u, d)}<priority>${pr}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${rows.map(([url, date]) => {
+  const path = localPath(url);
+  const links = [...LANGS, 'x-default'].map(lang => {
+    const href = SITE + (PRE[lang] || '') + path;
+    return indexableUrls.has(href) ? `<xhtml:link rel="alternate" hreflang="${lang}" href="${esc(href)}"/>` : '';
+  }).join('');
+  return ` <url><loc>${esc(url)}</loc>${sitemapLastmod(url, date)}${links}</url>`;
+}).join('\n')}
 </urlset>
 `;
-// One index, one file per language and kind (products apart from hubs), so Search Console reports
-// coverage per section. robots.txt names only the index; sitemap.xml is the same index for old links.
-const langOf = u => /^\/(ru|en)\//.exec(new URL(u).pathname)?.[1] || 'hy';
+// One index, with separate coverage buckets for each content type and locale.
 const indexParts = [];
-const homeMoved = lastMoved(phones);
 for (const old of fs.readdirSync('.').filter(f => /^sitemap-(hy|ru|en)(-\w+)?\.xml$/.test(f))) fs.unlinkSync(old);
-for (const lang of ['hy', 'ru', 'en']) {
-  const rows = [[SITE, homeMoved, 1], ...sitemapRows].filter(([u]) => langOf(u) === lang);
-  const parts = { pages: rows.filter(r => r[3] !== 'products'), products: rows.filter(r => r[3] === 'products') };
+for (const lang of LANGS) {
+  const rows = indexableRows.filter(([u]) => langOf(u) === lang);
+  const parts = Object.fromEntries(['products', 'categories', 'blog'].map(kind =>
+    [kind, rows.filter(([url]) => sitemapKind(url) === kind)]));
   for (const [kind, list] of Object.entries(parts)) {
     // 50,000 urls per file is the protocol's limit; 5,000 keeps each one small to fetch
     for (let i = 0, n = 1; i < list.length; i += 5000, n++) {
