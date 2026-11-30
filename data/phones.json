@@ -181810,5 +181810,39 @@
     "sources": [
       "https://www.logitech.com/en-eu/shop/p/mx-master-3s-mac-bluetooth-mouse.910-006572"
     ]
+  },
+  {
+    "id": "hp-pro-mini-260-g9-b70tgat",
+    "category": "desktop",
+    "brand": "HP",
+    "name": "Pro Mini 260 G9 (B70TGAT)",
+    "aliases": [
+      "B70TGAT"
+    ],
+    "tier": "mid",
+    "priceAmd": 299900,
+    "priceAmdMax": 299900,
+    "variants": [
+      {
+        "ram": 8,
+        "storage": 512,
+        "priceAmd": 299900
+      }
+    ],
+    "chipset": {
+      "name": "Intel Core i3-1315U"
+    },
+    "body": {
+      "weight": 1420,
+      "dimensions": "177 × 175 × 34 mm"
+    },
+    "os": "FreeDOS",
+    "colors": [
+      "Black"
+    ],
+    "summaryEn": "Mini desktop with Intel UHD graphics, 8 GB DDR4-3200, a 512 GB PCIe NVMe SSD, Wi-Fi 6 and Bluetooth 5.3.",
+    "sources": [
+      "https://www.hp.com/sk-sk/products/desktops/product-details/product-specifications/2103039005"
+    ]
   }
 ]
