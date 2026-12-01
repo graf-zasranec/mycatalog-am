@@ -42,6 +42,18 @@ class EldoradoDataTests(unittest.TestCase):
                     '</form><a>Notify me when this product is in stock</a></div>')
         self.assertFalse(product_row(html, 'url')['inStock'])
 
+    def test_armenian_stock_alert_is_unavailable_without_cart_control(self):
+        html = page('<span data-price-type="finalPrice" data-price-amount="51900"></span>',
+                    '<button class="product_one_click_order">ԳՆԵԼ ՀԻՄԱ</button>').replace('</form></div>',
+                    '</form><a href="/am/productalert/add/stock/product_id/22633/">Տեղեկացրեք ինձ</a></div>')
+        row = product_row(html, 'url')
+        self.assertFalse(row['inStock'])
+        self.assertEqual(row['price'], 51900)
+        # A recommendation's alert must not withdraw an available primary product.
+        available = page('<span data-price-type="finalPrice" data-price-amount="51900"></span>',
+                         extra='<a href="/am/productalert/add/stock/product_id/22633/">Տեղեկացրեք ինձ</a>')
+        self.assertTrue(product_row(available, 'url')['inStock'])
+
     def test_disabled_purchase_control_is_unavailable(self):
         self.assertFalse(product_row(page('<span data-price-type="finalPrice" data-price-amount="57900"></span>',
                                          '<button id="product-addtocart-button" disabled></button>'), 'url')['inStock'])

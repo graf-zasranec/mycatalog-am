@@ -27,7 +27,8 @@ def product_row(html, url):
         preorder = bool(re.search(r'pre[\s-]*order|նախապատվ|предзаказ',
                                   button.get_text(' ', strip=True), re.I))
         stock = not button.has_attr('disabled') and 'disabled' not in button.get('class', [])
-    elif re.search(r'notify|out of stock|unavailable|առկա չէ|ծանուց', primary.get_text(' ', strip=True), re.I):
+    elif primary.select_one('a[href*="productalert/add/stock"]') or re.search(
+            r'notify|out of stock|unavailable|առկա չէ|ծանուց', primary.get_text(' ', strip=True), re.I):
         stock = False
     else:
         raise ValueError('Purchase control missing without explicit stock evidence')
