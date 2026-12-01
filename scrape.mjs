@@ -779,7 +779,7 @@ function pixelMatrix(html, colors, productId) {
 // colour on our page lands on that colour at istyle, not on whichever one the shop opens first.
 // One variant object can list several colours at one price; each becomes a row.
 function istyleProductPage(value) {
-  try { const url = new URL(value); return url.origin + decodeURIComponent(url.pathname).trim(); }
+  try { const url = new URL(value); if (/^(?:www\.)?(?:istyle|stivo)\.am$/.test(url.hostname)) url.hostname = 'stivo.am'; return url.origin + decodeURIComponent(url.pathname).trim(); }
   catch { return ''; }
 }
 // A Magento configurable page describes every one of its real SKUs here: per-child price,
@@ -1553,6 +1553,15 @@ if (process.argv[2] === '--selftest') {
       .map(o => [o.storage, o.price, o.image]);
     if (JSON.stringify(got) !== JSON.stringify([[44,101000,image44],[40,93000,image40]])) {
       bad++; console.log('FAIL Pixel watch case sizes and SKU photos: ' + JSON.stringify(got));
+    }
+  }
+  {
+    const legacy = 'https://istyle.am/en/product/Galaxy%20Watch%209%20%2040mm';
+    const current = 'https://stivo.am/en/product/Galaxy%20Watch%209%20%2040mm?color=118&variant=738_color_118';
+    if (istyleProductPage(legacy) !== istyleProductPage(current)
+        || istyleProductPage(legacy) === istyleProductPage(current.replace('40mm', '44mm'))
+        || istyleProductPage(legacy) === istyleProductPage(current.replace('stivo.am', 'another.am'))) {
+      bad++; console.log('FAIL Stivo rebrand hand-page identity and configuration isolation');
     }
   }
   // istyle's variant payload, HTML-escaped exactly as the page carries it. Every variant object
