@@ -1200,7 +1200,7 @@ function interactiveProduct(page, lang, product, relLinks = '', priceGuide = '')
   const productHead = page.split('</head>')[0];
   const head = interactiveHome.split('</head>')[0].replace(seoTags, '')
     .replace(/<style>[\s\S]*?<\/style>/g, '')
-    .replace(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/g, '')
+    .replace(/<link[^>]*rel="preload"[^>]*as="image"(?:"[^"]*"|[^">])*>/g, '')
     .replace('<meta name="viewport" content="width=device-width,initial-scale=1">', `<meta name="viewport" content="width=device-width,initial-scale=1">${preload}`)
     .replace(/(href|src)="((?:images|data)\/)/g, '$1="/$2')
     .replace('<html lang="hy">', `<html lang="${lang}">`)

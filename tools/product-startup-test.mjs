@@ -9,3 +9,13 @@ mergeCatalogue(target,full,[0],restoreCatalogue);assert.strictEqual(target.DATA[
 const wrong=categorySeed(products.slice(0,2),maps,prices,[],null),before=JSON.stringify(target);assert.throws(()=>mergeCatalogue(target,wrong,[],restoreCatalogue),/identity/);assert.equal(JSON.stringify(target),before,'reject wrong-version identity before mutating anything');
 const scripts=[],host={betterDetailChunks:[0],document:{createElement:()=>({remove(){this.removed=true}}),head:{appendChild:s=>scripts.push(s)}}};const state=installCatalogueLoader(target,'full.js',restoreCatalogue,mergeCatalogue,host);const first=state.load();assert.strictEqual(state.load(),first,'share simultaneous global intents');scripts[0].onerror();await assert.rejects(first);assert.equal(state.ready,false);assert.equal(state.request,null,'failed requests are retryable');const retry=state.load();host.betterApplyCatalogue(full);scripts[1].onload();await retry;assert.equal(state.ready,true);await state.load();assert.equal(scripts.length,2,'already ready does not fetch again');
 console.log('PRODUCT_STARTUP_PASS: complete identities/category, exact hydration, preserved full details, mismatched versions and retry/deduplication');
+
+// Product heads must remove the whole home-image preload, including quoted media comparisons.
+const buildSource=fs.readFileSync('build.mjs','utf8');
+const removeHomePreload=buildSource.split('\n').find(line=>line.includes('.replace(/<link')&&line.includes('as="image"'));
+assert.ok(removeHomePreload);
+const stripHomePreload=new Function('html','return html'+removeHomePreload.trim());
+for(const media of ['(width > 800px)','(width < 801px)','(max-width:800px)']) {
+ const css='<link rel="stylesheet" href="/ui.css">';
+ assert.equal(stripHomePreload(`<link rel="preload" as="image" media="${media}" imagesrcset="photo.webp 400w" fetchpriority="high">`+css),css,'preload attribute text must never leak into the product body');
+}
