@@ -181847,5 +181847,61 @@
     "sources": [
       "https://www.hp.com/sk-sk/products/desktops/product-details/product-specifications/2103039005"
     ]
+  },
+  {
+    "id": "jbl-wave-flex-2",
+    "category": "headphones",
+    "brand": "JBL",
+    "name": "Wave Flex 2",
+    "aliases": [
+      "JBL Wave Flex 2"
+    ],
+    "tier": "budget",
+    "priceAmd": 45000,
+    "priceAmdMax": 45000,
+    "popularity": 30,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 45000
+      }
+    ],
+    "summaryEn": "JBL Wave Flex 2 true wireless earbuds with Smart Ambient.",
+    "unsure": [
+      "popularity"
+    ],
+    "colors": [
+      "Pink"
+    ],
+    "audio": {
+      "form": "tws",
+      "conn": "wireless",
+      "driver": "12 mm",
+      "frequency": "20 Hz – 20 kHz",
+      "impedance": "16 Ω"
+    },
+    "connectivity": {
+      "bluetooth": "5.3"
+    },
+    "battery": {
+      "life": "10 hours",
+      "chargeTime": "Less than 2 hours"
+    },
+    "body": {
+      "weight": 4.12,
+      "ip": "IP54"
+    },
+    "specNA": {
+      "released": "Exact launch date not published in the JBL specification sheet",
+      "audio.anc": "ANC not specified in the official JBL sheet",
+      "audio.codecs": "Not published in the JBL specification sheet"
+    },
+    "sources": [
+      "https://www.jbl.com.sg/in-ear-headphones/WAVE-FLEX-2.html",
+      "https://support.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw601c7c86/pdfs/JBL_Wave_Flex_2_Specsheet_EN.pdf",
+      "https://www.yerevanmobile.am/en/jbl-wave-flex-2.html"
+    ]
   }
 ]
