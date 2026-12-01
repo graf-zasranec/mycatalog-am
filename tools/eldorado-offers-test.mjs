@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {exactEldoradoEvidence, keepEldoradoOffer} from './eldorado-offers.mjs';
+import {eldoradoCheckedDay, exactEldoradoEvidence, keepEldoradoOffer} from './eldorado-offers.mjs';
 const url = 'https://eldorado.am/en/sony-wh-ch720n-blue';
 const row = {url, price: 57900, checked: '2026-10-13', inStock: true, detailVerified: true};
 const old = {shop: 'eldorado', url, price: 39900, seen: '2026-10-13'};
@@ -16,3 +16,7 @@ assert.equal(keepEldoradoOffer({...old, price: 57900, ram: 8, storage: 256}, con
 assert.equal(keepEldoradoOffer({...old, price: 57900, storage: 43}, config, {category: 'watch', variantUnit: 'mm'}), true, 'watch case size is not internal GB storage');
 assert.equal(keepEldoradoOffer(old, exactEldoradoEvidence([{...row, checked: null}])), true, 'undated cache is not fresh evidence');
 console.log('ELDORADO_OFFERS_PASS: expired sale, exact colour, stock, source/date and configuration checks');
+
+assert.equal(eldoradoCheckedDay({...row, checkedAt:'2026-10-14T00:01:00Z'}),'2026-10-14','actual page check wins over a run-start date');
+assert.equal(eldoradoCheckedDay({...row, checkedAt:'invalid'}),row.checked);
+assert.equal(keepEldoradoOffer({...old, seen:'2026-10-14'},exactEldoradoEvidence([{...row, checkedAt:'2026-10-14T00:01:00Z'}])),false,'a midnight cache rejects an obsolete manual price');
