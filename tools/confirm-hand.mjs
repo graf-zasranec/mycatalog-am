@@ -135,10 +135,17 @@ const nwords = z => [...new Set(String(z).toLowerCase().replace(/\b\d+\s*(?:gb)?
   .replace(/\b(galaxy)(?=[aszmf]\d)/g,'$1 ').replace(/\b(iphone|pixel|flip|fold|note|redmi|poco)(?=\d)/g,'$1 ').replace(/(\d)(pro|max|plus|ultra|mini|fe|lite)\b/g,'$1 $2')
   .match(/[a-z0-9]+/g) || [])]
   .filter(w => (w.length > 1 || /\d/.test(w)) && !NOISE.has(w) && !/^\d+(gb|tb|mb)$/.test(w));
-function namesTheProduct(html, title) {
+function vegaUnavailable(html, url) {
+  if (!/^https:\/\/(?:www\.)?vega\.am\//i.test(url)) return false;
+  const button = html.match(/<button\b[^>]*\bid=["']button-cart["'][^>]*>/i)?.[0];
+  return !!button && /\sdisabled(?:\s|=|>)|\saria-disabled=["']true["']/i.test(button);
+}
+function namesTheProduct(html, title, url = '') {
   const h1 = (html.match(/<h1[^>]*>([\s\S]{0,200}?)<\/h1>/i) || [])[1] || '';
   const tt = (html.match(/<title[^>]*>([\s\S]{0,200}?)<\/title>/i) || [])[1] || '';
-  const page = nwords((h1 || tt).replace(/<[^>]+>/g, ' ').replace(/\bair conditioners?\b/gi,' '));
+  const code = /^https:\/\/(?:www\.)?mtech\.am\//i.test(url)
+    ? (html.match(/<span\b[^>]*class=["']prduct_code["'][^>]*>([\s\S]{0,200}?)<\/span>/i)?.[1] || '') : '';
+  const page = nwords(((h1 || tt) + ' ' + code.replace(/\bL(?=9(?:10|20|81)-)/gi, '')).replace(/<[^>]+>/g, ' ').replace(/\bair conditioners?\b/gi,' '));
   if (!page.length) return false;
   const mine = nwords(title.replace(/\bair conditioners?\b/gi,' '));
   if (!mine.length) return false;
@@ -519,7 +526,7 @@ for (let i = 0; i < todo.length; i++) {
     }
     // A configurator states no price to read. Check the link instead and mark the row.
     if (isConfig(f[4])) {
-      if (namesTheProduct(html, f[1])) { f.marked = true; linked++; }
+      if (namesTheProduct(html, f[1], f[4])) { f.marked = true; linked++; }
       else wrongLink.push([f[0], f[1], '(the page does not name it)', f[4]]);
       continue;
     }
@@ -531,15 +538,15 @@ for (let i = 0; i < todo.length; i++) {
     const head = (html.match(/<h1[^>]*>([\s\S]{0,160}?)<\/h1>/i) || [])[1] || '';
     if (head) {
       const mine = brandsIn(f[1]), theirs = brandsIn(head.replace(/<[^>]+>/g, ' '));
-      if ((mine.length && theirs.length && !mine.some(b => theirs.includes(b))) || !namesTheProduct(html,f[1]) || (!MATRIX.some(h=>f[4].includes(h))&&!handConfigurationFits(f,head.replace(/<[^>]+>/g,' ')))) {
+      if ((mine.length && theirs.length && !mine.some(b => theirs.includes(b))) || !namesTheProduct(html,f[1],f[4]) || (!MATRIX.some(h=>f[4].includes(h))&&!handConfigurationFits(f,head.replace(/<[^>]+>/g,' ')))) {
         wrongLink.push([f[0], f[1], head.replace(/<[^>]+>/g, ' ').trim().slice(0, 44), f[4]]);
         continue;
       }
     }
-    if (!head && !namesTheProduct(html,f[1])) { wrongLink.push([f[0],f[1],'unverified primary model',f[4]]);continue; }
+    if (!head && !namesTheProduct(html,f[1],f[4])) { wrongLink.push([f[0],f[1],'unverified primary model',f[4]]);continue; }
     // A sold-out primary Magento product must not borrow a recommendation's price.
     const primary = html.match(/<div\b[^>]*class=["']product-info-main["'][^>]*>([\s\S]*?)(?:<div\b[^>]*class=["'][^"']*(?:product-info-detailed|block related)|$)/i)?.[1];
-    if (primary && /class=["']stock\s+unavailable["']/i.test(primary)) {
+    if (vegaUnavailable(html, f[4]) || (primary && /class=["']stock\s+unavailable["']/i.test(primary))) {
       // Sold out on the shop's own page (owner, 2026-10-16): hidden until the page says in stock again.
       while (f.length < 10) f.push('');
       f[8] = TODAY; f[9] = 'false'; confirmed.add(handRowKey(f)); soldOut++; continue;

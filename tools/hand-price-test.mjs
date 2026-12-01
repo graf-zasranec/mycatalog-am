@@ -1,5 +1,5 @@
 import fs from'node:fs';import {istyleVariants} from './istyle-variants.mjs';import {createHandReader} from './hand-fetch.mjs';import {parseCsv,formatCsvRow,handRowKey,mergeConfirmedHandRows} from './hand-csv.mjs';import vm from'node:vm';import assert from'node:assert/strict';
-const src=fs.readFileSync('tools/confirm-hand.mjs','utf8');const ctx={mergeConfirmedHandRows,URL,URLSearchParams,istyleVariants,createHandReader,parseCsv,formatCsvRow,handRowKey,fs,process:{argv:[]},console,Date,Set,Map,Number,JSON,String,RegExp,Math,setTimeout};vm.createContext(ctx);vm.runInContext(src.slice(0,src.indexOf('const CACHE = new Map()')).replace(/^import[^;]+;/gm,'')+';this.p={buildPrice,istylePrice,capOf,namesTheProduct,handConfigurationFits,priceOf,genericConfigurationPage};',ctx);const p=ctx.p;
+const src=fs.readFileSync('tools/confirm-hand.mjs','utf8');const ctx={mergeConfirmedHandRows,URL,URLSearchParams,istyleVariants,createHandReader,parseCsv,formatCsvRow,handRowKey,fs,process:{argv:[]},console,Date,Set,Map,Number,JSON,String,RegExp,Math,setTimeout};vm.createContext(ctx);vm.runInContext(src.slice(0,src.indexOf('const CACHE = new Map()')).replace(/^import[^;]+;/gm,'')+';this.p={vegaUnavailable,buildPrice,istylePrice,capOf,namesTheProduct,handConfigurationFits,priceOf,genericConfigurationPage};',ctx);const p=ctx.p;
 const pixel=vs=>'<script>var PRODUCT_VARIANTS = '+JSON.stringify(vs)+';</script>';
 const v=(memory,color='Black',sim='eSIM',price=320000,stock=1)=>({properties:[memory,color,sim].filter(Boolean).map(valueTitle=>({valueTitle})),wholesalePrice:price,quantity:stock});
 const row=(title='Apple iPhone 17 eSIM',capacity=256,color='Black',price=320000,ram='')=>['pixel',title,String(capacity),color,'https://www.pixel.am/am/product/iphone17',String(price),String(ram)];
@@ -45,3 +45,14 @@ assert.equal(p.genericConfigurationPage('<script>{"price":120000}</script>'),fal
 
 assert.equal(p.namesTheProduct('<h1>GREE GWH18AGD-K6DNA1D/O</h1>','GREE GWH18AGD-K6DNA1D/O Air Conditioner'),true,'Air Conditioner is a category descriptor, not a missing Air model qualifier');
 assert.equal(p.namesTheProduct('<h1>MacBook Pro 13 M2</h1>','MacBook Air 13 M2'),false,'real Air/Pro model separation remains strict');
+
+const mtechProduct='<h1>Logitech MK235</h1><span class="prduct_code">Product Code: \u200e920-007897</span>';
+assert.equal(p.namesTheProduct(mtechProduct,'Logitech MK235 920-007897','https://www.mtech.am/en_us/products/logitech-mk235'),true,'primary MTech code verifies the exact SKU omitted by its heading');
+assert.equal(p.namesTheProduct(mtechProduct,'Logitech MK235 920-999999','https://www.mtech.am/en_us/products/logitech-mk235'),false,'another layout SKU must remain unconfirmed');
+assert.equal(p.namesTheProduct(mtechProduct,'Logitech MK235 920-007897','https://other.am/product'),false,'MTech code format is scoped to MTech');
+
+assert.equal(p.namesTheProduct('<h1>Logitech MX Master 4 Black</h1><span class="prduct_code">Product Code: L910-007562</span>','Logitech MX Master 4 Black 910-007562','https://www.mtech.am/en_us/products/logitech-mx-master-4-black'),true,'shop L prefix preserves the exact Logitech SKU');
+
+assert.equal(p.vegaUnavailable('<h1>HP Pro Mini 260 G9 B70TGAT</h1><button id="button-cart" class="btn btn-general" disabled>Buy</button>','https://vega.am/product.html'),true,'disabled primary Vega purchase hides the old offer despite InStock metadata');
+assert.equal(p.vegaUnavailable('<button id="button-cart">Buy</button><button disabled>Recommended product</button>','https://vega.am/product.html'),false,'a disabled recommendation cannot hide an enabled product');
+assert.equal(p.vegaUnavailable('<button id="button-cart" disabled>Buy</button>','https://other.am/product.html'),false,'Vega control rule stays scoped');
