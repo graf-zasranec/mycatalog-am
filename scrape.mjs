@@ -3571,6 +3571,8 @@ try {
     // just confirmed - the crawl is the only thing that ever dated an offer, and these are the
     // rows no crawl can reach. Blank still means unverified, which is the honest default.
     .map(fields => { const [shop, title, cap, color, url, price, ram, check, seen, inStock] = fields; return { shop, title, cap, color, url, price, ram, check, seen, inStock }; });
+  const {verifiedHandUnavailableKeys} = await import('./tools/cache-availability.mjs');
+  for (const key of verifiedHandUnavailableKeys(raw, TODAY)) sourceUnavailable.add(key);
   // hand rows are not a crawl: their misses go to data/hand-unmatched.txt, not under whichever
   // shop the crawl read last (that filed Zigzag's titles under Vega, iSpace, Telecom...)
   for (const row of raw) {

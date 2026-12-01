@@ -69,3 +69,9 @@ assert.deepEqual(unavailableStorageKeys('planet3d',resumedPlanet),[storageStockK
   assert.equal(istorePreorder('<button class="add-to-cart-button make-preorder" data-product_id="2827">Preorder</button>', u), true);
   assert.equal(istorePreorder('<button class="add-to-cart-button make-preorder" data-product_id="2827"></button><button class="add-to-cart-button add-to-cart-pv" data-product_id="2827"></button>', u), false);
   assert.equal(istorePreorder('<button class="add-to-cart-button make-preorder" data-product_id="9999"></button>', u), false); }
+
+const {verifiedHandUnavailableKeys} = await import('./cache-availability.mjs');
+const handSoldOut={shop:'vega',url:'https://vega.am/product.html',seen:'2026-12-01',inStock:'false'};
+assert.deepEqual(verifiedHandUnavailableKeys([handSoldOut],'2026-12-01'),[cacheOfferKey('vega',handSoldOut.url)],'today verified sold-out hand page suppresses its carried price');
+assert.deepEqual(verifiedHandUnavailableKeys([handSoldOut],'2026-12-02'),[],'old hand stock cannot override a new crawl');
+assert.deepEqual(verifiedHandUnavailableKeys([handSoldOut,{...handSoldOut,inStock:'true'}],'2026-12-01'),[],'an available sibling prevents whole-page removal');

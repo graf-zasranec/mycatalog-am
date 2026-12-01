@@ -81,3 +81,15 @@ export function checkpointShopRows(shop, rows, kept, fresh) {
   const surviving = kept.filter(o => !unavailable.has(cacheOfferKey(shop, o.url)));
   return rows.concat(surviving, fresh.filter(o => o.inStock === false || o.specConflict?.length));
 }
+
+// Only a complete, freshly verified URL can override a carried shop offer.
+export function verifiedHandUnavailableKeys(rows, today) {
+  const groups = new Map();
+  for (const row of rows) {
+    if (!row.url) continue;
+    const key = cacheOfferKey(row.shop, row.url);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  return [...groups].filter(([, group]) => group.every(r => r.seen === today && r.inStock === 'false')).map(([key]) => key);
+}
