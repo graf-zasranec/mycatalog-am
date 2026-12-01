@@ -3571,7 +3571,7 @@ try {
     // just confirmed - the crawl is the only thing that ever dated an offer, and these are the
     // rows no crawl can reach. Blank still means unverified, which is the honest default.
     .map(fields => { const [shop, title, cap, color, url, price, ram, check, seen, inStock] = fields; return { shop, title, cap, color, url, price, ram, check, seen, inStock }; });
-  const {verifiedHandUnavailableKeys} = await import('./tools/cache-availability.mjs');
+  const {verifiedHandUnavailableKeys, refreshCarriedHandOffer} = await import('./tools/cache-availability.mjs');
   for (const key of verifiedHandUnavailableKeys(raw, TODAY)) sourceUnavailable.add(key);
   // hand rows are not a crawl: their misses go to data/hand-unmatched.txt, not under whichever
   // shop the crawl read last (that filed Zigzag's titles under Vega, iSpace, Telecom...)
@@ -3631,6 +3631,8 @@ try {
   // tray row before the eSIM row cannot change the outcome.
   for (const r of rows) {
     const list = offers[r.id] ||= [];
+    // A retained crawl miss is older evidence than today's exact single-page hand read.
+    if (shared.get(r.url) === 1) for (const offer of list) refreshCarriedHandOffer(offer, r, TODAY);
     // This adapter reads every configuration on a successfully fetched iStyle page.
     // Older hand rows for that page cannot supply another SKU or override today's prices.
     if (r.shop === 'istyle' && list.some(o => o.shop === 'istyle' && !o.seeded

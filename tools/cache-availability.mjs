@@ -93,3 +93,10 @@ export function verifiedHandUnavailableKeys(rows, today) {
   }
   return [...groups].filter(([, group]) => group.every(r => r.seen === today && r.inStock === 'false')).map(([key]) => key);
 }
+
+export function refreshCarriedHandOffer(offer, row, today) {
+  if (row.seen !== today || (offer.seen || '') >= today || row.inStock !== 'true' || row.check === 'config'
+      || !(Number(row.price) > 0) || cacheOfferKey(offer.shop, offer.url) !== cacheOfferKey(row.shop, row.url)) return false;
+  offer.price = Number(row.price); offer.seen = today; offer.inStock = true;
+  return true;
+}

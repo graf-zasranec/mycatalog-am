@@ -75,3 +75,12 @@ const handSoldOut={shop:'vega',url:'https://vega.am/product.html',seen:'2026-12-
 assert.deepEqual(verifiedHandUnavailableKeys([handSoldOut],'2026-12-01'),[cacheOfferKey('vega',handSoldOut.url)],'today verified sold-out hand page suppresses its carried price');
 assert.deepEqual(verifiedHandUnavailableKeys([handSoldOut],'2026-12-02'),[],'old hand stock cannot override a new crawl');
 assert.deepEqual(verifiedHandUnavailableKeys([handSoldOut,{...handSoldOut,inStock:'true'}],'2026-12-01'),[],'an available sibling prevents whole-page removal');
+
+const {refreshCarriedHandOffer} = await import('./cache-availability.mjs');
+const freshHand={...handSoldOut,inStock:'true',price:'14900'};
+const stalePrice={shop:'vega',url:handSoldOut.url,price:10500,seen:'2026-11-29'};
+assert.equal(refreshCarriedHandOffer(stalePrice,freshHand,'2026-12-01'),true);
+assert.equal(stalePrice.price,14900,'a fresh exact-page verification replaces a retained old price');
+assert.equal(refreshCarriedHandOffer({...stalePrice,price:15900},freshHand,'2026-12-01'),false,'same-day crawl evidence is retained');
+assert.equal(refreshCarriedHandOffer({...stalePrice,seen:'2026-11-29'},{...freshHand,check:'config'},'2026-12-01'),false,'link-only verification cannot reprice a configurable product');
+assert.equal(refreshCarriedHandOffer({...stalePrice,shop:'another',seen:'2026-11-29'},freshHand,'2026-12-01'),false,'another shop cannot be repriced');
