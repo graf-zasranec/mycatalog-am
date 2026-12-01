@@ -56,3 +56,10 @@ assert.equal(p.namesTheProduct('<h1>Logitech MX Master 4 Black</h1><span class="
 assert.equal(p.vegaUnavailable('<h1>HP Pro Mini 260 G9 B70TGAT</h1><button id="button-cart" class="btn btn-general" disabled>Buy</button>','https://vega.am/product.html'),true,'disabled primary Vega purchase hides the old offer despite InStock metadata');
 assert.equal(p.vegaUnavailable('<button id="button-cart">Buy</button><button disabled>Recommended product</button>','https://vega.am/product.html'),false,'a disabled recommendation cannot hide an enabled product');
 assert.equal(p.vegaUnavailable('<button id="button-cart" disabled>Buy</button>','https://other.am/product.html'),false,'Vega control rule stays scoped');
+
+const logiMaster='Logitech MX Master 4 Graphite 910-007562';
+assert.equal(p.namesTheProduct('<h1>Mouse LOGITECH MX Master 4 (Graphite) (L910-007562)</h1>',logiMaster,'https://vega.am/product.html'),true,'Vega L-prefixed Logitech SKU is the same explicit model code');
+assert.equal(p.namesTheProduct('<h1>Mouse LOGITECH MX Master 4 (Graphite) (L910-007563)</h1>',logiMaster,'https://vega.am/product.html'),false,'different Logitech SKU must remain unresolved');
+const logiKeys='Logitech MX Keys S (English International) Pale Gray 920-011588';
+assert.equal(p.namesTheProduct('<h1>LOGITECH (CIS) MX Keys S Keyboard, US English</h1><span class="product-sku_value">SKU: L920-011588</span>',logiKeys,'https://ispace.am/en/product/keyboard-logitech-mx-keys-s-l920-011588'),true,'iSpace primary SKU establishes the exact keyboard build');
+assert.equal(p.namesTheProduct('<h1>LOGITECH (CIS) MX Keys S Keyboard, US English</h1><aside>Recommended L920-011588</aside>',logiKeys,'https://ispace.am/en/product/keyboard-logitech-mx-keys-s-l920-011588'),false,'recommendation code is not primary SKU evidence');

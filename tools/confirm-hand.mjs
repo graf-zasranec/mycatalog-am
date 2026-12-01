@@ -131,7 +131,7 @@ const NOISE = new Set(['the', 'and', 'with', 'for', 'new', 'gb', 'tb', 'mm', 'wi
 // gives both sides the same shape; the reverse is NOT split, or "8gb" would become a stray "8"
 // that no capacity rule could then discard. A lone digit is kept - the comment above is right
 // that "AirPods 4" is not "AirPods Pro 3" - while a lone letter goes.
-const nwords = z => [...new Set(String(z).toLowerCase().replace(/\b\d+\s*(?:gb)?\s*[/+]\s*\d+\s*(?:gb|tb)\b/g,' ').replace(/\b\d+(?:\.\d+)?\s*(?:gb|tb|mb|mm)\b/g,' ').split('+').join(' plus ')
+const nwords = z => [...new Set(String(z).toLowerCase().replace(/\bl(?=9(?:10|20|81)-)/g,'').replace(/\b\d+\s*(?:gb)?\s*[/+]\s*\d+\s*(?:gb|tb)\b/g,' ').replace(/\b\d+(?:\.\d+)?\s*(?:gb|tb|mb|mm)\b/g,' ').split('+').join(' plus ')
   .replace(/\b(galaxy)(?=[aszmf]\d)/g,'$1 ').replace(/\b(iphone|pixel|flip|fold|note|redmi|poco)(?=\d)/g,'$1 ').replace(/(\d)(pro|max|plus|ultra|mini|fe|lite)\b/g,'$1 $2')
   .match(/[a-z0-9]+/g) || [])]
   .filter(w => (w.length > 1 || /\d/.test(w)) && !NOISE.has(w) && !/^\d+(gb|tb|mb)$/.test(w));
@@ -144,7 +144,9 @@ function namesTheProduct(html, title, url = '') {
   const h1 = (html.match(/<h1[^>]*>([\s\S]{0,200}?)<\/h1>/i) || [])[1] || '';
   const tt = (html.match(/<title[^>]*>([\s\S]{0,200}?)<\/title>/i) || [])[1] || '';
   const code = /^https:\/\/(?:www\.)?mtech\.am\//i.test(url)
-    ? (html.match(/<span\b[^>]*class=["']prduct_code["'][^>]*>([\s\S]{0,200}?)<\/span>/i)?.[1] || '') : '';
+    ? (html.match(/<span\b[^>]*class=["']prduct_code["'][^>]*>([\s\S]{0,200}?)<\/span>/i)?.[1] || '')
+    : /^https:\/\/(?:www\.)?ispace\.am\//i.test(url)
+      ? (html.match(/<span\b[^>]*class=["'][^"']*\bproduct-sku_value\b[^"']*["'][^>]*>([\s\S]{0,100}?)<\/span>/i)?.[1] || '') : '';
   const page = nwords(((h1 || tt) + ' ' + code.replace(/\bL(?=9(?:10|20|81)-)/gi, '')).replace(/<[^>]+>/g, ' ').replace(/\bair conditioners?\b/gi,' '));
   if (!page.length) return false;
   const mine = nwords(title.replace(/\bair conditioners?\b/gi,' '));
@@ -157,6 +159,8 @@ function namesTheProduct(html, title, url = '') {
   if(['tab','pad','ipad','watch','airpods'].some(w=>mine.includes(w)!==page.includes(w)))return false;
   const qualifiers = ['pro','max','plus','ultra','mini','air','fe','lite','neo','xl','fold','flip','active'];
   if (qualifiers.some(q => mine.includes(q) !== page.includes(q))) return false;
+  const sku = title.match(/\bL?(9(?:10|20|81)-\d{6})\b/i)?.[1];
+  if (sku && new RegExp('\\bL?' + sku + '\\b', 'i').test(code)) return true;
   const shared = page.filter(w => mine.includes(w)).length;
   const bare = z => String(z).toLowerCase().replace(/[^a-z0-9]/g, '');
   return Math.max(shared / page.length, shared / mine.length) >= 0.8
