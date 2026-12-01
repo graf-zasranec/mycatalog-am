@@ -43,3 +43,14 @@ console.log(`  ${unseen.length} nobody has confirmed` + (unseen.length
   ? ': ' + Object.entries(byShop).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([s, n]) => `${s} ${n}`).join(', ')
   : ''));
 if (dead) console.log(`  ${dead} product(s) nothing sells - hidden from the catalogue, page still served`);
+
+const {priceFreshness} = await import('./price-freshness.mjs');
+const freshness = priceFreshness(P, new Date().toISOString().slice(0,10));
+console.log('\nPer-shop price freshness (UTC dates; older = before yesterday):');
+console.table(freshness);
+const stale = freshness.filter(r => r.older);
+if (process.env.CI && stale.length) console.log('::warning title=Partial price freshness::' + stale.map(r => r.shop + ': ' + r.older + ' older offers').join('; '));
+if (process.env.GITHUB_STEP_SUMMARY) {
+  const header = '\n## Price freshness (UTC dates)\n\nShop | Offers | Read today | Before yesterday | Undated | Latest\n--- | ---: | ---: | ---: | ---: | ---\n';
+  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, header + freshness.map(r => [r.shop,r.total,r.today,r.older,r.undated,r.latest || '—'].join(' | ')).join('\n') + '\n');
+}
