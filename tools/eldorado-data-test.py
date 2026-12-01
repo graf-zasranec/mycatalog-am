@@ -5,6 +5,7 @@ import sys
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
+from datetime import datetime, timezone
 from eldorado_data import product_row, category_rows
 
 
@@ -131,8 +132,13 @@ class EldoradoDataTests(unittest.TestCase):
         result = self.run_refresh(page('<span data-price-type="finalPrice" data-price-amount="57900"></span>'), 0, 57900)
         self.assertTrue(result['detailVerified'])
         self.assertIn('checkedAt', result)
+        self.assertEqual(result['checked'], result['checkedAt'][:10])
 
-    def run_refresh(self, html, exit_code, price, day=None):
+    def test_checks_after_midnight_use_the_actual_read_date(self):
+        self.run_refresh(page('<span data-price-type="finalPrice" data-price-amount="57900"></span>'),
+                         0, 57900, "2026-12-01", midnight=True)
+
+    def run_refresh(self, html, exit_code, price, day=None, midnight=False):
         spec = importlib.util.spec_from_file_location('eldorado_fetch_test', Path(__file__).with_name('eldorado-fetch.py'))
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
@@ -144,8 +150,12 @@ class EldoradoDataTests(unittest.TestCase):
             out = root / 'data/eldorado.json'
             out.write_text(json.dumps([previous]), encoding='utf-8')
             (root / 'data/prices.json').write_text(json.dumps({'offers': {'sony': [dict(previous, shop='eldorado')]}}), encoding='utf-8')
-            with patch.object(module, 'ROOT', root), patch.object(module, 'OUT', out), patch.object(module, 'get', return_value=html), \
+            actual_now = datetime.now(timezone.utc)
+            started = datetime(2026, 11, 30, 23, 59, tzinfo=timezone.utc) if midnight else actual_now
+            finished = datetime(2026, 12, 1, 0, 1, tzinfo=timezone.utc) if midnight else actual_now
+            with patch.object(module, 'datetime', wraps=datetime) as clock, patch.object(module, 'ROOT', root), patch.object(module, 'OUT', out), patch.object(module, 'get', return_value=html), \
                     patch.object(module.time, 'sleep'), patch.object(sys, 'argv', ['eldorado-fetch.py', '--offers-only', '--recheck-hours', '0']):
+                clock.now.side_effect = [started, finished, finished]
                 self.assertEqual(module.main(), exit_code)
             result = json.loads(out.read_text(encoding='utf-8'))[0]
             self.assertEqual(result['price'], price)

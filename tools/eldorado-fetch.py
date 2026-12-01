@@ -214,7 +214,6 @@ def main():
     parser.add_argument('--only', default='', help='Read only the category paths containing this text')
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
-    day = now.date().isoformat()
     cached = {r['url']: r for r in read_json(OUT, []) if r.get('url')}
     known = known_offers()
     products = {p['id']: p for p in read_json(ROOT / 'data/phones.json', [])}
@@ -242,7 +241,8 @@ def main():
                     # A card may discover a product, but cannot override a known product's
                     # current purchase availability or newer exact-page verification.
                     if row['url'] not in known:
-                        cached[row['url']] = dict(row, checked=day, checkedAt=datetime.now(timezone.utc).isoformat())
+                        checked = datetime.now(timezone.utc)
+                        cached[row['url']] = dict(row, checked=checked.date().isoformat(), checkedAt=checked.isoformat())
                 print(f'{cat} p{page}: {found}', flush=True)
                 if not found:
                     break
@@ -283,8 +283,9 @@ def main():
                 current.pop('ram', None)
                 current.pop('storage', None)
             row = dict(old, **current)
-            row['checked'] = day
-            row['checkedAt'] = datetime.now(timezone.utc).isoformat()
+            checked = datetime.now(timezone.utc)
+            row['checked'] = checked.date().isoformat()
+            row['checkedAt'] = checked.isoformat()
             cached[url] = row
             report['checked'].append(url)
             if row['price'] != old.get('price') or row.get('ram') != old.get('ram') or row.get('storage') != old.get('storage'):
