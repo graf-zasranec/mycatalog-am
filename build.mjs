@@ -1020,6 +1020,15 @@ a{color:inherit}img{max-width:100%}
 .wm{font:800 30px/1 var(--wordmark);letter-spacing:-.03em;text-decoration:none;color:var(--text);margin-right:8px}.wm em{font-style:normal;color:var(--brand)}
 .tn{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px;font-weight:600}.tn a{display:inline-flex;align-items:center;min-height:44px;color:var(--body);text-decoration:none}.tn a:hover{color:var(--text)}
 .lg{display:flex;gap:8px;margin-left:auto;font-size:12px;font-weight:700}.lg a,.lg span{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;color:var(--muted);text-decoration:none}.lg span{color:var(--text);box-shadow:inset 0 -2px 0 var(--brand)}
+.tni{display:none}
+@media (max-width:640px){.top{flex-wrap:nowrap;gap:6px}.tn,.lg{display:none}.tni{display:flex;align-items:center;gap:2px;margin-left:auto}
+.ti{display:inline-flex;align-items:center;justify-content:center;width:38px;height:40px;border-radius:10px;color:var(--text);text-decoration:none}
+.ti svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tdeal{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#FBFAF7;font:800 16px/1 var(--ui,inherit);margin-right:4px}
+.lgd{position:relative}.lgd summary{list-style:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 6px;font-size:13px;font-weight:700;color:var(--text);cursor:pointer}.lgd summary::-webkit-details-marker{display:none}
+.lgd summary i{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor}
+.lgd>div{position:absolute;right:0;top:100%;z-index:5;display:flex;flex-direction:column;min-width:84px;padding:6px;border-radius:12px;background:var(--surface,var(--bg));box-shadow:0 8px 24px #0004}
+.lgd>div a{padding:10px 12px;font-size:13px;font-weight:700;color:var(--text);text-decoration:none;border-radius:8px}}
 nav.bc{font-size:13px;color:var(--muted);margin-top:14px}nav.bc a{color:var(--body)}
 @media (max-width:800px){nav.bc a:first-child{display:inline-flex;align-items:center;min-height:44px}}
 h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:10px 0 8px;overflow-wrap:break-word}h2{font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:1.25;margin:32px 0 12px}
@@ -1114,11 +1123,18 @@ const CAT_GUIDE = {
 };
 const BUYER_Q = { hy: "Ի՞նչ ստուգել գնելուց առաջ։", ru: "Что проверить перед покупкой?", en: "What should I check before buying?" };
 const SHOW_ALL = { hy: n => `Ցույց տալ բոլոր ${n} մոդելները`, ru: n => `Показать все модели: ${n}`, en: n => `Show all ${n} models` };
+// owner 2 Dec: on a narrow screen the static pages get the app's phone header - icons, one language button with a triangle
+const ICO = { cat: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  cmp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>',
+  srch: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>' };
+const TOP_CMP = { hy: 'Համեմատություն', ru: 'Сравнение', en: 'Compare' }, TOP_SRCH = { hy: 'Որոնում', ru: 'Поиск', en: 'Search' };
 const TOP = (lang, path) => {
   const pre = PRE[lang], c = CHROME[lang], app = lang === 'hy' ? '/' : `/?lang=${lang}`;
   return `<div class="bar"><header class="top"><a class="wm" href="${app}" aria-label="Better.am">better<em>.</em></a>
 <nav class="tn"><a href="${app}">${c.catalog}</a><a href="/${pre}deals/">${c.deals}</a><a href="/${pre}b/">${c.blog}</a></nav>
 <div class="lg">${LANGS.map(l => l === lang ? `<span aria-current="true">${LANG_NAMES[l]}</span>` : `<a href="/${PRE[l]}${path}" hreflang="${l}">${LANG_NAMES[l]}</a>`).join('')}</div>
+<nav class="tni" aria-label="Better.am"><a class="ti tdeal" href="/${pre}deals/" aria-label="${c.deals}">%</a><a class="ti" href="${app}#/catalog" aria-label="${c.catalog}">${ICO.cat}</a><a class="ti" href="${app}#/compare" aria-label="${TOP_CMP[lang]}">${ICO.cmp}</a><a class="ti" href="${app}#/search" aria-label="${TOP_SRCH[lang]}">${ICO.srch}</a>
+<details class="lgd"><summary>${LANG_NAMES[lang]}<i aria-hidden="true"></i></summary><div>${LANGS.filter(l => l !== lang).map(l => `<a href="/${PRE[l]}${path}" hreflang="${l}">${LANG_NAMES[l]}</a>`).join('')}</div></details></nav>
 </header></div>`;
 };
 const ABOUT_T = { hy: 'Մեր մասին', ru: 'О нас', en: 'About' };
