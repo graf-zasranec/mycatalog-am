@@ -2163,9 +2163,9 @@ html.nyear .topnav{position:relative}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ny-snow i{background:#fff}}
 @media (prefers-reduced-motion:reduce){.ny-snow i,.ny-lights circle{animation:none}.ny-snow i{top:auto;bottom:calc(var(--y,50)*1%)}}
 html.nyear .bx-deal{box-shadow:0 0 0 3px #CFE3F0,0 0 44px #9fd0ff33}
-html.nyear .bx-deal::after{content:"🎄 Նոր տարվա առաջարկ";position:absolute;right:18px;top:16px;font:800 13px var(--ui);background:#1f6b49;color:#fff;padding:6px 12px;border-radius:999px;z-index:5;pointer-events:none}
-html.nyear:lang(ru) .bx-deal::after{content:"🎄 Новогоднее предложение"}
-html.nyear:lang(en) .bx-deal::after{content:"🎄 New Year deal"}
+html.nyear .bx-deal:not(.bx-ad):not(.bx-gift)::after{content:"🎄 Նոր տարվա առաջարկ";position:absolute;right:18px;top:16px;font:800 13px var(--ui);background:#1f6b49;color:#fff;padding:6px 12px;border-radius:999px;z-index:5;pointer-events:none}
+html.nyear:lang(ru) .bx-deal:not(.bx-ad):not(.bx-gift)::after{content:"🎄 Новогоднее предложение"}
+html.nyear:lang(en) .bx-deal:not(.bx-ad):not(.bx-gift)::after{content:"🎄 New Year deal"}
 html.nyear .nav-deal span::after{content:" 🎄"}
 html.nyear .bx-summary.ny-gifts{background:radial-gradient(120% 140% at 50% 0%,#1d3a33 0%,#2a0f17 55%,#111217 100%);height:100%;padding:20px 24px;display:flex;flex-direction:column;justify-content:center;text-align:center;position:relative;overflow:hidden}
 .ny-gifts h2{font:700 22px var(--display,Fraunces,serif);color:#fff;margin:0 0 4px}.ny-gifts p{color:#c9c2cc;margin:0 0 14px;font:500 14px var(--ui)}
@@ -2197,6 +2197,14 @@ html.nyear .bx-summary.ny-gifts{background:radial-gradient(120% 140% at 50% 0%,#
 .pshot .tagr .badge{position:static}
 .pshot .badge.gift{justify-content:center;padding:0;width:22px;min-width:22px}
 .pshot .badge.gift .gift-ico{margin:0;width:14px;height:14px}
+
+/* owner 2 Dec round 3: one switching top tile - ad slide and gifts slide; desktop gifts panel in white */
+.bx-deal.bx-ad{padding:0;background:linear-gradient(#494a4d,#3d3b38 55%,#2e2f32);display:flex;align-items:center;justify-content:center}
+.bx-deal.bx-ad img{position:absolute!important;inset:0!important;left:0!important;right:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;filter:none!important;z-index:1;display:block;transform:none!important}
+.bx-deal.bx-ad .ad-tag{position:absolute;right:12px;top:10px;font:700 11px var(--ui);color:#fff;background:#0009;padding:3px 8px;border-radius:7px;z-index:3}
+.bx-deal.bx-gift{display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center;padding:14px 16px;background:radial-gradient(120% 140% at 50% 0%,#1d3a33 0%,#2a0f17 55%,#111217 100%)}
+.bx-deal.bx-gift{align-items:stretch!important;text-align:center!important}.bx-deal.bx-gift h2{font-size:16px!important;margin:0;color:#fff;width:100%;max-width:none!important;text-align:center!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bx-deal.bx-gift .row{gap:8px}.bx-deal.bx-gift .row>*{padding:9px 6px;font-size:13px}
+html.nyear .bx-summary.ny-gifts h2,html.nyear .bx-summary.ny-gifts h2 *{color:#fff!important;-webkit-text-fill-color:#fff;background:none!important}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>
