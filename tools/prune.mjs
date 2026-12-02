@@ -28,7 +28,7 @@ const OLD_IDS = (() => { try { const { execSync } = require('node:child_process'
   const old = JSON.parse(execSync(`git show ${c}:data/phones.json`, { maxBuffer: 1 << 28 }).toString()); return new Set((old.products || old).map(p => p.id)); } catch (e) { return null; } })();
 if (!OLD_IDS) { console.log('cannot read the catalogue from ' + DAYS + ' days ago (git history) - not pruning'); process.exit(1); }
 // A product with a shop page pinned in data/links.csv is waiting for its first crawl, not gone.
-const PINNED = new Set(fs.readFileSync('data/links.csv', 'utf8').split('\n').slice(1).filter(l => { const m = l.match(/,(\d{4}-\d{2}-\d{2}),[^,]*$/); return m && m[1] >= cutoff; }).map(l => l.split(',')[0]).filter(Boolean));
+const PINNED = new Set(fs.readFileSync('data/links.csv', 'utf8').split('\n').slice(1).filter(l => { const m = l.match(/,(\d{4}-\d{2}-\d{2}),[^,]*$/); return !m ? /,,[^,]*$/.test(l) : m[1] >= cutoff; })   /* never-crawled pins (blank seen) also protect (audit 2 Dec) */.map(l => l.split(',')[0]).filter(Boolean));
 // owner 28 Nov: a model from the current year stays even without a price for a month (it is new, shops will list it).
 const thisYear = p => (p.year || +(String(p.released || '').match(/^(\d{4})/) || [])[1] || 0) >= new Date().getFullYear();
 const dead = phones.filter(p => !(offers[p.id] || []).length && lastSold(p.id) < cutoff && OLD_IDS.has(p.id) && !PINNED.has(p.id) && !thisYear(p));

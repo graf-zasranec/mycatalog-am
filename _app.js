@@ -239,7 +239,7 @@ st.scrs = Array.isArray(st.scrs) ? st.scrs.filter(v => typeof v === 'string' && 
 st.waters = Array.isArray(st.waters) ? st.waters.filter(v => ['splash', 'dip'].includes(v)) : [];
 // Another open tab that changes theme or language must not be overwritten by this tab's older copy.
 window.addEventListener('storage', e => { if (e.key !== LS || !e.newValue) return; try { const n = JSON.parse(e.newValue); if (n.theme && n.theme !== st.theme) { st.theme = n.theme; if (st.theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = st.theme; } if (n.lang) PREF_LANG = n.lang; } catch (er) { } });
-const save = () => { try { localStorage.setItem(LS, JSON.stringify({ ...st, lang: PREF_LANG || st.lang })); } catch (e) { } };
+const save = () => { try { localStorage.setItem(LS, JSON.stringify({ ...st, lang: PREF_LANG || '' })   /* only a language the visitor chose (audit 2 Dec) */); } catch (e) { } };
 
 // The price filter compares against each phone's CHEAPEST offer, so the slider bounds have to be
 // built from those same numbers. Using the priciest variant here left the top of the range inert.
@@ -1865,7 +1865,7 @@ function card(p, giftGuide) {
       <span class="product-brand">${esc(p.brand)}</span>
       <ul class="sc">${cardFacts(p, v).map(fx => `<li>${fx}</li>`).join('')}</ul>
       <div class="pfoot"><span class="pprice num">${amd(giftOffer?.price ?? catalogPrice(p))}
-        <span class="price-shop">${rows.length ? esc(shopName(rows[0][0])) : esc(x('estimated'))}${rows.length && suspicious(p, offersFor(p)[0]) ? `<br>${suspTag()}` : ''}</span></span>
+        <span class="price-shop">${rows.length ? esc(shopName(rows[0][0])) : esc(x('estimated'))}${rows.length && suspicious(p, cheapest) ? `<br>${suspTag()}` : ''}</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></div>
       ${rest.length ? `<ul class="poffers">${rest.map(([sh, pr]) =>
         `<li><span>${esc(shopName(sh))}</span><b class="num">${money(pr)} ֏</b></li>`).join('')}${

@@ -2853,7 +2853,7 @@ const SHOPS = {
           const vid = readPlanetVariation(html);
           const cols = vid ? ((await planetModifiers(vid)).color || []).filter(c => c.active) : [];
           if (vid) await sleep(DELAY_MS);
-          if (!cols.length) { out.push(base); continue; }
+          if (!cols.length) { out.push(vid ? { ...base, inStock: false } : base); continue; }   // every colour inactive = sold out (audit 2 Dec)
           for (const c of cols) out.push({ ...base, price: price + c.price,
             color: colorOf(c.name, (phoneById[id] || {}).colors) || null, colorRaw: c.name });
           continue;
