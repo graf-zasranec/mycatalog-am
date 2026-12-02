@@ -2150,6 +2150,31 @@ html[data-theme="dark"] .pshot .badge.dchg.up{background:#3D3108!important;color
 /* UX review 2 Dec, tablet 641-1100px: short compare label, nothing wraps or clips in the header and tiles */
 @media (min-width:641px) and (max-width:1100px){.nav .nl{display:none}.nav .ns{display:inline}.nav a{white-space:nowrap}.bx-category{container-type:inline-size}.bx-category h2{font-size:clamp(13px,10.5cqi,22px);overflow-wrap:normal}}
 .bx-category p b{white-space:nowrap}
+
+/* New Year 2027 (html.nyear, set by nyStart until 10 Jan): owner-approved v2 - icy frame, green tag, white/wine/green lights, no yellow */
+html.nyear .topnav{position:relative}
+.ny-lights{position:absolute;left:0;right:0;bottom:-12px;width:100%;height:24px;z-index:60;pointer-events:none}
+.ny-lights circle{animation:ny-tw 3s ease-in-out infinite}
+@keyframes ny-tw{50%{opacity:.45}}
+.ny-snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.ny-snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.7;animation:ny-fall linear infinite}
+@keyframes ny-fall{to{transform:translate3d(30px,105vh,0)}}
+:root:not([data-theme="dark"]) .ny-snow i{background:#B9CCDA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ny-snow i{background:#fff}}
+@media (prefers-reduced-motion:reduce){.ny-snow i,.ny-lights circle{animation:none}.ny-snow i{top:auto;bottom:calc(var(--y,50)*1%)}}
+html.nyear .bx-deal{box-shadow:0 0 0 3px #CFE3F0,0 0 44px #9fd0ff33}
+html.nyear .bx-deal::after{content:"🎄 Նոր տարվա առաջարկ";position:absolute;right:18px;top:16px;font:800 13px var(--ui);background:#1f6b49;color:#fff;padding:6px 12px;border-radius:999px;z-index:5;pointer-events:none}
+html.nyear:lang(ru) .bx-deal::after{content:"🎄 Новогоднее предложение"}
+html.nyear:lang(en) .bx-deal::after{content:"🎄 New Year deal"}
+html.nyear .nav-deal span::after{content:" 🎄"}
+html.nyear .bx-summary.ny-gifts{background:radial-gradient(120% 140% at 50% 0%,#1d3a33 0%,#2a0f17 55%,#111217 100%);height:100%;padding:20px 24px;display:flex;flex-direction:column;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.ny-gifts h2{font:700 22px var(--display,Fraunces,serif);color:#fff;margin:0 0 4px}.ny-gifts p{color:#c9c2cc;margin:0 0 14px;font:500 14px var(--ui)}
+.ny-gifts .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ny-gifts .row>*{padding:11px 10px;border-radius:999px;background:#F5F3EF;color:#6E2433;font:800 14px var(--ui);text-decoration:none;text-align:center;border:1.5px solid #F5F3EF;cursor:pointer;white-space:nowrap}
+.ny-gifts .row>.o{background:transparent;color:#F5F3EF;border-color:#F5F3EF88}
+.ny-gifts .row>*:hover{transform:translateY(-1px)}
+
+@media (max-width:800px){html.nyear .bx-summary.ny-gifts{display:none}}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>
