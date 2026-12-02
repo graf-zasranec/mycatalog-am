@@ -1461,6 +1461,54 @@ ${TOP(lang, 'deals/')}
 `);
   sitemapRows.push([url, lastMoved(dealRows.map(d => d.p)), 0.8]);
 }
+// "Cheapest in Yerevan today" pages (owner 2 Dec): one page per popular model + storage, built from
+// tonight's prices, for searches like "iphone 17 pro 256 gin" / "цена ... Ереван" / "... price Armenia".
+const GIN_T = {
+  hy: { h1: (n, g) => `${n}${g} գինը Երևանում`, title: (n, g, lo) => `${n}${g} գին Երևանում՝ ${lo}-ից`, lead: (lo, sh, k, d) => `Այսօր ամենամատչելի գինը ${lo} է (${sh})։ Համեմատել ենք ${k} խանութ, թարմացվել է ${d}։`,
+    th: ['Խանութ', 'Գին'], hist: (mn, mx) => `Վերջին 30 օրում՝ ${mn} – ${mx}։`, more: 'Բոլոր տարբերակները և գնի պատմությունը',
+    faq: [['Որտե՞ղ է ամենամատչելին', (sh, lo) => `Այսօր՝ ${sh}-ում, ${lo}։`], ['Գինը ճի՞շտ է', () => 'Գները ամեն գիշեր կարդում ենք խանութների կայքերից։ Գնելուց առաջ ստուգեք խանութի էջում։']] },
+  ru: { h1: (n, g) => `${n}${g}: цена в Ереване`, title: (n, g, lo) => `${n}${g} цена в Ереване от ${lo}`, lead: (lo, sh, k, d) => `Сегодня самая низкая цена ${lo} (${sh}). Сравнили ${k} магазинов, обновлено ${d}.`,
+    th: ['Магазин', 'Цена'], hist: (mn, mx) => `За 30 дней: ${mn} – ${mx}.`, more: 'Все варианты и история цены',
+    faq: [['Где дешевле всего?', (sh, lo) => `Сегодня в ${sh}: ${lo}.`], ['Цена точная?', () => 'Цены читаем с сайтов магазинов каждую ночь. Перед покупкой проверьте на сайте магазина.']] },
+  en: { h1: (n, g) => `${n}${g} price in Yerevan`, title: (n, g, lo) => `${n}${g} price in Yerevan from ${lo}`, lead: (lo, sh, k, d) => `Lowest price today: ${lo} at ${sh}. ${k} shops compared, updated ${d}.`,
+    th: ['Shop', 'Price'], hist: (mn, mx) => `Last 30 days: ${mn} – ${mx}.`, more: 'All versions and price history',
+    faq: [['Where is it cheapest?', (sh, lo) => `Today at ${sh}: ${lo}.`], ['Is the price accurate?', () => 'We read prices from shop websites every night. Check the shop page before you buy.']] },
+};
+const ginList = [];
+for (const p of [...phones].filter(p => shopsNow(p.id) >= 2).sort((a, b) => (b.popularity || 0) - (a.popularity || 0)).slice(0, 150)) {
+  const offs = (PRICES.offers[p.id] || []).filter(o => o.inStock !== false && o.price > 0 && !o.preorder);
+  const byStor = new Map();
+  for (const o of offs) { const k = o.storage ?? ''; if (!byStor.has(k)) byStor.set(k, []); byStor.get(k).push(o); }
+  for (const [stor, list] of byStor) {
+    const best = new Map(); for (const o of list) if (!best.has(o.shop) || o.price < best.get(o.shop).price) best.set(o.shop, o);
+    if (best.size < 2) continue;
+    if (stor === '' && byStor.size > 1) continue;
+    ginList.push({ p, stor, rows: [...best.values()].sort((a, b) => a.price - b.price) });
+  }
+}
+for (const g of ginList) for (const lang of LANGS) {
+  const t = GIN_T[lang], pre = PRE[lang], slug = g.p.id + (g.stor !== '' ? `-${g.stor >= 1024 ? g.stor / 1024 + 'tb' : g.stor + 'gb'}` : '');
+  const app = lang === 'hy' ? '' : `?lang=${lang}`, url = `${SITE}${pre}gin/${slug}/`, R = pre ? '../../../' : '../../';
+  const gb = g.stor !== '' ? ' ' + (g.stor >= 1024 ? g.stor / 1024 + ' TB' : g.stor + ' GB') : '', n = nameOf(g.p), lo = amd(g.rows[0].price), sh = shopName(g.rows[0].shop);
+  const pts = ((HISTORY.points || {})[g.p.id] || []).slice(-30).map(x => (x.t && g.stor !== '' ? x.t[String(g.stor)] : x.lo)).filter(v => v > 0);
+  const d = today.split('-').reverse().join('.');
+  fs.mkdirSync(`${pre}gin/${slug}`, { recursive: true });
+  writePage(`${pre}gin/${slug}/index.html`, HEAD({ title: t.title(n, gb, lo) + ' | Better.am', desc: t.lead(lo, sh, g.rows.length, d), url, img: SITE + SEO.img,
+    ld: [crumbs([['Better.am', SITE + app], [n, `${SITE}${pre}p/${g.p.id}/`], [t.h1(n, gb), url]]),
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a(sh, lo) } })) }], lang, path: `gin/${slug}/` }) + `
+${TOP(lang, `gin/${slug}/`)}
+<nav class="bc" aria-label="Breadcrumb"><a href="${R}${app}">Better.am</a> › <a href="${R}${pre}p/${g.p.id}/">${esc(n)}</a> › <span>${esc(t.h1(n, gb))}</span></nav>
+<main>
+<h1>${esc(t.h1(n, gb))}</h1>
+<p class="lead">${esc(t.lead(lo, sh, g.rows.length, d))}${pts.length > 1 ? ' ' + esc(t.hist(amd(Math.min(...pts)), amd(Math.max(...pts)))) : ''}</p>
+<table class="pt"><thead><tr><th>${t.th[0]}</th><th>${t.th[1]}</th></tr></thead><tbody>${g.rows.map(o => `<tr><td>${esc(shopName(o.shop))}</td><td>${amd(o.price)}</td></tr>`).join('')}</tbody></table>
+<p><a href="${R}${pre}p/${g.p.id}/">${esc(t.more)} →</a></p>
+${t.faq.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a(sh, lo))}</p>`).join('\n')}
+</main>${FOOT(lang)}</body></html>
+`);
+  sitemapRows.push([url, today, 0.6, 'products']);
+}
+console.log(`${ginList.length} "cheapest in Yerevan" pages per language`);
 if (BLOG.length) for (const lang of LANGS) {
   const t = L[lang], pre = PRE[lang], home = SITE + pre, app = lang === 'hy' ? '' : `?lang=${lang}`;
   const R1 = pre ? '../../' : '../', R2 = '../' + R1;     // back to the root from b/ and from b/<id>/
@@ -1631,7 +1679,7 @@ const langOf = u => /^\/(ru|en)\//.exec(new URL(u).pathname)?.[1] || 'hy';
 const localPath = u => new URL(u).pathname.replace(/^\/(?:ru|en)\//, '/').slice(1);
 const sitemapKind = u => {
   const path = localPath(u);
-  if (path.startsWith('p/')) return 'products';
+  if (path.startsWith('p/') || path.startsWith('gin/')) return 'products';
   if (path.startsWith('b/')) return 'blog';
   if (!path || path.startsWith('c/') || path === 'deals/') return 'categories';
   return null;
