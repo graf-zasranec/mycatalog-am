@@ -4,7 +4,8 @@ export const cacheOfferKey = (shop, url) => shop + '|' + String(url || '').repla
 export const purchasableOffer = o => !o.specConflict?.length && o.inStock !== false && Number.isFinite(+o.price) && +o.price > 0;
 
 export function unavailableCacheKeys(shop, rows) {
-  return rows.filter(row => row.url && (row.inStock === false ||
+  // unverified discovery seeds (price 0, detailVerified:false) are not a sold-out signal (audit 2 Dec)
+  return rows.filter(row => row.url && row.detailVerified !== false && (row.inStock === false ||
     (row.price !== null && row.price !== '' && Number(row.price) === 0)))
     .map(row => cacheOfferKey(shop, row.url));
 }

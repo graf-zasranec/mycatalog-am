@@ -19,5 +19,12 @@ def defringe(src, dst):
     return True
 
 if __name__ == '__main__':
-    for f in sys.argv[1:]:
-        print(f, defringe(f, f))
+    # PHOTO_PIPELINE.md runs `defringe.py --halo` (whole images/cut) or bare names from images/cut
+    import os, glob
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if '--halo' in sys.argv and not args:
+        args = sorted(glob.glob('images/cut/*.webp'))
+    for f in args:
+        p = f if os.path.exists(f) else os.path.join('images/cut', f)
+        if '--list' in sys.argv: print(p); continue
+        print(p, defringe(p, p))

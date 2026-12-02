@@ -47,7 +47,8 @@ def product_row(html, url):
     if finish is None:
         # The page's own spec list: <li><div class="detail_name">Color</div><div class="detail_unit">White</div>
         # (KitchenAid 5KEK1701EPL, 28 Nov 2026). The first such list is this product's.
-        for li in soup.select('ul.details_inner li'):
+        main = soup.select_one('.product-info-main, .product.info.detailed, .product-main') or soup   # not recommendations (audit 2 Dec)
+        for li in main.select('ul.details_inner li'):
             name, unit = li.select_one('.detail_name'), li.select_one('.detail_unit')
             if name and unit and re.fullmatch(r'colou?r', name.get_text(strip=True), re.I):
                 finish = unit.get_text(' ', strip=True) or None

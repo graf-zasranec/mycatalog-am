@@ -4073,6 +4073,7 @@ try {
   const unknown = new Map();
   for (const [id, list] of Object.entries(offers)) { const c = (phoneById[id] || {}).colors;
     if (c?.length) for (const o of list) if (o.color && !c.includes(o.color)) {
+      { const fix = colorLoose(o.color, c) || aliasColour(id, o.color); if (fix && c.includes(fix)) { o.color = fix; continue; } }   // every shop gets the loose match, not only Eldorado (audit 2 Dec)
       const k = `${o.shop}|${id}|${o.color}`;
       if (!unknown.has(k)) unknown.set(k, { shop: o.shop, id, colour: o.color, ours: c, title: o.title || '', url: o.url || '' });
       o.color = null; q++; } }
