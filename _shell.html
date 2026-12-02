@@ -2271,7 +2271,10 @@ html.nyear:not(.ny-home) .ny-snow{display:none}
 .note.pmeta .allofflink{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--brand-2,var(--brand))}
 
 /* owner 2 Dec: on phones the three parts sit centered, one per line, no leading dots */
-@media (max-width:800px){.note.pmeta{flex-direction:column;align-items:center!important;justify-content:center!important;text-align:center;gap:6px}.note.pmeta>*+*::before{content:none!important}.note.pmeta>*{flex:none!important}}
+@media (max-width:800px){.note.pmeta{flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;text-align:left;gap:6px}.note.pmeta>*+*::before{content:none!important}.note.pmeta>*{flex:none!important}}
+
+/* owner 2 Dec: the phone Filters/Sort bar floated mid-screen while scrolling (it stuck under a header that hides) - it stays in place now */
+.mbar{position:relative!important;top:auto!important}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>
