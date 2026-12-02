@@ -770,12 +770,18 @@ function loadLazy() {
 // word has to appear somewhere, order free.
 // Every keystroke and every filter count asks this of all 1304 products; the text never changes.
 let HAY = new WeakMap();
+// owner 2 Dec: "xiaomi 65" found nothing - a TV sold in several screens only had the size in its variants.
+// Every screen size the product comes in (and the word TV in three languages) is searchable now.
+const screensWords = p => { const z = !SCREEN_CATS.has(p.category) ? [] : [...new Set([p.display?.size, ...(p.variants || []).map(v => v.size)].filter(v => v != null))];
+  return (z.length ? ' ' + z.map(v => `${v} ${v}"`).join(' ') : '') + (p.category === 'tv' ? ' tv телевизор հեռուստացույց' : p.category === 'monitor' ? ' monitor монитор մոնիտոր' : ''); };
+const SCREEN_CATS = new Set(['tv', 'monitor', 'tablet', 'laptop']);
+const screenNums = p => !SCREEN_CATS.has(p.category) ? '' : ' ' + [...new Set([p.display?.size, ...(p.variants || []).map(v => v.size)].filter(v => v != null))].join(' ');   // a number typed may be a screen size the product comes in
 const hay = p => { let h = HAY.get(p);
   // The brand also goes in squashed ("De'Longhi" -> delonghi: nobody types the apostrophe) and the
   // product type in words, so "air fryer" or "nespresso" find the machines (owner, 2026-11-11).
   // only home appliances: a graphics tablet's "pen tablet" type must not answer a search for tablets
   const type = p.appliance?.type && /^(coffee|kitchen|vacuum|largeappliance|climate|haircare|grooming|appliance|purifier)$/.test(p.category) ? ' ' + p.appliance.type.replace(/_/g, ' ') + (p.appliance.type === 'capsule_coffee' ? ' nespresso' : '') : '';
-  if (h === undefined) HAY.set(p, h = (p.brand + ' ' + String(p.brand).replace(/[^\p{L}\d]+/gu, '') + ' ' + fullName(p) + ' ' + (p.chipset?.name || '') + (p.category === 'laptop' ? ' laptop' : p.category === 'tablet' ? ' tablet' : '') + type).toLowerCase());
+  if (h === undefined) HAY.set(p, h = (p.brand + ' ' + String(p.brand).replace(/[^\p{L}\d]+/gu, '') + ' ' + fullName(p) + ' ' + (p.chipset?.name || '') + (p.category === 'laptop' ? ' laptop' : p.category === 'tablet' ? ' tablet' : '') + type + screensWords(p)).toLowerCase());
   return h; };
 const SEARCH_CACHE = new Map();
 // Local brand names are aliases of the same query, never of a model number.
@@ -825,7 +831,7 @@ function searchMatches(q) {
     .map(match => new RegExp(searchWords(match[0]).join('[\\s._-]*'), 'u'));
   const exactWord = (w, text, tokens) => /^\d+$/.test(w) ? tokens.includes(w) : text.includes(w);
   for (const p of pool) {
-    const text = hay(p), modelTokens = searchWords(fullName(p));
+    const text = hay(p), modelTokens = searchWords(fullName(p) + screenNums(p));
     if (!codes.every(pattern => pattern.test(text))) continue;
     if (words.every(w => exactWord(w, text, modelTokens))) hits.set(p.id, 0);
   }
@@ -833,7 +839,7 @@ function searchMatches(q) {
   if (!hits.size && words.length && words.length <= 8) {
     fuzzy = true;
     for (const p of pool) {
-      const text = hay(p), tokens = searchWords(text), modelTokens = searchWords(fullName(p)); let score = 0;
+      const text = hay(p), tokens = searchWords(text), modelTokens = searchWords(fullName(p) + screenNums(p)); let score = 0;
       if (!codes.every(pattern => pattern.test(text))) continue;
       for (const w of words) {
         if (exactWord(w, text, modelTokens)) continue;
