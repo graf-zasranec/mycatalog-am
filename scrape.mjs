@@ -3437,7 +3437,7 @@ if (process.argv.includes('--probe')) {
   for (const o of got.slice(0, process.argv.includes("--all") ? 1e6 : 40)) console.log(`  ${o.id} | ${o.price} | ${o.storage ?? ''} | ${o.inStock} | ${o.url}` + (process.argv.includes('--titles') ? ` | ${o.title ?? ''}` : ''));
   process.exit(0);
 }
-const sourceUnavailable = new Set();
+const sourceUnavailable = new Set(), handUnavailable = new Set();   // hand sold-out rows never beat an offer the crawl saw in stock today (audit 2 Dec)
 const sourceStorageUnavailable = new Set();
 function recordUnavailable(shop, rows) {
   for (const key of unavailableSourceKeys(shop, rows)) sourceUnavailable.add(key);
@@ -3581,7 +3581,7 @@ try {
     // rows no crawl can reach. Blank still means unverified, which is the honest default.
     .map(fields => { const [shop, title, cap, color, url, price, ram, check, seen, inStock] = fields; return { shop, title, cap, color, url, price, ram, check, seen, inStock }; });
   const {verifiedHandUnavailableKeys, refreshCarriedHandOffer} = await import('./tools/cache-availability.mjs');
-  for (const key of verifiedHandUnavailableKeys(raw, TODAY)) sourceUnavailable.add(key);
+  for (const key of verifiedHandUnavailableKeys(raw, TODAY)) { sourceUnavailable.add(key); handUnavailable.add(key); }
   // hand rows are not a crawl: their misses go to data/hand-unmatched.txt, not under whichever
   // shop the crawl read last (that filed Zigzag's titles under Vega, iSpace, Telecom...)
   for (const row of raw) {
@@ -4168,7 +4168,7 @@ for (const shop of ['eldorado', 'zigzag']) {
 let noPriceCount = 0;
 for (const id of Object.keys(offers)) {
   const before = offers[id].length;
-  offers[id] = offers[id].filter(o => !noPriceUrls.has(priceUrlKey(o.shop, o.url))
+  offers[id] = offers[id].filter(o => (!noPriceUrls.has(priceUrlKey(o.shop, o.url)) || (handUnavailable.has(priceUrlKey(o.shop, o.url)) && o.inStock !== false && o.seen === TODAY))
     && !sourceStorageUnavailable.has(storageStockKey(o.shop, o))
     && !hiddenHandUrls.has(o.shop + '|' + o.url));
   noPriceCount += before - offers[id].length;

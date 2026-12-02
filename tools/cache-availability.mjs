@@ -97,6 +97,9 @@ export function verifiedHandUnavailableKeys(rows, today) {
 export function refreshCarriedHandOffer(offer, row, today) {
   if (row.seen !== today || (offer.seen || '') >= today || row.inStock !== 'true' || row.check === 'config'
       || !(Number(row.price) > 0) || cacheOfferKey(offer.shop, offer.url) !== cacheOfferKey(row.shop, row.url)) return false;
+  // one hand row reprices only the build it describes (audit 2 Dec)
+  const same = (a, b) => a == null || a === '' || b == null || b === '' || String(a).toLowerCase() === String(b).toLowerCase();
+  if (!same(row.cap, offer.storage) || !same(row.ram, offer.ram) || !same(row.color, offer.color)) return false;
   offer.price = Number(row.price); offer.seen = today; offer.inStock = true;
   return true;
 }
