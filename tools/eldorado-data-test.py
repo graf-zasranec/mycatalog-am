@@ -231,6 +231,21 @@ class EldoradoBatchTests(unittest.TestCase):
             self.assertEqual(failed['checked'], '2020-01-01')
             self.assertEqual(failed['price'], 39900)
 
+    def test_active_offer_checks_precede_older_unavailable_pages(self):
+        module = self.reader()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'data').mkdir()
+            out = root / 'data/eldorado.json'
+            known = {f'https://eldorado.am/en/{name}': dict(url=f'https://eldorado.am/en/{name}', title='Sony Blue',
+                     price=39900, checked=day, detailVerified=True, inStock=stock)
+                     for name, day, stock in [('unavailable', '2010-01-01', False), ('available', '2020-01-01', True)]}
+            with patch.object(module, 'ROOT', root), patch.object(module, 'OUT', out), patch.object(module, 'known_offers', return_value=known), \
+                    patch.object(module, 'get', return_value=page('<span data-price-type="finalPrice" data-price-amount="57900"></span>')) as get, \
+                    patch.object(module.time, 'sleep'), patch.object(sys, 'argv', ['reader', '--offers-only', '--limit', '1', '--recheck-hours', '0']):
+                self.assertEqual(module.main(), 0)
+            self.assertTrue(get.call_args.args[0].endswith('/available'))
+
     def test_discovery_only_does_not_repeat_exact_product_checks(self):
         module = self.reader()
         with tempfile.TemporaryDirectory() as temporary:

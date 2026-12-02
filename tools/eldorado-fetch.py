@@ -274,7 +274,8 @@ def main():
             age = float('inf')
         if not old.get('detailVerified') or age >= args.recheck_hours:
             targets.append(url)
-    targets.sort(key=lambda url: cached[url].get('checkedAt') or cached[url].get('checked') or '')
+    targets.sort(key=lambda url: (cached[url].get('inStock') is False,
+                                  cached[url].get('checkedAt') or cached[url].get('checked') or ''))
     if args.limit:
         targets = targets[:args.limit]
     print(f'Direct product checks: {len(targets)}; delay {DELAY}s', flush=True)
