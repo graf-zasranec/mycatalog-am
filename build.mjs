@@ -953,7 +953,9 @@ const L = {
     facts: (c, cp, w, k, lo, hi, s) => `Cheapest: ${c} at ${cp}. Most widely sold: ${w} (${k} shop${k === 1 ? '' : 's'}). Prices ${lo}–${hi} across ${s} shop${s === 1 ? '' : 's'}.`, others: 'Other brands: ',
     blog: 'Blog', bdesc: 'Articles on prices, comparing and choosing tech.', read: 'Read on Better.am', sources: 'Sources: ' },
 };
-const DESC = (p, l = 'hy') => nameOf(p) + '. ' + L[l].desc(amd(bestOf(p)), shopsOf(p)) + (l === 'hy' ? ` ${nameOf(p)} gin Yerevan.` : '');
+// GSC 2 Dec: buyers search "<model> գնել" / "купить" / "buy ... in Armenia"
+const BUY = { hy: n => ` ${n} գնել Երևանում, gin Yerevan։`, ru: n => ` Где купить ${n} в Ереване.`, en: n => ` Where to buy ${n} in Armenia.` };
+const DESC = (p, l = 'hy') => nameOf(p) + '. ' + L[l].desc(amd(bestOf(p)), shopsOf(p)) + (shopsOf(p) ? BUY[l](nameOf(p)) : '');
 const homeListLD = lang => ({ ...SEO.ld, itemListElement: SEO.ld.itemListElement.map(entry => {
   const p = phones.find(p => entry.item.url === SITE + 'p/' + p.id + '/');
   return { ...entry, item: { ...entry.item, ...(p ? { description: DESC(p, lang) } : {}) } };
