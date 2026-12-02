@@ -112,6 +112,7 @@ const blogList = (spec, ready = false, list = phones) => {
   const hits = list.filter(p => {
     const lo = lowNow(p.id, ready);
     if (lo == null || (ready && !productImage(p))) return false;
+    if (ready && /iphone/i.test(p.name || '')) return false;   // gift guides (ready=giftGuide): owner 2 Dec - the latest iPhones are not gift ideas
     if (q.cat && !q.cat.split(',').includes(p.category === 'earbuds' ? 'headphones' : p.category)) return false;
     if (q.brand && !q.brand.split(',').some(b => b.toLowerCase() === String(p.brand).toLowerCase())) return false;
     if (q.type && !q.type.split(',').includes(p.appliance?.type)) return false;
