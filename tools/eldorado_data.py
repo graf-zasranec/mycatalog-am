@@ -13,7 +13,7 @@ def primary_color(title):
 def product_row(html, url):
     soup = BeautifulSoup(html, 'html.parser')
     heading = soup.find('h1')
-    primary = soup.select_one('.product-info-main')
+    primary = soup.select_one('.product-info-main, .istore-product-info-main')
     form = soup.select_one('#product_addtocart_form')
     if not heading or not primary or not form:
         raise ValueError('No primary product and purchase form (blocked/changed page)')
@@ -34,6 +34,9 @@ def product_row(html, url):
         raise ValueError('Purchase control missing without explicit stock evidence')
     prices = [round(float(el['data-price-amount'])) for el in
               primary.select('[data-price-type="finalPrice"][data-price-amount]')]
+    # Unavailable pages omit their price; never borrow one from recommendations.
+    if not prices and not stock:
+        prices = [0]
     if not prices or len(set(prices)) != 1:
         raise ValueError('Missing or conflicting primary final price')
     if prices[0] <= 0 and stock:

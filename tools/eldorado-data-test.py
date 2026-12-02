@@ -21,6 +21,26 @@ class EldoradoDataTests(unittest.TestCase):
                                extra='<div class="related"><span data-price-type="finalPrice" data-price-amount="500"></span></div>'), 'url')
         self.assertEqual(row['price'], 39900)
 
+    def test_apple_corner_sale_and_preorder_use_primary_purchase_form(self):
+        # Saved Dec 2 Apple-corner structure; the chat widget also has a cart button.
+        for label, amount in [('Buy', 75900), ('Preorder', 599900)]:
+            html = ('<h1>Apple product</h1><button class="tocart">Add to Cart</button>'
+                    '<div class="istore-product-info-main">'
+                    '<span data-price-type="oldPrice" data-price-amount="999999"></span>'
+                    f'<span data-price-type="finalPrice" data-price-amount="{amount}"></span>'
+                    f'<form id="product_addtocart_form"><button id="product-addtocart-button">{label}</button></form></div>')
+            row = product_row(html, 'url')
+            self.assertEqual(row['price'], amount)
+            self.assertTrue(row['inStock'])
+            self.assertEqual(row['preorder'], label == 'Preorder')
+
+    def test_unavailable_product_without_price_does_not_read_recommendations(self):
+        html = page('', '<button>Notify me when this product is in stock</button>',
+                    '<span data-price-type="finalPrice" data-price-amount="500"></span>')
+        row = product_row(html, 'url')
+        self.assertFalse(row['inStock'])
+        self.assertEqual(row['price'], 0)
+
     def test_colour_from_spec_list_when_title_has_none(self):
         html = page('<span data-price-type="finalPrice" data-price-amount="99000"></span>').replace('Sony WH-CH720N Blue', 'KITCHENAID (5KEK1701EPL)')
         html += '<ul class="details_inner"><li><div class="detail_name">Color</div>\n<div class="detail_unit">\n White </div></li></ul>'
