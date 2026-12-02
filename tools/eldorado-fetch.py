@@ -131,7 +131,7 @@ def get(url):
     try:
         from scrapling.fetchers import Fetcher
         from shop_access import headers_for   # tools/ is on sys.path: this script lives there
-        p = Fetcher.get(url, impersonate='chrome', timeout=20, retries=1, headers=headers_for(url))
+        p = Fetcher.get(url, impersonate='chrome', timeout=30, retries=3, headers=headers_for(url))
         return p.html_content if p.status == 200 else ''
     except Exception as e:
         print(f'  ! {url}: {e}', file=sys.stderr)
