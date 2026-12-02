@@ -176,5 +176,58 @@ class EldoradoDataTests(unittest.TestCase):
             return result
 
 
+class EldoradoBatchTests(unittest.TestCase):
+    def reader(self):
+        spec = importlib.util.spec_from_file_location('eldorado_batch_test', Path(__file__).with_name('eldorado-fetch.py'))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_batches_resume_oldest_first_and_do_not_repeat_failed_urls(self):
+        module = self.reader()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'data').mkdir()
+            out = root / 'data/eldorado.json'
+            # Deliberately newest-first input: stale price checks must win over file order.
+            known = {f'https://eldorado.am/en/item-{i}': dict(url=f'https://eldorado.am/en/item-{i}', title='Sony Blue', price=39900,
+                     checked=f'2020-01-0{i}', checkedAt=f'2020-01-0{i}T00:00:00+00:00', detailVerified=True) for i in [5, 4, 3, 2, 1]}
+            out.write_text(json.dumps(list(known.values())), encoding='utf-8')
+            skip = root / 'skip.json'
+            skip.write_text('[]', encoding='utf-8')
+            called = []
+            def get(url):
+                called.append(url)
+                return '' if url.endswith('item-1') else page('<span data-price-type="finalPrice" data-price-amount="57900"></span>')
+            args = ['eldorado-fetch.py', '--offers-only', '--limit', '2', '--recheck-hours', '24', '--skip-urls', str(skip)]
+            with patch.object(module, 'ROOT', root), patch.object(module, 'OUT', out), patch.object(module, 'known_offers', return_value=known), \
+                    patch.object(module, 'get', side_effect=get), patch.object(module.time, 'sleep'), patch.object(sys, 'argv', args):
+                self.assertEqual(module.main(), 0)
+                report = json.loads((root / 'data/eldorado-refresh-report.json').read_text())
+                skip.write_text(json.dumps([r['url'] for r in report['failed']]), encoding='utf-8')
+                self.assertEqual(module.main(), 0)
+            self.assertEqual([u.rsplit('-', 1)[1] for u in called], ['1', '2', '3', '4'])
+            failed = next(r for r in json.loads(out.read_text()) if r['url'].endswith('item-1'))
+            self.assertEqual(failed['checked'], '2020-01-01')
+            self.assertEqual(failed['price'], 39900)
+
+    def test_discovery_only_does_not_repeat_exact_product_checks(self):
+        module = self.reader()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'data').mkdir()
+            out = root / 'data/eldorado.json'
+            url = 'https://eldorado.am/en/item'
+            known = {url: dict(url=url, title='Sony Blue', price=39900, checked='2020-01-01', detailVerified=True, inStock=False)}
+            with patch.object(module, 'ROOT', root), patch.object(module, 'OUT', out), patch.object(module, 'known_offers', return_value=known), \
+                    patch.object(module, 'CATEGORIES', ['missing', 'section']), patch.object(module, 'get', side_effect=lambda u: '' if '/missing' in u else 'category') as get, \
+                    patch.object(module, 'category_rows', return_value=[dict(url=url, title='Sony Blue', price=1, inStock=True)]), \
+                    patch.object(module.time, 'sleep'), patch.object(sys, 'argv', ['eldorado-fetch.py', '--discovery-only']):
+                self.assertEqual(module.main(), 0)
+            self.assertTrue(all('/section' in c.args[0] or '/missing' in c.args[0] for c in get.call_args_list))
+            self.assertEqual(json.loads(out.read_text())[0]['price'], 39900)
+            self.assertFalse(json.loads(out.read_text())[0]['inStock'])
+
+
 if __name__ == '__main__':
     unittest.main()

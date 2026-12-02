@@ -1,6 +1,18 @@
 const key = url => String(url || '').replace(/\/+$/, '')
   .replace(/^(https?:\/\/[^/]+)\/(?:am|en|ru)(\/)/i, '$1$2');
 
+// Long-running Mac reads must not overwrite newer browser checks on main.
+export function mergeEldoradoEvidence(current, incoming) {
+  const rows = new Map(current.map(r => [key(r.url), r]));
+  const time = r => Date.parse(r.checkedAt || r.checked || '') || 0;
+  for (const row of incoming) {
+    const k = key(row.url), old = rows.get(k);
+    if (!old || (row.detailVerified && !old.detailVerified)
+      || (!!row.detailVerified === !!old.detailVerified && time(row) > time(old))) rows.set(k, row);
+  }
+  return [...rows.values()];
+}
+
 export function eldoradoCheckedDay(row) {
   const time = Date.parse(row.checkedAt);
   return Number.isFinite(time) ? new Date(time).toISOString().slice(0, 10) : row.checked;

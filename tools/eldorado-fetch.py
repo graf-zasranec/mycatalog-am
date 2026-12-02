@@ -131,7 +131,7 @@ def get(url):
     try:
         from scrapling.fetchers import Fetcher
         from shop_access import headers_for   # tools/ is on sys.path: this script lives there
-        p = Fetcher.get(url, impersonate='chrome', timeout=40, headers=headers_for(url))
+        p = Fetcher.get(url, impersonate='chrome', timeout=20, retries=1, headers=headers_for(url))
         return p.html_content if p.status == 200 else ''
     except Exception as e:
         print(f'  ! {url}: {e}', file=sys.stderr)
@@ -209,10 +209,14 @@ def known_offers():
 def main():
     parser = argparse.ArgumentParser(description='Eldorado discovery plus direct verification of known offers')
     parser.add_argument('--offers-only', action='store_true', help='Skip discovery; verify existing product URLs')
+    parser.add_argument('--discovery-only', action='store_true', help='Discover category cards without repeating exact-page checks')
+    parser.add_argument('--skip-urls', default='', help='JSON list of URLs already attempted in this refresh cycle')
     parser.add_argument('--recheck-hours', type=float, default=4, help='Age of direct verification before checking again; 0 forces all')
     parser.add_argument('--limit', type=int, default=0, help='Bound direct checks for diagnostics')
     parser.add_argument('--only', default='', help='Read only the category paths containing this text')
     args = parser.parse_args()
+    if args.offers_only and args.discovery_only:
+        parser.error('--offers-only and --discovery-only are mutually exclusive')
     now = datetime.now(timezone.utc)
     cached = {r['url']: r for r in read_json(OUT, []) if r.get('url')}
     known = known_offers()
@@ -255,7 +259,10 @@ def main():
         save(ROOT / 'data/eldorado-refresh-report.json', report)
         return 1
     targets = []
+    skipped = set(read_json(Path(args.skip_urls), [])) if args.skip_urls else set()
     for url in known:
+        if args.discovery_only or url in skipped:
+            continue
         parsed = urlparse(url)
         if parsed.hostname != 'eldorado.am' or parsed.query:
             continue
@@ -267,6 +274,7 @@ def main():
             age = float('inf')
         if not old.get('detailVerified') or age >= args.recheck_hours:
             targets.append(url)
+    targets.sort(key=lambda url: cached[url].get('checkedAt') or cached[url].get('checked') or '')
     if args.limit:
         targets = targets[:args.limit]
     print(f'Direct product checks: {len(targets)}; delay {DELAY}s', flush=True)
@@ -315,7 +323,7 @@ def main():
     save(ROOT / 'data/eldorado-refresh-report.json', report)
     print(f'Eldorado: {len(report["checked"])} exact pages checked, {len(report["changed"])} changes, '
           f'{len(report["unavailable"])} unavailable, {len(report["failed"])} unresolved', flush=True)
-    return 1 if not report['checked'] and report['failed'] else 0
+    return 1 if not report['checked'] and report['failed'] and not (args.discovery_only and listing_pages) else 0
 
 
 if __name__ == '__main__':

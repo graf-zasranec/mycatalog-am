@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {eldoradoCheckedDay, exactEldoradoEvidence, keepEldoradoOffer} from './eldorado-offers.mjs';
+import {eldoradoCheckedDay, exactEldoradoEvidence, keepEldoradoOffer, mergeEldoradoEvidence} from './eldorado-offers.mjs';
 const url = 'https://eldorado.am/en/sony-wh-ch720n-blue';
 const row = {url, price: 57900, checked: '2026-10-13', inStock: true, detailVerified: true};
 const old = {shop: 'eldorado', url, price: 39900, seen: '2026-10-13'};
@@ -20,3 +20,12 @@ console.log('ELDORADO_OFFERS_PASS: expired sale, exact colour, stock, source/dat
 assert.equal(eldoradoCheckedDay({...row, checkedAt:'2026-10-14T00:01:00Z'}),'2026-10-14','actual page check wins over a run-start date');
 assert.equal(eldoradoCheckedDay({...row, checkedAt:'invalid'}),row.checked);
 assert.equal(keepEldoradoOffer({...old, seen:'2026-10-14'},exactEldoradoEvidence([{...row, checkedAt:'2026-10-14T00:01:00Z'}])),false,'a midnight cache rejects an obsolete manual price');
+
+const recent={...row,price:37900,checkedAt:'2026-12-02T08:00:00Z'};
+const earlier={...row,price:24900,checkedAt:'2026-11-30T18:00:00Z'};
+assert.deepEqual(mergeEldoradoEvidence([recent],[earlier]),[recent],'an older long-running job must not overwrite a newer independent check');
+assert.deepEqual(mergeEldoradoEvidence([earlier],[recent]),[recent],'a newer verified checkpoint is publishable');
+assert.deepEqual(mergeEldoradoEvidence([recent],[{...recent,price:1,detailVerified:false,checkedAt:'2026-12-03T08:00:00Z'}]),[recent],'new discovery cards cannot replace exact-page evidence');
+const soldOut={...recent,inStock:false,checkedAt:'2026-12-02T09:00:00Z'};
+assert.deepEqual(mergeEldoradoEvidence([recent],[soldOut]),[soldOut],'newer unavailable evidence must survive');
+assert.equal(recent.inStock,true,'merge does not mutate input evidence');
