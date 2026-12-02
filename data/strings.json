@@ -1,1796 +1,1964 @@
 [
-  {
-    "key": "app.tagline",
-    "hy": "Համեմատի՛ր և ընտրի՛ր քո հեռախոսը",
-    "ru": "Сравните смартфоны — выберите свой",
-    "en": "Compare phones. Choose smarter."
-  },
-  {
-    "key": "nav.catalog",
-    "hy": "Կատալոգ",
-    "ru": "Каталог",
-    "en": "Catalog"
-  },
-  {
-    "key": "nav.blog",
-    "hy": "Բլոգ",
-    "ru": "Блог",
-    "en": "Blog"
-  },
-  {
-    "key": "nav.coop",
-    "hy": "Համագործակցել",
-    "ru": "Сотрудничество",
-    "en": "Cooperation"
-  },
-  {
-    "key": "common.language",
-    "hy": "Լեզու",
-    "ru": "Язык",
-    "en": "Language"
-  },
-  {
-    "key": "nav.compare",
-    "hy": "Համեմատություն",
-    "ru": "Сравнение",
-    "en": "Compare"
-  },
-  {
-    "key": "nav.search_placeholder",
-    "hy": "Փնտրել մոդել կամ բրենդ",
-    "ru": "Модель или бренд",
-    "en": "Search model or brand"
-  },
-  {
-    "key": "common.reset",
-    "hy": "Մաքրել",
-    "ru": "Сбросить",
-    "en": "Reset"
-  },
-  {
-    "key": "common.from",
-    "hy": "Սկսած",
-    "ru": "От",
-    "en": "From"
-  },
-  {
-    "key": "common.to",
-    "hy": "Մինչև",
-    "ru": "До",
-    "en": "To"
-  },
-  {
-    "key": "common.yes",
-    "hy": "Այո",
-    "ru": "Да",
-    "en": "Yes"
-  },
-  {
-    "key": "common.no",
-    "hy": "Ոչ",
-    "ru": "Нет",
-    "en": "No"
-  },
-  {
-    "key": "common.results_count",
-    "hy": "{n} արդյունք",
-    "ru": "Результатов: {n}",
-    "en": "{n} results"
-  },
-  {
-    "key": "common.demo_prices_note",
-    "hy": "Գները ցուցադրական են և չեն թարմացվում խանութներից։",
-    "ru": "Цены примерные: это демо-данные, а не реальные предложения магазинов.",
-    "en": "Prices are indicative demo data, not a live shop feed."
-  },
-  {
-    "key": "common.theme",
-    "hy": "Թեմա",
-    "ru": "Тема",
-    "en": "Theme"
-  },
-  {
-    "key": "sort.label",
-    "hy": "Դասավորում",
-    "ru": "Сортировка",
-    "en": "Sort by"
-  },
-  {
-    "key": "sort.popular",
-    "hy": "Հանրաճանաչ",
-    "ru": "Популярные",
-    "en": "Popular"
-  },
-  {
-    "key": "sort.price_asc",
-    "hy": "Գինը՝ աճող",
-    "ru": "Сначала дешёвые",
-    "en": "Price: low to high"
-  },
-  {
-    "key": "sort.price_desc",
-    "hy": "Գինը՝ նվազող",
-    "ru": "Сначала дорогие",
-    "en": "Price: high to low"
-  },
-  {
-    "key": "sort.newest",
-    "hy": "Նորույթներ",
-    "ru": "Новинки",
-    "en": "Newest"
-  },
-  {
-    "key": "filter.brand",
-    "hy": "Բրենդ",
-    "ru": "Бренд",
-    "en": "Brand"
-  },
-  {
-    "key": "filter.price",
-    "hy": "Գին",
-    "ru": "Цена",
-    "en": "Price"
-  },
-  {
-    "key": "filter.ram",
-    "hy": "Օպերատիվ հիշող.",
-    "ru": "ОЗУ",
-    "en": "RAM"
-  },
-  {
-    "key": "filter.storage",
-    "hy": "Հիշողություն",
-    "ru": "Память",
-    "en": "Storage"
-  },
-  {
-    "key": "filter.screen_size",
-    "hy": "Էկրանի չափ",
-    "ru": "Диагональ",
-    "en": "Screen size"
-  },
-  {
-    "key": "filter.battery",
-    "hy": "Մարտկոց",
-    "ru": "Батарея",
-    "en": "Battery"
-  },
-  {
-    "key": "filter.refresh_rate",
-    "hy": "Էկրանի թարմացում",
-    "ru": "Частота обновления",
-    "en": "Refresh rate"
-  },
-  {
-    "key": "sec.display",
-    "hy": "Էկրան",
-    "ru": "Экран",
-    "en": "Display"
-  },
-  {
-    "key": "sec.performance",
-    "hy": "Հզորություն",
-    "ru": "Производительность",
-    "en": "Performance"
-  },
-  {
-    "key": "sec.memory",
-    "hy": "Հիշողություն",
-    "ru": "Память",
-    "en": "Memory"
-  },
-  {
-    "key": "sec.camera",
-    "hy": "Տեսախցիկ",
-    "ru": "Камера",
-    "en": "Camera"
-  },
-  {
-    "key": "sec.battery",
-    "hy": "Մարտկոց",
-    "ru": "Батарея",
-    "en": "Battery"
-  },
-  {
-    "key": "sec.body",
-    "hy": "Կորպուս",
-    "ru": "Корпус",
-    "en": "Body"
-  },
-  {
-    "key": "sec.connectivity",
-    "hy": "Կապ",
-    "ru": "Связь",
-    "en": "Connectivity"
-  },
-  {
-    "key": "sec.software",
-    "hy": "Ծրագրակազմ",
-    "ru": "Софт",
-    "en": "Software"
-  },
-  {
-    "key": "sec.colors",
-    "hy": "Գույներ",
-    "ru": "Цвета",
-    "en": "Colors"
-  },
-  {
-    "key": "f.color",
-    "hy": "Գույն",
-    "ru": "Цвет",
-    "en": "Colour"
-  },
-  {
-    "key": "f.screen_size",
-    "hy": "Անկյունագիծ",
-    "ru": "Диагональ",
-    "en": "Screen size"
-  },
-  {
-    "key": "f.screen_type",
-    "hy": "Էկրանի տեսակ",
-    "ru": "Тип экрана",
-    "en": "Screen type"
-  },
-  {
-    "key": "f.resolution",
-    "hy": "Լուծաչափ",
-    "ru": "Разрешение",
-    "en": "Resolution"
-  },
-  {
-    "key": "f.refresh_rate",
-    "hy": "Թարմացման հաճախականություն",
-    "ru": "Частота обновления",
-    "en": "Refresh rate"
-  },
-  {
-    "key": "f.ppi",
-    "hy": "Խտություն, PPI",
-    "ru": "Плотность пикселей, PPI",
-    "en": "Pixel density"
-  },
-  {
-    "key": "f.brightness",
-    "hy": "Պայծառություն",
-    "ru": "Яркость",
-    "en": "Brightness"
-  },
-  {
-    "key": "f.dimming_zones",
-    "hy": "Տեղային մգեցման գոտիներ",
-    "ru": "Зоны локального затемнения",
-    "en": "Local dimming zones"
-  },
-  {
-    "key": "f.protection",
-    "hy": "Էկրանի պաշտպանություն",
-    "ru": "Защита экрана",
-    "en": "Protection"
-  },
-  {
-    "key": "f.chipset",
-    "hy": "Չիպսեթ",
-    "ru": "Чипсет",
-    "en": "Chipset"
-  },
-  {
-    "key": "f.process",
-    "hy": "Տեխնոլոգիա, նմ",
-    "ru": "Техпроцесс, нм",
-    "en": "Process"
-  },
-  {
-    "key": "f.cpu",
-    "hy": "Պրոցեսոր",
-    "ru": "Процессор",
-    "en": "CPU"
-  },
-  {
-    "key": "f.gpu",
-    "hy": "Գրաֆիկա",
-    "ru": "Графика",
-    "en": "GPU"
-  },
-  {
-    "key": "f.ram",
-    "hy": "Օպերատիվ հիշողություն",
-    "ru": "Оперативная память",
-    "en": "RAM"
-  },
-  {
-    "key": "f.storage",
-    "hy": "Ներքին հիշողություն",
-    "ru": "Встроенная память",
-    "en": "Storage"
-  },
-  {
-    "key": "f.vram",
-    "hy": "Ներքբերի հիշողություն",
-    "ru": "Видеопамять",
-    "en": "Video memory"
-  },
-  {
-    "key": "f.case_size",
-    "hy": "Կորպուսի չափ",
-    "ru": "Размер корпуса",
-    "en": "Case size"
-  },
-  {
-    "key": "f.screen",
-    "hy": "Էկրանի չափ",
-    "ru": "Размер экрана",
-    "en": "Screen size"
-  },
-  {
-    "key": "f.band",
-    "hy": "Ապարանջան",
-    "ru": "Ремешок",
-    "en": "Band"
-  },
-  {
-    "key": "offer.check_color",
-    "hy": "ստուգե՛ք գույնը",
-    "ru": "уточните цвет",
-    "en": "check colour"
-  },
-  {
-    "key": "f.card_slot",
-    "hy": "Հիշողության քարտ",
-    "ru": "Слот для карты памяти",
-    "en": "Card slot"
-  },
-  {
-    "key": "f.main_cam",
-    "hy": "Հիմնական տեսախցիկ",
-    "ru": "Основная камера",
-    "en": "Main camera"
-  },
-  {
-    "key": "f.ultrawide",
-    "hy": "Գերլայն",
-    "ru": "Сверхширокоугольная",
-    "en": "Ultrawide"
-  },
-  {
-    "key": "f.telephoto",
-    "hy": "Տելեֆոտո",
-    "ru": "Телеобъектив",
-    "en": "Telephoto"
-  },
-  {
-    "key": "f.front_cam",
-    "hy": "Առջևի տեսախցիկ",
-    "ru": "Фронтальная камера",
-    "en": "Front camera"
-  },
-  {
-    "key": "f.video",
-    "hy": "Տեսանկարահանում",
-    "ru": "Видеосъёмка",
-    "en": "Video"
-  },
-  {
-    "key": "f.capacity",
-    "hy": "Տարողություն",
-    "ru": "Ёмкость",
-    "en": "Capacity"
-  },
-  {
-    "key": "f.charging",
-    "hy": "Լիցքավորում",
-    "ru": "Зарядка",
-    "en": "Charging"
-  },
-  {
-    "key": "f.wireless",
-    "hy": "Անլար լիցքավորում",
-    "ru": "Беспроводная зарядка",
-    "en": "Wireless charging"
-  },
-  {
-    "key": "f.dimensions",
-    "hy": "Չափսեր",
-    "ru": "Размеры",
-    "en": "Dimensions"
-  },
-  {
-    "key": "f.weight",
-    "hy": "Քաշ",
-    "ru": "Вес",
-    "en": "Weight"
-  },
-  {
-    "key": "f.materials",
-    "hy": "Նյութեր",
-    "ru": "Материалы",
-    "en": "Materials"
-  },
-  {
-    "key": "f.ip_rating",
-    "hy": "IP պաշտպանություն",
-    "ru": "Класс защиты IP",
-    "en": "IP rating"
-  },
-  {
-    "key": "f.network",
-    "hy": "Ցանցեր",
-    "ru": "Сети",
-    "en": "Network"
-  },
-  {
-    "key": "f.wifi",
-    "hy": "Wi-Fi",
-    "ru": "Wi-Fi",
-    "en": "Wi-Fi"
-  },
-  {
-    "key": "f.bluetooth",
-    "hy": "Bluetooth",
-    "ru": "Bluetooth",
-    "en": "Bluetooth"
-  },
-  {
-    "key": "f.nfc",
-    "hy": "NFC",
-    "ru": "NFC",
-    "en": "NFC"
-  },
-  {
-    "key": "f.sim",
-    "hy": "SIM քարտեր",
-    "ru": "SIM-карты",
-    "en": "SIM"
-  },
-  {
-    "key": "f.ports",
-    "hy": "Մուտքեր",
-    "ru": "Разъёмы",
-    "en": "Inputs"
-  },
-  {
-    "key": "f.os",
-    "hy": "Օպերացիոն համակարգ",
-    "ru": "Операционная система",
-    "en": "OS"
-  },
-  {
-    "key": "f.updates",
-    "hy": "Թարմացումներ",
-    "ru": "Обновления",
-    "en": "Updates"
-  },
-  {
-    "key": "f.released",
-    "hy": "Թողարկում",
-    "ru": "Дата выхода",
-    "en": "Released"
-  },
-  {
-    "key": "detail.add_compare",
-    "hy": "Համեմատել",
-    "ru": "Сравнить",
-    "en": "Compare"
-  },
-  {
-    "key": "detail.in_compare",
-    "hy": "Ավելացված է",
-    "ru": "В сравнении",
-    "en": "In compare"
-  },
-  {
-    "key": "detail.full_specs",
-    "hy": "Բոլոր բնութագրերը",
-    "ru": "Все характеристики",
-    "en": "Full specs"
-  },
-  {
-    "key": "detail.similar",
-    "hy": "Նմանատիպ մոդելներ",
-    "ru": "Похожие модели",
-    "en": "Similar phones"
-  },
-  {
-    "key": "compare.title",
-    "hy": "Համեմատություն",
-    "ru": "Сравнение",
-    "en": "Compare"
-  },
-  {
-    "key": "compare.empty",
-    "hy": "Դեռ համեմատելու բան չկա",
-    "ru": "Пока нечего сравнивать",
-    "en": "Nothing to compare yet"
-  },
-  {
-    "key": "compare.add_phone",
-    "hy": "Ավելացնել սարք",
-    "ru": "Добавить устройство",
-    "en": "Add product"
-  },
-  {
-    "key": "compare.add_x",
-    "hy": "Ավելացնել {x}",
-    "ru": "Добавить: {x}",
-    "en": "Add {x}"
-  },
-  {
-    "key": "compare.clear",
-    "hy": "Մաքրել բոլորը",
-    "ru": "Очистить",
-    "en": "Clear"
-  },
-  {
-    "key": "compare.diff_only",
-    "hy": "Միայն տարբերությունները",
-    "ru": "Только отличия",
-    "en": "Differences only"
-  },
-  {
-    "key": "compare.max_reached",
-    "hy": "Կարելի է համեմատել առավելագույնը 4 սարք",
-    "ru": "Можно сравнить до 4 устройств",
-    "en": "You can compare up to 4 products"
-  },
-  {
-    "key": "compare.same_category",
-    "hy": "Համեմատել կարելի է միայն նույն տեսակի ապրանքներ",
-    "ru": "Сравнивать можно только товары одного типа",
-    "en": "You can only compare products of the same type"
-  },
-  {
-    "key": "compare.in_list",
-    "hy": "Համեմատության մեջ",
-    "ru": "В сравнении",
-    "en": "Models in comparison"
-  },
-  {
-    "key": "catalog.title",
-    "hy": "Կատալոգ",
-    "ru": "Каталог",
-    "en": "Catalog"
-  },
-  {
-    "key": "f.touch",
-    "hy": "Հպումային էկրան",
-    "ru": "Сенсорный экран",
-    "en": "Touchscreen"
-  },
-  {
-    "key": "f.graphics",
-    "hy": "Վիդեոքարտ",
-    "ru": "Видеокарта",
-    "en": "Graphics"
-  },
-  {
-    "key": "construct.title",
-    "hy": "Կատալոգ",
-    "ru": "Каталог",
-    "en": "Catalogue"
-  },
-  {
-    "key": "construct.lead",
-    "hy": "Ընտրի՛ր՝ ինչ ես փնտրում, և մենք կցուցադրենք համապատասխանողները։",
-    "ru": "Выберите, что вы ищете, и мы покажем подходящие модели.",
-    "en": "Pick what you are after and we will show what matches."
-  },
-  {
-    "key": "construct.pick_cat",
-    "hy": "Ի՞նչ ես փնտրում",
-    "ru": "Что вы ищете",
-    "en": "What are you looking for"
-  },
-  {
-    "key": "construct.show",
-    "hy": "Ցույց տալ",
-    "ru": "Показать",
-    "en": "Show"
-  },
-  {
-    "key": "construct.fixed",
-    "hy": "Այս բաժնում բոլորն ունեն",
-    "ru": "Во всём разделе одинаково",
-    "en": "Same across this category"
-  },
-  {
-    "key": "construct.none",
-    "hy": "Այս պայմաններով ոչինչ չկա. թուլացրո՛ւ մեկը։",
-    "ru": "Под эти условия ничего нет — ослабьте одно из них.",
-    "en": "Nothing matches — loosen one of these."
-  },
-  {
-    "key": "nav.contact",
-    "hy": "Կապ",
-    "ru": "Контакты",
-    "en": "Contact"
-  },
-  {
-    "key": "nav.privacy",
-    "hy": "Գաղտնիություն",
-    "ru": "Конфиденциальность",
-    "en": "Privacy"
-  },
-  {
-    "key": "privacy.title",
-    "hy": "Գաղտնիության քաղաքականություն",
-    "ru": "Политика конфиденциальности",
-    "en": "Privacy policy"
-  },
-  {
-    "key": "privacy.p1",
-    "hy": "Վերջին թարմացում՝ 2026 թ. հոկտեմբերի 7։",
-    "ru": "Последнее обновление: 7 октября 2026 года.",
-    "en": "Last updated: 7 October 2026."
-  },
-  {
-    "key": "privacy.p2",
-    "hy": "Better.am-ում հաշիվներ, գրանցում և գովազդային cookie-ներ չկան։ Մենք տվյալներ չենք վաճառում։ Կարգավորումների, հոսթինգի, այցելությունների հաշվարկի և մեզ ուղարկված նամակների տվյալների մշակումը նկարագրված է ստորև։",
-    "ru": "На Better.am нет аккаунтов, регистрации и рекламных cookie. Мы не продаём данные. Ниже описана обработка данных настроек, хостинга, статистики посещений и писем, которые вы отправляете нам.",
-    "en": "Better.am has no accounts, sign-up or advertising cookies. We do not sell data. Processing of settings, hosting data, visit statistics and emails you send us is described below."
-  },
-  {
-    "key": "privacy.p3",
-    "hy": "## Կարգավորումները մնում են ձեր սարքում",
-    "ru": "## Настройки остаются на вашем устройстве",
-    "en": "## Your settings stay on your device"
-  },
-  {
-    "key": "privacy.p4",
-    "hy": "Ընտրած լեզուն, թեման, զտիչները և համեմատության ցանկը պահվում են ձեր դիտարկիչի տեղային հիշողությունում (localStorage)։ Դրանք մեզ չեն ուղարկվում. դիտարկիչի տվյալները մաքրելիս դրանք ջնջվում են։",
-    "ru": "Выбранный язык, тема, фильтры и список сравнения хранятся в локальной памяти вашего браузера (localStorage). Они нам не отправляются; очистка данных браузера их удаляет.",
-    "en": "Your language, theme, filters and compare list are kept in your browser’s local storage. They are never sent to us; clearing your browser data removes them."
-  },
-  {
-    "key": "privacy.p5",
-    "hy": "## Հոսթինգ",
-    "ru": "## Хостинг",
-    "en": "## Hosting"
-  },
-  {
-    "key": "privacy.p6",
-    "hy": "Կայքը տեղադրված է GitHub Pages-ում։ Ինչպես ցանկացած վեբ հոսթինգ, GitHub-ը էջը բացելիս ստանում է ձեր IP հասցեն և դիտարկիչի տվյալները և կարող է դրանք պահել իր սերվերային գրանցամատյաններում՝ անվտանգության նպատակով (տե՛ս GitHub-ի գաղտնիության քաղաքականությունը)։ Էջերը, լուսանկարները և տառատեսակները բեռնվում են այս կայքից. գովազդային հետագծիչներ չկան։",
-    "ru": "Сайт размещён на GitHub Pages. Как любой хостинг, GitHub при загрузке страницы получает ваш IP-адрес и данные браузера и может хранить их в серверных журналах в целях безопасности (см. политику конфиденциальности GitHub). Страницы, фотографии и шрифты загружаются с этого сайта; рекламных трекеров нет.",
-    "en": "The site is hosted on GitHub Pages. Like any web host, GitHub receives your IP address and browser details when a page loads and may keep them in its server logs for security (see GitHub’s privacy statement). Pages, photos and fonts all come from this site; there are no advertising trackers."
-  },
-  {
-    "key": "nav.terms",
-    "hy": "Օգտագործման պայմաններ",
-    "ru": "Условия использования",
-    "en": "Terms"
-  },
-  {
-    "key": "privacy.p13",
-    "hy": "## Այցելությունների վիճակագրություն",
-    "ru": "## Статистика посещений",
-    "en": "## Visitor statistics"
-  },
-  {
-    "key": "privacy.p14",
-    "hy": "Այցերի վիճակագրության համար օգտագործվում է GoatCounter-ը։ Google Analytics-ը միանում է միայն ձեր համաձայնությամբ և կարող է օգտագործել վիճակագրական cookie-ներ։ Meta Pixel-ը միանում է միայն գովազդային cookie-ների առանձին թույլտվությամբ։ Meta-ն ստանում է էջի դիտումները, հասցեն, դիտարկիչի և սարքի տեղեկություններն ու գովազդային cookie-ները՝ գովազդի արդյունավետությունը չափելու համար։ Թույլտվությունը կարող եք հետ վերցնել էջի ներքևում՝ «Վիճակագրության կարգավորումներ» բաժնում։ Global Privacy Control կամ Do Not Track միացված լինելու դեպքում GoatCounter-ը, Google Analytics-ը և Meta Pixel-ը չեն միանում։",
-    "ru": "Для статистики посещений используется GoatCounter. Google Analytics включается только с вашего согласия и может использовать статистические cookie. Meta Pixel загружается только при отдельном разрешении рекламных cookie. Meta получает просмотры, адрес страницы, сведения о браузере и устройстве и рекламные cookie для измерения эффективности рекламы. Отозвать разрешение можно внизу страницы через «Настройки статистики». При включённых Global Privacy Control или Do Not Track GoatCounter, Google Analytics и Meta Pixel не загружаются.",
-    "en": "Visit statistics use GoatCounter. Google Analytics loads only with your consent and may use analytics cookies. Meta Pixel loads only if you separately allow advertising cookies. Meta receives page views, the page URL, browser and device information, and advertising cookies to measure campaign performance. Withdraw permission through Analytics settings at the bottom of the page. GoatCounter, Google Analytics and Meta Pixel are disabled when Global Privacy Control or Do Not Track is enabled."
-  },
-  {
-    "key": "privacy.p7",
-    "hy": "## Էլ. նամակներ",
-    "ru": "## Письма",
-    "en": "## Email"
-  },
-  {
-    "key": "privacy.p8",
-    "hy": "Եթե գրեք contact@better.am հասցեին, ձեր հասցեն և նամակը կօգտագործենք միայն պատասխանելու համար և ձեր խնդրանքով կջնջենք։",
-    "ru": "Если вы напишете на contact@better.am, ваш адрес и письмо будут использованы только для ответа и удалены по вашей просьбе.",
-    "en": "If you write to contact@better.am, we use your address and message only to reply, and delete them on request."
-  },
-  {
-    "key": "privacy.p9",
-    "hy": "## Հղումներ խանութներին",
-    "ru": "## Ссылки на магазины",
-    "en": "## Links to shops"
-  },
-  {
-    "key": "privacy.p10",
-    "hy": "Խանութների հղումները տանում են նրանց կայքեր, որոնք ունեն իրենց գաղտնիության քաղաքականությունը և cookie-ները։ Այդ հղումներին մենք հետագծման կամ գործընկերային կոդեր չենք ավելացնում։",
-    "ru": "Ссылки на магазины ведут на их сайты, у которых свои политики конфиденциальности и cookie. Мы не добавляем к этим ссылкам отслеживающие или партнёрские коды.",
-    "en": "Links to shops take you to their own sites, which have their own privacy policies and cookies. We add no tracking or affiliate codes to those links."
-  },
-  {
-    "key": "privacy.p11",
-    "hy": "## Ձեր իրավունքները",
-    "ru": "## Ваши права",
-    "en": "## Your rights"
-  },
-  {
-    "key": "privacy.p12",
-    "hy": "Տվյալների վերաբերյալ հարցերի, հասանելիության, ուղղման կամ ջնջման հարցումների համար գրե՛ք «Կապ» էջում նշված հասցեին։ Հարցումը կքննարկենք կիրառելի օրենսդրության համաձայն։ Անանուն ամփոփ վիճակագրությունը հնարավոր չէ կապել կոնկրետ այցելուի հետ։ Քաղաքականության փոփոխության դեպքում վերևի ամսաթիվը կթարմացվի։",
-    "ru": "По вопросам данных, запросам доступа, исправления или удаления напишите на адрес на странице «Контакты». Мы рассмотрим запрос в соответствии с применимым законодательством. Анонимную сводную статистику нельзя связать с конкретным посетителем. При изменении политики обновляется дата выше.",
-    "en": "For data questions or access, correction or deletion requests, write to the address on the Contact page. We will handle requests under applicable law. Anonymous aggregate statistics cannot be linked to a specific visitor. The date above changes when this policy changes."
-  },
-  {
-    "key": "terms.title",
-    "hy": "Օգտագործման պայմաններ",
-    "ru": "Условия использования",
-    "en": "Terms of use"
-  },
-  {
-    "key": "terms.p1",
-    "hy": "Վերջին թարմացումը՝ 2026 թ. հոկտեմբերի 4։ Օգտվելով Better.am-ից՝ դուք ընդունում եք այս պայմանները։",
-    "ru": "Последнее обновление: 4 октября 2026 г. Пользуясь Better.am, вы принимаете эти условия.",
-    "en": "Last updated: 4 October 2026. By using Better.am you accept these terms."
-  },
-  {
-    "key": "terms.p2",
-    "hy": "## Ինչ է Better.am-ը",
-    "ru": "## Что такое Better.am",
-    "en": "## What Better.am is"
-  },
-  {
-    "key": "terms.p3",
-    "hy": "Անվճար կատալոգ, որը համեմատում է էլեկտրոնիկայի գները Հայաստանի խանութներում։ Մենք խանութ չենք. ոչինչ չենք վաճառում, պատվերներ և վճարումներ չենք ընդունում և որևէ գնման կողմ չենք։ Յուրաքանչյուր պատվեր կատարվում է խանութի կայքում՝ նրա պայմաններով, երաշխիքով և վերադարձի կանոններով։ Կայքի բոլոր տվյալները հավաքված են հրապարակային հասանելի աղբյուրներից՝ խանութների կայքերից և արտադրողների հրապարակած բնութագրերից, և ներկայացվում են ոչ առևտրային, տեղեկատվական նպատակով։",
-    "ru": "Бесплатный каталог, сравнивающий цены на электронику в магазинах Армении. Мы не магазин: ничего не продаём, не принимаем заказы и платежи и не являемся стороной сделки. Каждый заказ оформляется на сайте магазина — на его условиях, с его гарантией и правилами возврата. Все данные на сайте собраны из общедоступных источников — сайтов магазинов и опубликованных производителями характеристик — и представлены в некоммерческих, информационных целях.",
-    "en": "A free catalogue that compares electronics prices in shops in Armenia. We are not a shop: we sell nothing, take no orders or payments, and are not a party to any purchase. Every order is made on the shop’s own site, under its own terms, warranty and return policy. All data on the site is collected from publicly available sources, such as shops’ websites and manufacturers’ published specifications, and is presented for non-commercial, informational purposes."
-  },
-  {
-    "key": "terms.p4",
-    "hy": "## Գներ և տեղեկություններ",
-    "ru": "## Цены и информация",
-    "en": "## Prices and information"
-  },
-  {
-    "key": "terms.p5",
-    "hy": "Գները, առկայությունը և բնութագրերը կարող են հնացած կամ սխալ լինել։ Գնելուց առաջ միշտ ստուգե՛ք գինը և մանրամասները խանութի էջում։ Առաջարկները դասավորված են ըստ գնի։",
-    "ru": "Цены, наличие и характеристики могут устареть или оказаться неверными. Перед покупкой всегда проверяйте цену и детали на странице магазина. Предложения упорядочены по цене.",
-    "en": "Prices, stock and specifications can be out of date or wrong. Always confirm the price and details on the shop’s page before you buy. Offers are ordered by price."
-  },
-  {
-    "key": "terms.p6",
-    "hy": "## Անվանումներ, ապրանքանիշեր և լուսանկարներ",
-    "ru": "## Названия, товарные знаки и фотографии",
-    "en": "## Names, trademarks and photos"
-  },
-  {
-    "key": "terms.p7",
-    "hy": "Ապրանքների և ապրանքանիշերի անվանումները, լոգոները և լուսանկարները պատկանում են իրենց սեփականատերերին և օգտագործվում են միայն ապրանքը ճանաչելու համար։ Better.am-ը կապված չէ որևէ ապրանքանիշի կամ խանութի հետ և նրանց կողմից հովանավորված չէ։ Եթե այստեղ ցուցադրված նյութի իրավատերն եք և ցանկանում եք այն փոխել կամ հեռացնել, գրե՛ք contact@better.am հասցեին, և մենք արագ կարձագանքենք։",
-    "ru": "Названия товаров и брендов, логотипы и фотографии принадлежат их владельцам и используются только для того, чтобы обозначить товар. Better.am не связан ни с одним брендом или магазином и не одобрен ими. Если вы правообладатель материала, показанного здесь, и хотите его изменить или удалить, напишите на contact@better.am — мы оперативно отреагируем.",
-    "en": "Product and brand names, logos and product photos belong to their owners and are used only to identify products. Better.am is not affiliated with or endorsed by any brand or shop. If you own content shown here and want it changed or removed, write to contact@better.am and we will act promptly."
-  },
-  {
-    "key": "terms.p8",
-    "hy": "## Օգտագործում և պատասխանատվություն",
-    "ru": "## Использование и ответственность",
-    "en": "## Use and liability"
-  },
-  {
-    "key": "terms.p9",
-    "hy": "Կայքից կարող եք ազատ օգտվել անձնական նպատակներով։ Մի՛ փորձեք խափանել կայքի աշխատանքը կամ զանգվածաբար պատճենել կատալոգը՝ այն այլ տեղ հրապարակելու համար։ Կայքը տրամադրվում է «ինչպես կա» սկզբունքով՝ առանց երաշխիքների։ Օրենքով թույլատրելի չափով Better.am-ը պատասխանատվություն չի կրում կայքից օգտվելու կամ խանութներում կատարված գնումների հետևանքով առաջացած վնասի համար։ Այս պայմանները կարգավորվում են Հայաստանի Հանրապետության օրենսդրությամբ։",
-    "ru": "Сайтом можно свободно пользоваться в личных целях. Не пытайтесь нарушить работу сайта или массово копировать каталог для публикации в другом месте. Сайт предоставляется «как есть», без гарантий. В пределах, допускаемых законом, Better.am не несёт ответственности за ущерб, возникший из-за использования сайта или покупок в магазинах. Эти условия регулируются законодательством Республики Армения.",
-    "en": "You may use Better.am freely for personal use. Do not try to disrupt the site or copy the catalogue in bulk to republish it. The site is provided “as is”, without warranties. To the extent permitted by law, Better.am is not liable for any loss arising from use of the site or from purchases made at shops. These terms are governed by the law of the Republic of Armenia."
-  },
-  {
-    "key": "contact.title",
-    "hy": "Կապ",
-    "ru": "Связаться",
-    "en": "Contact"
-  },
-  {
-    "key": "contact.p1",
-    "hy": "Սխա՞լ գին, բացակայող մոդել, կամ խանութ, որը պետք է ավելացվի — գրե՛ք։",
-    "ru": "Неверная цена, отсутствующая модель или магазин, который стоит добавить — напишите.",
-    "en": "A wrong price, a missing model, or a shop worth adding — write in."
-  },
-  {
-    "key": "contact.p2",
-    "hy": "Խանութներին. եթե ցանկանում եք, որ ձեր գները հայտնվեն այստեղ, ուղարկե՛ք ապրանքների ֆիդ։",
-    "ru": "Магазинам: если хотите, чтобы ваши цены были здесь, пришлите фид товаров.",
-    "en": "Shops: to have your prices here, send a product feed."
-  },
-  {
-    "key": "contact.email",
-    "hy": "contact@better.am",
-    "ru": "contact@better.am",
-    "en": "contact@better.am"
-  },
-  {
-    "key": "contact.coop",
-    "hy": "Համագործակցության համար",
-    "ru": "По вопросам сотрудничества",
-    "en": "For cooperation"
-  },
-  {
-    "key": "common.skip",
-    "hy": "Անցնել բովանդակությանը",
-    "ru": "К содержимому",
-    "en": "Skip to content"
-  },
-  {
-    "key": "sec.appliance",
-    "hy": "Սարքի բնութագրեր",
-    "ru": "Характеристики прибора",
-    "en": "Appliance specifications"
-  },
-  {
-    "key": "f.appliance_type",
-    "hy": "Սարքի տեսակ",
-    "ru": "Тип прибора",
-    "en": "Appliance type"
-  },
-  {
-    "key": "f.appliance_volume",
-    "hy": "Տարողություն",
-    "ru": "Объём",
-    "en": "Volume"
-  },
-  {
-    "key": "f.appliance_power",
-    "hy": "Հզորություն",
-    "ru": "Мощность",
-    "en": "Power"
-  },
-  {
-    "key": "f.appliance_load",
-    "hy": "Առավելագույն բեռնվածություն",
-    "ru": "Максимальная загрузка",
-    "en": "Maximum load"
-  },
-  {
-    "key": "f.appliance_btu",
-    "hy": "Սառեցման հզորություն",
-    "ru": "Мощность охлаждения",
-    "en": "Cooling power"
-  },
-  {
-    "key": "f.appliance_settings",
-    "hy": "Սպասքի լրակազմեր",
-    "ru": "Комплекты посуды",
-    "en": "Place settings"
-  },
-  {
-    "key": "f.appliance_temperature",
-    "hy": "Ջերմաստիճան",
-    "ru": "Температура",
-    "en": "Temperature"
-  },
-  {
-    "key": "f.appliance_programs",
-    "hy": "Ծրագրերի քանակ",
-    "ru": "Количество программ",
-    "en": "Programs"
-  },
-  {
-    "key": "f.appliance_control",
-    "hy": "Կառավարում",
-    "ru": "Управление",
-    "en": "Controls"
-  },
-  {
-    "key": "appliance.air_fryer",
-    "hy": "Աէրոգրիլ",
-    "ru": "Аэрогриль",
-    "en": "Air fryer"
-  },
-  {
-    "key": "appliance.litre",
-    "hy": "լ",
-    "ru": "л",
-    "en": "L"
-  },
-  {
-    "key": "appliance.control.mechanical",
-    "hy": "Մեխանիկական",
-    "ru": "Механическое",
-    "en": "Mechanical"
-  },
-  {
-    "key": "appliance.control.electronic",
-    "hy": "Էլեկտրոնային",
-    "ru": "Электронное",
-    "en": "Electronic"
-  },
-  {
-    "key": "appliance.control.touch",
-    "hy": "Սենսորային",
-    "ru": "Сенсорное",
-    "en": "Touch"
-  },
-  {
-    "key": "appliance.control.app",
-    "hy": "Հավելվածով",
-    "ru": "Через приложение",
-    "en": "App"
-  },
-  {
-    "key": "appliance.air_purifier",
-    "hy": "Օդի մաքրիչ",
-    "ru": "Очиститель воздуха",
-    "en": "Air purifier"
-  },
-  {
-    "key": "appliance.robot_vacuum",
-    "hy": "Ռոբոտ փոշեկուլ",
-    "ru": "Робот-пылесос",
-    "en": "Robot vacuum"
-  },
-  {
-    "key": "appliance.replacement_filter",
-    "hy": "Փոխարինող զտիչ",
-    "ru": "Сменный фильтр",
-    "en": "Replacement filter"
-  },
-  {
-    "key": "f.appliance_area",
-    "hy": "Մաքրման մակերես",
-    "ru": "Площадь уборки",
-    "en": "Coverage area"
-  },
-  {
-    "key": "f.appliance_airflow",
-    "hy": "Օդի մաքրման արագություն",
-    "ru": "Производительность очистки",
-    "en": "Clean air delivery"
-  },
-  {
-    "key": "f.appliance_filter",
-    "hy": "Զտիչ",
-    "ru": "Фильтрация",
-    "en": "Filtration"
-  },
-  {
-    "key": "f.appliance_noise",
-    "hy": "Աղմուկի մակարդակ",
-    "ru": "Уровень шума",
-    "en": "Noise level"
-  },
-  {
-    "key": "f.appliance_suction",
-    "hy": "Ներծծման ուժ",
-    "ru": "Сила всасывания",
-    "en": "Suction pressure"
-  },
-  {
-    "key": "f.appliance_dust",
-    "hy": "Փոշու տարողություն",
-    "ru": "Объём пылесборника",
-    "en": "Dust container"
-  },
-  {
-    "key": "f.appliance_water",
-    "hy": "Ջրի տարողություն",
-    "ru": "Объём резервуара для воды",
-    "en": "Water tank"
-  },
-  {
-    "key": "f.appliance_pressure",
-    "hy": "Գոլորշու ճնշում",
-    "ru": "Давление пара",
-    "en": "Steam pressure"
-  },
-  {
-    "key": "f.appliance_compatibility",
-    "hy": "Համատեղելի սարքեր",
-    "ru": "Совместимые устройства",
-    "en": "Compatible devices"
-  },
-  {
-    "key": "sec.audio",
-    "hy": "Ձայն",
-    "ru": "Звук",
-    "en": "Audio"
-  },
-  {
-    "key": "f.audio_form",
-    "hy": "Ականջակալների տեսակ",
-    "ru": "Формат наушников",
-    "en": "Headphone design"
-  },
-  {
-    "key": "f.audio_connection",
-    "hy": "Միացման տեսակ",
-    "ru": "Тип подключения",
-    "en": "Connection type"
-  },
-  {
-    "key": "f.audio_anc",
-    "hy": "Ակտիվ աղմուկամեկուսացում",
-    "ru": "Активное шумоподавление",
-    "en": "Active noise cancellation"
-  },
-  {
-    "key": "f.audio_frequency",
-    "hy": "Հաճախականությունների միջակայք",
-    "ru": "Диапазон частот",
-    "en": "Frequency range"
-  },
-  {
-    "key": "f.audio_driver",
-    "hy": "Բարձրախոսի չափ",
-    "ru": "Размер драйвера",
-    "en": "Driver size"
-  },
-  {
-    "key": "f.audio_impedance",
-    "hy": "Դիմադրություն",
-    "ru": "Импеданс",
-    "en": "Impedance"
-  },
-  {
-    "key": "f.audio_microphone",
-    "hy": "Խոսափող",
-    "ru": "Микрофон",
-    "en": "Microphone"
-  },
-  {
-    "key": "f.runtime",
-    "hy": "Աշխատանքի տևողություն",
-    "ru": "Время работы",
-    "en": "Operating time"
-  },
-  {
-    "key": "f.charge_time",
-    "hy": "Լիցքավորման ժամանակ",
-    "ru": "Время зарядки",
-    "en": "Charging time"
-  },
-  {
-    "key": "sec.glasses",
-    "hy": "Ակնոցներ",
-    "ru": "Очки",
-    "en": "Glasses"
-  },
-  {
-    "key": "f.frame_style",
-    "hy": "Շրջանակի ձևը",
-    "ru": "Форма оправы",
-    "en": "Frame style"
-  },
-  {
-    "key": "f.lens_type",
-    "hy": "Ոսպնյակներ",
-    "ru": "Линзы",
-    "en": "Lenses"
-  },
-  {
-    "key": "f.lens_width",
-    "hy": "Ոսպնյակի լայնությունը",
-    "ru": "Ширина линзы",
-    "en": "Lens width"
-  },
-  {
-    "key": "f.glasses_runtime",
-    "hy": "Մարտկոցի առավելագույն տևողությունը",
-    "ru": "Максимальное время работы",
-    "en": "Maximum battery life"
-  },
-  {
-    "key": "appliance.cordless_vacuum",
-    "hy": "Անլար փոշեկուլ",
-    "ru": "Беспроводной пылесос",
-    "en": "Cordless vacuum"
-  },
-  {
-    "key": "appliance.handheld_vacuum",
-    "hy": "Ձեռքի փոշեկուլ",
-    "ru": "Ручной пылесос",
-    "en": "Handheld vacuum"
-  },
-  {
-    "key": "appliance.wet_dry_vacuum",
-    "hy": "Թաց և չոր մաքրման փոշեկուլ",
-    "ru": "Моющий пылесос",
-    "en": "Wet and dry vacuum"
-  },
-  {
-    "key": "appliance.canister_vacuum",
-    "hy": "Փոշեկուլ տարայով",
-    "ru": "Пылесос с контейнером",
-    "en": "Canister vacuum"
-  },
-  {
-    "key": "appliance.coffee_machine",
-    "hy": "Սրճեփ մեքենա",
-    "ru": "Кофемашина",
-    "en": "Coffee machine"
-  },
-  {
-    "key": "appliance.hair_dryer",
-    "hy": "Ֆեն",
-    "ru": "Фен",
-    "en": "Hair dryer"
-  },
-  {
-    "key": "appliance.hair_styler",
-    "hy": "Ստայլեր",
-    "ru": "Стайлер",
-    "en": "Hair styler"
-  },
-  {
-    "key": "appliance.shaver",
-    "hy": "Էլեկտրական սափրիչ",
-    "ru": "Электробритва",
-    "en": "Electric shaver"
-  },
-  {
-    "key": "appliance.oneblade",
-    "hy": "OneBlade տրիմեր-սափրիչ",
-    "ru": "Триммер-бритва OneBlade",
-    "en": "OneBlade trimmer-shaver"
-  },
-  {
-    "key": "appliance.beard_trimmer",
-    "hy": "Մորուքի տրիմեր",
-    "ru": "Триммер для бороды",
-    "en": "Beard trimmer"
-  },
-  {
-    "key": "appliance.hair_clipper",
-    "hy": "Մազ կտրելու մեքենա",
-    "ru": "Машинка для стрижки",
-    "en": "Hair clipper"
-  },
-  {
-    "key": "appliance.multigroom",
-    "hy": "Ունիվերսալ տրիմեր",
-    "ru": "Мультитриммер",
-    "en": "Multigroom trimmer"
-  },
-  {
-    "key": "appliance.body_groomer",
-    "hy": "Մարմնի տրիմեր",
-    "ru": "Триммер для тела",
-    "en": "Body groomer"
-  },
-  {
-    "key": "appliance.nose_trimmer",
-    "hy": "Քթի և ականջի տրիմեր",
-    "ru": "Триммер для носа и ушей",
-    "en": "Nose & ear trimmer"
-  },
-  {
-    "key": "appliance.toothbrush",
-    "hy": "Էլեկտրական ատամի խոզանակ",
-    "ru": "Электрическая зубная щётка",
-    "en": "Electric toothbrush"
-  },
-  {
-    "key": "appliance.water_flosser",
-    "hy": "Իրիգատոր",
-    "ru": "Ирригатор",
-    "en": "Water flosser"
-  },
-  {
-    "key": "appliance.epilator",
-    "hy": "Էպիլյատոր",
-    "ru": "Эпилятор",
-    "en": "Epilator"
-  },
-  {
-    "key": "appliance.hair_curler",
-    "hy": "Մազերի գանգրացնող",
-    "ru": "Плойка",
-    "en": "Hair curler"
-  },
-  {
-    "key": "appliance.hot_air_brush",
-    "hy": "Ֆեն-խոզանակ",
-    "ru": "Фен-щётка",
-    "en": "Hot air brush"
-  },
-  {
-    "key": "appliance.toaster",
-    "hy": "Տոստեր",
-    "ru": "Тостер",
-    "en": "Toaster"
-  },
-  {
-    "key": "appliance.grill",
-    "hy": "Էլեկտրական գրիլ",
-    "ru": "Электрогриль",
-    "en": "Electric grill"
-  },
-  {
-    "key": "appliance.juicer",
-    "hy": "Հյութաքամիչ",
-    "ru": "Соковыжималка",
-    "en": "Juicer"
-  },
-  {
-    "key": "appliance.blender",
-    "hy": "Բլենդեր",
-    "ru": "Блендер",
-    "en": "Blender"
-  },
-  {
-    "key": "appliance.hand_mixer",
-    "hy": "Ձեռքի միքսեր",
-    "ru": "Ручной миксер",
-    "en": "Hand mixer"
-  },
-  {
-    "key": "appliance.stand_mixer",
-    "hy": "Միքսեր ամանով",
-    "ru": "Миксер с чашей",
-    "en": "Mixer with bowl"
-  },
-  {
-    "key": "appliance.food_processor",
-    "hy": "Խոհանոցային կոմբայն",
-    "ru": "Кухонный комбайн",
-    "en": "Food processor"
-  },
-  {
-    "key": "appliance.iron",
-    "hy": "Արդուկ",
-    "ru": "Утюг",
-    "en": "Steam iron"
-  },
-  {
-    "key": "appliance.steam_generator",
-    "hy": "Գոլորշու կայան",
-    "ru": "Парогенератор",
-    "en": "Steam generator"
-  },
-  {
-    "key": "appliance.humidifier",
-    "hy": "Խոնավացուցիչ",
-    "ru": "Увлажнитель воздуха",
-    "en": "Humidifier"
-  },
-  {
-    "key": "appliance.meat_grinder",
-    "hy": "Մսաղաց",
-    "ru": "Мясорубка",
-    "en": "Meat grinder"
-  },
-  {
-    "key": "appliance.microwave",
-    "hy": "Միկրոալիքային վառարան",
-    "ru": "Микроволновая печь",
-    "en": "Microwave"
-  },
-  {
-    "key": "appliance.multicooker",
-    "hy": "Մուլտիեփիչ",
-    "ru": "Мультиварка",
-    "en": "Multicooker"
-  },
-  {
-    "key": "appliance.air_conditioner",
-    "hy": "Օդորակիչ",
-    "ru": "Кондиционер",
-    "en": "Air conditioner"
-  },
-  {
-    "key": "appliance.fridge",
-    "hy": "Սառնարան",
-    "ru": "Холодильник",
-    "en": "Fridge"
-  },
-  {
-    "key": "appliance.freezer",
-    "hy": "Սառցարան",
-    "ru": "Морозильник",
-    "en": "Freezer"
-  },
-  {
-    "key": "appliance.washing_machine",
-    "hy": "Լվացքի մեքենա",
-    "ru": "Стиральная машина",
-    "en": "Washing machine"
-  },
-  {
-    "key": "appliance.dishwasher",
-    "hy": "Սպասք լվացող մեքենա",
-    "ru": "Посудомоечная машина",
-    "en": "Dishwasher"
-  },
-  {
-    "key": "appliance.dryer",
-    "hy": "Չորանոց մեքենա",
-    "ru": "Сушильная машина",
-    "en": "Tumble dryer"
-  },
-  {
-    "key": "appliance.garment_steamer",
-    "hy": "Շոգեարդուկ",
-    "ru": "Отпариватель",
-    "en": "Garment steamer"
-  },
-  {
-    "key": "appliance.kettle",
-    "hy": "Թեյնիկ",
-    "ru": "Чайник",
-    "en": "Kettle"
-  },
-  {
-    "key": "appliance.scale",
-    "hy": "Կշեռք",
-    "ru": "Весы",
-    "en": "Scale"
-  },
-  {
-    "key": "f.appliance_power_source",
-    "hy": "Սնուցման աղբյուր",
-    "ru": "Источник питания",
-    "en": "Power source"
-  },
-  {
-    "key": "f.appliance_batteries",
-    "hy": "Մարտկոցներ",
-    "ru": "Батарейки",
-    "en": "Batteries"
-  },
-  {
-    "key": "f.appliance_speeds",
-    "hy": "Արագության կարգավորումներ",
-    "ru": "Количество скоростей",
-    "en": "Speed settings"
-  },
-  {
-    "key": "appliance.power_source.mains",
-    "hy": "Էլեկտրական ցանց",
-    "ru": "От сети",
-    "en": "Mains power"
-  },
-  {
-    "key": "appliance.power_source.rechargeable",
-    "hy": "Վերալիցքավորվող մարտկոց",
-    "ru": "Аккумулятор",
-    "en": "Rechargeable battery"
-  },
-  {
-    "key": "appliance.power_source.battery",
-    "hy": "Փոխարինվող մարտկոցներ",
-    "ru": "Сменные батарейки",
-    "en": "Replaceable batteries"
-  },
-  {
-    "key": "f.appliance_power_range",
-    "hy": "Հզորության միջակայք",
-    "ru": "Диапазон мощности",
-    "en": "Power range"
-  },
-  {
-    "key": "f.appliance_wet_dry",
-    "hy": "Թաց և չոր օգտագործում",
-    "ru": "Влажное и сухое использование",
-    "en": "Wet and dry use"
-  },
-  {
-    "key": "appliance.heater",
-    "hy": "Ջեռուցիչ",
-    "ru": "Обогреватель",
-    "en": "Heater"
-  },
-  {
-    "key": "appliance.water_heater",
-    "hy": "Ջրատաքացուցիչ",
-    "ru": "Водонагреватель",
-    "en": "Water heater"
-  },
-  {
-    "key": "appliance.dehumidifier",
-    "hy": "Խոնավազերծիչ",
-    "ru": "Осушитель воздуха",
-    "en": "Dehumidifier"
-  },
-  {
-    "key": "appliance.fan",
-    "hy": "Օդափոխիչ",
-    "ru": "Вентилятор",
-    "en": "Fan"
-  },
-  {
-    "key": "appliance.boiler",
-    "hy": "Գազի կաթսա",
-    "ru": "Газовый котёл",
-    "en": "Gas boiler"
-  },
-  {
-    "key": "appliance.mirrorless",
-    "hy": "Առանց հայելու ֆոտոխցիկ",
-    "ru": "Беззеркальная камера",
-    "en": "Mirrorless camera"
-  },
-  {
-    "key": "appliance.dslr",
-    "hy": "Հայելային ֆոտոխցիկ",
-    "ru": "Зеркальная камера",
-    "en": "DSLR camera"
-  },
-  {
-    "key": "appliance.compact",
-    "hy": "Կոմպակտ ֆոտոխցիկ",
-    "ru": "Компактная камера",
-    "en": "Compact camera"
-  },
-  {
-    "key": "appliance.instant",
-    "hy": "Ակնթարթային տպման ֆոտոխցիկ",
-    "ru": "Камера моментальной печати",
-    "en": "Instant camera"
-  },
-  {
-    "key": "appliance.pen_tablet",
-    "hy": "Գրաֆիկական պլանշետ",
-    "ru": "Графический планшет",
-    "en": "Pen tablet"
-  },
-  {
-    "key": "appliance.pen_display",
-    "hy": "Էկրանով գրաֆիկական պլանշետ",
-    "ru": "Интерактивный перьевой дисплей",
-    "en": "Pen display"
-  },
-  {
-    "key": "appliance.bread_maker",
-    "hy": "Հացաթուխ սարք",
-    "ru": "Хлебопечка",
-    "en": "Bread maker"
-  },
-  {
-    "key": "appliance.food_slicer",
-    "hy": "Սննդի կտրատիչ",
-    "ru": "Ломтерезка",
-    "en": "Food slicer"
-  },
-  {
-    "key": "appliance.chopper",
-    "hy": "Մանրացուցիչ",
-    "ru": "Измельчитель",
-    "en": "Chopper"
-  },
-  {
-    "key": "appliance.hand_blender",
-    "hy": "Ձեռքի բլենդեր",
-    "ru": "Погружной блендер",
-    "en": "Hand blender"
-  },
-  {
-    "key": "appliance.automatic_coffee",
-    "hy": "Ավտոմատ հատիկավոր սուրճի մեքենա",
-    "ru": "Автоматическая зерновая кофемашина",
-    "en": "Bean-to-cup coffee machine"
-  },
-  {
-    "key": "appliance.espresso_machine",
-    "hy": "Կիսաավտոմատ էսպրեսո մեքենա",
-    "ru": "Рожковая кофеварка",
-    "en": "Semi-automatic espresso machine"
-  },
-  {
-    "key": "appliance.drip_coffee",
-    "hy": "Կաթիլային սրճեփ",
-    "ru": "Капельная кофеварка",
-    "en": "Drip coffee maker"
-  },
-  {
-    "key": "appliance.capsule_coffee",
-    "hy": "Պատիճային սրճեփ մեքենա",
-    "ru": "Капсульная кофемашина",
-    "en": "Capsule coffee machine"
-  },
-  {
-    "key": "appliance.turkish_coffee",
-    "hy": "Սուրճ եփող սարք (ջազվե)",
-    "ru": "Турка электрическая",
-    "en": "Turkish coffee maker"
-  },
-  {
-    "key": "section.automatic_coffee",
-    "hy": "Հատիկավոր սուրճի մեքենաներ",
-    "ru": "Зерновые кофемашины",
-    "en": "Bean-to-cup machines"
-  },
-  {
-    "key": "section.espresso_machine",
-    "hy": "Կիսաավտոմատ էսպրեսո մեքենաներ",
-    "ru": "Рожковые кофеварки",
-    "en": "Semi-automatic espresso machines"
-  },
-  {
-    "key": "section.drip_coffee",
-    "hy": "Կաթիլային սրճեփներ",
-    "ru": "Капельные кофеварки",
-    "en": "Drip coffee makers"
-  },
-  {
-    "key": "section.capsule_coffee",
-    "hy": "Պատիճային սրճեփ մեքենաներ",
-    "ru": "Капсульные кофемашины",
-    "en": "Capsule machines"
-  },
-  {
-    "key": "appliance.coffee_grinder",
-    "hy": "Սրճաղաց",
-    "ru": "Кофемолка",
-    "en": "Coffee grinder"
-  },
-  {
-    "key": "section.coffee_grinder",
-    "hy": "Սրճաղացներ",
-    "ru": "Кофемолки",
-    "en": "Coffee grinders"
-  },
-  {
-    "key": "section.turkish_coffee",
-    "hy": "Սուրճ եփող սարքեր",
-    "ru": "Электротурки",
-    "en": "Turkish coffee makers"
-  },
-  {
-    "key": "section.fridge",
-    "hy": "Սառնարաններ",
-    "ru": "Холодильники",
-    "en": "Refrigerators"
-  },
-  {
-    "key": "section.freezer",
-    "hy": "Սառցարաններ",
-    "ru": "Морозильники",
-    "en": "Freezers"
-  },
-  {
-    "key": "section.washing_machine",
-    "hy": "Լվացքի մեքենաներ",
-    "ru": "Стиральные машины",
-    "en": "Washing machines"
-  },
-  {
-    "key": "section.dishwasher",
-    "hy": "Սպասք լվացող մեքենաներ",
-    "ru": "Посудомоечные машины",
-    "en": "Dishwashers"
-  },
-  {
-    "key": "section.dryer",
-    "hy": "Չորանոց մեքենաներ",
-    "ru": "Сушильные машины",
-    "en": "Tumble dryers"
-  },
-  {
-    "key": "section.air_conditioner",
-    "hy": "Օդորակիչներ (սպլիտ)",
-    "ru": "Кондиционеры (сплит-системы)",
-    "en": "Air conditioners (split systems)"
-  },
-  {
-    "key": "section.water_heater",
-    "hy": "Ջրատաքացուցիչներ",
-    "ru": "Водонагреватели",
-    "en": "Water heaters"
-  },
-  {
-    "key": "section.boiler",
-    "hy": "Գազի կաթսաներ",
-    "ru": "Газовые котлы",
-    "en": "Gas boilers"
-  },
-  {
-    "key": "section.humidifier",
-    "hy": "Խոնավացուցիչներ",
-    "ru": "Увлажнители воздуха",
-    "en": "Humidifiers"
-  },
-  {
-    "key": "section.heater",
-    "hy": "Ջեռուցիչներ",
-    "ru": "Обогреватели",
-    "en": "Heaters"
-  },
-  {
-    "key": "section.kettle",
-    "hy": "Թեյնիկներ",
-    "ru": "Чайники",
-    "en": "Kettles"
-  },
-  {
-    "key": "section.air_fryer",
-    "hy": "Աէրոգրիլներ",
-    "ru": "Аэрогрили",
-    "en": "Air fryers"
-  },
-  {
-    "key": "section.toaster",
-    "hy": "Տոստերներ",
-    "ru": "Тостеры",
-    "en": "Toasters"
-  },
-  {
-    "key": "section.grill",
-    "hy": "Էլեկտրական գրիլներ",
-    "ru": "Электрогрили",
-    "en": "Electric grills"
-  },
-  {
-    "key": "section.juicer",
-    "hy": "Հյութաքամիչներ",
-    "ru": "Соковыжималки",
-    "en": "Juicers"
-  },
-  {
-    "key": "section.blender",
-    "hy": "Բլենդերներ",
-    "ru": "Блендеры",
-    "en": "Blenders"
-  },
-  {
-    "key": "section.hand_mixer",
-    "hy": "Ձեռքի միքսերներ",
-    "ru": "Ручные миксеры",
-    "en": "Hand mixers"
-  },
-  {
-    "key": "section.stand_mixer",
-    "hy": "Միքսերներ ամանով",
-    "ru": "Миксеры с чашей",
-    "en": "Stand mixers"
-  },
-  {
-    "key": "section.food_processor",
-    "hy": "Խոհանոցային կոմբայններ",
-    "ru": "Кухонные комбайны",
-    "en": "Food processors"
-  },
-  {
-    "key": "section.meat_grinder",
-    "hy": "Մսաղացներ",
-    "ru": "Мясорубки",
-    "en": "Meat grinders"
-  },
-  {
-    "key": "section.microwave",
-    "hy": "Միկրոալիքային վառարաններ",
-    "ru": "Микроволновые печи",
-    "en": "Microwaves"
-  },
-  {
-    "key": "section.hand_blender",
-    "hy": "Ձեռքի բլենդերներ",
-    "ru": "Погружные блендеры",
-    "en": "Hand blenders"
-  },
-  {
-    "key": "section.food_slicer",
-    "hy": "Սննդի կտրատիչներ",
-    "ru": "Ломтерезки",
-    "en": "Food slicers"
-  },
-  {
-    "key": "section.cordless_vacuum",
-    "hy": "Անլար փոշեկուլներ",
-    "ru": "Беспроводные пылесосы",
-    "en": "Cordless vacuums"
-  },
-  {
-    "key": "section.robot_vacuum",
-    "hy": "Ռոբոտ փոշեկուլներ",
-    "ru": "Роботы-пылесосы",
-    "en": "Robot vacuums"
-  },
-  {
-    "key": "section.wet_dry_vacuum",
-    "hy": "Լվացող փոշեկուլներ",
-    "ru": "Моющие пылесосы",
-    "en": "Wet and dry vacuums"
-  },
-  {
-    "key": "section.canister_vacuum",
-    "hy": "Փոշեկուլներ տարայով",
-    "ru": "Пылесосы с контейнером",
-    "en": "Canister vacuums"
-  },
-  {
-    "key": "section.hair_dryer",
-    "hy": "Ֆեններ",
-    "ru": "Фены",
-    "en": "Hair dryers"
-  },
-  {
-    "key": "section.hair_styler",
-    "hy": "Ստայլերներ",
-    "ru": "Стайлеры",
-    "en": "Hair stylers"
-  },
-  {
-    "key": "section.hot_air_brush",
-    "hy": "Ֆեն-խոզանակներ",
-    "ru": "Фены-щётки",
-    "en": "Hot air brushes"
-  },
-  {
-    "key": "section.hair_curler",
-    "hy": "Մազերի գանգրացնողներ",
-    "ru": "Плойки",
-    "en": "Hair curlers"
-  },
-  {
-    "key": "section.garment_steamer",
-    "hy": "Շոգեարդուկներ",
-    "ru": "Отпариватели",
-    "en": "Garment steamers"
-  },
-  {
-    "key": "section.iron",
-    "hy": "Արդուկներ",
-    "ru": "Утюги",
-    "en": "Steam irons"
-  },
-  {
-    "key": "section.shaver",
-    "hy": "Էլեկտրական սափրիչներ",
-    "ru": "Электробритвы",
-    "en": "Electric shavers"
-  },
-  {
-    "key": "section.oneblade",
-    "hy": "OneBlade տրիմերներ",
-    "ru": "Триммеры OneBlade",
-    "en": "OneBlade trimmers"
-  },
-  {
-    "key": "section.beard_trimmer",
-    "hy": "Մորուքի տրիմերներ",
-    "ru": "Триммеры для бороды",
-    "en": "Beard trimmers"
-  },
-  {
-    "key": "section.multigroom",
-    "hy": "Ունիվերսալ տրիմերներ",
-    "ru": "Мультитриммеры",
-    "en": "Multigroom trimmers"
-  },
-  {
-    "key": "section.hair_clipper",
-    "hy": "Մազ կտրելու մեքենաներ",
-    "ru": "Машинки для стрижки",
-    "en": "Hair clippers"
-  },
-  {
-    "key": "section.nose_trimmer",
-    "hy": "Քթի և ականջի տրիմերներ",
-    "ru": "Триммеры для носа и ушей",
-    "en": "Nose & ear trimmers"
-  },
-  {
-    "key": "section.epilator",
-    "hy": "Էպիլյատորներ",
-    "ru": "Эпиляторы",
-    "en": "Epilators"
-  },
-  {
-    "key": "section.toothbrush",
-    "hy": "Էլեկտրական ատամի խոզանակներ",
-    "ru": "Электрические зубные щётки",
-    "en": "Electric toothbrushes"
-  },
-  {
-    "key": "section.water_flosser",
-    "hy": "Իրիգատորներ",
-    "ru": "Ирригаторы",
-    "en": "Water flossers"
-  },
-  {
-    "key": "section.mirrorless",
-    "hy": "Առանց հայելու ֆոտոխցիկներ",
-    "ru": "Беззеркальные камеры",
-    "en": "Mirrorless cameras"
-  },
-  {
-    "key": "section.dslr",
-    "hy": "Հայելային ֆոտոխցիկներ",
-    "ru": "Зеркальные камеры",
-    "en": "DSLR cameras"
-  },
-  {
-    "key": "section.compact",
-    "hy": "Կոմպակտ ֆոտոխցիկներ",
-    "ru": "Компактные камеры",
-    "en": "Compact cameras"
-  },
-  {
-    "key": "section.instant",
-    "hy": "Ակնթարթային ֆոտոխցիկներ",
-    "ru": "Камеры моментальной печати",
-    "en": "Instant cameras"
-  }
+ {
+  "key": "app.tagline",
+  "hy": "Համեմատի՛ր և ընտրի՛ր քո հեռախոսը",
+  "ru": "Сравните смартфоны — выберите свой",
+  "en": "Compare phones. Choose smarter."
+ },
+ {
+  "key": "nav.catalog",
+  "hy": "Կատալոգ",
+  "ru": "Каталог",
+  "en": "Catalog"
+ },
+ {
+  "key": "nav.blog",
+  "hy": "Բլոգ",
+  "ru": "Блог",
+  "en": "Blog"
+ },
+ {
+  "key": "nav.coop",
+  "hy": "Համագործակցել",
+  "ru": "Сотрудничество",
+  "en": "Cooperation"
+ },
+ {
+  "key": "common.language",
+  "hy": "Լեզու",
+  "ru": "Язык",
+  "en": "Language"
+ },
+ {
+  "key": "nav.compare",
+  "hy": "Համեմատություն",
+  "ru": "Сравнение",
+  "en": "Compare"
+ },
+ {
+  "key": "nav.search_placeholder",
+  "hy": "Փնտրել մոդել կամ բրենդ",
+  "ru": "Модель или бренд",
+  "en": "Search model or brand"
+ },
+ {
+  "key": "common.reset",
+  "hy": "Մաքրել",
+  "ru": "Сбросить",
+  "en": "Reset"
+ },
+ {
+  "key": "common.from",
+  "hy": "Սկսած",
+  "ru": "От",
+  "en": "From"
+ },
+ {
+  "key": "common.to",
+  "hy": "Մինչև",
+  "ru": "До",
+  "en": "To"
+ },
+ {
+  "key": "common.yes",
+  "hy": "Այո",
+  "ru": "Да",
+  "en": "Yes"
+ },
+ {
+  "key": "common.no",
+  "hy": "Ոչ",
+  "ru": "Нет",
+  "en": "No"
+ },
+ {
+  "key": "common.results_count",
+  "hy": "{n} արդյունք",
+  "ru": "Результатов: {n}",
+  "en": "{n} results"
+ },
+ {
+  "key": "common.demo_prices_note",
+  "hy": "Գները ցուցադրական են և չեն թարմացվում խանութներից։",
+  "ru": "Цены примерные: это демо-данные, а не реальные предложения магазинов.",
+  "en": "Prices are indicative demo data, not a live shop feed."
+ },
+ {
+  "key": "common.theme",
+  "hy": "Թեմա",
+  "ru": "Тема",
+  "en": "Theme"
+ },
+ {
+  "key": "sort.label",
+  "hy": "Դասավորում",
+  "ru": "Сортировка",
+  "en": "Sort by"
+ },
+ {
+  "key": "sort.popular",
+  "hy": "Հանրաճանաչ",
+  "ru": "Популярные",
+  "en": "Popular"
+ },
+ {
+  "key": "sort.price_asc",
+  "hy": "Գինը՝ աճող",
+  "ru": "Сначала дешёвые",
+  "en": "Price: low to high"
+ },
+ {
+  "key": "sort.price_desc",
+  "hy": "Գինը՝ նվազող",
+  "ru": "Сначала дорогие",
+  "en": "Price: high to low"
+ },
+ {
+  "key": "sort.newest",
+  "hy": "Նորույթներ",
+  "ru": "Новинки",
+  "en": "Newest"
+ },
+ {
+  "key": "filter.brand",
+  "hy": "Բրենդ",
+  "ru": "Бренд",
+  "en": "Brand"
+ },
+ {
+  "key": "filter.price",
+  "hy": "Գին",
+  "ru": "Цена",
+  "en": "Price"
+ },
+ {
+  "key": "filter.ram",
+  "hy": "Օպերատիվ հիշող.",
+  "ru": "ОЗУ",
+  "en": "RAM"
+ },
+ {
+  "key": "filter.storage",
+  "hy": "Հիշողություն",
+  "ru": "Память",
+  "en": "Storage"
+ },
+ {
+  "key": "filter.screen_size",
+  "hy": "Էկրանի չափ",
+  "ru": "Диагональ",
+  "en": "Screen size"
+ },
+ {
+  "key": "filter.battery",
+  "hy": "Մարտկոց",
+  "ru": "Батарея",
+  "en": "Battery"
+ },
+ {
+  "key": "filter.refresh_rate",
+  "hy": "Էկրանի թարմացում",
+  "ru": "Частота обновления",
+  "en": "Refresh rate"
+ },
+ {
+  "key": "sec.display",
+  "hy": "Էկրան",
+  "ru": "Экран",
+  "en": "Display"
+ },
+ {
+  "key": "sec.performance",
+  "hy": "Հզորություն",
+  "ru": "Производительность",
+  "en": "Performance"
+ },
+ {
+  "key": "sec.memory",
+  "hy": "Հիշողություն",
+  "ru": "Память",
+  "en": "Memory"
+ },
+ {
+  "key": "sec.camera",
+  "hy": "Տեսախցիկ",
+  "ru": "Камера",
+  "en": "Camera"
+ },
+ {
+  "key": "sec.battery",
+  "hy": "Մարտկոց",
+  "ru": "Батарея",
+  "en": "Battery"
+ },
+ {
+  "key": "sec.body",
+  "hy": "Կորպուս",
+  "ru": "Корпус",
+  "en": "Body"
+ },
+ {
+  "key": "sec.connectivity",
+  "hy": "Կապ",
+  "ru": "Связь",
+  "en": "Connectivity"
+ },
+ {
+  "key": "sec.software",
+  "hy": "Ծրագրակազմ",
+  "ru": "Софт",
+  "en": "Software"
+ },
+ {
+  "key": "sec.colors",
+  "hy": "Գույներ",
+  "ru": "Цвета",
+  "en": "Colors"
+ },
+ {
+  "key": "f.color",
+  "hy": "Գույն",
+  "ru": "Цвет",
+  "en": "Colour"
+ },
+ {
+  "key": "f.screen_size",
+  "hy": "Անկյունագիծ",
+  "ru": "Диагональ",
+  "en": "Screen size"
+ },
+ {
+  "key": "f.screen_type",
+  "hy": "Էկրանի տեսակ",
+  "ru": "Тип экрана",
+  "en": "Screen type"
+ },
+ {
+  "key": "f.resolution",
+  "hy": "Լուծաչափ",
+  "ru": "Разрешение",
+  "en": "Resolution"
+ },
+ {
+  "key": "f.refresh_rate",
+  "hy": "Թարմացման հաճախականություն",
+  "ru": "Частота обновления",
+  "en": "Refresh rate"
+ },
+ {
+  "key": "f.ppi",
+  "hy": "Խտություն, PPI",
+  "ru": "Плотность пикселей, PPI",
+  "en": "Pixel density"
+ },
+ {
+  "key": "f.brightness",
+  "hy": "Պայծառություն",
+  "ru": "Яркость",
+  "en": "Brightness"
+ },
+ {
+  "key": "f.dimming_zones",
+  "hy": "Տեղային մգեցման գոտիներ",
+  "ru": "Зоны локального затемнения",
+  "en": "Local dimming zones"
+ },
+ {
+  "key": "f.protection",
+  "hy": "Էկրանի պաշտպանություն",
+  "ru": "Защита экрана",
+  "en": "Protection"
+ },
+ {
+  "key": "f.chipset",
+  "hy": "Չիպսեթ",
+  "ru": "Чипсет",
+  "en": "Chipset"
+ },
+ {
+  "key": "f.process",
+  "hy": "Տեխնոլոգիա, նմ",
+  "ru": "Техпроцесс, нм",
+  "en": "Process"
+ },
+ {
+  "key": "f.cpu",
+  "hy": "Պրոցեսոր",
+  "ru": "Процессор",
+  "en": "CPU"
+ },
+ {
+  "key": "f.gpu",
+  "hy": "Գրաֆիկա",
+  "ru": "Графика",
+  "en": "GPU"
+ },
+ {
+  "key": "f.ram",
+  "hy": "Օպերատիվ հիշողություն",
+  "ru": "Оперативная память",
+  "en": "RAM"
+ },
+ {
+  "key": "f.storage",
+  "hy": "Ներքին հիշողություն",
+  "ru": "Встроенная память",
+  "en": "Storage"
+ },
+ {
+  "key": "f.vram",
+  "hy": "Ներքբերի հիշողություն",
+  "ru": "Видеопамять",
+  "en": "Video memory"
+ },
+ {
+  "key": "f.case_size",
+  "hy": "Կորպուսի չափ",
+  "ru": "Размер корпуса",
+  "en": "Case size"
+ },
+ {
+  "key": "f.screen",
+  "hy": "Էկրանի չափ",
+  "ru": "Размер экрана",
+  "en": "Screen size"
+ },
+ {
+  "key": "f.band",
+  "hy": "Ապարանջան",
+  "ru": "Ремешок",
+  "en": "Band"
+ },
+ {
+  "key": "offer.check_color",
+  "hy": "ստուգե՛ք գույնը",
+  "ru": "уточните цвет",
+  "en": "check colour"
+ },
+ {
+  "key": "f.card_slot",
+  "hy": "Հիշողության քարտ",
+  "ru": "Слот для карты памяти",
+  "en": "Card slot"
+ },
+ {
+  "key": "f.main_cam",
+  "hy": "Հիմնական տեսախցիկ",
+  "ru": "Основная камера",
+  "en": "Main camera"
+ },
+ {
+  "key": "f.ultrawide",
+  "hy": "Գերլայն",
+  "ru": "Сверхширокоугольная",
+  "en": "Ultrawide"
+ },
+ {
+  "key": "f.telephoto",
+  "hy": "Տելեֆոտո",
+  "ru": "Телеобъектив",
+  "en": "Telephoto"
+ },
+ {
+  "key": "f.front_cam",
+  "hy": "Առջևի տեսախցիկ",
+  "ru": "Фронтальная камера",
+  "en": "Front camera"
+ },
+ {
+  "key": "f.video",
+  "hy": "Տեսանկարահանում",
+  "ru": "Видеосъёмка",
+  "en": "Video"
+ },
+ {
+  "key": "f.capacity",
+  "hy": "Տարողություն",
+  "ru": "Ёмкость",
+  "en": "Capacity"
+ },
+ {
+  "key": "f.charging",
+  "hy": "Լիցքավորում",
+  "ru": "Зарядка",
+  "en": "Charging"
+ },
+ {
+  "key": "f.wireless",
+  "hy": "Անլար լիցքավորում",
+  "ru": "Беспроводная зарядка",
+  "en": "Wireless charging"
+ },
+ {
+  "key": "f.dimensions",
+  "hy": "Չափսեր",
+  "ru": "Размеры",
+  "en": "Dimensions"
+ },
+ {
+  "key": "f.weight",
+  "hy": "Քաշ",
+  "ru": "Вес",
+  "en": "Weight"
+ },
+ {
+  "key": "f.materials",
+  "hy": "Նյութեր",
+  "ru": "Материалы",
+  "en": "Materials"
+ },
+ {
+  "key": "f.ip_rating",
+  "hy": "IP պաշտպանություն",
+  "ru": "Класс защиты IP",
+  "en": "IP rating"
+ },
+ {
+  "key": "f.network",
+  "hy": "Ցանցեր",
+  "ru": "Сети",
+  "en": "Network"
+ },
+ {
+  "key": "f.wifi",
+  "hy": "Wi-Fi",
+  "ru": "Wi-Fi",
+  "en": "Wi-Fi"
+ },
+ {
+  "key": "f.bluetooth",
+  "hy": "Bluetooth",
+  "ru": "Bluetooth",
+  "en": "Bluetooth"
+ },
+ {
+  "key": "f.nfc",
+  "hy": "NFC",
+  "ru": "NFC",
+  "en": "NFC"
+ },
+ {
+  "key": "f.sim",
+  "hy": "SIM քարտեր",
+  "ru": "SIM-карты",
+  "en": "SIM"
+ },
+ {
+  "key": "f.ports",
+  "hy": "Մուտքեր",
+  "ru": "Разъёмы",
+  "en": "Inputs"
+ },
+ {
+  "key": "f.os",
+  "hy": "Օպերացիոն համակարգ",
+  "ru": "Операционная система",
+  "en": "OS"
+ },
+ {
+  "key": "f.updates",
+  "hy": "Թարմացումներ",
+  "ru": "Обновления",
+  "en": "Updates"
+ },
+ {
+  "key": "f.released",
+  "hy": "Թողարկում",
+  "ru": "Дата выхода",
+  "en": "Released"
+ },
+ {
+  "key": "detail.add_compare",
+  "hy": "Համեմատել",
+  "ru": "Сравнить",
+  "en": "Compare"
+ },
+ {
+  "key": "detail.in_compare",
+  "hy": "Ավելացված է",
+  "ru": "В сравнении",
+  "en": "In compare"
+ },
+ {
+  "key": "detail.full_specs",
+  "hy": "Բոլոր բնութագրերը",
+  "ru": "Все характеристики",
+  "en": "Full specs"
+ },
+ {
+  "key": "detail.similar",
+  "hy": "Նմանատիպ մոդելներ",
+  "ru": "Похожие модели",
+  "en": "Similar phones"
+ },
+ {
+  "key": "compare.title",
+  "hy": "Համեմատություն",
+  "ru": "Сравнение",
+  "en": "Compare"
+ },
+ {
+  "key": "compare.empty",
+  "hy": "Դեռ համեմատելու բան չկա",
+  "ru": "Пока нечего сравнивать",
+  "en": "Nothing to compare yet"
+ },
+ {
+  "key": "compare.add_phone",
+  "hy": "Ավելացնել սարք",
+  "ru": "Добавить устройство",
+  "en": "Add product"
+ },
+ {
+  "key": "compare.add_x",
+  "hy": "Ավելացնել {x}",
+  "ru": "Добавить: {x}",
+  "en": "Add {x}"
+ },
+ {
+  "key": "compare.clear",
+  "hy": "Մաքրել բոլորը",
+  "ru": "Очистить",
+  "en": "Clear"
+ },
+ {
+  "key": "compare.diff_only",
+  "hy": "Միայն տարբերությունները",
+  "ru": "Только отличия",
+  "en": "Differences only"
+ },
+ {
+  "key": "compare.max_reached",
+  "hy": "Կարելի է համեմատել առավելագույնը 4 սարք",
+  "ru": "Можно сравнить до 4 устройств",
+  "en": "You can compare up to 4 products"
+ },
+ {
+  "key": "compare.same_category",
+  "hy": "Համեմատել կարելի է միայն նույն տեսակի ապրանքներ",
+  "ru": "Сравнивать можно только товары одного типа",
+  "en": "You can only compare products of the same type"
+ },
+ {
+  "key": "compare.in_list",
+  "hy": "Համեմատության մեջ",
+  "ru": "В сравнении",
+  "en": "Models in comparison"
+ },
+ {
+  "key": "catalog.title",
+  "hy": "Կատալոգ",
+  "ru": "Каталог",
+  "en": "Catalog"
+ },
+ {
+  "key": "f.touch",
+  "hy": "Հպումային էկրան",
+  "ru": "Сенсорный экран",
+  "en": "Touchscreen"
+ },
+ {
+  "key": "f.graphics",
+  "hy": "Վիդեոքարտ",
+  "ru": "Видеокарта",
+  "en": "Graphics"
+ },
+ {
+  "key": "construct.title",
+  "hy": "Կատալոգ",
+  "ru": "Каталог",
+  "en": "Catalogue"
+ },
+ {
+  "key": "construct.lead",
+  "hy": "Ընտրի՛ր՝ ինչ ես փնտրում, և մենք կցուցադրենք համապատասխանողները։",
+  "ru": "Выберите, что вы ищете, и мы покажем подходящие модели.",
+  "en": "Pick what you are after and we will show what matches."
+ },
+ {
+  "key": "construct.pick_cat",
+  "hy": "Ի՞նչ ես փնտրում",
+  "ru": "Что вы ищете",
+  "en": "What are you looking for"
+ },
+ {
+  "key": "construct.show",
+  "hy": "Ցույց տալ",
+  "ru": "Показать",
+  "en": "Show"
+ },
+ {
+  "key": "construct.fixed",
+  "hy": "Այս բաժնում բոլորն ունեն",
+  "ru": "Во всём разделе одинаково",
+  "en": "Same across this category"
+ },
+ {
+  "key": "construct.none",
+  "hy": "Այս պայմաններով ոչինչ չկա. թուլացրո՛ւ մեկը։",
+  "ru": "Под эти условия ничего нет — ослабьте одно из них.",
+  "en": "Nothing matches — loosen one of these."
+ },
+ {
+  "key": "nav.contact",
+  "hy": "Կապ",
+  "ru": "Контакты",
+  "en": "Contact"
+ },
+ {
+  "key": "nav.privacy",
+  "hy": "Գաղտնիություն",
+  "ru": "Конфиденциальность",
+  "en": "Privacy"
+ },
+ {
+  "key": "privacy.title",
+  "hy": "Գաղտնիության քաղաքականություն",
+  "ru": "Политика конфиденциальности",
+  "en": "Privacy policy"
+ },
+ {
+  "key": "privacy.p1",
+  "hy": "Վերջին թարմացում՝ 2 դեկտեմբերի 2026։",
+  "ru": "Последнее обновление: 2 декабря 2026.",
+  "en": "Last updated: 2 December 2026."
+ },
+ {
+  "key": "privacy.p2",
+  "hy": "Better.am-ում հաշիվներ, գրանցում և գովազդային cookie-ներ չկան։ Մենք տվյալներ չենք վաճառում։ Կարգավորումների, հոսթինգի, այցելությունների հաշվարկի և մեզ ուղարկված նամակների տվյալների մշակումը նկարագրված է ստորև։",
+  "ru": "На Better.am нет аккаунтов, регистрации и рекламных cookie. Мы не продаём данные. Ниже описана обработка данных настроек, хостинга, статистики посещений и писем, которые вы отправляете нам.",
+  "en": "Better.am has no accounts, sign-up or advertising cookies. We do not sell data. Processing of settings, hosting data, visit statistics and emails you send us is described below."
+ },
+ {
+  "key": "privacy.p3",
+  "hy": "## Կարգավորումները մնում են ձեր սարքում",
+  "ru": "## Настройки остаются на вашем устройстве",
+  "en": "## Your settings stay on your device"
+ },
+ {
+  "key": "privacy.p4",
+  "hy": "Ընտրած լեզուն, թեման, զտիչները և համեմատության ցանկը պահվում են ձեր դիտարկիչի տեղային հիշողությունում (localStorage)։ Դրանք մեզ չեն ուղարկվում. դիտարկիչի տվյալները մաքրելիս դրանք ջնջվում են։",
+  "ru": "Выбранный язык, тема, фильтры и список сравнения хранятся в локальной памяти вашего браузера (localStorage). Они нам не отправляются; очистка данных браузера их удаляет.",
+  "en": "Your language, theme, filters and compare list are kept in your browser’s local storage. They are never sent to us; clearing your browser data removes them."
+ },
+ {
+  "key": "privacy.p5",
+  "hy": "## Հոսթինգ",
+  "ru": "## Хостинг",
+  "en": "## Hosting"
+ },
+ {
+  "key": "privacy.p6",
+  "hy": "Կայքը տեղադրված է GitHub Pages-ում։ Ինչպես ցանկացած վեբ հոսթինգ, GitHub-ը էջը բացելիս ստանում է ձեր IP հասցեն և դիտարկիչի տվյալները և կարող է դրանք պահել իր սերվերային գրանցամատյաններում՝ անվտանգության նպատակով (տե՛ս GitHub-ի գաղտնիության քաղաքականությունը)։ Էջերը, լուսանկարները և տառատեսակները բեռնվում են այս կայքից. գովազդային հետագծիչներ չկան։",
+  "ru": "Сайт размещён на GitHub Pages. Как любой хостинг, GitHub при загрузке страницы получает ваш IP-адрес и данные браузера и может хранить их в серверных журналах в целях безопасности (см. политику конфиденциальности GitHub). Страницы, фотографии и шрифты загружаются с этого сайта; рекламных трекеров нет.",
+  "en": "The site is hosted on GitHub Pages. Like any web host, GitHub receives your IP address and browser details when a page loads and may keep them in its server logs for security (see GitHub’s privacy statement). Pages, photos and fonts all come from this site; there are no advertising trackers."
+ },
+ {
+  "key": "nav.terms",
+  "hy": "Օգտագործման պայմաններ",
+  "ru": "Условия использования",
+  "en": "Terms"
+ },
+ {
+  "key": "privacy.p13",
+  "hy": "## Այցելությունների վիճակագրություն",
+  "ru": "## Статистика посещений",
+  "en": "## Visitor statistics"
+ },
+ {
+  "key": "privacy.p14",
+  "hy": "Այցերի վիճակագրության համար օգտագործվում է GoatCounter-ը։ Google Analytics-ը միանում է միայն ձեր համաձայնությամբ և կարող է օգտագործել վիճակագրական cookie-ներ։ Meta Pixel-ը միանում է միայն գովազդային cookie-ների առանձին թույլտվությամբ։ Meta-ն ստանում է էջի դիտումները, հասցեն, դիտարկիչի և սարքի տեղեկություններն ու գովազդային cookie-ները՝ գովազդի արդյունավետությունը չափելու համար։ Թույլտվությունը կարող եք հետ վերցնել էջի ներքևում՝ «Վիճակագրության կարգավորումներ» բաժնում։ Global Privacy Control կամ Do Not Track միացված լինելու դեպքում GoatCounter-ը, Google Analytics-ը և Meta Pixel-ը չեն միանում։",
+  "ru": "Для статистики посещений используется GoatCounter. Google Analytics включается только с вашего согласия и может использовать статистические cookie. Meta Pixel загружается только при отдельном разрешении рекламных cookie. Meta получает просмотры, адрес страницы, сведения о браузере и устройстве и рекламные cookie для измерения эффективности рекламы. Отозвать разрешение можно внизу страницы через «Настройки статистики». При включённых Global Privacy Control или Do Not Track GoatCounter, Google Analytics и Meta Pixel не загружаются.",
+  "en": "Visit statistics use GoatCounter. Google Analytics loads only with your consent and may use analytics cookies. Meta Pixel loads only if you separately allow advertising cookies. Meta receives page views, the page URL, browser and device information, and advertising cookies to measure campaign performance. Withdraw permission through Analytics settings at the bottom of the page. GoatCounter, Google Analytics and Meta Pixel are disabled when Global Privacy Control or Do Not Track is enabled."
+ },
+ {
+  "key": "privacy.p7",
+  "hy": "## Էլ. նամակներ",
+  "ru": "## Письма",
+  "en": "## Email"
+ },
+ {
+  "key": "privacy.p8",
+  "hy": "Եթե գրեք contact@better.am հասցեին, ձեր հասցեն և նամակը կօգտագործենք միայն պատասխանելու համար և ձեր խնդրանքով կջնջենք։",
+  "ru": "Если вы напишете на contact@better.am, ваш адрес и письмо будут использованы только для ответа и удалены по вашей просьбе.",
+  "en": "If you write to contact@better.am, we use your address and message only to reply, and delete them on request."
+ },
+ {
+  "key": "privacy.p9",
+  "hy": "## Հղումներ խանութներին",
+  "ru": "## Ссылки на магазины",
+  "en": "## Links to shops"
+ },
+ {
+  "key": "privacy.p10",
+  "hy": "Խանութների հղումները տանում են նրանց կայքեր, որոնք ունեն իրենց գաղտնիության քաղաքականությունը և cookie-ները։ Այդ հղումներին մենք հետագծման կամ գործընկերային կոդեր չենք ավելացնում։",
+  "ru": "Ссылки на магазины ведут на их сайты, у которых свои политики конфиденциальности и cookie. Мы не добавляем к этим ссылкам отслеживающие или партнёрские коды.",
+  "en": "Links to shops take you to their own sites, which have their own privacy policies and cookies. We add no tracking or affiliate codes to those links."
+ },
+ {
+  "key": "privacy.p11",
+  "hy": "## Ձեր իրավունքները",
+  "ru": "## Ваши права",
+  "en": "## Your rights"
+ },
+ {
+  "key": "privacy.p12",
+  "hy": "Տվյալների վերաբերյալ հարցերի, հասանելիության, ուղղման կամ ջնջման հարցումների համար գրե՛ք «Կապ» էջում նշված հասցեին։ Հարցումը կքննարկենք կիրառելի օրենսդրության համաձայն։ Անանուն ամփոփ վիճակագրությունը հնարավոր չէ կապել կոնկրետ այցելուի հետ։ Քաղաքականության փոփոխության դեպքում վերևի ամսաթիվը կթարմացվի։",
+  "ru": "По вопросам данных, запросам доступа, исправления или удаления напишите на адрес на странице «Контакты». Мы рассмотрим запрос в соответствии с применимым законодательством. Анонимную сводную статистику нельзя связать с конкретным посетителем. При изменении политики обновляется дата выше.",
+  "en": "For data questions or access, correction or deletion requests, write to the address on the Contact page. We will handle requests under applicable law. Anonymous aggregate statistics cannot be linked to a specific visitor. The date above changes when this policy changes."
+ },
+ {
+  "key": "terms.title",
+  "hy": "Օգտագործման պայմաններ",
+  "ru": "Условия использования",
+  "en": "Terms of use"
+ },
+ {
+  "key": "terms.p1",
+  "hy": "Վերջին թարմացում՝ 2 դեկտեմբերի 2026։ Better.am-ից օգտվելով՝ դուք ընդունում եք այս պայմանները։ Եթե համաձայն չեք, մի օգտվեք կայքից։",
+  "ru": "Последнее обновление: 2 декабря 2026. Пользуясь Better.am, вы принимаете эти условия. Если вы не согласны, не пользуйтесь сайтом.",
+  "en": "Last updated: 2 December 2026. By using Better.am you accept these terms. If you do not agree, do not use the site."
+ },
+ {
+  "key": "terms.p2",
+  "hy": "## Ինչ է Better.am-ը",
+  "ru": "## Что такое Better.am",
+  "en": "## What Better.am is"
+ },
+ {
+  "key": "terms.p3",
+  "hy": "Անվճար տեղեկատվական կատալոգ, որը համեմատում է Հայաստանի խանութներում էլեկտրոնիկայի գները։ Մենք խանութ չենք. ոչինչ չենք վաճառում, պատվերներ և վճարումներ չենք ընդունում և որևէ գնման կողմ չենք։ Յուրաքանչյուր պատվեր կատարվում է խանութի կայքում՝ նրա պայմաններով, երաշխիքով և վերադարձի կանոններով։",
+  "ru": "Бесплатный информационный каталог, который сравнивает цены на электронику в магазинах Армении. Мы не магазин: ничего не продаём, не принимаем заказы и платежи и не являемся стороной покупки. Любой заказ оформляется на сайте магазина по его условиям, гарантии и правилам возврата.",
+  "en": "A free information catalogue that compares electronics prices in shops in Armenia. We are not a shop: we sell nothing, take no orders or payments, and are not a party to any purchase. Every order is made on the shop’s own site, under its own terms, warranty and return policy."
+ },
+ {
+  "key": "terms.p4",
+  "hy": "## Տեղեկատվությունը խորհուրդ չէ",
+  "ru": "## Информация — не совет",
+  "en": "## Information, not advice"
+ },
+ {
+  "key": "terms.p5",
+  "hy": "Կայքում ամեն ինչ միայն տեղեկատվական նպատակով է։ «Ամենամատչելին», «Զեղչ», «Կասկածելի գին» և նման նշումները ավտոմատ հաշվարկներ են հրապարակային տվյալներից և չեն հանդիսանում գնման, ֆինանսական կամ մասնագիտական խորհուրդ։ Գնման որոշումը միայն ձերն է։",
+  "ru": "Всё на сайте носит исключительно информационный характер. Пометки «Самая низкая цена», «Скидка», «Подозрительная цена» и подобные — автоматические расчёты по общедоступным данным, а не рекомендация к покупке, финансовый или профессиональный совет. Решение о покупке принимаете только вы.",
+  "en": "Everything on the site is for information only. Labels such as “lowest price”, “discount” or “suspicious price” are automatic calculations from public data, not purchase, financial or professional advice. The decision to buy is yours alone."
+ },
+ {
+  "key": "terms.p6",
+  "hy": "## Գներ, առկայություն և բնութագրեր",
+  "ru": "## Цены, наличие и характеристики",
+  "en": "## Prices, stock and specifications"
+ },
+ {
+  "key": "terms.p7",
+  "hy": "Գները, առկայությունը, գույները, բնութագրերը և լուսանկարները հավաքվում են խանութների հրապարակային էջերից և կարող են լինել հնացած, թերի կամ սխալ։ Գնի պատմությունն ու զեղչերի հաշվարկը հիմնված են մեր ստուգումների ամսաթվերի վրա և կարող են չարտացոլել խանութի բոլոր փոփոխությունները։ Գնելուց առաջ միշտ ստուգեք գինը և մանրամասները խանութի էջում։ Խանութի էջում նշված գինը գերակա է։",
+  "ru": "Цены, наличие, цвета, характеристики и фотографии собираются с открытых страниц магазинов и могут быть устаревшими, неполными или ошибочными. История цен и расчёт скидок основаны на датах наших проверок и могут не отражать всех изменений в магазине. Перед покупкой всегда проверяйте цену и детали на странице магазина. Цена на сайте магазина имеет приоритет.",
+  "en": "Prices, stock, colours, specifications and photos are collected from shops’ public pages and can be out of date, incomplete or wrong. Price history and discount calculations are based on the dates of our checks and may not reflect every change at the shop. Always confirm the price and details on the shop’s page before you buy; the shop’s page prevails."
+ },
+ {
+  "key": "terms.p8",
+  "hy": "## Խանութներ և արտաքին հղումներ",
+  "ru": "## Магазины и внешние ссылки",
+  "en": "## Shops and external links"
+ },
+ {
+  "key": "terms.p9",
+  "hy": "Խանութների հղումները տանում են երրորդ անձանց կայքեր, որոնք մենք չենք վերահսկում։ Մենք պատասխանատվություն չենք կրում նրանց ապրանքների, ծառայությունների, առաքման, երաշխիքի, վերադարձի, վճարումների, անձնական տվյալների մշակման կամ բովանդակության համար։ Ցանկացած վեճ գնման վերաբերյալ լուծվում է անմիջապես գնորդի և խանութի միջև։ Խանութի ցուցադրումը չի նշանակում մեր երաշխիքը կամ առաջարկությունը։",
+  "ru": "Ссылки на магазины ведут на сторонние сайты, которые мы не контролируем. Мы не отвечаем за их товары, услуги, доставку, гарантию, возврат, платежи, обработку персональных данных или содержание. Любые споры о покупке решаются напрямую между покупателем и магазином. Показ магазина не означает нашей гарантии или рекомендации.",
+  "en": "Links to shops lead to third-party sites we do not control. We are not responsible for their products, services, delivery, warranty, returns, payments, handling of personal data or content. Any dispute about a purchase is between the buyer and the shop. Listing a shop is not an endorsement or guarantee."
+ },
+ {
+  "key": "contact.title",
+  "hy": "Կապ",
+  "ru": "Связаться",
+  "en": "Contact"
+ },
+ {
+  "key": "contact.p1",
+  "hy": "Սխա՞լ գին, բացակայող մոդել, կամ խանութ, որը պետք է ավելացվի — գրե՛ք։",
+  "ru": "Неверная цена, отсутствующая модель или магазин, который стоит добавить — напишите.",
+  "en": "A wrong price, a missing model, or a shop worth adding — write in."
+ },
+ {
+  "key": "contact.p2",
+  "hy": "Խանութներին. եթե ցանկանում եք, որ ձեր գները հայտնվեն այստեղ, ուղարկե՛ք ապրանքների ֆիդ։",
+  "ru": "Магазинам: если хотите, чтобы ваши цены были здесь, пришлите фид товаров.",
+  "en": "Shops: to have your prices here, send a product feed."
+ },
+ {
+  "key": "contact.email",
+  "hy": "contact@better.am",
+  "ru": "contact@better.am",
+  "en": "contact@better.am"
+ },
+ {
+  "key": "contact.coop",
+  "hy": "Համագործակցության համար",
+  "ru": "По вопросам сотрудничества",
+  "en": "For cooperation"
+ },
+ {
+  "key": "common.skip",
+  "hy": "Անցնել բովանդակությանը",
+  "ru": "К содержимому",
+  "en": "Skip to content"
+ },
+ {
+  "key": "sec.appliance",
+  "hy": "Սարքի բնութագրեր",
+  "ru": "Характеристики прибора",
+  "en": "Appliance specifications"
+ },
+ {
+  "key": "f.appliance_type",
+  "hy": "Սարքի տեսակ",
+  "ru": "Тип прибора",
+  "en": "Appliance type"
+ },
+ {
+  "key": "f.appliance_volume",
+  "hy": "Տարողություն",
+  "ru": "Объём",
+  "en": "Volume"
+ },
+ {
+  "key": "f.appliance_power",
+  "hy": "Հզորություն",
+  "ru": "Мощность",
+  "en": "Power"
+ },
+ {
+  "key": "f.appliance_load",
+  "hy": "Առավելագույն բեռնվածություն",
+  "ru": "Максимальная загрузка",
+  "en": "Maximum load"
+ },
+ {
+  "key": "f.appliance_btu",
+  "hy": "Սառեցման հզորություն",
+  "ru": "Мощность охлаждения",
+  "en": "Cooling power"
+ },
+ {
+  "key": "f.appliance_settings",
+  "hy": "Սպասքի լրակազմեր",
+  "ru": "Комплекты посуды",
+  "en": "Place settings"
+ },
+ {
+  "key": "f.appliance_temperature",
+  "hy": "Ջերմաստիճան",
+  "ru": "Температура",
+  "en": "Temperature"
+ },
+ {
+  "key": "f.appliance_programs",
+  "hy": "Ծրագրերի քանակ",
+  "ru": "Количество программ",
+  "en": "Programs"
+ },
+ {
+  "key": "f.appliance_control",
+  "hy": "Կառավարում",
+  "ru": "Управление",
+  "en": "Controls"
+ },
+ {
+  "key": "appliance.air_fryer",
+  "hy": "Աէրոգրիլ",
+  "ru": "Аэрогриль",
+  "en": "Air fryer"
+ },
+ {
+  "key": "appliance.litre",
+  "hy": "լ",
+  "ru": "л",
+  "en": "L"
+ },
+ {
+  "key": "appliance.control.mechanical",
+  "hy": "Մեխանիկական",
+  "ru": "Механическое",
+  "en": "Mechanical"
+ },
+ {
+  "key": "appliance.control.electronic",
+  "hy": "Էլեկտրոնային",
+  "ru": "Электронное",
+  "en": "Electronic"
+ },
+ {
+  "key": "appliance.control.touch",
+  "hy": "Սենսորային",
+  "ru": "Сенсорное",
+  "en": "Touch"
+ },
+ {
+  "key": "appliance.control.app",
+  "hy": "Հավելվածով",
+  "ru": "Через приложение",
+  "en": "App"
+ },
+ {
+  "key": "appliance.air_purifier",
+  "hy": "Օդի մաքրիչ",
+  "ru": "Очиститель воздуха",
+  "en": "Air purifier"
+ },
+ {
+  "key": "appliance.robot_vacuum",
+  "hy": "Ռոբոտ փոշեկուլ",
+  "ru": "Робот-пылесос",
+  "en": "Robot vacuum"
+ },
+ {
+  "key": "appliance.replacement_filter",
+  "hy": "Փոխարինող զտիչ",
+  "ru": "Сменный фильтр",
+  "en": "Replacement filter"
+ },
+ {
+  "key": "f.appliance_area",
+  "hy": "Մաքրման մակերես",
+  "ru": "Площадь уборки",
+  "en": "Coverage area"
+ },
+ {
+  "key": "f.appliance_airflow",
+  "hy": "Օդի մաքրման արագություն",
+  "ru": "Производительность очистки",
+  "en": "Clean air delivery"
+ },
+ {
+  "key": "f.appliance_filter",
+  "hy": "Զտիչ",
+  "ru": "Фильтрация",
+  "en": "Filtration"
+ },
+ {
+  "key": "f.appliance_noise",
+  "hy": "Աղմուկի մակարդակ",
+  "ru": "Уровень шума",
+  "en": "Noise level"
+ },
+ {
+  "key": "f.appliance_suction",
+  "hy": "Ներծծման ուժ",
+  "ru": "Сила всасывания",
+  "en": "Suction pressure"
+ },
+ {
+  "key": "f.appliance_dust",
+  "hy": "Փոշու տարողություն",
+  "ru": "Объём пылесборника",
+  "en": "Dust container"
+ },
+ {
+  "key": "f.appliance_water",
+  "hy": "Ջրի տարողություն",
+  "ru": "Объём резервуара для воды",
+  "en": "Water tank"
+ },
+ {
+  "key": "f.appliance_pressure",
+  "hy": "Գոլորշու ճնշում",
+  "ru": "Давление пара",
+  "en": "Steam pressure"
+ },
+ {
+  "key": "f.appliance_compatibility",
+  "hy": "Համատեղելի սարքեր",
+  "ru": "Совместимые устройства",
+  "en": "Compatible devices"
+ },
+ {
+  "key": "sec.audio",
+  "hy": "Ձայն",
+  "ru": "Звук",
+  "en": "Audio"
+ },
+ {
+  "key": "f.audio_form",
+  "hy": "Ականջակալների տեսակ",
+  "ru": "Формат наушников",
+  "en": "Headphone design"
+ },
+ {
+  "key": "f.audio_connection",
+  "hy": "Միացման տեսակ",
+  "ru": "Тип подключения",
+  "en": "Connection type"
+ },
+ {
+  "key": "f.audio_anc",
+  "hy": "Ակտիվ աղմուկամեկուսացում",
+  "ru": "Активное шумоподавление",
+  "en": "Active noise cancellation"
+ },
+ {
+  "key": "f.audio_frequency",
+  "hy": "Հաճախականությունների միջակայք",
+  "ru": "Диапазон частот",
+  "en": "Frequency range"
+ },
+ {
+  "key": "f.audio_driver",
+  "hy": "Բարձրախոսի չափ",
+  "ru": "Размер драйвера",
+  "en": "Driver size"
+ },
+ {
+  "key": "f.audio_impedance",
+  "hy": "Դիմադրություն",
+  "ru": "Импеданс",
+  "en": "Impedance"
+ },
+ {
+  "key": "f.audio_microphone",
+  "hy": "Խոսափող",
+  "ru": "Микрофон",
+  "en": "Microphone"
+ },
+ {
+  "key": "f.runtime",
+  "hy": "Աշխատանքի տևողություն",
+  "ru": "Время работы",
+  "en": "Operating time"
+ },
+ {
+  "key": "f.charge_time",
+  "hy": "Լիցքավորման ժամանակ",
+  "ru": "Время зарядки",
+  "en": "Charging time"
+ },
+ {
+  "key": "sec.glasses",
+  "hy": "Ակնոցներ",
+  "ru": "Очки",
+  "en": "Glasses"
+ },
+ {
+  "key": "f.frame_style",
+  "hy": "Շրջանակի ձևը",
+  "ru": "Форма оправы",
+  "en": "Frame style"
+ },
+ {
+  "key": "f.lens_type",
+  "hy": "Ոսպնյակներ",
+  "ru": "Линзы",
+  "en": "Lenses"
+ },
+ {
+  "key": "f.lens_width",
+  "hy": "Ոսպնյակի լայնությունը",
+  "ru": "Ширина линзы",
+  "en": "Lens width"
+ },
+ {
+  "key": "f.glasses_runtime",
+  "hy": "Մարտկոցի առավելագույն տևողությունը",
+  "ru": "Максимальное время работы",
+  "en": "Maximum battery life"
+ },
+ {
+  "key": "appliance.cordless_vacuum",
+  "hy": "Անլար փոշեկուլ",
+  "ru": "Беспроводной пылесос",
+  "en": "Cordless vacuum"
+ },
+ {
+  "key": "appliance.handheld_vacuum",
+  "hy": "Ձեռքի փոշեկուլ",
+  "ru": "Ручной пылесос",
+  "en": "Handheld vacuum"
+ },
+ {
+  "key": "appliance.wet_dry_vacuum",
+  "hy": "Թաց և չոր մաքրման փոշեկուլ",
+  "ru": "Моющий пылесос",
+  "en": "Wet and dry vacuum"
+ },
+ {
+  "key": "appliance.canister_vacuum",
+  "hy": "Փոշեկուլ տարայով",
+  "ru": "Пылесос с контейнером",
+  "en": "Canister vacuum"
+ },
+ {
+  "key": "appliance.coffee_machine",
+  "hy": "Սրճեփ մեքենա",
+  "ru": "Кофемашина",
+  "en": "Coffee machine"
+ },
+ {
+  "key": "appliance.hair_dryer",
+  "hy": "Ֆեն",
+  "ru": "Фен",
+  "en": "Hair dryer"
+ },
+ {
+  "key": "appliance.hair_styler",
+  "hy": "Ստայլեր",
+  "ru": "Стайлер",
+  "en": "Hair styler"
+ },
+ {
+  "key": "appliance.shaver",
+  "hy": "Էլեկտրական սափրիչ",
+  "ru": "Электробритва",
+  "en": "Electric shaver"
+ },
+ {
+  "key": "appliance.oneblade",
+  "hy": "OneBlade տրիմեր-սափրիչ",
+  "ru": "Триммер-бритва OneBlade",
+  "en": "OneBlade trimmer-shaver"
+ },
+ {
+  "key": "appliance.beard_trimmer",
+  "hy": "Մորուքի տրիմեր",
+  "ru": "Триммер для бороды",
+  "en": "Beard trimmer"
+ },
+ {
+  "key": "appliance.hair_clipper",
+  "hy": "Մազ կտրելու մեքենա",
+  "ru": "Машинка для стрижки",
+  "en": "Hair clipper"
+ },
+ {
+  "key": "appliance.multigroom",
+  "hy": "Ունիվերսալ տրիմեր",
+  "ru": "Мультитриммер",
+  "en": "Multigroom trimmer"
+ },
+ {
+  "key": "appliance.body_groomer",
+  "hy": "Մարմնի տրիմեր",
+  "ru": "Триммер для тела",
+  "en": "Body groomer"
+ },
+ {
+  "key": "appliance.nose_trimmer",
+  "hy": "Քթի և ականջի տրիմեր",
+  "ru": "Триммер для носа и ушей",
+  "en": "Nose & ear trimmer"
+ },
+ {
+  "key": "appliance.toothbrush",
+  "hy": "Էլեկտրական ատամի խոզանակ",
+  "ru": "Электрическая зубная щётка",
+  "en": "Electric toothbrush"
+ },
+ {
+  "key": "appliance.water_flosser",
+  "hy": "Իրիգատոր",
+  "ru": "Ирригатор",
+  "en": "Water flosser"
+ },
+ {
+  "key": "appliance.epilator",
+  "hy": "Էպիլյատոր",
+  "ru": "Эпилятор",
+  "en": "Epilator"
+ },
+ {
+  "key": "appliance.hair_curler",
+  "hy": "Մազերի գանգրացնող",
+  "ru": "Плойка",
+  "en": "Hair curler"
+ },
+ {
+  "key": "appliance.hot_air_brush",
+  "hy": "Ֆեն-խոզանակ",
+  "ru": "Фен-щётка",
+  "en": "Hot air brush"
+ },
+ {
+  "key": "appliance.toaster",
+  "hy": "Տոստեր",
+  "ru": "Тостер",
+  "en": "Toaster"
+ },
+ {
+  "key": "appliance.grill",
+  "hy": "Էլեկտրական գրիլ",
+  "ru": "Электрогриль",
+  "en": "Electric grill"
+ },
+ {
+  "key": "appliance.juicer",
+  "hy": "Հյութաքամիչ",
+  "ru": "Соковыжималка",
+  "en": "Juicer"
+ },
+ {
+  "key": "appliance.blender",
+  "hy": "Բլենդեր",
+  "ru": "Блендер",
+  "en": "Blender"
+ },
+ {
+  "key": "appliance.hand_mixer",
+  "hy": "Ձեռքի միքսեր",
+  "ru": "Ручной миксер",
+  "en": "Hand mixer"
+ },
+ {
+  "key": "appliance.stand_mixer",
+  "hy": "Միքսեր ամանով",
+  "ru": "Миксер с чашей",
+  "en": "Mixer with bowl"
+ },
+ {
+  "key": "appliance.food_processor",
+  "hy": "Խոհանոցային կոմբայն",
+  "ru": "Кухонный комбайн",
+  "en": "Food processor"
+ },
+ {
+  "key": "appliance.iron",
+  "hy": "Արդուկ",
+  "ru": "Утюг",
+  "en": "Steam iron"
+ },
+ {
+  "key": "appliance.steam_generator",
+  "hy": "Գոլորշու կայան",
+  "ru": "Парогенератор",
+  "en": "Steam generator"
+ },
+ {
+  "key": "appliance.humidifier",
+  "hy": "Խոնավացուցիչ",
+  "ru": "Увлажнитель воздуха",
+  "en": "Humidifier"
+ },
+ {
+  "key": "appliance.meat_grinder",
+  "hy": "Մսաղաց",
+  "ru": "Мясорубка",
+  "en": "Meat grinder"
+ },
+ {
+  "key": "appliance.microwave",
+  "hy": "Միկրոալիքային վառարան",
+  "ru": "Микроволновая печь",
+  "en": "Microwave"
+ },
+ {
+  "key": "appliance.multicooker",
+  "hy": "Մուլտիեփիչ",
+  "ru": "Мультиварка",
+  "en": "Multicooker"
+ },
+ {
+  "key": "appliance.air_conditioner",
+  "hy": "Օդորակիչ",
+  "ru": "Кондиционер",
+  "en": "Air conditioner"
+ },
+ {
+  "key": "appliance.fridge",
+  "hy": "Սառնարան",
+  "ru": "Холодильник",
+  "en": "Fridge"
+ },
+ {
+  "key": "appliance.freezer",
+  "hy": "Սառցարան",
+  "ru": "Морозильник",
+  "en": "Freezer"
+ },
+ {
+  "key": "appliance.washing_machine",
+  "hy": "Լվացքի մեքենա",
+  "ru": "Стиральная машина",
+  "en": "Washing machine"
+ },
+ {
+  "key": "appliance.dishwasher",
+  "hy": "Սպասք լվացող մեքենա",
+  "ru": "Посудомоечная машина",
+  "en": "Dishwasher"
+ },
+ {
+  "key": "appliance.dryer",
+  "hy": "Չորանոց մեքենա",
+  "ru": "Сушильная машина",
+  "en": "Tumble dryer"
+ },
+ {
+  "key": "appliance.garment_steamer",
+  "hy": "Շոգեարդուկ",
+  "ru": "Отпариватель",
+  "en": "Garment steamer"
+ },
+ {
+  "key": "appliance.kettle",
+  "hy": "Թեյնիկ",
+  "ru": "Чайник",
+  "en": "Kettle"
+ },
+ {
+  "key": "appliance.scale",
+  "hy": "Կշեռք",
+  "ru": "Весы",
+  "en": "Scale"
+ },
+ {
+  "key": "f.appliance_power_source",
+  "hy": "Սնուցման աղբյուր",
+  "ru": "Источник питания",
+  "en": "Power source"
+ },
+ {
+  "key": "f.appliance_batteries",
+  "hy": "Մարտկոցներ",
+  "ru": "Батарейки",
+  "en": "Batteries"
+ },
+ {
+  "key": "f.appliance_speeds",
+  "hy": "Արագության կարգավորումներ",
+  "ru": "Количество скоростей",
+  "en": "Speed settings"
+ },
+ {
+  "key": "appliance.power_source.mains",
+  "hy": "Էլեկտրական ցանց",
+  "ru": "От сети",
+  "en": "Mains power"
+ },
+ {
+  "key": "appliance.power_source.rechargeable",
+  "hy": "Վերալիցքավորվող մարտկոց",
+  "ru": "Аккумулятор",
+  "en": "Rechargeable battery"
+ },
+ {
+  "key": "appliance.power_source.battery",
+  "hy": "Փոխարինվող մարտկոցներ",
+  "ru": "Сменные батарейки",
+  "en": "Replaceable batteries"
+ },
+ {
+  "key": "f.appliance_power_range",
+  "hy": "Հզորության միջակայք",
+  "ru": "Диапазон мощности",
+  "en": "Power range"
+ },
+ {
+  "key": "f.appliance_wet_dry",
+  "hy": "Թաց և չոր օգտագործում",
+  "ru": "Влажное и сухое использование",
+  "en": "Wet and dry use"
+ },
+ {
+  "key": "appliance.heater",
+  "hy": "Ջեռուցիչ",
+  "ru": "Обогреватель",
+  "en": "Heater"
+ },
+ {
+  "key": "appliance.water_heater",
+  "hy": "Ջրատաքացուցիչ",
+  "ru": "Водонагреватель",
+  "en": "Water heater"
+ },
+ {
+  "key": "appliance.dehumidifier",
+  "hy": "Խոնավազերծիչ",
+  "ru": "Осушитель воздуха",
+  "en": "Dehumidifier"
+ },
+ {
+  "key": "appliance.fan",
+  "hy": "Օդափոխիչ",
+  "ru": "Вентилятор",
+  "en": "Fan"
+ },
+ {
+  "key": "appliance.boiler",
+  "hy": "Գազի կաթսա",
+  "ru": "Газовый котёл",
+  "en": "Gas boiler"
+ },
+ {
+  "key": "appliance.mirrorless",
+  "hy": "Առանց հայելու ֆոտոխցիկ",
+  "ru": "Беззеркальная камера",
+  "en": "Mirrorless camera"
+ },
+ {
+  "key": "appliance.dslr",
+  "hy": "Հայելային ֆոտոխցիկ",
+  "ru": "Зеркальная камера",
+  "en": "DSLR camera"
+ },
+ {
+  "key": "appliance.compact",
+  "hy": "Կոմպակտ ֆոտոխցիկ",
+  "ru": "Компактная камера",
+  "en": "Compact camera"
+ },
+ {
+  "key": "appliance.instant",
+  "hy": "Ակնթարթային տպման ֆոտոխցիկ",
+  "ru": "Камера моментальной печати",
+  "en": "Instant camera"
+ },
+ {
+  "key": "appliance.pen_tablet",
+  "hy": "Գրաֆիկական պլանշետ",
+  "ru": "Графический планшет",
+  "en": "Pen tablet"
+ },
+ {
+  "key": "appliance.pen_display",
+  "hy": "Էկրանով գրաֆիկական պլանշետ",
+  "ru": "Интерактивный перьевой дисплей",
+  "en": "Pen display"
+ },
+ {
+  "key": "appliance.bread_maker",
+  "hy": "Հացաթուխ սարք",
+  "ru": "Хлебопечка",
+  "en": "Bread maker"
+ },
+ {
+  "key": "appliance.food_slicer",
+  "hy": "Սննդի կտրատիչ",
+  "ru": "Ломтерезка",
+  "en": "Food slicer"
+ },
+ {
+  "key": "appliance.chopper",
+  "hy": "Մանրացուցիչ",
+  "ru": "Измельчитель",
+  "en": "Chopper"
+ },
+ {
+  "key": "appliance.hand_blender",
+  "hy": "Ձեռքի բլենդեր",
+  "ru": "Погружной блендер",
+  "en": "Hand blender"
+ },
+ {
+  "key": "appliance.automatic_coffee",
+  "hy": "Ավտոմատ հատիկավոր սուրճի մեքենա",
+  "ru": "Автоматическая зерновая кофемашина",
+  "en": "Bean-to-cup coffee machine"
+ },
+ {
+  "key": "appliance.espresso_machine",
+  "hy": "Կիսաավտոմատ էսպրեսո մեքենա",
+  "ru": "Рожковая кофеварка",
+  "en": "Semi-automatic espresso machine"
+ },
+ {
+  "key": "appliance.drip_coffee",
+  "hy": "Կաթիլային սրճեփ",
+  "ru": "Капельная кофеварка",
+  "en": "Drip coffee maker"
+ },
+ {
+  "key": "appliance.capsule_coffee",
+  "hy": "Պատիճային սրճեփ մեքենա",
+  "ru": "Капсульная кофемашина",
+  "en": "Capsule coffee machine"
+ },
+ {
+  "key": "appliance.turkish_coffee",
+  "hy": "Սուրճ եփող սարք (ջազվե)",
+  "ru": "Турка электрическая",
+  "en": "Turkish coffee maker"
+ },
+ {
+  "key": "section.automatic_coffee",
+  "hy": "Հատիկավոր սուրճի մեքենաներ",
+  "ru": "Зерновые кофемашины",
+  "en": "Bean-to-cup machines"
+ },
+ {
+  "key": "section.espresso_machine",
+  "hy": "Կիսաավտոմատ էսպրեսո մեքենաներ",
+  "ru": "Рожковые кофеварки",
+  "en": "Semi-automatic espresso machines"
+ },
+ {
+  "key": "section.drip_coffee",
+  "hy": "Կաթիլային սրճեփներ",
+  "ru": "Капельные кофеварки",
+  "en": "Drip coffee makers"
+ },
+ {
+  "key": "section.capsule_coffee",
+  "hy": "Պատիճային սրճեփ մեքենաներ",
+  "ru": "Капсульные кофемашины",
+  "en": "Capsule machines"
+ },
+ {
+  "key": "appliance.coffee_grinder",
+  "hy": "Սրճաղաց",
+  "ru": "Кофемолка",
+  "en": "Coffee grinder"
+ },
+ {
+  "key": "section.coffee_grinder",
+  "hy": "Սրճաղացներ",
+  "ru": "Кофемолки",
+  "en": "Coffee grinders"
+ },
+ {
+  "key": "section.turkish_coffee",
+  "hy": "Սուրճ եփող սարքեր",
+  "ru": "Электротурки",
+  "en": "Turkish coffee makers"
+ },
+ {
+  "key": "section.fridge",
+  "hy": "Սառնարաններ",
+  "ru": "Холодильники",
+  "en": "Refrigerators"
+ },
+ {
+  "key": "section.freezer",
+  "hy": "Սառցարաններ",
+  "ru": "Морозильники",
+  "en": "Freezers"
+ },
+ {
+  "key": "section.washing_machine",
+  "hy": "Լվացքի մեքենաներ",
+  "ru": "Стиральные машины",
+  "en": "Washing machines"
+ },
+ {
+  "key": "section.dishwasher",
+  "hy": "Սպասք լվացող մեքենաներ",
+  "ru": "Посудомоечные машины",
+  "en": "Dishwashers"
+ },
+ {
+  "key": "section.dryer",
+  "hy": "Չորանոց մեքենաներ",
+  "ru": "Сушильные машины",
+  "en": "Tumble dryers"
+ },
+ {
+  "key": "section.air_conditioner",
+  "hy": "Օդորակիչներ (սպլիտ)",
+  "ru": "Кондиционеры (сплит-системы)",
+  "en": "Air conditioners (split systems)"
+ },
+ {
+  "key": "section.water_heater",
+  "hy": "Ջրատաքացուցիչներ",
+  "ru": "Водонагреватели",
+  "en": "Water heaters"
+ },
+ {
+  "key": "section.boiler",
+  "hy": "Գազի կաթսաներ",
+  "ru": "Газовые котлы",
+  "en": "Gas boilers"
+ },
+ {
+  "key": "section.humidifier",
+  "hy": "Խոնավացուցիչներ",
+  "ru": "Увлажнители воздуха",
+  "en": "Humidifiers"
+ },
+ {
+  "key": "section.heater",
+  "hy": "Ջեռուցիչներ",
+  "ru": "Обогреватели",
+  "en": "Heaters"
+ },
+ {
+  "key": "section.kettle",
+  "hy": "Թեյնիկներ",
+  "ru": "Чайники",
+  "en": "Kettles"
+ },
+ {
+  "key": "section.air_fryer",
+  "hy": "Աէրոգրիլներ",
+  "ru": "Аэрогрили",
+  "en": "Air fryers"
+ },
+ {
+  "key": "section.toaster",
+  "hy": "Տոստերներ",
+  "ru": "Тостеры",
+  "en": "Toasters"
+ },
+ {
+  "key": "section.grill",
+  "hy": "Էլեկտրական գրիլներ",
+  "ru": "Электрогрили",
+  "en": "Electric grills"
+ },
+ {
+  "key": "section.juicer",
+  "hy": "Հյութաքամիչներ",
+  "ru": "Соковыжималки",
+  "en": "Juicers"
+ },
+ {
+  "key": "section.blender",
+  "hy": "Բլենդերներ",
+  "ru": "Блендеры",
+  "en": "Blenders"
+ },
+ {
+  "key": "section.hand_mixer",
+  "hy": "Ձեռքի միքսերներ",
+  "ru": "Ручные миксеры",
+  "en": "Hand mixers"
+ },
+ {
+  "key": "section.stand_mixer",
+  "hy": "Միքսերներ ամանով",
+  "ru": "Миксеры с чашей",
+  "en": "Stand mixers"
+ },
+ {
+  "key": "section.food_processor",
+  "hy": "Խոհանոցային կոմբայններ",
+  "ru": "Кухонные комбайны",
+  "en": "Food processors"
+ },
+ {
+  "key": "section.meat_grinder",
+  "hy": "Մսաղացներ",
+  "ru": "Мясорубки",
+  "en": "Meat grinders"
+ },
+ {
+  "key": "section.microwave",
+  "hy": "Միկրոալիքային վառարաններ",
+  "ru": "Микроволновые печи",
+  "en": "Microwaves"
+ },
+ {
+  "key": "section.hand_blender",
+  "hy": "Ձեռքի բլենդերներ",
+  "ru": "Погружные блендеры",
+  "en": "Hand blenders"
+ },
+ {
+  "key": "section.food_slicer",
+  "hy": "Սննդի կտրատիչներ",
+  "ru": "Ломтерезки",
+  "en": "Food slicers"
+ },
+ {
+  "key": "section.cordless_vacuum",
+  "hy": "Անլար փոշեկուլներ",
+  "ru": "Беспроводные пылесосы",
+  "en": "Cordless vacuums"
+ },
+ {
+  "key": "section.robot_vacuum",
+  "hy": "Ռոբոտ փոշեկուլներ",
+  "ru": "Роботы-пылесосы",
+  "en": "Robot vacuums"
+ },
+ {
+  "key": "section.wet_dry_vacuum",
+  "hy": "Լվացող փոշեկուլներ",
+  "ru": "Моющие пылесосы",
+  "en": "Wet and dry vacuums"
+ },
+ {
+  "key": "section.canister_vacuum",
+  "hy": "Փոշեկուլներ տարայով",
+  "ru": "Пылесосы с контейнером",
+  "en": "Canister vacuums"
+ },
+ {
+  "key": "section.hair_dryer",
+  "hy": "Ֆեններ",
+  "ru": "Фены",
+  "en": "Hair dryers"
+ },
+ {
+  "key": "section.hair_styler",
+  "hy": "Ստայլերներ",
+  "ru": "Стайлеры",
+  "en": "Hair stylers"
+ },
+ {
+  "key": "section.hot_air_brush",
+  "hy": "Ֆեն-խոզանակներ",
+  "ru": "Фены-щётки",
+  "en": "Hot air brushes"
+ },
+ {
+  "key": "section.hair_curler",
+  "hy": "Մազերի գանգրացնողներ",
+  "ru": "Плойки",
+  "en": "Hair curlers"
+ },
+ {
+  "key": "section.garment_steamer",
+  "hy": "Շոգեարդուկներ",
+  "ru": "Отпариватели",
+  "en": "Garment steamers"
+ },
+ {
+  "key": "section.iron",
+  "hy": "Արդուկներ",
+  "ru": "Утюги",
+  "en": "Steam irons"
+ },
+ {
+  "key": "section.shaver",
+  "hy": "Էլեկտրական սափրիչներ",
+  "ru": "Электробритвы",
+  "en": "Electric shavers"
+ },
+ {
+  "key": "section.oneblade",
+  "hy": "OneBlade տրիմերներ",
+  "ru": "Триммеры OneBlade",
+  "en": "OneBlade trimmers"
+ },
+ {
+  "key": "section.beard_trimmer",
+  "hy": "Մորուքի տրիմերներ",
+  "ru": "Триммеры для бороды",
+  "en": "Beard trimmers"
+ },
+ {
+  "key": "section.multigroom",
+  "hy": "Ունիվերսալ տրիմերներ",
+  "ru": "Мультитриммеры",
+  "en": "Multigroom trimmers"
+ },
+ {
+  "key": "section.hair_clipper",
+  "hy": "Մազ կտրելու մեքենաներ",
+  "ru": "Машинки для стрижки",
+  "en": "Hair clippers"
+ },
+ {
+  "key": "section.nose_trimmer",
+  "hy": "Քթի և ականջի տրիմերներ",
+  "ru": "Триммеры для носа и ушей",
+  "en": "Nose & ear trimmers"
+ },
+ {
+  "key": "section.epilator",
+  "hy": "Էպիլյատորներ",
+  "ru": "Эпиляторы",
+  "en": "Epilators"
+ },
+ {
+  "key": "section.toothbrush",
+  "hy": "Էլեկտրական ատամի խոզանակներ",
+  "ru": "Электрические зубные щётки",
+  "en": "Electric toothbrushes"
+ },
+ {
+  "key": "section.water_flosser",
+  "hy": "Իրիգատորներ",
+  "ru": "Ирригаторы",
+  "en": "Water flossers"
+ },
+ {
+  "key": "section.mirrorless",
+  "hy": "Առանց հայելու ֆոտոխցիկներ",
+  "ru": "Беззеркальные камеры",
+  "en": "Mirrorless cameras"
+ },
+ {
+  "key": "section.dslr",
+  "hy": "Հայելային ֆոտոխցիկներ",
+  "ru": "Зеркальные камеры",
+  "en": "DSLR cameras"
+ },
+ {
+  "key": "section.compact",
+  "hy": "Կոմպակտ ֆոտոխցիկներ",
+  "ru": "Компактные камеры",
+  "en": "Compact cameras"
+ },
+ {
+  "key": "section.instant",
+  "hy": "Ակնթարթային ֆոտոխցիկներ",
+  "ru": "Камеры моментальной печати",
+  "en": "Instant cameras"
+ },
+ {
+  "key": "terms.p10",
+  "hy": "## Անվանումներ, ապրանքանիշեր և լուսանկարներ",
+  "ru": "## Названия, товарные знаки и фото",
+  "en": "## Names, trademarks and photos"
+ },
+ {
+  "key": "terms.p11",
+  "hy": "Ապրանքների և ապրանքանիշերի անվանումները, լոգոները և լուսանկարները պատկանում են իրենց սեփականատերերին և օգտագործվում են միայն ապրանքը նույնականացնելու համար։ Better.am-ը կապված չէ և չի հովանավորվում որևէ ապրանքանիշի կամ խանութի կողմից։",
+  "ru": "Названия товаров и брендов, логотипы и фотографии принадлежат их владельцам и используются только для идентификации товара. Better.am не связан с брендами или магазинами и не одобрен ими.",
+  "en": "Product and brand names, logos and product photos belong to their owners and are used only to identify products. Better.am is not affiliated with or endorsed by any brand or shop."
+ },
+ {
+  "key": "terms.p12",
+  "hy": "## Բովանդակության հեռացում",
+  "ru": "## Удаление контента",
+  "en": "## Removal requests"
+ },
+ {
+  "key": "terms.p13",
+  "hy": "Եթե դուք իրավատեր եք կամ խանութ և ցանկանում եք, որ ինչ-որ բան փոխվի կամ հեռացվի, գրեք contact@better.am հասցեին՝ նշելով էջը և պատճառը։ Մենք կքննարկենք հարցումը ողջամիտ ժամկետում և, անհրաժեշտության դեպքում, կհեռացնենք բովանդակությունը։",
+  "ru": "Если вы правообладатель или магазин и хотите что-то изменить или удалить, напишите на contact@better.am, указав страницу и причину. Мы рассмотрим запрос в разумный срок и при необходимости удалим материал.",
+  "en": "If you own rights in content shown here, or are a listed shop, and want something changed or removed, write to contact@better.am with the page and the reason. We will review the request within a reasonable time and remove the content where appropriate."
+ },
+ {
+  "key": "terms.p14",
+  "hy": "## Կայքի և տվյալների բազայի իրավունքներ",
+  "ru": "## Права на сайт и базу данных",
+  "en": "## Our site and database"
+ },
+ {
+  "key": "terms.p15",
+  "hy": "Կայքի դիզայնը, կոդը, տեքստերը, կատալոգի կառուցվածքը, գնի պատմությունը և տվյալների բազան որպես ամբողջություն պատկանում են Better.am-ին և պաշտպանված են օրենքով։ Առանց գրավոր թույլտվության արգելվում է դրանք պատճենել, վերահրապարակել, վաճառել կամ օգտագործել առևտրային նպատակով։",
+  "ru": "Дизайн, код, тексты, структура каталога, история цен и база данных в целом принадлежат Better.am и охраняются законом. Без письменного разрешения запрещено копировать, переиздавать, продавать или использовать их в коммерческих целях.",
+  "en": "The site’s design, code, texts, catalogue structure, price history and database as a whole belong to Better.am and are protected by law. Copying, republishing, selling or using them commercially without written permission is prohibited."
+ },
+ {
+  "key": "terms.p16",
+  "hy": "## Արգելված օգտագործում",
+  "ru": "## Запрещённое использование",
+  "en": "## Prohibited use"
+ },
+ {
+  "key": "terms.p17",
+  "hy": "Արգելվում է՝ ավտոմատ եղանակով (բոտեր, սկրեյփերներ) զանգվածաբար հավաքել կայքի տվյալները, խանգարել կայքի աշխատանքին, շրջանցել պաշտպանությունը, ներկայանալ որպես Better.am կամ օգտագործել կայքը անօրինական նպատակներով։ Մենք կարող ենք սահմանափակել մուտքը նման գործողությունների դեպքում։",
+  "ru": "Запрещено: автоматически (ботами, скрейперами) массово собирать данные сайта, мешать работе сайта, обходить защиту, выдавать себя за Better.am или использовать сайт в незаконных целях. При таких действиях мы можем ограничить доступ.",
+  "en": "You may not: bulk-collect the site’s data by automated means (bots, scrapers), disrupt the site, bypass its protections, impersonate Better.am, or use the site for unlawful purposes. We may restrict access in such cases."
+ },
+ {
+  "key": "terms.p18",
+  "hy": "## Պատասխանատվության սահմանափակում",
+  "ru": "## Ограничение ответственности",
+  "en": "## Limitation of liability"
+ },
+ {
+  "key": "terms.p19",
+  "hy": "Կայքը տրամադրվում է «ինչպես կա» և «ինչպես հասանելի է», առանց որևէ երաշխիքի։ Օրենքով թույլատրված առավելագույն չափով Better.am-ը և նրա թիմը պատասխանատվություն չեն կրում ցանկացած ուղղակի կամ անուղղակի վնասի, կորցրած գումարի, գնի տարբերության կամ այլ կորստի համար, որը կապված է կայքի, դրա տեղեկատվության կամ խանութների հետ գործարքների հետ։ Կայքն անվճար է, ուստի մեր ընդհանուր պատասխանատվությունը չի գերազանցում 0 ֏-ն։",
+  "ru": "Сайт предоставляется «как есть» и «по мере доступности», без каких-либо гарантий. В максимальной степени, допустимой законом, Better.am и его команда не несут ответственности за любой прямой или косвенный ущерб, упущенную выгоду, разницу в цене или иные убытки, связанные с сайтом, его информацией или сделками с магазинами. Сайт бесплатен, поэтому наша совокупная ответственность не превышает 0 ֏.",
+  "en": "The site is provided “as is” and “as available”, without warranties of any kind. To the maximum extent permitted by law, Better.am and its team are not liable for any direct or indirect damage, lost money, price difference or other loss connected with the site, its information or dealings with shops. The site is free, so our total liability is limited to AMD 0."
+ },
+ {
+  "key": "terms.p20",
+  "hy": "## Փոխհատուցում",
+  "ru": "## Возмещение",
+  "en": "## Indemnity"
+ },
+ {
+  "key": "terms.p21",
+  "hy": "Դուք համաձայնում եք փոխհատուցել Better.am-ին ցանկացած պահանջի կամ վնասի համար, որը առաջացել է այս պայմանների ձեր խախտումից կամ կայքի անօրինական օգտագործումից։",
+  "ru": "Вы соглашаетесь возместить Better.am любые претензии и убытки, возникшие из-за нарушения вами этих условий или незаконного использования сайта.",
+  "en": "You agree to indemnify Better.am against any claim or loss arising from your breach of these terms or unlawful use of the site."
+ },
+ {
+  "key": "terms.p22",
+  "hy": "## Կայքի հասանելիություն և փոփոխություններ",
+  "ru": "## Доступность и изменения",
+  "en": "## Availability and changes"
+ },
+ {
+  "key": "terms.p23",
+  "hy": "Մենք կարող ենք ցանկացած պահի փոխել, դադարեցնել կամ հեռացնել կայքի ցանկացած մաս, ապրանք կամ խանութ՝ առանց նախազգուշացման։ Այս պայմանները կարող են թարմացվել. նոր տարբերակը գործում է հրապարակման պահից, իսկ կայքից շարունակական օգտվելը նշանակում է համաձայնություն։",
+  "ru": "Мы можем в любой момент изменить, приостановить или удалить любую часть сайта, товар или магазин без предупреждения. Эти условия могут обновляться: новая версия действует с момента публикации, а дальнейшее использование сайта означает согласие.",
+  "en": "We may change, suspend or remove any part of the site, any product or any shop at any time without notice. These terms may be updated; the new version applies from publication, and continued use of the site means you accept it."
+ },
+ {
+  "key": "terms.p24",
+  "hy": "## Կիրառելի օրենք և վեճեր",
+  "ru": "## Применимое право и споры",
+  "en": "## Governing law and disputes"
+ },
+ {
+  "key": "terms.p25",
+  "hy": "Այս պայմանները կարգավորվում են Հայաստանի Հանրապետության օրենսդրությամբ։ Վեճերը նախ լուծվում են բանակցությունների միջոցով (գրեք contact@better.am), իսկ համաձայնության չգալու դեպքում՝ ՀՀ իրավասու դատարանում՝ Երևանում։ Եթե որևէ դրույթ անվավեր ճանաչվի, մնացածը շարունակում են գործել։",
+  "ru": "Эти условия регулируются законодательством Республики Армения. Споры сначала решаются переговорами (пишите на contact@better.am), а при недостижении согласия — в компетентном суде РА в Ереване. Если какое-либо положение будет признано недействительным, остальные продолжают действовать.",
+  "en": "These terms are governed by the laws of the Republic of Armenia. Disputes are first settled by negotiation (write to contact@better.am) and, failing agreement, by the competent court of the Republic of Armenia in Yerevan. If any provision is found invalid, the rest remain in force."
+ },
+ {
+  "key": "privacy.p15",
+  "hy": "## Իրավական հիմք",
+  "ru": "## Правовое основание",
+  "en": "## Legal basis"
+ },
+ {
+  "key": "privacy.p16",
+  "hy": "Մենք մշակում ենք նվազագույն տվյալներ «Անձնական տվյալների պաշտպանության մասին» ՀՀ օրենքին համապատասխան. վիճակագրությունը՝ կայքի աշխատանքի օրինական շահի հիմքով, Google Analytics-ը և Meta Pixel-ը՝ միայն ձեր համաձայնությամբ, որը կարող եք ցանկացած պահի հետ կանչել cookie-ների կարգավորումներում։",
+  "ru": "Мы обрабатываем минимум данных в соответствии с Законом РА «О защите персональных данных»: статистику — на основании законного интереса в работе сайта, Google Analytics и Meta Pixel — только с вашего согласия, которое можно отозвать в любой момент в настройках cookie.",
+  "en": "We process the minimum data in line with the Republic of Armenia Law on Protection of Personal Data: basic statistics on the basis of our legitimate interest in running the site, Google Analytics and Meta Pixel only with your consent, which you can withdraw at any time in the cookie settings."
+ },
+ {
+  "key": "privacy.p17",
+  "hy": "## Պահպանման ժամկետներ",
+  "ru": "## Сроки хранения",
+  "en": "## Retention"
+ },
+ {
+  "key": "privacy.p18",
+  "hy": "Էլ. նամակները պահվում են մինչև հարցի լուծումը, բայց ոչ ավելի, քան 12 ամիս։ Վիճակագրությունը պահվում է ագրեգացված տեսքով. Google Analytics-ի տվյալները՝ մինչև 14 ամիս։ Կայքը չի պահում IP հասցեներ իր սեփական բազայում։",
+  "ru": "Письма хранятся до решения вопроса, но не дольше 12 месяцев. Статистика хранится в обобщённом виде; данные Google Analytics — до 14 месяцев. Сайт не хранит IP-адреса в собственной базе.",
+  "en": "Emails are kept until the matter is resolved and no longer than 12 months. Statistics are kept in aggregate; Google Analytics data for up to 14 months. The site does not store IP addresses in a database of its own."
+ },
+ {
+  "key": "privacy.p19",
+  "hy": "## Տվյալների փոխանցում արտերկիր",
+  "ru": "## Передача данных за рубеж",
+  "en": "## International transfers"
+ },
+ {
+  "key": "privacy.p20",
+  "hy": "Մեր մատակարարները (GitHub, Cloudflare, GoatCounter, Google, Meta) կարող են մշակել տվյալները Հայաստանից դուրս գտնվող սերվերներում՝ իրենց գաղտնիության քաղաքականություններին և պաշտպանության երաշխիքներին համապատասխան։",
+  "ru": "Наши поставщики (GitHub, Cloudflare, GoatCounter, Google, Meta) могут обрабатывать данные на серверах за пределами Армении в соответствии со своими политиками конфиденциальности и мерами защиты.",
+  "en": "Our providers (GitHub, Cloudflare, GoatCounter, Google, Meta) may process data on servers outside Armenia under their own privacy policies and safeguards."
+ },
+ {
+  "key": "privacy.p21",
+  "hy": "## Երեխաներ",
+  "ru": "## Дети",
+  "en": "## Children"
+ },
+ {
+  "key": "privacy.p22",
+  "hy": "Կայքը նախատեսված չէ 16 տարեկանից ցածր անձանց համար, և մենք գիտակցաբար չենք հավաքում նրանց տվյալները։",
+  "ru": "Сайт не предназначен для лиц младше 16 лет, и мы сознательно не собираем их данные.",
+  "en": "The site is not intended for people under 16 and we do not knowingly collect their data."
+ },
+ {
+  "key": "privacy.p23",
+  "hy": "## Անվտանգություն",
+  "ru": "## Безопасность",
+  "en": "## Security"
+ },
+ {
+  "key": "privacy.p24",
+  "hy": "Կայքը աշխատում է միայն HTTPS-ով, իսկ մենք օգտագործում ենք մատակարարների պաշտպանական միջոցները։ Ոչ մի համակարգ 100% անվտանգ չէ, ուստի խնդրում ենք մեզ գրել անձնական կամ զգայուն տեղեկություններ չուղարկել։",
+  "ru": "Сайт работает только по HTTPS, мы используем средства защиты наших поставщиков. Ни одна система не защищена на 100%, поэтому не отправляйте нам личные или чувствительные сведения.",
+  "en": "The site runs over HTTPS only and we rely on our providers’ security measures. No system is 100% secure, so please do not send us personal or sensitive information."
+ },
+ {
+  "key": "privacy.p25",
+  "hy": "## Փոփոխություններ",
+  "ru": "## Изменения",
+  "en": "## Changes"
+ },
+ {
+  "key": "privacy.p26",
+  "hy": "Մենք կարող ենք թարմացնել այս քաղաքականությունը։ Նոր տարբերակը գործում է հրապարակման պահից, իսկ ամսաթիվը վերևում թարմացվում է։",
+  "ru": "Мы можем обновлять эту политику. Новая версия действует с момента публикации, дата вверху обновляется.",
+  "en": "We may update this policy. The new version applies from publication and the date at the top changes."
+ }
 ]

@@ -1518,8 +1518,8 @@ for (const lang of LANGS) {
   const docs = {
     about: { title: ABOUT_T[lang], paras: [METHOD[lang]] },
     contact: { title: T('contact.title'), paras: ['p1', 'p2'].map(p => T('contact.' + p)) },
-    privacy: { title: T('privacy.title'), paras: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p13', 'p14', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12'].map(p => T('privacy.' + p)) },
-    terms: { title: T('terms.title'), paras: Array.from({ length: 9 }, (_, i) => T('terms.p' + (i + 1))) },
+    privacy: { title: T('privacy.title'), paras: ['p1', 'p2', 'p15', 'p16', 'p3', 'p4', 'p5', 'p6', 'p13', 'p14', 'p7', 'p8', 'p9', 'p10', 'p17', 'p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p11', 'p12', 'p25', 'p26'].map(p => T('privacy.' + p)) },
+    terms: { title: T('terms.title'), paras: Array.from({ length: 25 }, (_, i) => T('terms.p' + (i + 1))) },
   };
   for (const [key, d] of Object.entries(docs)) {
     const path = `${key}/`, url = home + path, R = pre ? '../../' : '../';
