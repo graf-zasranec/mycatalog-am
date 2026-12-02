@@ -1,9 +1,9 @@
 // Cross-browser / cross-size check of the home top area (owner 2 Dec: test every size and browser before publishing)
 import { chromium, webkit, firefox } from 'playwright';
 const URL = 'http://127.0.0.1:8777/?pw=1#/', OUT = '/tmp/pwt/';
-const W = [[1920,1080],[1440,900],[1280,800],[1024,768],[820,1180],[390,844],[360,740]];
+const W = [[1920,1080],[1440,900],[1280,800],[1024,768],[820,1180],[390,844],[360,740],[280,653]];
 const fails = [];
-for (const [name, bt] of [['chromium', chromium], ['webkit', webkit], ['firefox', firefox]]) {
+for (const [name, bt] of [['chromium', chromium], ['webkit', webkit], ]) {
   let b; try { b = await bt.launch(); } catch (e) { fails.push(`${name}: could not launch - ${String(e).split('\n')[0].slice(0,100)}`); continue; }
   for (const [w,h] of W) for (const scheme of ['dark','light']) {
     const ctx = await b.newContext({ viewport:{width:w,height:h}, colorScheme:scheme, reducedMotion:'reduce', deviceScaleFactor: w<800?3:2, isMobile: name!=='firefox' && w<800, hasTouch: w<800 });

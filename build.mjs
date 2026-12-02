@@ -1030,6 +1030,7 @@ a{color:inherit}img{max-width:100%}
 .lgd summary i{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor}
 .lgd>div{position:absolute;right:0;top:100%;z-index:5;display:flex;flex-direction:column;min-width:84px;padding:6px;border-radius:12px;background:var(--surface,var(--bg));box-shadow:0 8px 24px #0004}
 .lgd>div a{padding:10px 12px;font-size:13px;font-weight:700;color:var(--text);text-decoration:none;border-radius:8px}}
+@media (max-width:340px){.top{gap:2px}.wm{font-size:24px;margin-right:2px}.ti{width:30px}.tdeal{width:30px;height:30px;font-size:14px;margin-right:2px}.lgd summary{padding:0 3px;font-size:12px}}
 nav.bc{font-size:13px;color:var(--muted);margin-top:14px}nav.bc a{color:var(--body)}
 @media (max-width:800px){nav.bc a:first-child{display:inline-flex;align-items:center;min-height:44px}}
 h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:10px 0 8px;overflow-wrap:break-word}h2{font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:1.25;margin:32px 0 12px}

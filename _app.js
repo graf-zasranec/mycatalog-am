@@ -2695,11 +2695,11 @@ function detailView(p) {
     ${rows.length ? `<ol class="olist" id="offList">
       ${rows.slice(0, OFFER_PEEK).map((o, i) => offerRow(o, lo, i, p.variantUnit, '', p)).join('')}
     </ol>
-    ${rows.length > OFFER_PEEK || offersFor(p).length > rows.length ? `<p class="allofflink"><a href="#/offers/${esc(p.id)}">${esc(x('allOffersN')
-      .replace('{n}', offersFor(p).length).replace('{N}', nx(offersFor(p).length, 'offersLbl')).replace('{from}', fromShops(shopCount(offersFor(p)))))} →</a></p>` : ''}`
+    `
       : ''}
     </div>${PDP2 && rows.length ? `<a class="p2-more p2-shops" href="#/offers/${esc(p.id)}">${esc(x('allOffers'))}<span>${shopCount(offersFor(p))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
-    ${offs.length ? `<p class="note">${esc(x('priceSrc'))} · ${esc(x('updated'))} ${esc(updatedOn())}</p><p class="note how-links"><a href="#/how">${esc((HOW_T[st.lang] || HOW_T.en)[0])}</a> · <a href="${esc(reportHref(fullName(p)))}">${esc((HOW_T[st.lang] || HOW_T.en)[5])}</a></p>` : ''}
+    ${offs.length ? `<p class="note pmeta">${rows.length > OFFER_PEEK || offersFor(p).length > rows.length ? `<a class="allofflink" href="#/offers/${esc(p.id)}">${esc(x('allOffersN')
+      .replace('{n}', offersFor(p).length).replace('{N}', nx(offersFor(p).length, 'offersLbl')).replace('{from}', fromShops(shopCount(offersFor(p)))))} →</a>` : ''}<span>${esc(x('priceSrc'))} · <span style="white-space:nowrap">${esc(x('updated'))} ${esc(updatedOn())}</span></span><span class="how-links"><a href="#/how">${esc((HOW_T[st.lang] || HOW_T.en)[0])}</a> · <a href="${esc(reportHref(fullName(p)))}">${esc((HOW_T[st.lang] || HOW_T.en)[5])}</a></span></p>` : ''}
 
 
     ${historyHTML(p)}
@@ -4035,12 +4035,12 @@ function bxScheduleRotation(home) {
   const generation = ++bxRotationGeneration;
   if (!home) return;
   const queue = () => setTimeout(() => {
-    if (generation === bxRotationGeneration) bxRotate();
+    if (generation === bxRotationGeneration) { bxRotate(); bxSideRotate(); }
   }, 3000);
   if (document.readyState === 'complete') {
     const loadedAt = performance.getEntriesByType('navigation')[0]?.loadEventEnd;
     setTimeout(() => {
-      if (generation === bxRotationGeneration) bxRotate();
+      if (generation === bxRotationGeneration) { bxRotate(); bxSideRotate(); }
     }, Math.max(0, 3000 - (loadedAt ? performance.now() - loadedAt : 0)));
   } else window.addEventListener('load', queue, { once: true });
 }
@@ -4052,11 +4052,19 @@ function bxScheduleRotation(home) {
 // tile out and the new one in - never two on screen at once (no ghosting).
 const AD_SLIDES=[{img:'/images/ads/la-solar-1074x576.webp',wide:'/images/ads/la-solar-1376x320.webp',alt:'LA Solar',url:l=>`https://lasolar.am/${l}/quote/?utm_source=better.am&utm_medium=banner&utm_campaign=home-top`}];
 function bxAdTop(){const a=AD_SLIDES[0],l=['hy','ru','en'].includes(st.lang)?st.lang:'hy';return `<a class="bx-summary bx-adtop" href="${esc(a.url(l))}" target="_blank" rel="sponsored noopener" data-ad="${esc(a.alt)}"><img src="${esc(a.wide)}" srcset="${esc(a.wide)} 1376w, ${esc(a.wide.replace('.webp','@2x.webp'))} 2752w" sizes="(max-width:1600px) 50vw, 900px" alt="${esc(a.alt)}" decoding="async"><span class="ad-tag">${esc(({hy:'Գովազդ',ru:'Реклама',en:'Ad'})[st.lang]||'Ad')}</span></a>`;}
+// owner 2 Dec: on desktop the top-right slot switches LA Solar ad <-> Secret Santa, like the deal pictures (offset by 3 s)
+let SIDE_TIMER=0;
+function bxSideRotate(){clearInterval(SIDE_TIMER);clearTimeout(SIDE_TIMER);if(!NY_ON)return;let i=0;const kinds=['ad','gift'];
+  SIDE_TIMER=setTimeout(()=>{SIDE_TIMER=setInterval(()=>{const el=document.querySelector('.bx-adtop');if(!el||!el.getClientRects().length){return}if(document.hidden||el.matches(':hover,:focus-within'))return;
+    i=(i+1)%kinds.length;const t=document.createElement('div');t.innerHTML=kinds[i]==='ad'?bxAdTop():nyGifts('bx-summary bx-adtop bx-santa ny-gifts');const nu=t.firstElementChild;
+    const go=()=>{if(!el.isConnected)return;el.replaceWith(nu);if(nu.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)nu.animate([{opacity:0},{opacity:1}],{duration:420,easing:'cubic-bezier(0,0,.2,1)'});};
+    const im=nu.querySelector('img');(im?.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(el.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el.animate([{opacity:1},{opacity:0}],{duration:280,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).finished.then(go,go);else go();});
+  },6000)},3000);}
 function bxAdA(a){const l=['hy','ru','en'].includes(st.lang)?st.lang:'hy';return `<a class="bx-deal bx-ad" href="${esc(a.url(l))}" target="_blank" rel="sponsored noopener" data-ad="${esc(a.alt)}"><img src="${esc(a.img)}" alt="${esc(a.alt)}" decoding="async"><span class="ad-tag">${esc(({hy:'Գովազդ',ru:'Реклама',en:'Ad'})[st.lang]||'Ad')}</span></a>`;}
 // count ad clicks in GA (event ad_click) - numbers for the advertiser
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-ad]');if(a)window.gtag?.('event','ad_click',{ad_name:a.dataset.ad,link_url:a.href,language:st.lang});},true);
 // owner 2 Dec: phones - the 1074x576 ad is a slide; desktop - the 1376x320 ad sits fixed top-right, so the slides are deals + gifts
-function bxSlides(){const phone=matchMedia('(max-width:800px)').matches;const out=bxTopDeals().slice(0,3).map(h=>({k:'deal',h}));if(phone)for(const a of AD_SLIDES)out.push({k:'ad',a});if(NY_ON)out.push({k:'gift'});return out;}
+function bxSlides(){const phone=matchMedia('(max-width:800px)').matches;const out=bxTopDeals().slice(0,3).map(h=>({k:'deal',h}));if(phone){for(const a of AD_SLIDES)out.push({k:'ad',a});if(NY_ON)out.push({k:'gift'});}return out;}
 function bxSlideHTML(x,cls){return x.k==='deal'?bxDealA(x.h,cls):x.k==='ad'?bxAdA(x.a).replace('class="bx-deal','class="bx-deal'+cls):nyGifts('bx-deal bx-gift ny-gifts'+cls);}
 function bxRotate(){clearInterval(BX_TIMER);let list=bxSlides();if(list.length<2)return;let i=0,busy=false;BX_TIMER=setInterval(()=>{const el=document.querySelector('.bx-deal');if(!el){clearInterval(BX_TIMER);return}if(busy||document.hidden||el.matches(':hover,:focus-within'))return;list=bxSlides();const n=(i+1)%list.length,t=document.createElement('div');t.innerHTML=bxSlideHTML(list[n],' bx-in');const nu=t.firstElementChild,img=nu.querySelector('img');busy=true;(img?.decode?img.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(!el.isConnected){busy=false;return}i=n;const kind=e=>e.classList.contains('bx-ad')?'ad':e.classList.contains('bx-gift')?'gift':'deal',whole=kind(el)!==kind(nu),kids=whole?[el]:[...el.children],swap=()=>{if(el.isConnected)el.replaceWith(nu);if(whole&&nu.animate)nu.animate([{opacity:0},{opacity:1}],{duration:420,easing:'cubic-bezier(0,0,.2,1)'});setTimeout(()=>{nu.classList.remove('bx-in');busy=false},900);};if(!kids.length||!kids[0].animate||matchMedia('(prefers-reduced-motion:reduce)').matches){swap();return}let left=kids.length;kids.forEach(k=>k.animate([{opacity:1},{opacity:0}],{duration:280,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).finished.then(()=>{if(--left===0)swap()},()=>{if(--left===0)swap()}));setTimeout(()=>{if(left>0){left=0;swap()}},600);});},6000);}
 function bxDealA(h,cls=''){const p=byId(h.id),config=initialConfig(p),rows=bxHeroOffers(h.id),lo=rows[0]?.price,sorted=rows.map(o=>o.price),mid=sorted.length?(sorted[Math.floor((sorted.length-1)/2)]+sorted[Math.ceil((sorted.length-1)/2)])/2:0;const saving=lo?Math.round(mid-lo):0;return `<a class="bx-deal${cls}" href="#/p/${esc(h.id)}" data-bx-deal="${esc(h.id)}">${(()=>{const d=(typeof DROPS!=='undefined'?DROPS:[]).find(x=>x.id===h.id);return d?`<span class="bx-save">−${Math.round(d.fall/(d.lo+d.fall)*100)}%</span><span class="bx-baseline"><s>${money(d.lo+d.fall)} ֏</s></span>`:''})()}${bxPhoto(h.photo,fullName(p),true)}<div class="bx-deal-copy"><h2>${esc(fullName(p))}</h2><p class="bx-config">${[config.storage!=null?gb(config.storage):'',config.ram!=null?gb(config.ram):'',config.esim===true?'eSIM':config.esim===false?'Nano-SIM':''].filter(Boolean).map(esc).join(' · ')}</p><p class="bx-price">${lo?money(lo)+' ֏':'—'}</p><p class="bx-deal-date">${esc(bxText('deal'))} · ${esc(updatedOn().slice(0,5))}</p><div class="bx-bars">${rows.slice(0,2).map((o,i)=>`<div><span>${esc(shopName(o.shop))}</span><i><b style="width:${Math.round(lo/o.price*100)}%"></b></i><strong>${money(o.price)}</strong></div>`).join('')}</div></div></a>`;}
@@ -4064,11 +4072,13 @@ function bxDealA(h,cls=''){const p=byId(h.id),config=initialConfig(p),rows=bxHer
 const NY_ON = (() => { const d = new Date().toISOString().slice(0, 10); return d >= '2026-12-02' && d <= '2027-01-10'; })();
 function nyGifts(cls='bx-summary ny-gifts'){const T=({hy:['Գաղտնի Ձմեռ պապի նվերներ','մինչև','Ավելին →'],ru:['Подарки для Тайного Санты','до','Ещё →'],en:['Secret Santa gifts','up to','More →']})[st.lang]||[];
   // owner 2 Dec (round 2): name "Secret Santa gifts", only 5k / 10k / 50k and More, same size as the deal tile
-  return `<section class="${cls}" aria-label="${esc(T[0])}"><h2>${GIFT_SVG}${esc(T[0])}</h2><div class="row">${[5000,10000,50000].map(v=>`<button type="button" data-ny-pmax="${v}">${esc(T[1])} ${money(v)} ֏</button>`).join('')}<a class="o" href="#/blog/new-year-2027-gifts-by-budget">${esc(T[2])}</a></div></section>`;}
+  return `<section class="${cls}" aria-label="${esc(T[0])}"><h2>${GIFT_SVG}${esc(T[0])}</h2><div class="row">${[5000,10000,50000].map(v=>`<button type="button" data-ny-pmax="${v}"><span class="ut">${esc(T[1])} </span>${money(v)} ֏</button>`).join('')}<a class="o" href="#/blog/new-year-2027-gifts-by-budget">${esc(T[2])}</a></div></section>`;}
 const GIFT_SVG='<svg class="gift-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
 // products from the New Year gift guides get a monochrome gift tag on their card (owner 2 Dec)
 let NY_GIFT_IDS=null;const isGift=p=>{if(!NY_ON)return false;if(!NY_GIFT_IDS){NY_GIFT_IDS=new Set();try{for(const a of (typeof BLOG!=='undefined'?BLOG:[]))if(a.giftGuide)for(const s of (a.hy&&a.hy.body)||[])if(typeof s==='string'&&s.startsWith('!items:'))s.slice(7).split(',').forEach(x=>x&&NY_GIFT_IDS.add(x))}catch(e){}}return NY_GIFT_IDS.has(p.id)};
 function nyStart(){if(!NY_ON)return;document.documentElement.classList.add('nyear');
+  // owner 2 Dec: snow only on the home page
+  const home=()=>document.documentElement.classList.toggle('ny-home',/^#?\/?(\?.*)?$/.test(location.hash));home();addEventListener('hashchange',home);
   const nav=document.querySelector('.topnav');if(nav&&!nav.querySelector('.ny-lights')){const W=Math.max(320,Math.round(nav.getBoundingClientRect().width||innerWidth)),cols=['#CFE3F0','#C24B62','#F5F3EF','#3fae7f'],n=Math.floor((W-20)/45)+1;let d='M0 4';for(let x=90;x<=W+90;x+=180)d+=` Q ${x} 22 ${x+90} 6`;let v=`<svg class="ny-lights" viewBox="0 0 ${W} 24" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="${d}" stroke="#3a2a24" stroke-width="2" fill="none"/>`;for(let i=0;i<n;i++)v+=`<circle cx="${20+i*45}" cy="${(9+5*Math.sin(i*1.4)).toFixed(1)}" r="5" fill="${cols[i%4]}" style="animation-delay:${(i%5)*.6}s"/>`;nav.insertAdjacentHTML('beforeend',v+'</svg>');}
   if(!document.querySelector('.ny-snow')){const sn=document.createElement('div');sn.className='ny-snow';sn.setAttribute('aria-hidden','true');let r=5,h='';const R=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){const z=(2+R()*4).toFixed(1);h+=`<i style="--y:${(R()*100).toFixed(1)};left:${(R()*100).toFixed(1)}%;width:${z}px;height:${z}px;animation-duration:${(14+R()*16).toFixed(1)}s;animation-delay:-${(R()*30).toFixed(1)}s"></i>`}sn.innerHTML=h;document.body.append(sn);}
   document.addEventListener('click',e=>{const b=e.target.closest('[data-ny-pmax]');if(!b)return;st.pmin=PMIN;st.pmax=Math.min(PMAX,+b.dataset.nyPmax);save();const go=()=>setTimeout(()=>{const el=document.querySelector('#gridbox')||document.querySelector('#results');if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--bx-header-height'))||70)-10,behavior:'smooth'})},350);if(['','#','#/'].includes(location.hash)){render(true);go();}else{location.hash='#/';setTimeout(go,400);}});}

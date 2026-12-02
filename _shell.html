@@ -2220,6 +2220,58 @@ html.nyear .bx-summary.ny-gifts h2,html.nyear .bx-summary.ny-gifts h2 *{color:#f
 
 /* owner 2 Dec: on phones the gift tag covered the % tag - it goes to the photo's bottom-left corner there */
 @media (max-width:800px){.pshot .tagr{position:static;display:contents}.pshot .tagr .badge.new{position:absolute;top:10px;right:40px;left:auto}.pshot .tagr .badge.gift{position:absolute;left:8px;bottom:8px;top:auto;right:auto}}
+
+/* owner 2 Dec: Filters and Sort - two equal full-width buttons, rounded-square corners */
+.mbar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mbar>.mbar-n{display:none!important}
+.mbar-f{width:100%;min-width:0;justify-content:center;height:46px;border-radius:14px;padding:0 10px;overflow:hidden;white-space:nowrap}
+.mbar-s{width:100%;flex:none}
+.mbar-s select{height:46px;border-radius:14px;max-width:none!important;width:100%;text-align:center;text-align-last:center}
+
+/* 280-340px cards (Fold cover screens): % top-left, + top-right, gift bottom-left, New bottom-right - nothing overlaps */
+@media (max-width:340px){.pshot .tagr .badge.new{top:auto;bottom:8px;right:8px}}
+
+/* owner 2 Dec: one look on every phone/tablet width - equal rounded-square buttons, centered label, small icon on the left */
+.mbar-f svg{display:inline-block!important;flex:none;width:16px;height:16px}
+.mbar-f{font-size:14px;gap:8px}
+.mbar-s{position:relative;display:block}
+.mbar-s::before,.mbar-s::after{content:'';position:absolute;top:50%;width:16px;height:16px;transform:translateY(-50%);background:currentColor;pointer-events:none;z-index:1;color:var(--text)}
+.mbar-s::before{left:16px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4'/%3E%3C/svg%3E") center/contain no-repeat}
+.mbar-s::after{right:14px;width:14px;height:14px;opacity:.7;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+.mbar-s select{-webkit-appearance:none;appearance:none;background-image:none!important;padding:0 34px 0 40px!important;font-size:14px;font-weight:700}
+
+/* icon + label read from the left in both buttons; the label keeps its room on narrow phones */
+.mbar .mbar-f{justify-content:flex-start;padding:0 12px 0 14px}
+.mbar .mbar-f svg{display:inline-block!important;visibility:visible!important}
+.mbar-s::before{left:14px}
+.mbar-s select{text-align:left!important;text-align-last:left!important;padding:0 30px 0 38px!important;font-size:14px;text-overflow:ellipsis}
+@media (max-width:360px){.mbar-s::after{display:none}.mbar-s select{padding:0 10px 0 36px!important;font-size:13px}.mbar .mbar-f{font-size:13px}}
+
+/* desktop top-right slot when it shows Secret Santa: the banner's wide shape, title left, 4 buttons in one row */
+.bx-summary.bx-adtop.bx-santa{display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:6px 16px;padding:12px 18px!important;text-align:left;background:radial-gradient(120% 160% at 0% 0%,#1d3a33 0%,#2a0f17 55%,#111217 100%)}
+.bx-santa h2{margin:0!important;font:700 clamp(14px,1.4vw,20px)/1.15 var(--ui)!important;color:#fff!important;white-space:nowrap}
+.bx-santa .row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bx-santa .row>*{padding:8px 6px!important;font-size:clamp(11px,.95vw,13.5px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1180px){.bx-summary.bx-adtop.bx-santa{grid-template-columns:1fr;padding:8px 12px!important;gap:6px}.bx-santa h2{text-align:center}.bx-santa .row{gap:6px}.bx-santa .row>*{padding:5px 4px!important}}
+
+/* Secret Santa in the desktop slot: stacked at every width (title, then 4 buttons); the narrowest slots show only the amounts */
+.bx-summary.bx-adtop.bx-santa{grid-template-columns:1fr!important;padding:10px 16px!important;gap:8px!important;align-content:center}
+.bx-santa h2{text-align:center}
+.bx-santa .row>*{padding:7px 6px!important}
+@container (max-width:1px){}
+@media (min-width:801px) and (max-width:1100px){.bx-santa .ut{display:none}}
+@media (min-width:801px) and (max-width:1400px){html:lang(hy) .bx-santa .ut{display:none}}
+
+/* owner 2 Dec: all offers link, sources/date and the two help links on one line (wraps only when the screen is too narrow) */
+.note.pmeta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start!important;gap:4px 12px;margin-top:14px;text-align:left}
+.note.pmeta>*{flex:none!important;margin:0!important}
+@media (max-width:800px){.note.pmeta{font-size:12.5px;gap:2px 10px}.note.pmeta>*+*::before{margin-right:10px}.note.pmeta>*{flex:0 1 auto!important;min-width:0;white-space:normal}}
+html.nyear:not(.ny-home) .ny-snow{display:none}
+.note.pmeta>*+*::before{content:'·';margin-right:12px;opacity:.6}
+.note.pmeta .allofflink{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--brand-2,var(--brand))}
+
+/* owner 2 Dec: on phones the three parts sit centered, one per line, no leading dots */
+@media (max-width:800px){.note.pmeta{flex-direction:column;align-items:center!important;justify-content:center!important;text-align:center;gap:6px}.note.pmeta>*+*::before{content:none!important}.note.pmeta>*{flex:none!important}}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>
