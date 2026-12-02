@@ -1851,7 +1851,9 @@ function card(p, giftGuide) {
   return `<article class="pcard" data-id="${esc(p.id)}">
     <div class="pshot">
       ${!rows.length ? `<span class="badge na">${esc(x('notSold'))}</span>`
-        : isNew(p) ? `<span class="badge">${esc(x('newBadge'))}</span>` : ''}
+        : (onDeals() && dropPct(p) ? `<span class="badge dchg dn">↓${Math.round(dropPct(p) * 100)}%</span>`
+          : Math.abs(p.dchg || 0) >= 1 ? `<span class="badge dchg ${p.dchg < 0 ? 'dn' : 'up'}">${p.dchg < 0 ? '↓' : '▲ '}${Math.round(Math.abs(p.dchg))}%</span>` : '')
+          + (isNew(p) ? `<span class="badge new">${esc(x('newBadge'))}</span>` : '')}   <!-- owner 2 Dec: discount top-left, New top-right -->
       <button class="fav" data-cmp="${esc(p.id)}" data-cat="${esc(catOf(p))}" aria-pressed="${st.cmp.includes(p.id)}"
         aria-label="${esc(t('detail.add_compare'))}: ${esc(fullName(p))}">
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -1862,7 +1864,7 @@ function card(p, giftGuide) {
       <h2><a href="#/p/${esc(p.id)}">${esc(fullName(p))}</a>${nameTag(p)}</h2>
       <span class="product-brand">${esc(p.brand)}</span>
       <ul class="sc">${cardFacts(p, v).map(fx => `<li>${fx}</li>`).join('')}</ul>
-      <div class="pfoot"><span class="pprice num">${amd(giftOffer?.price ?? catalogPrice(p))}${onDeals() && dropPct(p) ? `<em class="trend dn">↓${Math.round(dropPct(p) * 100)}%</em>` : Math.abs(p.dchg || 0) >= 1 ? `<em class="trend ${p.dchg < 0 ? 'dn' : 'up'}" title="${esc(({hy:'7 օրում',ru:'за 7 дней',en:'in 7 days'})[st.lang] || '')}">${p.dchg < 0 ? '↓' : '▲'}${Math.round(Math.abs(p.dchg))}%</em>` : ''}
+      <div class="pfoot"><span class="pprice num">${amd(giftOffer?.price ?? catalogPrice(p))}
         <span class="price-shop">${rows.length ? esc(shopName(rows[0][0])) : esc(x('estimated'))}${rows.length && suspicious(p, offersFor(p)[0]) ? `<br>${suspTag()}` : ''}</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></div>
       ${rest.length ? `<ul class="poffers">${rest.map(([sh, pr]) =>
