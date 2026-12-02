@@ -1228,7 +1228,8 @@ const SORT_ALL = ['popular', 'drop', 'price_asc', 'price_desc', 'savings', 'shop
 if (!SORT_ALL.includes(st.sort)) st.sort = D.sort;   // a sort key we removed must not survive in saved state
 const sortKeys = () => { const v = inView(); return SORT_ALL.filter(k => !SORT_NEEDS[k] || v.some(SORT_NEEDS[k])); };
 const sortLabel = k => (X[st.lang].sorts && X[st.lang].sorts[k]) || t('sort.' + k);
-const results = () => DATA.filter(p => matches(p, st)).sort(SORTS[st.sort] || SORTS.popular);
+const results = () => { const w = String(st.q || '').trim().toLowerCase(), by = SORTS[st.sort] || SORTS.popular;
+  return DATA.filter(p => matches(p, st)).sort(w && st.sort === 'popular' ? (a, b) => (exactName(b, w) - exactName(a, w)) || by(a, b) : by); };
 // One merged state per count, not one per product: the spread used to run 1304 times for every
 // option in every filter panel, on every repaint.
 const cnt = extra => { const s = { ...st, ...extra }; let n = 0; for (const p of DATA) if (matches(p, s)) n++; return n; };
@@ -3815,6 +3816,8 @@ document.addEventListener('change', e => {
 // are on. The full grid, with every filter, lives behind Enter or the search button.
 const SUGG_MAX = 8;
 let suggestionTicket = 0;
+// UX review 2 Dec: "iphone 17" listed the Pro Max first - the model whose name is exactly what was typed leads
+const exactName = (p, w) => [fullName(p), p.name, `${p.brand} ${p.name}`].some(n => String(n || '').toLowerCase().trim() === w);
 function suggestFor(q) {
   if (!String(q || '').trim()) return [];
   const hit = DATA.filter(p => hayMatch(p, q));
@@ -3824,7 +3827,7 @@ function suggestFor(q) {
   // opposite - cheapest first meant every accessory outranked the console it plugs into.
   const w = q.trim().toLowerCase();
   const scores = searchMatches(q).hits;
-  hit.sort((a, b) => (scores.get(a.id) - scores.get(b.id)) || (hay(b).startsWith(w) - hay(a).startsWith(w))
+  hit.sort((a, b) => (scores.get(a.id) - scores.get(b.id)) || (exactName(b, w) - exactName(a, w)) || (hay(b).startsWith(w) - hay(a).startsWith(w))
     || (b.popularity - a.popularity) || bestOf(a) - bestOf(b));
   return hit.slice(0, SUGG_MAX);
 }

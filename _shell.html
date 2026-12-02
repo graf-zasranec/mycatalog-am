@@ -2146,6 +2146,10 @@ html[data-theme="dark"] .susp{background:#3D3108;color:#F6D25C}
 .pshot .badge.dchg.up{background:#FFEFB8!important;color:#5C4200!important}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .pshot .badge.dchg.up{background:#3D3108!important;color:#F6D25C!important}}
 html[data-theme="dark"] .pshot .badge.dchg.up{background:#3D3108!important;color:#F6D25C!important}
+
+/* UX review 2 Dec, tablet 641-1100px: short compare label, nothing wraps or clips in the header and tiles */
+@media (min-width:641px) and (max-width:1100px){.nav .nl{display:none}.nav .ns{display:inline}.nav a{white-space:nowrap}.bx-category{container-type:inline-size}.bx-category h2{font-size:clamp(13px,10.5cqi,22px);overflow-wrap:normal}}
+.bx-category p b{white-space:nowrap}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>

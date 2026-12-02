@@ -1343,6 +1343,7 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
     return C;
   };
   // thin: a brand or type sub-section of 3 products or fewer - reachable, not indexed (audit 2026-11-28)
+  // UX review 2 Dec: the models grid sits straight after the button (on phones it was 3 screens down)
   const listPage = ({ list, path, label, trail, appHash, brands = [], others = [], sections = [], thin = false }) => {
     // one sentence of facts only this list has, so a brand page is more than a list of links
     const factsOf = l => { const c = l.slice().sort((a, b) => bestOf(a) - bestOf(b)), w = l.slice().sort((a, b) => shopsOf(b) - shopsOf(a))[0];
@@ -1361,14 +1362,14 @@ ${TOP(lang, path)}
 <p class="lead">${esc(seo ? seo.intro : desc)}</p>
 ${!trail.length && lang === 'ru' && ruAppleLinks(path.split('/')[1]) ? `<nav class="tn" aria-label="Цены Apple">${ruAppleLinks(path.split('/')[1])}</nav>` : ''}
 <a class="go" href="${R}${app}#/${appHash}">${t.cgo}</a>
+<h2>${t.models}</h2>
+<ul class="pg">${list.slice(0, CARD_LIMIT).map(p => `<li><a class="cd" href="${R}${pre}p/${p.id}/">${cardImg(p)}<b>${esc(nameOf(p))}</b><span class="pr">${t.from(amd(bestOf(p)))}</span></a></li>`).join('\n')}</ul>
+${list.length > CARD_LIMIT ? `<details class="more"><summary>${SHOW_ALL[lang](list.length)}</summary><ul class="pl">${list.slice(CARD_LIMIT).map(p => `<li><a href="${R}${pre}p/${p.id}/">${esc(nameOf(p))}</a><span>${t.from(amd(bestOf(p)))}</span></li>`).join('\n')}</ul></details>` : ''}
 ${others.length ? `<p class="lead" style="margin:18px 0 0">${t.others}</p><ul class="pills" style="margin-top:6px">${others.map(([n, u]) => `<li><a href="${R}${pre}${u}">${esc(n)}</a></li>`).join('')}</ul>` : ''}
 ${sections.length ? `<h2>${SECTIONS_H[lang]}</h2>
 <ul class="pg sec">${sections.map(([n, u, l]) => `<li><a class="cd" href="${R}${pre}${u}">${cardImg(l[0])}<b>${esc(n)}</b><span class="pr">${SECTION_N[lang](l.length)} · ${t.from(amd(Math.min(...l.map(bestOf))))}</span></a></li>`).join('\n')}</ul>` : ''}
 <ul class="pills">${brands.map(([n, u]) => `<li><a href="${R}${pre}${u}">${esc(n)}</a></li>`).join('')}<li><a href="${R}${pre}deals/">${DEAL_LINK[lang]}</a></li></ul>
 ${(() => { const g = BLOG.filter(a => (a.cats || []).includes(path.split('/')[1])); return g.length ? `<h2>${GUIDES_H[lang]}</h2><ul class="pills">${g.map(a => `<li><a href="${R}${pre}b/${a.id}/">${esc(a[lang].title)}</a></li>`).join('')}</ul>` : ''; })()}
-<h2>${t.models}</h2>
-<ul class="pg">${list.slice(0, CARD_LIMIT).map(p => `<li><a class="cd" href="${R}${pre}p/${p.id}/">${cardImg(p)}<b>${esc(nameOf(p))}</b><span class="pr">${t.from(amd(bestOf(p)))}</span></a></li>`).join('\n')}</ul>
-${list.length > CARD_LIMIT ? `<details class="more"><summary>${SHOW_ALL[lang](list.length)}</summary><ul class="pl">${list.slice(CARD_LIMIT).map(p => `<li><a href="${R}${pre}p/${p.id}/">${esc(nameOf(p))}</a><span>${t.from(amd(bestOf(p)))}</span></li>`).join('\n')}</ul></details>` : ''}
 ${!trail.length && CAT_GUIDE[path.split('/')[1]] ? '' : `<p style="margin-top:22px">${esc(factsOf(list))}</p>`}
 ${seo ? `<h2>${FAQ_W[lang]}</h2>\n${seo.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}` : ''}
 <p class="upd">${today.split('-').reverse().join('.')}</p>
