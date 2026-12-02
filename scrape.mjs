@@ -2749,6 +2749,10 @@ const SHOPS = {
         }
         // data-price-amount is Magento's machine-readable final price, the same marker Ucom uses;
         // the visible span carries thousands separators and a currency sign.
+        // A sold-out page with no price ("Request price", class "is-no-price") still carries the
+        // "Similar models" carousel below it, and its first data-price-amount is another product's:
+        // JBL Quantum 100M2 was published at 79 500, the AirPods next to it (shop check 2026-12-02).
+        if (/\bis-no-price\b/.test(html)) { out.push({ id, url: u, price: 0, inStock: false }); continue; }
         const pi = html.indexOf('data-price-amount=' + D);
         if (pi < 0) continue;
         const price = Math.round(Number(html.slice(pi + 19, html.indexOf(D, pi + 19))));
