@@ -60,7 +60,7 @@ export function reviewAppzoneOffer(offer,product,review) {
     // A new or conflicting shop colour requires review, rather than showing the
     // same unidentified offer under every colour on Better.am.
     if(!o.color)return null;
-  } else if(product.colors?.length===1) o.color=product.colors[0];
+  }
   if(review.storage!=null)o.storage=review.storage;
   if(review.ram!=null)o.ram=review.ram;
   if(review.size!=null)o.size=review.size;

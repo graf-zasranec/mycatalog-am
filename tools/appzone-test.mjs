@@ -41,3 +41,4 @@ console.log('APPZONE_CPU_REVIEW_PASS: current merchant processor conflicts rejec
   const get=async u=>u.includes('product-category')?'<a href="/en/Assortment/">x</a>':'';
   const out=await collectAppzone({get,match:()=>null,pause:async()=>{},products:[{id:'x'}],gone:()=>true,reviews:{[U]:{id:'x',colors:{}}},previous:[{shop:'appzone',url:U,price:1}],warn:()=>{}});
   assert.equal(out.length,0,'a 404 page keeps no old offer');console.log('APPZONE_GONE_PASS'); }
+assert.equal(reviewAppzoneOffer({...rows[0],color:null},{category:'headphones',colors:['Pink']},{id:'one-colour-catalogue'}).color,null,'catalogue palette alone must not invent a merchant finish');

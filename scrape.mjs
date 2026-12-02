@@ -2007,7 +2007,7 @@ function screenOf(title, id) {
   if (!m) { const part = /\b(MDHE4)/i.exec(screenTitle); return part ? { MDHE4: 13 }[part[1].toUpperCase()] : undefined; }
   return Math.trunc(parseFloat(m[1].replace(/[\s-]/, '.')));
 }
-// A product sold in exactly one capacity, or one colour, needs no shop to state it: there is
+// A product sold in exactly one capacity needs no shop to state it: there is
 // only one answer. 133 offers were showing no capacity for a product that has a single tier.
 const soleValue = list => { const v = [...new Set((list || []).filter(x => x != null))]; return v.length === 1 ? v[0] : null; };
 // A percent-encoded url has to be DECODED before its words can be read. istyle writes
@@ -2101,7 +2101,7 @@ function slugConfig(url) {
   if (ram.length !== 1 || bare.length !== 1 || !REAL_CAPACITY.has(ram[0]) || ram[0] >= bare[0]) return {};
   return { ram: ram[0], storage: bare[0] };
 }
-const enrich = (o, {allowSoleColor = true} = {}) => ({
+const enrich = o => ({
   ...o,
   band: o.band ?? bandOf(o.title + ' ' + urlWords(o.url), o.id),
   // A watch's "storage" is its case size in mm (40/44, 42/46, 49). A shop title's "64GB" was read
@@ -2121,11 +2121,11 @@ const enrich = (o, {allowSoleColor = true} = {}) => ({
   // Last resort, and it works surprisingly often: the shop names the colour in its own photo
   // filename ("...17-pro-orng-1.png"). pixel.am was the only adapter using this; every shop
   // that publishes an image gets it now, which is 32 more offers that can say what they are.
+  // Catalogue palettes can be incomplete; a sole colour is not merchant evidence.
   color: caseColorOf(o.title, (phoneById[o.id] || {}).colors) ?? o.color ?? colorOf(watchCaseText(o.title, o.id) + ' ' + watchCaseText(urlWords(o.url), o.id), (phoneById[o.id] || {}).colors)
     ?? (o.image ? colorFromImage(o.image, (phoneById[o.id] || {}).colors) : null)
     ?? jblSkuColour(o.title + ' ' + String(o.url || '').split('/').pop(), o.id, (phoneById[o.id] || {}).colors)
     ?? makerCodeColour(o.title, o.id, (phoneById[o.id] || {}).colors)
-    ?? (allowSoleColor ? soleValue((phoneById[o.id] || {}).colors) : null)
     ?? colorWords(urlWords(o.url))
 });
 
@@ -3357,7 +3357,7 @@ for (const [id, list] of Object.entries(prev.offers || {})) {
     // pixel gives all eight builds of a phone the same title.
     const { esim, ...rest } = o;
     // A previously unknown/quarantined finish needs merchant evidence, not a palette guess.
-    return enrich(o.simFromPage ? o : rest, {allowSoleColor: false});
+    return enrich(o.simFromPage ? o : rest);
   });
   // An offer we are not re-fetching keeps the date it already had. One that predates the field
   // gets the date of the file it came out of, which is when it was last confirmed present -
