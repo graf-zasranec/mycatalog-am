@@ -4106,7 +4106,9 @@
       "ppi": 326,
       "type": "Super Retina XDR OLED"
     },
-    "battery": {},
+    "battery": {
+      "capacity": 4900
+    },
     "os": "iPadOS 27",
     "year": 2026,
     "chipset": {
@@ -4141,7 +4143,8 @@
     ],
     "sources": [
       "https://www.apple.com/ipad-mini/specs/",
-      "https://www.apple.com/newsroom/2026/10/apple-gives-ipad-mini-its-biggest-update-ever/"
+      "https://www.apple.com/newsroom/2026/10/apple-gives-ipad-mini-its-biggest-update-ever/",
+      "https://macrumors.com/2026/10/31/ipad-mini-8-battery-capacity-mah-wh/"
     ]
   },
   {
@@ -155018,6 +155021,12 @@
     },
     "colors": [
       "Black"
+    ],
+    "body": {
+      "weight": 1650
+    },
+    "sources": [
+      "https://www.lg.com/in/audio/soundbars/s40t-cindllk/"
     ]
   },
   {
@@ -164299,10 +164308,14 @@
     ],
     "sources": [
       "https://vega.am/home-appliances/phones-and-gadgets/tws-wireless-headphones/tws-headphone-huawei-freebuds-7i-wired-charging-t0025l-white-55038457.html",
-      "https://consumer.huawei.com/uk/headphones/freebuds7i/specs/"
+      "https://consumer.huawei.com/uk/headphones/freebuds7i/specs/",
+      "https://consumer.huawei.com/bh/headphones/freebuds7i/specs/"
     ],
     "connectivity": {
       "bluetooth": "5.4"
+    },
+    "body": {
+      "weight": 5.4
     }
   },
   {
@@ -164345,10 +164358,14 @@
     ],
     "sources": [
       "https://vega.am/home-appliances/phones-and-gadgets/tws-wireless-headphones/tws-headphone-huawei-freebuds-se-3-ulc-ct020-wired-charging-beige-55037990.html",
-      "https://vega.am/home-appliances/phones-and-gadgets/tws-wireless-headphones/tws-headphone-huawei-freebuds-se-3-ulc-ct020-wired-charging-black-55037987.html"
+      "https://vega.am/home-appliances/phones-and-gadgets/tws-wireless-headphones/tws-headphone-huawei-freebuds-se-3-ulc-ct020-wired-charging-black-55037987.html",
+      "https://consumer.huawei.com/uk/headphones/freebuds-se-3/specs/"
     ],
     "connectivity": {
       "bluetooth": "5.4"
+    },
+    "body": {
+      "weight": 3.8
     }
   },
   {
@@ -164377,7 +164394,9 @@
       "type": "AMOLED",
       "resolution": "466 x 466"
     },
-    "battery": {},
+    "battery": {
+      "capacity": 867
+    },
     "summaryEn": "Huawei WATCH GT6 Pro 46mm ATM-B29.",
     "unsure": [
       "popularity",
@@ -164390,8 +164409,12 @@
     ],
     "sources": [
       "https://vega.am/home-appliances/phones-and-gadgets/smart-watches/smart-watch-huawei-watch-gt6-pro-46mm-atm-b29-black-fluoroelastomer-strap-black-55020fwc.html",
-      "https://consumer.huawei.com/my/wearables/watch-gt6-pro/specs/"
-    ]
+      "https://consumer.huawei.com/my/wearables/watch-gt6-pro/specs/",
+      "https://m.gsmarena.com/huawei_watch_gt_6_pro_review-news-69885.php"
+    ],
+    "body": {
+      "weight": 55
+    }
   },
   {
     "id": "huawei-watch-gt6-46mm-atm-b19",
@@ -164419,7 +164442,9 @@
       "type": "AMOLED",
       "resolution": "466 x 466"
     },
-    "battery": {},
+    "battery": {
+      "capacity": 867
+    },
     "summaryEn": "Huawei WATCH GT6 46mm ATM-B19.",
     "unsure": [
       "popularity",
@@ -164433,7 +164458,10 @@
     "sources": [
       "https://vega.am/home-appliances/phones-and-gadgets/smart-watches/smart-watch-huawei-watch-gt6-46mm-atm-b19-green-woven-strap-silver-55020fwd.html",
       "https://consumer.huawei.com/en/wearables/watch-gt6/specs/"
-    ]
+    ],
+    "body": {
+      "weight": 51.3
+    }
   },
   {
     "id": "huawei-watch-gt6-41mm-ksu-b19",
@@ -164475,7 +164503,10 @@
     "sources": [
       "https://vega.am/home-appliances/phones-and-gadgets/smart-watches/smart-watch-huawei-watch-gt6-41mm-ksu-b19-purple-fluoroelastomer-strap-silver-55020fvu.html",
       "https://consumer.huawei.com/en/wearables/watch-gt6/specs/"
-    ]
+    ],
+    "body": {
+      "weight": 37.5
+    }
   },
   {
     "id": "huawei-watch-fit-4-pro-sya-b29",
@@ -164504,7 +164535,9 @@
       "type": "AMOLED",
       "resolution": "480 x 408"
     },
-    "battery": {},
+    "battery": {
+      "capacity": 400
+    },
     "summaryEn": "Huawei WATCH FIT 4 Pro SYA-B29.",
     "unsure": [
       "popularity",
@@ -164518,8 +164551,12 @@
     ],
     "sources": [
       "https://vega.am/home-appliances/phones-and-gadgets/smart-watches/smart-watch-huawei-watch-fit-4-pro-sya-b29-blue-fluoroelastomer-strap-blue-55020fah.html",
-      "https://consumer.huawei.com/en/wearables/watch-fit4-pro/specs/"
-    ]
+      "https://consumer.huawei.com/en/wearables/watch-fit4-pro/specs/",
+      "https://www.gsmarena.com/huawei_watch_fit_4_pro-14114.php"
+    ],
+    "body": {
+      "weight": 30.4
+    }
   },
   {
     "id": "sharp-sj-hbx470amci-hs2",
@@ -171491,8 +171528,12 @@
       "body.weight"
     ],
     "sources": [
-      "https://allsell.am/en/asus-vivobook-x512ja-211-vbgb"
-    ]
+      "https://allsell.am/en/asus-vivobook-x512ja-211-vbgb",
+      "https://www.91mobiles.com/asus-x512ja-ej852t-core-i5-10th-gen-8-gb-1-tb-windows-10-laptop-price-in-india-141033?ty=specs"
+    ],
+    "body": {
+      "weight": 1700
+    }
   },
   {
     "id": "dell-latitude-7410-i5-10310u",
@@ -171784,8 +171825,12 @@
     ],
     "sources": [
       "https://allsell.am/en/hp-omnibook-5-ai-16-af1015ci-ultra-7-255u-16gb-i-512gb-bg7h9ea-uuq",
-      "https://support.hp.com/hr-en/document/ish_11975128-11975172-16"
-    ]
+      "https://support.hp.com/hr-en/document/ish_11975128-11975172-16",
+      "https://www.hp.com/ie-en/products/laptops/product-details/product-specifications/2103040407"
+    ],
+    "body": {
+      "weight": 1770
+    }
   },
   {
     "id": "hp-omnibook-x-flip-16-as0003ci",
@@ -171983,8 +172028,12 @@
       "body.weight"
     ],
     "sources": [
-      "https://allsell.am/en/hp-probook-440-g8-intel-core-i7-8gb-i-256gb"
-    ]
+      "https://allsell.am/en/hp-probook-440-g8-intel-core-i7-8gb-i-256gb",
+      "https://support.hp.com/ph-en/document/c06955072"
+    ],
+    "body": {
+      "weight": 1380
+    }
   },
   {
     "id": "hp-probook-450-g10-8l0d6ua",
@@ -172075,8 +172124,12 @@
       "body.weight"
     ],
     "sources": [
-      "https://allsell.am/en/hp-probook-450-g8-i5-1135g7-28k98ut-aba"
-    ]
+      "https://allsell.am/en/hp-probook-450-g8-i5-1135g7-28k98ut-aba",
+      "https://support.hp.com/ph-en/document/c06934848"
+    ],
+    "body": {
+      "weight": 1740
+    }
   },
   {
     "id": "lenovo-ideapad-520-15ikb",
@@ -172118,8 +172171,12 @@
       "battery.capacity"
     ],
     "sources": [
-      "https://allsell.am/en/lenovo-ideapad-520-15ikb-8gb-i-1tb"
-    ]
+      "https://allsell.am/en/lenovo-ideapad-520-15ikb-8gb-i-1tb",
+      "https://laptopmedia.com/au/series/lenovo-ideapad-520-15/"
+    ],
+    "body": {
+      "weight": 2200
+    }
   },
   {
     "id": "lenovo-ideapad-slim-3-15abr8-82xm0123rk",
@@ -173456,7 +173513,8 @@
     "sources": [
       "https://redstore.am/en/product/cmf-by-nothing-buds-neo-black",
       "https://redstore.am/en/product/cmf-by-nothing-buds-neo-dark-blue",
-      "https://redstore.am/en/product/cmf-by-nothing-buds-neo-white"
+      "https://redstore.am/en/product/cmf-by-nothing-buds-neo-white",
+      "https://fonearena.com/blog/490220/cmf-buds-neo-review.html"
     ],
     "audio": {
       "form": "tws",
@@ -173473,7 +173531,10 @@
       "White"
     ],
     "released": "2026-08",
-    "summaryEn": "Budget ANC earbuds with up to 35 dB adaptive noise cancelling."
+    "summaryEn": "Budget ANC earbuds with up to 35 dB adaptive noise cancelling.",
+    "body": {
+      "weight": 4.5
+    }
   },
   {
     "id": "xiaomi-redmi-buds-8",
@@ -174690,7 +174751,10 @@
       "https://redstore.am/en/product/xiaomi-smart-band-11-glacier-silver",
       "https://redstore.am/en/product/xiaomi-smart-band-11-midnight-black",
       "https://redstore.am/en/product/xiaomi-smart-band-11-mystic-rose"
-    ]
+    ],
+    "body": {
+      "weight": 15.6
+    }
   },
   {
     "category": "watch",
@@ -175752,10 +175816,14 @@
     ],
     "sources": [
       "https://www.smartbox.am/en/shop/view/4097/",
-      "https://www.hp.com/ie-en/products/laptops/product-details/product-specifications/2101789903"
+      "https://www.hp.com/ie-en/products/laptops/product-details/product-specifications/2101789903",
+      "https://hp.com/bd-en/products/laptops/product-details/product-specifications/2101768789"
     ],
     "battery": {
       "capacity": 51
+    },
+    "body": {
+      "weight": 1300
     }
   },
   {
@@ -175846,8 +175914,12 @@
     ],
     "sources": [
       "https://www.smartbox.am/en/shop/view/4166/",
-      "https://support.hp.com/bg-en/document/ish_9862173-9862339-16"
-    ]
+      "https://support.hp.com/bg-en/document/ish_9862173-9862339-16",
+      "https://laptopmedia.com/?p=1545253"
+    ],
+    "body": {
+      "weight": 2310
+    }
   },
   {
     "id": "hp-omnibook-x-flip-14-fk0033dx",
@@ -177070,7 +177142,8 @@
     ],
     "sources": [
       "https://www.smartbox.am/en/shop/view/1854/",
-      "https://us.amazfit.com/collections/essential/products/amazfit-bip-5-unity"
+      "https://us.amazfit.com/collections/essential/products/amazfit-bip-5-unity",
+      "https://us.amazfit.com/products/amazfit-bip-5-unity"
     ],
     "display": {
       "size": 1.91
@@ -177080,7 +177153,8 @@
       "ip": "IP68"
     },
     "battery": {
-      "life": "11 days"
+      "life": "11 days",
+      "capacity": 300
     }
   },
   {
@@ -177865,13 +177939,15 @@
     ],
     "sources": [
       "https://www.smartbox.am/en/shop/view/3644/",
-      "https://www.mi.com/my/product/xiaomi-watch-s4-41mm/specs/"
+      "https://www.mi.com/my/product/xiaomi-watch-s4-41mm/specs/",
+      "https://www.mi.com/sg/product/xiaomi-watch-s4-41mm/specs"
     ],
     "display": {
       "size": 1.32
     },
     "battery": {
-      "life": "8 days"
+      "life": "8 days",
+      "capacity": 320
     },
     "body": {
       "weight": 32,
@@ -178323,13 +178399,15 @@
     ],
     "sources": [
       "https://www.smartbox.am/en/shop/view/3147/",
-      "https://www.mi.com/global/product/xiaomi-watch-s4/specs/"
+      "https://www.mi.com/global/product/xiaomi-watch-s4/specs/",
+      "https://www.mi.com/my/product/xiaomi-watch-s4/specs/"
     ],
     "display": {
       "size": 1.43
     },
     "battery": {
-      "life": "15 days"
+      "life": "15 days",
+      "capacity": 486
     },
     "body": {
       "weight": 44.5,
@@ -178945,8 +179023,12 @@
     ],
     "sources": [
       "https://www.bestbuy.com/site/questions/hp-omnibook-x-flip-2-in-1-14-2k-touchscreen-laptop-intel-core-ultra-5-322-2026-16gb-memory-512gb-ssd-atmospheric-blue/12970284",
-      "https://redstore.am/en/product/hp-omnibook-x-flip-14-kp0013dx"
-    ]
+      "https://redstore.am/en/product/hp-omnibook-x-flip-14-kp0013dx",
+      "https://nanoreview.net/en/laptop/hp-omnibook-x-flip-14-2026"
+    ],
+    "body": {
+      "weight": 1400
+    }
   },
   {
     "id": "lenovo-yoga-9i-2-in-1-gen-9-14",
@@ -179106,7 +179188,8 @@
       "life": "8 hours (24 with case)"
     },
     "body": {
-      "ip": "IPX4"
+      "ip": "IPX4",
+      "weight": 7.3
     },
     "variants": [
       {
@@ -179123,7 +179206,8 @@
       "popularity"
     ],
     "sources": [
-      "https://www.smartbox.am/en/shop/view/3820/"
+      "https://www.smartbox.am/en/shop/view/3820/",
+      "https://www.sony.ca/en/headphones/products/wf-1000xm4/features8"
     ]
   },
   {
@@ -179811,8 +179895,12 @@
     ],
     "sources": [
       "https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_7_2_in_1_14IPH11_Spec.pdf",
-      "https://allsell.am/en/lenovo-yoga-7-14iph11-ultra-5-8gb-i-512gb"
-    ]
+      "https://allsell.am/en/lenovo-yoga-7-14iph11-ultra-5-8gb-i-512gb",
+      "https://www.notebookcheck.net/Lenovo-Yoga-7-2-in-1-14IPH11.1309320.0.html"
+    ],
+    "body": {
+      "weight": 1380
+    }
   },
   {
     "id": "asus-vivobook-15-f1502va-sb96",
@@ -179854,8 +179942,12 @@
       "battery.capacity"
     ],
     "sources": [
-      "https://allsell.am/en/asus-vivobook-15-core-i9-16gb-i-1tb-f1502va-sb96"
-    ]
+      "https://allsell.am/en/asus-vivobook-15-core-i9-16gb-i-1tb-f1502va-sb96",
+      "https://www.asus.com/laptops/for-home/vivobook/vivobook-15-x1502/techspec"
+    ],
+    "body": {
+      "weight": 1700
+    }
   },
   {
     "id": "asus-vivobook-15-f1504ma-wb51",
@@ -180043,8 +180135,12 @@
       "battery.capacity"
     ],
     "sources": [
-      "https://redstore.am/en/product/hp-omnibook-3-16-by0299nr"
-    ]
+      "https://redstore.am/en/product/hp-omnibook-3-16-by0299nr",
+      "https://laptopmedia.com/?p=1849606"
+    ],
+    "body": {
+      "weight": 1640
+    }
   },
   {
     "id": "hp-omnibook-3-17-dg0099nr",
@@ -180086,8 +180182,12 @@
       "battery.capacity"
     ],
     "sources": [
-      "https://redstore.am/en/product/hp-omnibook-3-ai-17-dg0099nr"
-    ]
+      "https://redstore.am/en/product/hp-omnibook-3-ai-17-dg0099nr",
+      "https://m.media-amazon.com/images/I/A1KT7cKQL5L.pdf"
+    ],
+    "body": {
+      "weight": 2010
+    }
   },
   {
     "id": "dell-latitude-5450-ultra-5-135u",
@@ -180130,8 +180230,12 @@
       "battery.capacity"
     ],
     "sources": [
-      "https://appzone.am/en/Assortment/dell-latitude-5450/"
-    ]
+      "https://appzone.am/en/Assortment/dell-latitude-5450/",
+      "https://www.dell.com/en-au/shop/laptops/14-5450/spd/latitude-14-5450-laptop"
+    ],
+    "body": {
+      "weight": 1400
+    }
   },
   {
     "id": "honor-magicbook-x16-5301aplp-ryzen-5",
@@ -180173,8 +180277,12 @@
       "battery.capacity"
     ],
     "sources": [
-      "https://allsell.am/en/honor-magicbook-x16-goh-x-5301aplp-ryzen-5-16gb-i-1tb"
-    ]
+      "https://allsell.am/en/honor-magicbook-x16-goh-x-5301aplp-ryzen-5-16gb-i-1tb",
+      "https://www.honor.com/global/laptops/honor-magicbook-x16-amd-2025/"
+    ],
+    "body": {
+      "weight": 1740
+    }
   },
   {
     "id": "acer-aspire-go-15-ag15-21p-r42z",
@@ -180359,8 +180467,12 @@
     ],
     "sources": [
       "https://www.acer.com/",
-      "https://www.pixel.am/am/product/acer-aspire-a515-58p-54gh"
-    ]
+      "https://www.pixel.am/am/product/acer-aspire-a515-58p-54gh",
+      "https://www.acer.com/us-en/laptops/aspire/aspire-5-intel/pdp/NX.KJ0AA.002"
+    ],
+    "body": {
+      "weight": 1780
+    }
   },
   {
     "id": "acer-aspire-5-a515-58p-77h8",
@@ -180499,8 +180611,12 @@
     ],
     "sources": [
       "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-go-15-oled-e1504g/techspec/",
-      "https://www.pixel.am/am/product/asus-vivobook-e1504ga-l1496-oled"
-    ]
+      "https://www.pixel.am/am/product/asus-vivobook-e1504ga-l1496-oled",
+      "https://asus.com/de/laptops/for-home/vivobook/asus-vivobook-go-15-oled-e1504g/techspec"
+    ],
+    "body": {
+      "weight": 1630
+    }
   },
   {
     "id": "asus-vivobook-15-f1500ea-wb51",
@@ -180545,8 +180661,12 @@
     ],
     "sources": [
       "https://www.asus.com/",
-      "https://www.pixel.am/am/product/asus-vivobook-f1500ea-wb51"
-    ]
+      "https://www.pixel.am/am/product/asus-vivobook-f1500ea-wb51",
+      "https://asus.com/laptops/for-home/vivobook/vivobook-15-x1500-11th-gen-intel/techspec"
+    ],
+    "body": {
+      "weight": 1800
+    }
   },
   {
     "id": "asus-vivobook-15-f1502za-wh74",
@@ -180589,8 +180709,12 @@
     ],
     "sources": [
       "https://www.asus.com/",
-      "https://www.pixel.am/am/product/asus-vivobook-f1502za-wh74-touch"
-    ]
+      "https://www.pixel.am/am/product/asus-vivobook-f1502za-wh74-touch",
+      "https://www.asus.com/laptops/for-home/vivobook/vivobook-15-x1502/techspec"
+    ],
+    "body": {
+      "weight": 1700
+    }
   },
   {
     "id": "asus-vivobook-16-m1605xa-ryzen-9-7940hs",
@@ -180637,8 +180761,12 @@
     "sources": [
       "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-16-oled-m1605/techspec/",
       "https://www.pixel.am/am/product/asus-vivobook-m1605xa-mb059",
-      "https://www.pixel.am/am/product/asus-vivobook-m1605xa-mb088"
-    ]
+      "https://www.pixel.am/am/product/asus-vivobook-m1605xa-mb088",
+      "https://nanoreview.net/en/laptop/asus-vivobook-16-m1605"
+    ],
+    "body": {
+      "weight": 1880
+    }
   },
   {
     "id": "asus-vivobook-17-x1704za-au086",
@@ -180681,11 +180809,15 @@
     ],
     "sources": [
       "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-17-x1704/techspec/",
-      "https://www.pixel.am/am/product/asus-vivobook-x1704za-au086"
+      "https://www.pixel.am/am/product/asus-vivobook-x1704za-au086",
+      "https://asus.com/kr/laptops/for-home/vivobook/asus-vivobook-17-x1704/techspec"
     ],
     "colors": [
       "Quiet Blue"
-    ]
+    ],
+    "body": {
+      "weight": 2100
+    }
   },
   {
     "id": "asus-vivobook-go-14-e1404ga-n50",
@@ -180732,8 +180864,12 @@
     ],
     "sources": [
       "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-go-14-e1404g/techspec/",
-      "https://allsell.am/en/asus-vivobook-go-14-e1404ga-n504-n50-4gb-i-128gb-90nb0zw2-m015e0"
-    ]
+      "https://allsell.am/en/asus-vivobook-go-14-e1404ga-n504-n50-4gb-i-128gb-90nb0zw2-m015e0",
+      "https://www.asus.com/ph/laptops/for-home/vivobook/asus-vivobook-go-14-e1404g/"
+    ],
+    "body": {
+      "weight": 1300
+    }
   },
   {
     "id": "dell-inspiron-14-7420-2-in-1-i7-1255u",
@@ -180817,8 +180953,12 @@
     ],
     "sources": [
       "https://www.dell.com/support/manuals/en-us/vostro-16-5630-laptop/",
-      "https://www.pixel.am/am/product/dell-vostro-16-5630"
-    ]
+      "https://www.pixel.am/am/product/dell-vostro-16-5630",
+      "https://www.dell.com/en-au/work/shop/laptops/new-intel/spd/vostro-16-5630-laptop"
+    ],
+    "body": {
+      "weight": 1900
+    }
   },
   {
     "id": "dell-vostro-14-3430-i5-1335u",
@@ -180905,8 +181045,12 @@
     ],
     "sources": [
       "https://www.dell.com/support/manuals/en-in/inspiron-14-5441-laptop/",
-      "https://allsell.am/en/dell-inspiron-i5441-sx8685gry-pus-14-16gb-i-1tb"
-    ]
+      "https://allsell.am/en/dell-inspiron-i5441-sx8685gry-pus-14-16gb-i-1tb",
+      "https://www.notebookcheck.net/Dell-Inspiron-14-5441-now-available-for-899-with-new-Snapdragon-X-Plus-X1P-42-100-SoC.883655.0.html"
+    ],
+    "body": {
+      "weight": 1490
+    }
   },
   {
     "id": "hp-victus-15-fb1013dx",
@@ -180951,8 +181095,12 @@
     ],
     "sources": [
       "https://files.bbystatic.com/",
-      "https://www.pixel.am/am/product/hp-victus-15-fb1013dx-845a2ua"
-    ]
+      "https://www.pixel.am/am/product/hp-victus-15-fb1013dx-845a2ua",
+      "https://hp.com/bd-en/products/laptops/product-details/product-specifications/2101909792"
+    ],
+    "body": {
+      "weight": 2290
+    }
   },
   {
     "id": "hp-omnibook-x-flip-14-kc0013dx",
@@ -181002,8 +181150,12 @@
     "sources": [
       "https://compshop.am/",
       "https://gtelectronics.am/",
-      "https://allsell.am/en/hp-omnibook-x-flip-14-kc0013dx-16gb-i-512gb-d31mhua-aba"
-    ]
+      "https://allsell.am/en/hp-omnibook-x-flip-14-kc0013dx-16gb-i-512gb-d31mhua-aba",
+      "https://laptopmedia.com/?p=1849977"
+    ],
+    "body": {
+      "weight": 1400
+    }
   },
   {
     "id": "samsung-qe77s90hauxpy",
