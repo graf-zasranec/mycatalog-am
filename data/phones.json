@@ -174885,7 +174885,9 @@
         "priceAmd": 349000
       }
     ],
-    "battery": {},
+    "battery": {
+      "capacity": 50
+    },
     "summaryEn": "A 15.3-inch laptop with AMD Ryzen 7 170.",
     "unsure": [
       "popularity",
@@ -174894,11 +174896,15 @@
     ],
     "sources": [
       "https://allsell.am/en/lenovo-ideapad-slim-3-15arp10-ryzen-7-16gb-i-512gb-83k700tuus",
-      "https://psref.lenovo.com/detail/IdeaPad_Slim_3_15ARP10?M=83K700TUUS"
+      "https://psref.lenovo.com/detail/IdeaPad_Slim_3_15ARP10?M=83K700TUUS",
+      "https://psref.lenovo.com/Detail/IdeaPad/IdeaPad_Slim_3_15ARP10?M=83K700TUUS"
     ],
     "colors": [
       "Luna Grey"
-    ]
+    ],
+    "body": {
+      "weight": 1590
+    }
   },
   {
     "id": "dell-inspiron-15-3511-i7",
@@ -179686,7 +179692,9 @@
       "resolution": "1920x1200",
       "type": "IPS"
     },
-    "battery": {},
+    "battery": {
+      "capacity": 50
+    },
     "chipset": {
       "name": "Intel Core 5 320"
     },
@@ -179703,8 +179711,12 @@
     ],
     "sources": [
       "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IWC11_Spec.pdf",
-      "https://allsell.am/en/lenovo-ideapad-slim-3-core-5-8gb-i-256gb-15iwc11-83rr00lsus"
-    ]
+      "https://allsell.am/en/lenovo-ideapad-slim-3-core-5-8gb-i-256gb-15iwc11-83rr00lsus",
+      "https://psref.lenovo.com/Detail/IdeaPad/IdeaPad_Slim_3_15IWC11?M=83RR00LSUS"
+    ],
+    "body": {
+      "weight": 1590
+    }
   },
   {
     "id": "lenovo-ideapad-slim-3-15iwc11-83rr0000us",
@@ -179731,7 +179743,9 @@
       "resolution": "1920x1200",
       "type": "IPS"
     },
-    "battery": {},
+    "battery": {
+      "capacity": 50
+    },
     "chipset": {
       "name": "Intel Core 7 350"
     },
@@ -179748,8 +179762,12 @@
     ],
     "sources": [
       "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IWC11_Spec.pdf",
-      "https://allsell.am/en/lenovo-ideapad-slim-3-core-7-16gb-i-512gb-15iwc11-83rr0000us"
-    ]
+      "https://allsell.am/en/lenovo-ideapad-slim-3-core-7-16gb-i-512gb-15iwc11-83rr0000us",
+      "https://psref.lenovo.com/Detail/IdeaPad/IdeaPad_Slim_3_15IWC11?M=83RR0000US"
+    ],
+    "body": {
+      "weight": 1590
+    }
   },
   {
     "id": "lenovo-legion-5-15irx10-83ly00wvrk",
