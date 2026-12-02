@@ -52455,67 +52455,6 @@
     ]
   },
   {
-    "id": "xiaomi-a-43-2026",
-    "category": "tv",
-    "brand": "Xiaomi",
-    "name": "TV A 2026",
-    "tier": "budget",
-    "priceAmd": 157900,
-    "priceAmdMax": 339900,
-    "popularity": 50,
-    "accent": "#5C6470",
-    "display": {
-      "size": 43,
-      "type": "LED",
-      "resolution": "3840 x 2160",
-      "refresh": 60,
-      "hdr": "HDR10, HLG"
-    },
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 157900,
-        "size": 43
-      },
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 179900,
-        "size": 50
-      },
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 279900,
-        "size": 65
-      }
-    ],
-    "battery": {},
-    "summaryEn": "A 43-inch LED television.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Google TV",
-    "aliases": [
-      "A 43 2026",
-      "A 50 2026",
-      "A 65 2026"
-    ],
-    "connectivity": {
-      "bluetooth": "5.0",
-      "ports": "3× HDMI, eARC on HDMI 2 (43-inch 4K model)"
-    },
-    "sources": [
-      "https://eldorado.am/en/smart-tv-led-xiaomi-a-43-2026-l43mb-auru",
-      "https://www.mi.com/global/product/xiaomi-tv-a-43-2026/specs/",
-      "https://www.mi.com/global/support/faq/details/KA-569672/"
-    ],
-    "colors": [
-      "Black"
-    ]
-  },
-  {
     "id": "xiaomi-a-65-2025",
     "category": "tv",
     "brand": "Xiaomi",
@@ -52536,7 +52475,14 @@
       {
         "ram": null,
         "storage": null,
-        "priceAmd": 339900
+        "priceAmd": 132600,
+        "size": 43
+      },
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 235000,
+        "size": 65
       }
     ],
     "battery": {},
@@ -52558,60 +52504,6 @@
     "sources": [
       "https://www.mi.com/global/product/xiaomi-tv-a-65-2025/specs/",
       "https://www.mi.com/global/support/faq/details/KA-142681/"
-    ]
-  },
-  {
-    "id": "xiaomi-a-pro-43-2026",
-    "category": "tv",
-    "brand": "Xiaomi",
-    "name": "TV A Pro 2026",
-    "tier": "budget",
-    "priceAmd": 199900,
-    "priceAmdMax": 337900,
-    "popularity": 40,
-    "accent": "#5C6470",
-    "display": {
-      "size": 43,
-      "type": "LED",
-      "resolution": "3840 x 2160",
-      "refresh": 60
-    },
-    "variants": [
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 159900,
-        "size": 43
-      },
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 239900,
-        "size": 55
-      },
-      {
-        "ram": null,
-        "storage": null,
-        "priceAmd": 337900,
-        "size": 65
-      }
-    ],
-    "battery": {},
-    "summaryEn": "A 43-inch LED television.",
-    "unsure": [
-      "popularity"
-    ],
-    "os": "Google TV",
-    "aliases": [
-      "A Pro 43 2026",
-      "TV A Pro 55 2026 QLED",
-      "Xiaomi TV A Pro 55 2026 QLED (L55MB-APRU)"
-    ],
-    "sources": [
-      "https://www.mi.com/global/product/xiaomi-tv-a-pro-43-2026/specs/"
-    ],
-    "colors": [
-      "Black"
     ]
   },
   {
@@ -64349,7 +64241,10 @@
     "aliases": [
       "Xiaomi TV A Pro(L65MB-APME)(2026)",
       "Xiaomi TV A Pro(L43MB-APME)(2026)",
-      "Xiaomi A Pro 65 (L65MB-APRU)"
+      "Xiaomi A Pro 65 (L65MB-APRU)",
+      "A Pro 43 2026",
+      "TV A Pro 55 2026 QLED",
+      "Xiaomi TV A Pro 55 2026 QLED (L55MB-APRU)"
     ],
     "tier": "mid",
     "priceAmd": 149000,
@@ -64372,13 +64267,13 @@
       {
         "ram": null,
         "storage": null,
-        "priceAmd": 269900,
+        "priceAmd": 214200,
         "size": 55
       },
       {
         "ram": null,
         "storage": null,
-        "priceAmd": 369900,
+        "priceAmd": 337900,
         "size": 65
       },
       {
@@ -64415,7 +64310,10 @@
       "Xiaomi TV A(L65MB-AME)(2026)",
       "Xiaomi TV A(L65MA-AME)(2025)",
       "Xiaomi TV A(L55MB-AME)(2026)",
-      "Xiaomi TV A(L50MB-AME)(2026)"
+      "Xiaomi TV A(L50MB-AME)(2026)",
+      "A 43 2026",
+      "A 50 2026",
+      "A 65 2026"
     ],
     "tier": "mid",
     "priceAmd": 165000,
@@ -64426,7 +64324,26 @@
       {
         "ram": null,
         "storage": null,
-        "priceAmd": 165000
+        "priceAmd": 119000,
+        "size": 43
+      },
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 165000,
+        "size": 50
+      },
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 185000,
+        "size": 55
+      },
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 265200,
+        "size": 65
       }
     ],
     "display": {

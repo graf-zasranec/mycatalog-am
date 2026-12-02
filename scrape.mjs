@@ -1663,7 +1663,7 @@ if (process.argv[2] === '--selftest') {
     bad++; console.log('FAIL screenOf read a screen off a non-laptop');
   }
   // tablets and TVs sold in several screens under one product
-  const TAB = 'apple-ipad-air-11-m4', TV = 'xiaomi-a-43-2026';
+  const TAB = 'apple-ipad-air-11-m4', TV = 'xiaomi-tv-a-pro';   // xiaomi-a-43-2026 merged into xiaomi-tv-a (2 Dec)
   for (const [txt, id, want] of [['iPad Air 13 M4 128GB WiFi 2026 Blue', TAB, 13], ['Apple iPad Pro 11/M5/ WIFI/256gb Black', TAB, 11],
       ['Apple iPad Pro 12.9 M2 128GB Cell SpaceGray', TAB, 12.9], ['iPad Air 11 128GB Wi-Fi 2024 Purple', TAB, 11],
       ['iPad Air M4 128GB', TAB, undefined], ['Fire HD 10 Kids 32GB/11Gen', TAB, undefined],
