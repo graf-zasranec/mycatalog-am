@@ -918,7 +918,7 @@ const ruShops = n => n % 10 === 1 && n % 100 !== 11 ? 'магазине' : 'ма
 const L = {
   hy: { locale: 'hy_AM', from: a => `${a}-ից`,
     desc: (a, n) => n ? `Գինը՝ ${a}-ից, ${n} խանութի գների համեմատություն Better.am-ում։` : 'Այս պահին հայկական խանութներում առկա չէ։',
-    title: n => `${n}: գինը Հայաստանում | Better.am`,
+    title: n => `${n} գին Երևանում | Better.am`,   // 2 Dec keyword research: people search "<model> gin" / "<model> yerevan"
     lead: (n, lo, k, hi, low) => `${n}-ի գինը Հայաստանում՝ ${lo}-ից, ${k} խանութում։${hi ? ` Ամենաթանկ առաջարկը՝ ${hi}։` : ''}${low ? ` Վերջին 30 օրվա ամենացածր գինը՝ ${low}։` : ''}`,
     go: 'Համեմատել Better.am-ում', prices: 'Գները խանութներում', th: ['Խանութ', 'Տարբերակ', 'Գին'], gb: 'ԳԲ', tb: 'ՏԲ',
     specs: 'Հիմնական բնութագրեր', sk: ['Էկրան', 'Պրոցեսոր', 'Մարտկոց', 'Քաշ', 'Թողարկում'], hz: 'Հց', mah: 'մԱժ', g: 'գ',
@@ -930,7 +930,7 @@ const L = {
     blog: 'Բլոգ', bdesc: 'Հոդվածներ գների, համեմատման և տեխնիկայի ընտրության մասին։', read: 'Կարդալ Better.am-ում', sources: 'Աղբյուրներ՝ ' },
   ru: { locale: 'ru_RU', from: a => `от ${a}`,
     desc: (a, n) => n ? `Цена от ${a}, сравнение цен в ${n} ${ruShops(n)} на Better.am.` : 'Сейчас нет в продаже в магазинах Армении.',
-    title: n => `${n}: цена в Армении | Better.am`,
+    title: n => `${n}: цена в Ереване | Better.am`,
     lead: (n, lo, k, hi, low) => `Цена ${n} в Армении — от ${lo} в ${k} ${ruShops(k)}.${hi ? ` Самое дорогое предложение — ${hi}.` : ''}${low ? ` Самая низкая цена за 30 дней — ${low}.` : ''}`,
     go: 'Сравнить на Better.am', prices: 'Цены в магазинах', th: ['Магазин', 'Вариант', 'Цена'], gb: 'ГБ', tb: 'ТБ',
     specs: 'Основные характеристики', sk: ['Экран', 'Процессор', 'Аккумулятор', 'Вес', 'Выход'], hz: 'Гц', mah: 'мА·ч', g: 'г',
@@ -942,7 +942,7 @@ const L = {
     blog: 'Блог', bdesc: 'Статьи о ценах, сравнении и выборе техники.', read: 'Читать на Better.am', sources: 'Источники: ' },
   en: { locale: 'en_US', from: a => `from ${a}`,
     desc: (a, n) => n ? `From ${a}, prices compared across ${n} shop${n === 1 ? '' : 's'} on Better.am.` : 'Not currently sold in Armenian shops.',
-    title: n => `${n}: price in Armenia | Better.am`,
+    title: n => `${n} price in Armenia, Yerevan | Better.am`,
     lead: (n, lo, k, hi, low) => `${n} price in Armenia: from ${lo} at ${k} shop${k === 1 ? '' : 's'}.${hi ? ` The most expensive offer is ${hi}.` : ''}${low ? ` Lowest price in the last 30 days: ${low}.` : ''}`,
     go: 'Compare on Better.am', prices: 'Prices in shops', th: ['Shop', 'Version', 'Price'], gb: 'GB', tb: 'TB',
     specs: 'Key specs', sk: ['Display', 'Chip', 'Battery', 'Weight', 'Released'], hz: 'Hz', mah: 'mAh', g: 'g',
@@ -953,7 +953,7 @@ const L = {
     facts: (c, cp, w, k, lo, hi, s) => `Cheapest: ${c} at ${cp}. Most widely sold: ${w} (${k} shop${k === 1 ? '' : 's'}). Prices ${lo}–${hi} across ${s} shop${s === 1 ? '' : 's'}.`, others: 'Other brands: ',
     blog: 'Blog', bdesc: 'Articles on prices, comparing and choosing tech.', read: 'Read on Better.am', sources: 'Sources: ' },
 };
-const DESC = (p, l = 'hy') => nameOf(p) + '. ' + L[l].desc(amd(bestOf(p)), shopsOf(p));
+const DESC = (p, l = 'hy') => nameOf(p) + '. ' + L[l].desc(amd(bestOf(p)), shopsOf(p)) + (l === 'hy' ? ` ${nameOf(p)} gin Yerevan.` : '');
 const homeListLD = lang => ({ ...SEO.ld, itemListElement: SEO.ld.itemListElement.map(entry => {
   const p = phones.find(p => entry.item.url === SITE + 'p/' + p.id + '/');
   return { ...entry, item: { ...entry.item, ...(p ? { description: DESC(p, lang) } : {}) } };
