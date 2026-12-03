@@ -4093,8 +4093,8 @@ function bxScheduleRotation(home) {
 // Top tile (owner 2 Dec): the 3 biggest deals, then the LA Solar ad, then (phones, New Year) the Secret Santa gifts,
 // one slide at a time. Same box: only the content fades. A different kind of slide (ad, gifts) fades the whole
 // tile out and the new one in - never two on screen at once (no ghosting).
-// owner 3 Dec: LA Solar's own banners per language (v2 text; their revised copy may follow)
-const AD_SLIDES=[{img:l=>`/images/ads/la-solar-1074x576-${l}.webp`,wide:l=>`/images/ads/la-solar-1376x320-${l}.webp`,alt:'LA Solar',alts:{hy:'LA Solar՝ ձեռք բեր հիմա, մինչև գարուն ոչինչ մի վճարիր',ru:'LA Solar: купите сейчас, до весны ничего не платите',en:'LA Solar: buy now, pay nothing until spring'},url:l=>`https://lasolar.am/${l}/quote/?utm_source=better.am&utm_medium=banner&utm_campaign=home-top`}];
+// owner 3 Dec: LA Solar's own banners per language (v2 text; revised Russian files 3 Dec evening; ?v busts caches)
+const AD_SLIDES=[{img:l=>`/images/ads/la-solar-1074x576-${l}.webp?v=2`,wide:l=>`/images/ads/la-solar-1376x320-${l}.webp?v=2`,alt:'LA Solar',alts:{hy:'LA Solar՝ ձեռք բեր հիմա, մինչև գարուն ոչինչ մի վճարիր',ru:'LA Solar: купите сейчас, до весны ничего не платите',en:'LA Solar: buy now, pay nothing until spring'},url:l=>`https://lasolar.am/${l}/quote/?utm_source=better.am&utm_medium=banner&utm_campaign=home-top`}];
 function bxAdTop(){const a=AD_SLIDES[0],l=['hy','ru','en'].includes(st.lang)?st.lang:'hy';return `<a class="bx-summary bx-adtop" href="${esc(a.url(l))}" target="_blank" rel="sponsored noopener" data-ad="${esc(a.alt)}"><img src="${esc(a.wide(l))}" width="1376" height="320" alt="${esc(a.alts[l])}" decoding="async"><span class="ad-tag">${esc(({hy:'Գովազդ',ru:'Реклама',en:'Ad'})[st.lang]||'Ad')}</span></a>`;}
 // owner 2 Dec: on desktop the top-right slot switches LA Solar ad <-> Secret Santa, like the deal pictures (offset by 3 s)
 let SIDE_TIMER=0;
