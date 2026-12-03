@@ -78408,6 +78408,55 @@
     ]
   },
   {
+    "id": "asus-vivobook-s16-m3607ga-ds79",
+    "category": "laptop",
+    "brand": "ASUS",
+    "name": "Vivobook S16 M3607GA-DS79 Ryzen AI 7 445",
+    "aliases": [
+      "Asus Vivobook S16 Ryzen AI 7 32GB I 1TB M3607GA-DS79",
+      "Vivobook S16 M3607GA-DS79",
+      "M3607GA-DS79"
+    ],
+    "tier": "upper-mid",
+    "year": 2026,
+    "priceAmd": 545000,
+    "priceAmdMax": 545000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "display": {
+      "size": 16,
+      "resolution": "1920x1200"
+    },
+    "chipset": {
+      "name": "AMD Ryzen AI 7 445"
+    },
+    "graphics": {
+      "name": "AMD Radeon Graphics",
+      "type": "integrated"
+    },
+    "variants": [
+      {
+        "ram": 32,
+        "storage": 1024,
+        "priceAmd": 545000
+      }
+    ],
+    "battery": {},
+    "connectivity": {
+      "wifi": "Wi-Fi 6",
+      "bluetooth": "5.4",
+      "ports": "USB-C 3.2 Gen 1 (DisplayPort, Power Delivery), USB 3.2 Gen 1, HDMI, 3.5 mm headphone/mic jack"
+    },
+    "os": "Windows 11 Home",
+    "summaryEn": "A 16-inch laptop with AMD Ryzen AI 7 445, 32 GB RAM and 1 TB storage.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://allsell.am/en/asus-vivobook-s16-ryzen-ai-7-32gb-i-1tb-m3607ga-ds79"
+    ]
+  },
+  {
     "id": "asus-vivobook-x1504va-bq4172-i5-120u",
     "category": "laptop",
     "brand": "ASUS",
@@ -93373,6 +93422,94 @@
     ],
     "colors": [
       "Silver"
+    ]
+  },
+  {
+    "id": "lenovo-legion-24-10",
+    "category": "monitor",
+    "brand": "Lenovo",
+    "name": "Legion 24-10 (68C4GAC4EU)",
+    "aliases": [
+      "Lenovo Legion 23.8″ 24-10 68C4GAC4EU",
+      "Legion 24-10 68C4GAC4EU",
+      "68C4GAC4EU"
+    ],
+    "tier": "budget",
+    "priceAmd": 73400,
+    "priceAmdMax": 73400,
+    "popularity": 40,
+    "accent": "#2A2B30",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 73400
+      }
+    ],
+    "display": {
+      "size": 23.8,
+      "resolution": "1920x1080",
+      "refresh": 240,
+      "type": "IPS",
+      "brightness": 300
+    },
+    "battery": {},
+    "connectivity": {
+      "ports": "HDMI, DisplayPort"
+    },
+    "summaryEn": "A 23.8-inch Full HD IPS gaming monitor at 240 Hz with 0.5 ms (MPRT) response.",
+    "unsure": [
+      "popularity"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "sources": [
+      "https://allsell.am/en/lenovo-legion-23-8-24-10-68c4gac4eu"
+    ]
+  },
+  {
+    "id": "lenovo-legion-27-10",
+    "category": "monitor",
+    "brand": "Lenovo",
+    "name": "Legion 27-10 (68C5GAC4EU)",
+    "aliases": [
+      "Lenovo Legion 27″ 27-10 68C5GAC4EU",
+      "Legion 27-10 68C5GAC4EU",
+      "68C5GAC4EU"
+    ],
+    "tier": "budget",
+    "priceAmd": 91400,
+    "priceAmdMax": 91400,
+    "popularity": 40,
+    "accent": "#2A2B30",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 91400
+      }
+    ],
+    "display": {
+      "size": 27,
+      "resolution": "1920x1080",
+      "refresh": 240,
+      "type": "IPS",
+      "brightness": 300
+    },
+    "battery": {},
+    "connectivity": {
+      "ports": "HDMI, DisplayPort, 3.5 mm audio out"
+    },
+    "summaryEn": "A 27-inch Full HD IPS gaming monitor at 240 Hz with 0.5 ms (MPRT) response and built-in speakers.",
+    "unsure": [
+      "popularity"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "sources": [
+      "https://allsell.am/en/lenovo-legion-27-27-10-68c5gac4eu"
     ]
   },
   {
