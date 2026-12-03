@@ -1277,6 +1277,8 @@ a.store:hover .nm{color:var(--brand)}
 .orow.nolink{cursor:default}
 .orow.nolink:hover{background:transparent}
 .orow.nolink.best:hover{background:var(--good-soft)}
+/* owner 3 Dec: on tablets the name column was too narrow for "Shop + Suspicious" on one line */
+@media (min-width:761px) and (max-width:1180px){.orow{grid-template-columns:30px minmax(0,2.3fr) minmax(0,1fr) minmax(96px,auto) 108px auto;gap:12px}}
 @media (max-width:760px){
   .orow{grid-template-columns:28px 1fr auto;row-gap:3px;padding:13px 14px}
   .orow .vr{grid-column:2/-1;order:3}
