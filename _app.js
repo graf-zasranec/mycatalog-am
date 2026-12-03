@@ -1474,7 +1474,7 @@ function paintChrome() {
     + `<a href="#/contact" ${h === '/contact' ? 'aria-current="page"' : ''}>${esc(t('nav.coop'))}</a>`;
   paintCmpCount();
   $('#foot').innerHTML = `<b>Better.am</b>${updatedOn() ? `<span>${esc(x('updated'))} ${esc(updatedOn())}</span>` : ''}<span class="ft-note">${esc(NOTSHOP[st.lang] || NOTSHOP.en)}</span>`
-    + `<span class="ft-links"><a href="#/contact">${esc(t('nav.contact'))}</a><a href="#/privacy">${esc(t('nav.privacy'))}</a><a href="#/terms">${esc(t('nav.terms'))}</a>${typeof window.gtag === 'function' ? `<button type="button" class="analytics-settings" data-analytics-settings>${({hy:'Վիճակագրության կարգավորումներ',ru:'Настройки статистики',en:'Analytics settings'})[st.lang]}</button>` : ''}</span>`;
+    + `<span class="ft-links"><a href="/${st.lang === 'hy' ? '' : st.lang + '/'}about/">${({hy:'Մեր մասին',ru:'О нас',en:'About'})[st.lang]}</a><a href="/${st.lang === 'hy' ? '' : st.lang + '/'}contact/">${esc(t('nav.contact'))}</a><a href="/${st.lang === 'hy' ? '' : st.lang + '/'}privacy/">${esc(t('nav.privacy'))}</a><a href="/${st.lang === 'hy' ? '' : st.lang + '/'}terms/">${esc(t('nav.terms'))}</a>${typeof window.gtag === 'function' ? `<button type="button" class="analytics-settings" data-analytics-settings>${({hy:'Վիճակագրության կարգավորումներ',ru:'Настройки статистики',en:'Analytics settings'})[st.lang]}</button>` : ''}</span>`;
 }
 // The compare bar is gone: picking a product goes straight to the comparison, so a second copy
 // of the same list pinned over the page was doing nothing but covering the last row. The header
