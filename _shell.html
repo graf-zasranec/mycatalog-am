@@ -1854,8 +1854,7 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
  body.has-compare-selection{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
  .compare-selection{bottom:max(14px,env(safe-area-inset-bottom))}
  .mbar{position:relative!important;top:auto!important}
- body.mbar-up .mbar{position:sticky!important;top:var(--bx-header-height,57px)!important}
- body.mbar-up .mbar{animation:mbar-in .28s cubic-bezier(.2,.8,.2,1)}
+
  @keyframes mbar-in{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
  @media(prefers-reduced-motion:reduce){body.mbar-up .mbar{animation:none}}
  .pcard{padding:6px}
@@ -2279,6 +2278,18 @@ html.nyear:not(.ny-home) .ny-snow{display:none}
 /* Year after a product name: plain text in the name's own size, weight and line, only the colour differs (owner, 2026-12-03). */
 .ny:not(.sz),.ny.cur:not(.sz),.pname .ny:not(.sz),.pcard h2 .ny:not(.sz),.pcard .pbody h2 .ny:not(.sz),.dl-n .ny:not(.sz),.sg-n .ny:not(.sz),.cwt b .ny:not(.sz),.cname .ny:not(.sz),.spot-c .ny:not(.sz){display:inline;height:auto;margin-left:.25em;padding:0!important;border:0;border-radius:0;background:none!important;box-shadow:none!important;font:inherit!important;font-variant-numeric:tabular-nums;letter-spacing:inherit;vertical-align:baseline!important;color:var(--muted)!important}
 .spot-c .ny:not(.sz){color:var(--ink-2)!important}
+/* Suspicious price on a card: a yellow "!" on the photo's bottom-left, the words stay on the product page (owner, 2026-12-03). */
+.pshot .suspi{position:absolute;left:8px;bottom:8px;z-index:2;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#F6D25C;color:#3D2E00;font-weight:800;font-size:14px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+@media (max-width:800px){.pshot .suspi.wg{left:36px}}
+/* Phones: the header hides on a scroll down and comes back on a scroll up; nothing else floats (owner, 2026-12-03). */
+@media(max-width:800px){.topnav{transition:transform .25s cubic-bezier(.2,.8,.2,1)}body.hdr-hide .topnav{transform:translateY(-100%)}@media(prefers-reduced-motion:reduce){.topnav{transition:none}}}
+/* Offer row tags: one wrapping row with gaps, so "checked" starts on the shop name's edge on every line (owner, 2026-12-03). */
+.orow .vr:has(>i){display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.orow .vr>i{margin-left:0!important}
+/* Phones: the header follows the page again (New Year had made it scroll away) and hides on a scroll down. */
+@media(max-width:800px){html.nyear .topnav,.topnav{position:sticky;top:0}}
+/* A long model code waits on phone cards; the product page and search keep it (owner, 2026-12-03). */
+@media(max-width:800px){.pcard h2 .pcode,.dl-n .pcode{display:none}}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>

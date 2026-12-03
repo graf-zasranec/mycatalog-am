@@ -308,7 +308,7 @@ const fromShops = n => st.lang === 'hy' ? n + ' խանութից'
 const PHONE = matchMedia('(max-width:640px)');
 const hint = () => (PHONE.matches && x('searchShort')) || t('nav.search_placeholder');
 PHONE.addEventListener('change', () => { const q = document.getElementById('q'); if (q) q.placeholder = hint(); });
-// Apple and Samsung model names already say the brand - "iPhone 17 Pro", not "Apple iPhone 17 Pro".
+// Apple and Samsung phone names already say the brand - "iPhone 17 Pro", not "Apple iPhone 17 Pro".
 // The brand is still searchable; see the query test below, which adds p.brand back in.
 const BARE_BRAND = new Set(['apple', 'samsung']);
 // A tag after the name: the launch year for phones, tablets, watches and headphones - which
@@ -329,8 +329,25 @@ function nameTag(p, scr) {
   }
   return '';
 }
-const fullName = p => (BARE_BRAND.has(p.brand.toLowerCase()) || p.name.toLowerCase().startsWith(p.brand.toLowerCase()))
-  ? p.name : p.brand + ' ' + p.name;
+// Every name shows its brand except smartphones (owner, 2026-12-03: "Samsung" was missing on a vacuum),
+// and reads brand, product type, then code: "VCC5251V3R Vacuum Cleaner" -> "Samsung Vacuum Cleaner VCC5251V3R".
+const TYPE_LAST = /^(\S*\d\S*)\s+((?:Cordless |Robot |Canister |Wet and Dry |Smart |Stick |Handheld |Pocket )?(?:Vacuum Cleaner|Vacuum|Coffee Maker|Coffee Machine|Air Fryer|Garment Steamer|Hair ?[Dd]ryer|Earphones|Air Purifier|Hair Straightener|Straightener|Kettle|Blender|Toaster|Steam Iron|Iron|Microwave|Mixer|Juicer|Trimmer|Shaver|Epilator))$/;
+const typeFirst = n => { const m = TYPE_LAST.exec(n); return m ? [m[2], m[1]] : [n, '']; };
+const nameParts = p => {
+  const [body, code] = typeFirst(p.name);
+  const bare = p.category === 'phone' && BARE_BRAND.has(p.brand.toLowerCase());
+  return [bare || body.toLowerCase().startsWith(p.brand.toLowerCase()) ? body : p.brand + ' ' + body, code];
+};
+const fullName = p => nameParts(p).filter(Boolean).join(' ');
+// A card has two short lines: a long name drops its code there, the product page and search keep it.
+const cardName = p => {
+  const [b, c] = nameParts(p), full = fullName(p);
+  if (full.length <= 28) return full;
+  return c ? b : full.replace(/\s*\([A-Z0-9][A-Z0-9\/\-]{5,}\)$/, '');
+};
+// The card keeps the dropped code in a span that only phone-width cards hide (desktop cards have room).
+const cardNameHTML = p => { const full = fullName(p), short = cardName(p);
+  return short === full ? esc(full) : esc(short) + `<span class="pcode">${esc(full.slice(short.length))}</span>`; };
 const money = n => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ');
 const amd = n => `${money(n)}<span class="d"> ֏</span>`;
 const relDate = s => s ? s.slice(5) + '.' + s.slice(0, 4) : '—';
@@ -1865,14 +1882,14 @@ function card(p, giftGuide) {
         aria-label="${esc(t('detail.add_compare'))}: ${esc(fullName(p))}">
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       <img class="pimg" src="${THUMB(p.id)}" ${thumbSet(p.id, CARD_IMAGE_SIZE)} alt="${esc(fullName(p))}" width="480" height="480" loading="lazy" decoding="async">
-      ${cdotsHTML(p)}
+      ${cdotsHTML(p)}${rows.length && !giftOffer && suspicious(p, cheapest) ? `<span class="suspi${isGift(p) ? ' wg' : ''}" role="img" title="${esc(SUSP_L[st.lang] || SUSP_L.en)}" aria-label="${esc(SUSP_L[st.lang] || SUSP_L.en)}">!</span>` : ''}
     </div>
     <div class="pbody">
-      <h2><a href="#/p/${esc(p.id)}">${esc(fullName(p))}</a>${nameTag(p)}</h2>
-      <span class="product-brand">${esc(p.brand)}</span>
+      <h2><a href="#/p/${esc(p.id)}">${cardNameHTML(p)}</a>${nameTag(p)}</h2>
+      ${fullName(p).toLowerCase().startsWith(p.brand.toLowerCase()) ? '' : `<span class="product-brand">${esc(p.brand)}</span>`}
       <ul class="sc">${cardFacts(p, v).map(fx => `<li>${fx}</li>`).join('')}</ul>
       <div class="pfoot"><span class="pprice num">${amd(giftOffer?.price ?? catalogPrice(p))}
-        <span class="price-shop">${rows.length ? esc(shopName(rows[0][0])) : esc(x('estimated'))}${rows.length && suspicious(p, cheapest) ? `<br>${suspTag()}` : ''}</span></span>
+        <span class="price-shop">${rows.length ? esc(shopName(rows[0][0])) : esc(x('estimated'))}</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></div>
       ${rest.length ? `<ul class="poffers">${rest.map(([sh, pr]) =>
         `<li><span>${esc(shopName(sh))}</span><b class="num">${money(pr)} ֏</b></li>`).join('')}${
@@ -1967,7 +1984,7 @@ function dealCard(d, isSpot) {
   return `<a class="dl${isSpot ? ' is-spot' : ''}" href="#/p/${esc(p.id)}">
     <span class="dl-im"><img src="${THUMB(p.id)}" ${thumbSet(p.id, '(max-width:640px) 30vw, 150px')} alt="" width="480" height="480" loading="lazy" decoding="async"></span>
     <small>${esc(cfg)}</small>
-    <span class="dl-n">${esc(p.name)}${nameTag(p)}</span>
+    <span class="dl-n">${cardNameHTML(p)}${nameTag(p)}</span>
     <span class="dl-p num">${amd(d.lo)}</span>
     <span class="dl-at">${esc(shopName(d.loShop))} · ${esc(nx(d.shops || shopCount(offersFor(p)), 'shops'))}</span>
     ${tail}</a>`;
@@ -4251,17 +4268,17 @@ document.addEventListener('keydown', e => {
   const langs = document.getElementById('langs');
   if (langs?.classList.contains('open')) { langs.classList.remove('open'); langs.querySelector('.lang-btn')?.focus(); }
 });
-window.addEventListener('hashchange', () => { document.body.classList.remove('mbar-up'); if (location.hash !== '#/search') document.body.classList.remove('srch-open'); });
+window.addEventListener('hashchange', () => { document.body.classList.remove('mbar-up', 'hdr-hide'); if (location.hash !== '#/search') document.body.classList.remove('srch-open'); });
 // Filters/Sort bar on phones: hide while scrolling down, show again on any scroll up (owner 23 Nov).
 { let lastY = window.scrollY;
   window.addEventListener('scroll', () => {
     const y = window.scrollY, b = document.body;
     b.classList.toggle('scrolled', b.classList.contains('scrolled') ? y > 8 : y > 90); // hysteresis: the header shrinking moved the page under the 40px line and it flickered (owner 29 Nov) // phone header slims down once the page scrolls (owner 23 Nov)
-    if (!matchMedia('(max-width:800px)').matches) { b.classList.remove('mbar-up'); lastY = y; return; }
+    if (!matchMedia('(max-width:800px)').matches) { b.classList.remove('mbar-up', 'hdr-hide'); lastY = y; return; }
     // the opened search bar folds away on scroll down unless someone is typing in it
     if (y > lastY + 6 && b.classList.contains('srch-open') && location.hash !== '#/search' && document.activeElement?.id !== 'q') b.classList.remove('srch-open');
-    // Filters bar: in its own place while scrolling down; sticks under the header only on a scroll up (owner 23 Nov)
-    if (y > lastY + 6) b.classList.remove('mbar-up'); else if (y < lastY - 24) b.classList.add('mbar-up'); // 24: ignore the 16 px jump when the header slims
+    // Filters/Sort no longer float (owner, 2026-12-03): only the header comes back on a scroll up and goes on a scroll down
+    if (y > lastY + 6 && y > 120 && !b.classList.contains('srch-open')) b.classList.add('hdr-hide'); else if (y < lastY - 24 || y <= 120) b.classList.remove('hdr-hide'); // 24: ignore the 16 px jump when the header slims
     if (y > lastY + 6 || y < lastY - 24) lastY = y;
   }, { passive: true }); }
 render();
