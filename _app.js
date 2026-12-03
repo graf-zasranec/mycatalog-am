@@ -14,6 +14,7 @@ function canonicalLinks(root = document) {
     if ((m = route.match(/^#\/p\/([^/]+)$/)) && byId(m[1])) path = 'p/' + m[1] + '/';
     else if ((m = route.match(/^#\/c\/([^/]+)$/)) && DATA.some(p => catOf(p) === m[1])) path = 'c/' + m[1] + '/';
     else if (route === '#/blog') path = 'b/';
+    else if ((m = route.match(/^#\/blog\/page\/(\d+)$/))) path = 'b/page/' + m[1] + '/';
     else if ((m = route.match(/^#\/blog\/([^/]+)$/)) && BLOG.some(b => b.id === m[1])) path = 'b/' + m[1] + '/';
     if (path !== null) { a.dataset.route = route; a.setAttribute('href', pre + path); }
   }
@@ -2776,14 +2777,24 @@ function postBody(list, giftGuide) {
   }
   return html + (inList ? '</ul>' : '');
 }
-function blogView() {
-  return `<div class="shell"><div class="navrow">${backLink('#/', t('nav.catalog'))}</div>
-    <header class="bl-hd"><h1>${esc(t('nav.blog'))}</h1><p>${esc(x('blogSub'))}</p></header>
-    <div class="bl-grid">${BLOG.map((a, i) => { const T = postText(a); return `<a class="bl-card${i ? '' : ' first'}" href="#/blog/${esc(a.id)}">
-      ${a.cover ? `<span class="bl-im"><img src="${esc(a.cover.replace(/\.webp$/, '-card.webp'))}" alt="" loading="lazy" decoding="async"></span>` : ''}
-      <time class="bl-d num" datetime="${esc(a.date)}">${a.news ? esc(({hy:'Նորություն',ru:'Новости',en:'News'})[st.lang]||'News') + ' · ' : ''}${esc(dmy(a.date))}</time>
-      <h2>${esc(T.title)}</h2><p>${LIVE(esc(T.lead))}</p>
-      <span class="bl-go">${esc(x('readL'))} →</span></a>`; }).join('')}</div></div>`;
+// owner 3 Dec: a professional news index - the newest story big with its picture beside the title,
+// the rest as rows (picture left, title right), and numbered pages; static b/ and b/page/N/ match it
+const BL_PER = 13;
+const blKick = a => `${a.news ? esc(({hy:'Նորություն',ru:'Новости',en:'News'})[st.lang]||'News') + ' · ' : ''}${esc(dmy(a.date))}`;
+function blogView(page = 1) {
+  const pages = Math.max(1, Math.ceil((BLOG.length - 1) / BL_PER)); page = Math.min(Math.max(1, page), pages);
+  const top = page === 1 ? BLOG[0] : null, rows = BLOG.slice(1 + (page - 1) * BL_PER, 1 + page * BL_PER);
+  const card = a => a.cover ? a.cover.replace(/\.webp$/, '-card.webp') : '';
+  const T0 = top && postText(top);
+  const pg = n => n === 1 ? '#/blog' : '#/blog/page/' + n;
+  return `<div class="shell"><div class="nl-wrap"><div class="navrow">${backLink('#/', t('nav.catalog'))}</div>
+    <header class="nl-hd"><h1>${esc(t('nav.blog'))}${page > 1 ? ` <span class="nl-pn">· ${page}</span>` : ''}</h1><p>${esc(x('blogSub'))}</p></header>
+    ${top ? `<a class="nl-top" href="#/blog/${esc(top.id)}">${top.cover ? `<span class="nl-im"><img src="${esc(top.cover)}" alt="${esc(T0.title)}" width="1600" height="900" decoding="async" fetchpriority="high"></span>` : ''}
+      <span class="nl-tx"><time class="nl-k num" datetime="${esc(top.date)}">${blKick(top)}</time><h2>${esc(T0.title)}</h2><p>${LIVE(esc(T0.lead))}</p><span class="nl-go">${esc(x('readL'))} →</span></span></a>` : ''}
+    <ul class="nl-list">${rows.map(a => { const T = postText(a); return `<li><a class="nl-row" href="#/blog/${esc(a.id)}">${a.cover ? `<span class="nl-im"><img src="${esc(card(a))}" alt="${esc(T.title)}" width="800" height="450" loading="lazy" decoding="async"></span>` : '<span class="nl-im"></span>'}
+      <span class="nl-tx"><time class="nl-k num" datetime="${esc(a.date)}">${blKick(a)}</time><h2>${esc(T.title)}</h2><p>${LIVE(esc(T.lead))}</p></span></a></li>`; }).join('')}</ul>
+    ${pages > 1 ? `<nav class="nl-pg" aria-label="Pages">${page > 1 ? `<a href="${pg(page - 1)}" aria-label="←">←</a>` : ''}${Array.from({ length: pages }, (_, i) => i + 1).map(n => n === page ? `<span aria-current="page">${n}</span>` : `<a href="${pg(n)}">${n}</a>`).join('')}${page < pages ? `<a href="${pg(page + 1)}" aria-label="→">→</a>` : ''}</nav>` : ''}
+  </div></div>`;
 }
 function postView(a) {
   const T = postText(a), cta = a.cta && /^#\//.test(a.cta.href) ? a.cta : null;
@@ -3485,9 +3496,9 @@ function render(keepScroll) {
   else if (h === '/how') { main.innerHTML = howView(); document.title = (HOW_T[st.lang] || HOW_T.en)[0] + ' | Better.am'; window.scrollTo(0, 0); }
   else if (h === '/contact') { main.innerHTML = docView('contact', ['p1', 'p2']); document.title = t('contact.title') + ' | Better.am'; window.scrollTo(0, 0); }
   else if (h === '/blog' || h.startsWith('/blog/')) {
-    const a = h.startsWith('/blog/') && BLOG.find(b => b.id === h.slice(6));
-    main.innerHTML = a ? postView(a) : blogView();
-    document.title = (a ? (a[st.lang] || a.en).title : t('nav.blog')) + ' | Better.am';
+    const a = h.startsWith('/blog/') && BLOG.find(b => b.id === h.slice(6)), bp = +(h.match(/^\/blog\/page\/(\d+)$/) || [])[1] || 1;
+    main.innerHTML = a ? postView(a) : blogView(bp);
+    document.title = (a ? (a[st.lang] || a.en).title : t('nav.blog') + (bp > 1 ? ' · ' + bp : '')) + ' | Better.am';
     window.scrollTo(0, 0);
   }
   // owner 3 Dec: a Secret Santa budget opens the whole catalogue under that price - the home grid without the top tiles

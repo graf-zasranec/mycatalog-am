@@ -1052,6 +1052,37 @@ details.more{margin-top:16px}details.more summary{display:inline-flex;align-item
 .upd{font-size:13px;color:var(--muted);margin:18px 0 40px}
 .ft{border-top:1px solid var(--line);margin-top:40px;padding-block:22px;font-size:14px;color:var(--muted)}.ft>div{display:flex;flex-wrap:wrap;gap:0 18px}.ft a{display:inline-flex;align-items:center;min-height:40px;color:var(--body);text-decoration:none}.ft a:hover{color:var(--text)}
 a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.nl-wrap,nav.bc:has(+ .nl-wrap){max-width:1080px;margin-inline:auto}
+.nl-hd{margin:18px 0 26px}
+.nl-hd h1{font-size:clamp(28px,8.5vw,56px);overflow-wrap:normal;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0}
+.nl-hd h1 .nl-pn{color:var(--muted);font-weight:700}
+.nl-hd p{color:var(--muted);font-size:15px;line-height:1.5;margin:10px 0 0}
+.nl-top{display:grid;gap:18px;padding-bottom:30px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}
+.nl-tx{display:block;min-width:0}
+.nl-k{display:block;font-weight:600;font-size:12px;line-height:1.4;font-family:var(--mono,var(--ui));color:var(--save-fg,var(--dp-fg,var(--brand)))}
+.nl-top h2{font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.12;margin:8px 0 12px;overflow-wrap:break-word}
+.nl-top p{color:var(--body);font-size:16px;line-height:1.6;margin:0 0 16px;max-width:60ch}
+.nl-go{font-weight:700;font-size:15px;color:var(--save-fg,var(--dp-fg,var(--brand)))}
+.nl-im{display:block;overflow:hidden;aspect-ratio:16/9;border-radius:12px;background:var(--shot,var(--surface2))}
+.nl-top .nl-im{border-radius:18px}
+.nl-im img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nl-top:hover .nl-im img,.nl-row:hover .nl-im img{transform:scale(1.03)}
+.nl-top:hover h2,.nl-row:hover h2{color:var(--save-fg,var(--dp-fg,var(--brand)))}
+.nl-list{list-style:none;margin:0;padding:0}
+.nl-list>li{border-bottom:1px solid var(--line)}
+.nl-row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center;padding:20px 0;color:var(--text);text-decoration:none}
+.nl-row h2{font-size:20px;font-weight:750;letter-spacing:-.015em;line-height:1.28;margin:5px 0 6px;overflow-wrap:break-word}
+.nl-row p{color:var(--body);font-size:15px;line-height:1.55;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nl-pg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:32px 0 48px}
+.nl-pg a,.nl-pg span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:50px;font-weight:700;font-size:15px;color:var(--text);text-decoration:none}
+.nl-pg a:hover{border-color:var(--text)}
+.nl-pg [aria-current]{background:var(--text);border-color:var(--text);color:var(--bg)}
+@media (min-width:900px){.nl-top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}}
+@media (max-width:640px){.nl-hd{margin:12px 0 18px}.nl-top{gap:14px;padding-bottom:22px}.nl-top .nl-im{border-radius:14px}.nl-top p{font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .nl-row{grid-template-columns:118px minmax(0,1fr);gap:14px;padding:14px 0}.nl-im{border-radius:10px}
+  .nl-row h2{font-size:16px;line-height:1.3;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.nl-row p{display:none}}
+@media (max-width:340px){.nl-row{grid-template-columns:92px minmax(0,1fr);gap:12px}.nl-row h2{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.nl-im img{transition:none}.nl-top:hover .nl-im img,.nl-row:hover .nl-im img{transform:none}}
 @media (prefers-reduced-motion:reduce){.cd{transition:none}.cd:hover{transform:none}}</style>`;
 // The same logo, menu, languages and footer as the app. A visitor from Google lands on these pages,
 // and they used to look like a different site with no way onward (audit, 2026-11-07).
@@ -1544,15 +1575,29 @@ if (BLOG.length) for (const lang of LANGS) {
   const R1 = pre ? '../../' : '../', R2 = '../' + R1;     // back to the root from b/ and from b/<id>/
   const bUrl = `${home}b/`;
   fs.mkdirSync(`${pre}b`, { recursive: true });
-  writePage(`${pre}b/index.html`, HEAD({ title: `${t.blog} | Better.am`, desc: t.bdesc, url: bUrl, img: SITE + SEO.img,
-    ld: [crumbs([['Better.am', SITE + app], [t.blog, bUrl]])], lang, path: 'b/' }) + `
+  // owner 3 Dec: lead story big with its picture beside the title, the rest as rows, 13 a page (same as _app.js)
+  const PER = 13, pages = Math.max(1, Math.ceil((BLOG.length - 1) / PER)), PG_W = { hy: 'էջ', ru: 'страница', en: 'page' }[lang];
+  const kick = a => `${a.news ? NEWS_W[lang] + ' · ' : ''}${a.date.split('-').reverse().join('.')}`;
+  for (let page = 1; page <= pages; page++) {
+    const dir = page === 1 ? `${pre}b/` : `${pre}b/page/${page}/`, url = page === 1 ? bUrl : `${bUrl}page/${page}/`;
+    const R = page === 1 ? R1 : '../../' + R1, up = page === 1 ? '' : '../../';   // to the root, and back to b/
+    const top = page === 1 ? BLOG[0] : null, rows = BLOG.slice(1 + (page - 1) * PER, 1 + page * PER);
+    const im = (a, big) => a.cover && fs.existsSync(a.cover) ? `<span class="nl-im"><img src="${R}${big ? a.cover : a.cover.replace(/\.webp$/, '-card.webp')}" alt="${esc(a[lang].title)}" width="${big ? 1600 : 800}" height="${big ? 900 : 450}"${big ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></span>` : '<span class="nl-im"></span>';
+    const href = n => n === 1 ? up || './' : `${up}page/${n}/`;
+    fs.mkdirSync(dir, { recursive: true });
+    writePage(`${dir}index.html`, HEAD({ title: `${t.blog}${page > 1 ? ` · ${PG_W} ${page}` : ''} | Better.am`, desc: t.bdesc, url, img: SITE + SEO.img,
+      ld: [crumbs([['Better.am', SITE + app], [t.blog, bUrl]])], lang, path: page === 1 ? 'b/' : `b/page/${page}/` }) + `
 ${TOP(lang, 'b/')}
-<nav class="bc" aria-label="Breadcrumb"><a href="${R1}${app}">Better.am</a> › <span>${t.blog}</span></nav>
-<main>
-<h1>${t.blog}</h1>
-<ul class="pg">${BLOG.map(a => `<li><a class="cd" href="${a.id}/">${a.cover && fs.existsSync(a.cover) ? `<span class="ph bc16"><img src="${R1}${a.cover}" alt="${esc(a[lang].title)}" width="1200" height="630" loading="lazy" decoding="async"></span>` : ''}<b>${esc(a[lang].title)}</b><span class="sh">${a.news ? NEWS_W[lang] + ' · ' : ''}${a.date.split('-').reverse().join('.')}</span></a></li>`).join('\n')}</ul>
+<nav class="bc" aria-label="Breadcrumb"><a href="${R}${app}">Better.am</a> › ${page === 1 ? `<span>${t.blog}</span>` : `<a href="${up}">${t.blog}</a> › <span>${PG_W} ${page}</span>`}</nav>
+<main class="nl-wrap">
+<header class="nl-hd"><h1>${t.blog}${page > 1 ? ` <span class="nl-pn">· ${page}</span>` : ''}</h1><p>${t.bdesc}</p></header>
+${top ? `<a class="nl-top" href="${top.id}/">${im(top, true)}<span class="nl-tx"><time class="nl-k" datetime="${top.date}">${kick(top)}</time><h2>${esc(top[lang].title)}</h2><p>${LIVE(esc(top[lang].lead))}</p><span class="nl-go">${t.read.replace(/ .*/, '')} →</span></span></a>` : ''}
+<ul class="nl-list">${rows.map(a => `<li><a class="nl-row" href="${up}${a.id}/">${im(a, false)}<span class="nl-tx"><time class="nl-k" datetime="${a.date}">${kick(a)}</time><h2>${esc(a[lang].title)}</h2><p>${LIVE(esc(a[lang].lead))}</p></span></a></li>`).join('\n')}</ul>
+${pages > 1 ? `<nav class="nl-pg" aria-label="${PG_W}">${page > 1 ? `<a href="${href(page - 1)}" rel="prev" aria-label="←">←</a>` : ''}${Array.from({ length: pages }, (_, i) => i + 1).map(n => n === page ? `<span aria-current="page">${n}</span>` : `<a href="${href(n)}">${n}</a>`).join('')}${page < pages ? `<a href="${href(page + 1)}" rel="next" aria-label="→">→</a>` : ''}</nav>` : ''}
 </main>${FOOT(lang)}</body></html>
 `);
+    if (page > 1) sitemapRows.push([url, BLOG[1 + (page - 1) * PER].date, 0.4]);
+  }
   sitemapRows.push([bUrl, BLOG[0].date, 0.6]);
   // an article taken out of data/blog.json takes its page with it, or the old url stays live
   // The checked output pruner below removes obsolete index pages after generation.
