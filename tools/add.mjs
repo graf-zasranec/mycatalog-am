@@ -200,6 +200,8 @@ for (const r of rows) {
   // family table as a laptop, which is exactly the trap a family table sets.
   if (/\bbackpack\b|\bbag\b|\bbriefcase\b|\bpouch\b|\bearphones?\b|\bmotherboard\b|\bSoC\b|\bLGA ?\d/i.test(r.name))
     { refused.push(['accessory', r]); continue; }
+  // owner 3 Dec 2026: Hisense glass-lid ice-cream display freezers (FC-xxDD4...) removed, never re-add
+  if (/\bFC-?\d+DD4/i.test(r.name)) { refused.push(['owner rejected', r]); continue; }
   // This catalogue carries new stock only. "iPhone 16 Pro 2SIM USED" says so on the shelf.
   if (/\bused\b|\bsecond[- ]?hand\b|\brefurb\w*\b|\bopen ?box\b|б\/у|օգտագործված/i.test(r.name))
     { refused.push(['second-hand', r]); continue; }
