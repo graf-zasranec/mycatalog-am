@@ -2781,7 +2781,7 @@ function blogView() {
     <header class="bl-hd"><h1>${esc(t('nav.blog'))}</h1><p>${esc(x('blogSub'))}</p></header>
     <div class="bl-grid">${BLOG.map((a, i) => { const T = postText(a); return `<a class="bl-card${i ? '' : ' first'}" href="#/blog/${esc(a.id)}">
       ${a.cover ? `<span class="bl-im"><img src="${esc(a.cover.replace(/\.webp$/, '-card.webp'))}" alt="" loading="lazy" decoding="async"></span>` : ''}
-      <time class="bl-d num" datetime="${esc(a.date)}">${esc(dmy(a.date))}</time>
+      <time class="bl-d num" datetime="${esc(a.date)}">${a.news ? esc(({hy:'Նորություն',ru:'Новости',en:'News'})[st.lang]||'News') + ' · ' : ''}${esc(dmy(a.date))}</time>
       <h2>${esc(T.title)}</h2><p>${LIVE(esc(T.lead))}</p>
       <span class="bl-go">${esc(x('readL'))} →</span></a>`; }).join('')}</div></div>`;
 }
@@ -2789,7 +2789,7 @@ function postView(a) {
   const T = postText(a), cta = a.cta && /^#\//.test(a.cta.href) ? a.cta : null;
   return `<div class="shell"><div class="navrow">${backLink('#/blog', x('allPosts'))}</div>
     <article class="post">
-      <time class="bl-d num" datetime="${esc(a.date)}">${esc(dmy(a.date))}</time>
+      <time class="bl-d num" datetime="${esc(a.date)}">${a.news ? esc(({hy:'Նորություն',ru:'Новости',en:'News'})[st.lang]||'News') + ' · ' : ''}${esc(dmy(a.date))}</time>
       <h1>${esc(T.title)}</h1>
       <p class="post-lead">${LIVE(esc(T.lead))}</p>
       ${a.cover ? `<img class="post-cover" src="${esc(a.cover)}" alt="${esc(T.title)}" decoding="async" fetchpriority="high">` : ''}

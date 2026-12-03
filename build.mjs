@@ -1080,6 +1080,14 @@ const CAT_NOUN = {
   monitor: { hy: "Մոնիտորների", ru: "Мониторы", en: "Monitor" },
   camera: { hy: "Ֆոտոխցիկների", ru: "Фотоаппараты", en: "Camera" },
   speaker: { hy: "Բարձրախոսների", ru: "Колонки", en: "Speaker" },
+  // owner 3 Dec (SEO): price-led titles for the other categories that get impressions ("coffee machine" at position 7)
+  coffee: { hy: "Սուրճի մեքենաների", ru: "Кофемашины", en: "Coffee machine" },
+  smartglasses: { hy: "Խելացի ակնոցների", ru: "Умные очки", en: "Smart glasses" },
+  drone: { hy: "Դրոնների", ru: "Дроны", en: "Drone" },
+  haircare: { hy: "Ֆենների և վարսահարդարիչների", ru: "Фены и стайлеры", en: "Hair dryer and styler" },
+  projector: { hy: "Պրոյեկտորների", ru: "Проекторы", en: "Projector" },
+  desktop: { hy: "Համակարգիչների", ru: "Компьютеры", en: "Desktop computer" },
+  purifier: { hy: "Օդի մաքրիչների", ru: "Очистители воздуха", en: "Air purifier" },
 };
 const CAT_GUIDE = {
   headphones: {
@@ -1259,6 +1267,7 @@ const SECTIONS_H = { hy: 'Բաժիններ', ru: 'Разделы', en: 'Sections
 const RU_APPLE_PRICES = new Set(['apple-macbook-pro-14-m5', 'apple-macbook-neo-13', 'apple-iphone-duo', 'apple-ipad-a16']);
 const ruAppleLinks = cat => phones.filter(p => RU_APPLE_PRICES.has(p.id) && (!cat || catOf(p) === cat) && lowNow(p.id, true) != null)
   .map(p => `<a href="/ru/p/${p.id}/">${esc(nameOf(p))} — от ${amd(lowNow(p.id, true))}</a>`).join('');
+const NEWS_W = { hy: 'Նորություն', ru: 'Новости', en: 'News' };
 const SECTION_N = { hy: n => `${n} մոդել`, ru: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'модель' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'модели' : 'моделей'}`, en: n => `${n} model${n === 1 ? '' : 's'}` };
 const DEAL_LINK = { hy: 'Զեղչեր', ru: 'Скидки', en: 'Deals' };
 const cats = [...new Set(phones.map(catOf))];
@@ -1541,7 +1550,7 @@ ${TOP(lang, 'b/')}
 <nav class="bc" aria-label="Breadcrumb"><a href="${R1}${app}">Better.am</a> › <span>${t.blog}</span></nav>
 <main>
 <h1>${t.blog}</h1>
-<ul class="pg">${BLOG.map(a => `<li><a class="cd" href="${a.id}/">${a.cover && fs.existsSync(a.cover) ? `<span class="ph bc16"><img src="${R1}${a.cover}" alt="${esc(a[lang].title)}" width="1200" height="630" loading="lazy" decoding="async"></span>` : ''}<b>${esc(a[lang].title)}</b><span class="sh">${a.date.split('-').reverse().join('.')}</span></a></li>`).join('\n')}</ul>
+<ul class="pg">${BLOG.map(a => `<li><a class="cd" href="${a.id}/">${a.cover && fs.existsSync(a.cover) ? `<span class="ph bc16"><img src="${R1}${a.cover}" alt="${esc(a[lang].title)}" width="1200" height="630" loading="lazy" decoding="async"></span>` : ''}<b>${esc(a[lang].title)}</b><span class="sh">${a.news ? NEWS_W[lang] + ' · ' : ''}${a.date.split('-').reverse().join('.')}</span></a></li>`).join('\n')}</ul>
 </main>${FOOT(lang)}</body></html>
 `);
   sitemapRows.push([bUrl, BLOG[0].date, 0.6]);
@@ -1550,7 +1559,7 @@ ${TOP(lang, 'b/')}
   for (const a of BLOG) {
     const A = a[lang], url = `${bUrl}${a.id}/`;
     const articleImage = a.cover && fs.existsSync(a.cover) ? a.cover : fs.existsSync(`images/blog/${a.id}.jpg`) ? `images/blog/${a.id}.jpg` : null;
-    const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: A.title, description: A.lead,
+    const ld = [{ '@context': 'https://schema.org', '@type': a.news ? 'NewsArticle' : 'Article', headline: A.title, description: A.lead,
       datePublished: a.date, ...(A.body.some(s => s.startsWith('!items:')) ? {} : { dateModified: a.modified || a.date }), inLanguage: lang, url, mainEntityOfPage: url,
       ...(articleImage ? { image: SITE + articleImage } : {}),
       author: { '@type': 'Organization', name: 'Better.am', url: SITE },
