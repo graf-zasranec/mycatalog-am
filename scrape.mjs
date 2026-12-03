@@ -1466,6 +1466,25 @@ if (process.argv[2] === '--selftest') {
     if (got !== want) { bad++; console.log(`FAIL SIM fallback for ${id} at ${shop}: ${got}, expected ${want}`); }
   }
 
+  for (const [want, id, txt] of [[false, 'apple-iphone-17-pro-max', 'iphone-17-pro-max-256-gb-silver-mfym4af-a'],
+    [false, 'apple-iphone-18-pro', 'APPLE iPhone 18 Pro (A3714) (MJRP4ZD/A)'], [true, 'apple-iphone-17', 'iPhone 17 A3258'],
+    [true, 'apple-iphone-air', 'iPhone Air 256GB'], [undefined, 'apple-iphone-17-pro', 'iPhone 17 Pro 256GB Silver'],
+    [undefined, 'apple-iphone-16', 'MYE73ZD/A']]) {
+    const got = appleCodeSim(txt, id);
+    if (got !== want) { bad++; console.log(`FAIL appleCodeSim ${txt}: ${got}, expected ${want}`); }
+  }
+
+  { const h = '{\\"attribute_id\\":19,\\"attribute_name\\":\\"SIM card quantity\\",\\"attribute_value\\":\\"1 SIM + eSIM\\"}';
+    if (redstoreSim(h) !== '1 SIM + eSIM' || simBuild('iPhone 17 (1 SIM + eSIM)') !== false || simBuild('iPhone 17 (2 eSIM)') !== true) { bad++; console.log('FAIL redstoreSim'); } }
+
+  for (const [want, id, txt, cols] of [['Pistachio', 'kitchenaid-5ksb4026', 'Blender KitchenAid 5KSB4026EPT', ['White', 'Pistachio']],
+    ['Stainless', 'electrolux-esa47210', 'Dishwasher Electrolux ESA47210SX', ['White', 'Stainless']],
+    ['White', 'asus-vz27ehf-90lm07b0-b01470', 'Monitor Asus VZ27EHF-W 90LM07B0-B02470', ['Black', 'White']],
+    ['Cream', 'marshall-acton-iii', 'Marshall Acton III Gream', ['Black', 'Cream']], [null, 'kitchenaid-5kfc0516', '5KFC0516EBY', ['Black Matte']]]) {
+    const got = makerCodeColour(txt, id, cols);
+    if (got !== want) { bad++; console.log(`FAIL makerCodeColour ${txt}: ${got}, expected ${want}`); }
+  }
+
   // a capacity with no unit at all, and the model numbers that must not be read as one
   const capCases = [[256, 'iPHONE 17 256 Lavander ESIM'], [512, 'Galaxy S25 512 Black'],
     [null, 'Samsung Galaxy A56 5G'], [null, 'Redmi Note 13 Pro'], [null, 'Apple Watch 44']];
@@ -1891,6 +1910,7 @@ if (process.argv[2] === '--selftest') {
     ['https://allsell.am/en/iphone-17-pro-256', '/'],
     ['https://allsell.am/en/samsung-galaxy-s26-ultra-256-512-12gb', '/'],
   ]) { const c = slugConfig(u), got = `${c.ram ?? ''}/${c.storage ?? ''}`; if (got !== want) { bad++; console.log(`FAIL slugConfig ${u} got ${got} want ${want}`); } }
+  if (bracketAliasColour('Samsung Galaxy S26 FE 256GB (Light Green)', 'samsung-galaxy-s26-fe') !== 'Pistachio') { bad++; console.log('FAIL bracketAliasColour'); }
   if (aliasColour('google-pixel-11', 'Dark Green') !== 'Pistachio' || aliasColour('google-pixel-11', 'Nope') !== null) { bad++; console.log('FAIL aliasColour'); }
   // hand-row colour lists (Notebook Centre picker): mapped names only, unmapped -> one blank row
   {
@@ -1934,6 +1954,10 @@ function redstoreCash(html, sku, price) {
   if (price > 0 && price < 5000 && cash >= 5000 && cash === price * 1000) return cash;
   return cash >= 5000 && cash < price && cash > price * 0.8 ? cash : price;
 }
+function redstoreSim(html) {
+  const m = String(html || '').replace(/\\"/g, '"').match(/"attribute_name":"SIM card quantity","attribute_value":"([^"]{1,30})"/);
+  return m ? m[1] : null;
+}
 async function crawlLd(urls, cap = 6, names = {}) {
   const out = [], per = {};
   // How many of these urls this will actually ask for, said before it starts asking. REDstore's
@@ -1969,7 +1993,10 @@ async function crawlLd(urls, cap = 6, names = {}) {
     const p = ldProduct(html), o = ldOffer(p);
     if (!o) continue;
     const price = redstoreCash(html, p.sku, Math.round(Number(o.price)));
-    const title = clean(p.name || '');
+    // REDstore names the build in its own spec field ("1 SIM + eSIM" / "2 eSIM"); it rides in the
+    // title so the eSIM post-pass, which re-reads title+url, keeps it (2026-12-04).
+    const simSpec = redstoreSim(html);
+    const title = clean(p.name || '') + (simSpec && !/sim/i.test(p.name || '') ? ` (${simSpec})` : '');
     // The url only decides which pages are worth fetching; what the shop CALLS the thing is in
     // the title, and every other adapter reads both. REDstore slugs the Tab S8 and the Tab S8+
     // alike as "tab-s8", and the plus tablet's price landed on the plain one.
@@ -2101,6 +2128,12 @@ function extraRam(o) {
 // Other makers put the colour code in the model number too (28 Nov 2026):
 // Kenwood KZM35.000GR / HMP30.A0WH / FDP23.380GY, De'Longhi ECAM320.60.B / EC685.M,
 // Sony WH-1000XM6/BME / WH-CH720N/BCE, Canon "EOS R50 BK". Only onto the product's own colours.
+// Mobile Centre writes the colour in brackets, "Galaxy S26 FE 256GB (Light Green)": a shop word
+// that only data/color-aliases.json can turn into the catalogue's name (Pistachio), 2026-12-04.
+function bracketAliasColour(title, id) {
+  for (const m of String(title || '').matchAll(/\(([^()]{2,30})\)/g)) { const c = typeof aliasColour === 'function' ? aliasColour(id, m[1].trim()) : null; if (c) return c; }
+  return null;
+}
 function makerCodeColour(text, id, colors) {
   if (!colors || !colors.length) return null;
   const t = String(text || ''), hit = new Set();
@@ -2110,6 +2143,10 @@ function makerCodeColour(text, id, colors) {
   else if (/^de-longhi-/.test(id)) take(/\b(?:EC|ECAM|EXAM|ETAM)\d{3,4}(?:\.\d{2})?\.(B|M|W|R)\b/gi, { b: 'Black', m: 'Metal', w: 'White', r: 'Red' });
   else if (/^sony-/.test(id)) take(/\/(B)(?:ME|CE|M|C)\b/g, { b: 'Black' });
   else if (/^canon-/.test(id)) take(/\b(BK|WH)\b/g, { bk: 'Black', wh: 'White' });
+  else if (/^kitchenaid-/.test(id)) take(/\b5K[A-Z]{2,3}\d{4}E(PT|BM|AC|WH|ER|CU)\b/gi, { pt: 'Pistachio', bm: 'Black Matte', ac: 'Almond Cream', wh: 'White', er: 'Empire Red', cu: 'Contour Silver' });
+  else if (/^electrolux-/.test(id)) take(/\b[A-Z]{2,3}\d{5}S(X|W)\b/g, { x: 'Stainless', w: 'White' });
+  else if (/^asus-vz/.test(id)) take(/\bVZ\d{2}[A-Z]{2,4}-(W)\b/g, { w: 'White' });
+  else if (/^marshall-/.test(id)) take(/\b(Gream)\b/gi, { gream: 'Cream' }); // Eldorado's spelling
   if (hit.size !== 1) return null;
   const c = [...hit][0];
   return colors.find(x => x.toLowerCase() === c.toLowerCase()) || (c === 'Grey' && colors.find(x => x === 'Gray')) || null;
@@ -2151,6 +2188,7 @@ const enrich = o => ({
     ?? (o.image ? colorFromImage(o.image, (phoneById[o.id] || {}).colors) : null)
     ?? jblSkuColour(o.title + ' ' + String(o.url || '').split('/').pop(), o.id, (phoneById[o.id] || {}).colors)
     ?? makerCodeColour(o.title, o.id, (phoneById[o.id] || {}).colors)
+    ?? bracketAliasColour(o.title, o.id)
     ?? colorWords(urlWords(o.url))
 });
 
@@ -2734,7 +2772,9 @@ const SHOPS = {
         // not on sale - iPhone 17, most MacBooks - which this used to skip, so iStore priced 10
         // models out of the hundreds it sells. ".price text-muted" is the struck-through old one.
         const price = priceAfter(html, 'class="price is-action"') || priceAfter(html, 'class="price "');
-        const title = clean((html.match(/<title>([^<|]*)/) || [])[1] || '');
+        // the part number after the "|" says the region build (MFYP4HX/A = nano-SIM + eSIM), see appleCodeSim
+        const part = (html.match(/<title>[^<|]*\|\s*([A-Z0-9]{5,8}\/A)\b/) || [])[1];
+        const title = clean((html.match(/<title>([^<|]*)/) || [])[1] || '') + (part ? ` ${part}` : '');
         if (!price || !title) continue;
         if (!safeUrl(u)) continue;
         out.push({ id, price, storage: storageOf(title) ?? storageOf(u), title, url: u,
@@ -3913,6 +3953,21 @@ for (const [id, list] of Object.entries(offers)) {
 
 // Owner rules, 2026-11-27: every Samsung phone sold here is the Nano-SIM build; VLV only sells the
 // Nano-SIM build unless its title says eSIM (simBuild already turns "eSIM" into true).
+// Apple's own model tables (support.apple.com/108044, specs pages, checked 2026-12-04): the A-number or the
+// part-number region says which build a page sells. "Other countries" A-numbers and the AF/HX/ZD part
+// numbers (paired with them on Vega's pages) have a nano-SIM tray; US/Gulf/Japan numbers are eSIM-only;
+// iPhone Air is eSIM-only everywhere.
+function appleCodeSim(text, id) {
+  const APPLE_TRAY_A = new Set(['A3520', 'A3523', 'A3526', 'A3634', 'A3714', 'A3717', 'A3720', 'A3521', 'A3524', 'A3527', 'A3635', 'A3715', 'A3718', 'A3721']);
+  const APPLE_ESIM_A = new Set(['A3258', 'A3519', 'A3256', 'A3522', 'A3257', 'A3525', 'A3575', 'A3472', 'A3713', 'A3473', 'A3716', 'A3447', 'A3719', 'A3260', 'A3516', 'A3517', 'A3518']);
+  if (!/^apple-iphone-(1[7-9]|air|duo)/.test(id || '')) return undefined;
+  if (/^apple-iphone-air/.test(id)) return true;
+  const t = String(text || '').toUpperCase();
+  for (const a of t.match(/\bA3\d{3}\b/g) || []) { if (APPLE_TRAY_A.has(a)) return false; if (APPLE_ESIM_A.has(a)) return true; }
+  if (/\b[A-Z0-9]{4,5}(AF|HX|ZD)[\/-]?A\b/.test(t)) return false;
+  if (/\b[A-Z0-9]{4,5}LL[\/-]?A\b/.test(t)) return true;
+  return undefined;
+}
 function shopSimRule(o, phone) {
   if (o.esim !== undefined || !phone || phone.category !== 'phone') return o.esim;
   if (phone.brand === 'Google') return undefined;
@@ -3921,7 +3976,7 @@ function shopSimRule(o, phone) {
   if (phone.brand !== 'Apple') return false;
   // Owner, 2026-11-28: iPhone 16 and older pages that name no build are the Nano-SIM build here.
   if (phone.brand === 'Apple' && /^apple-iphone-(1[0-6]e?|se)\b/.test(phone.id)) return false;
-  return undefined;
+  return appleCodeSim(`${o.title || ''} ${o.url || ''}`, phone.id);
 }
 for (const list of Object.values(offers)) for (const o of list) { const e = shopSimRule(o, phoneById[o.id]); if (e !== undefined) o.esim = e; }
 let simDropped = 0;

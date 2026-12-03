@@ -388,7 +388,9 @@ is(app.colorPhoto({id:'test-single-main',colors:['Black']}, 'Black'), null, 'a c
 delete stub.COLORIMG['test-single-main'];
 const xboxPhotoProduct = phones.find(p => p.id === 'xbox-series-x');
 const galaxyChoice = app.chooseConfig(xboxPhotoProduct, {...app.initialConfig(xboxPhotoProduct),color:'White'},'storage',2048);
-is(galaxyChoice.color, 'Black', 'choosing 2TB moves an unavailable White finish to a verified Black offer');
+// live-data check: only meaningful while a shop prices the 2TB Black (REDstore dropped its price 2026-12-04)
+if ((prices.offers['xbox-series-x'] || []).some(o => o.storage === 2048 && o.color === 'Black' && o.inStock !== false))
+  is(galaxyChoice.color, 'Black', 'choosing 2TB moves an unavailable White finish to a verified Black offer');
 
 /* --- retailer colours belong to their exact storage and RAM configuration --- */
 {
