@@ -1,4 +1,5 @@
 import {requiredSpecFields} from './spec-gaps.mjs';
+const SMALL=new Set(['headphones','watch','drone','accessory']);
 export function catalogueProblems(products, offers={}) {
   const known=new Set(products.map(p=>p.id)), problems=[];
   for(const p of products){
@@ -8,6 +9,9 @@ export function catalogueProblems(products, offers={}) {
     }
     const capacity=p.battery?.capacity;
     if(capacity!=null&&(!Number.isFinite(capacity)||capacity<=0))problems.push(`${p.id}: invalid battery capacity`);
+    // The page prints body.weight in grams; 2.5 from a shop's "2.5 kg" read as "2.5 g" on 44 products (Dec 2026).
+    const weight=p.body?.weight;
+    if(Number.isFinite(weight)&&weight<60&&!SMALL.has(p.category)&&!(p.category==='camera'&&weight>30)&&!(p.category==='powerbank'&&weight>=60))problems.push(`${p.id}: body.weight ${weight} looks like kilograms, store grams`);
   }
   for(const [id,rows]of Object.entries(offers)){
     if(!known.has(id))problems.push(`${id}: unknown offer bucket`);

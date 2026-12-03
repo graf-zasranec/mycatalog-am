@@ -6,6 +6,8 @@ assert.deepEqual(catalogueProblems([p],{wired:[{price:6500}]}),[],'verified not-
 assert.match(catalogueProblems([{...p,specNA:{}}]).join('\n'),/missing connectivity.bluetooth/);
 for(const capacity of [0,-1,'700',NaN])assert.match(catalogueProblems([{...p,battery:{capacity}}]).join('\n'),/invalid battery/);
 assert.deepEqual(catalogueProblems([{...p,battery:{life:'60 hours'}}]),[],'unknown capacity is not zero');
+assert.match(catalogueProblems([{id:'l',category:'laptop',chipset:{name:'x'},display:{size:15,resolution:'1920x1080'},body:{weight:2.5}}]).join('\n'),/looks like kilograms/);
+assert.deepEqual(catalogueProblems([{...p,body:{weight:4.3}}]),[],'an earbud really weighs a few grams');
 assert.match(catalogueProblems([p],{undefined:[{price:1000}]}).join('\n'),/unknown offer bucket/);
 assert.match(catalogueProblems([p],{wired:[{id:'other'}]}).join('\n'),/conflicting offer id/);
 const products=JSON.parse(fs.readFileSync('data/phones.json')),prices=JSON.parse(fs.readFileSync('data/prices.json'));
