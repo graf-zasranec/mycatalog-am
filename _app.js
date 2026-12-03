@@ -91,7 +91,7 @@ const X = {
     findL: 'Որոնել', showN: 'Ցույց տալ {n}', filtersT: 'Զտիչներ', closeL: 'Փակել',
     atShop: '{shop}', lessDearest: 'ամենաթանկ խանութից {n} ֏ ցածր',
     histNone: '{c}-ի գնի պատմությունը կսկսվի հաջորդ գիշերային թարմացումից', histLow: 'Ամենամատչելին {d}-ից ի վեր', histAbove: '{p}%-ով բարձր ամենացածր գնից ({d})', histLowLine: 'Ամենացածրը {d}-ից՝ {n} ֏ ({d2})', histWhat: 'օրվա ամենացածր գինը՝ {c}', histKeys: 'Սլաքներով կարդացեք ամեն օրը', histLowest: 'Ամենացածր',
-    spotT: 'Օրվա առաջարկը', blogSub: 'Գների, համեմատման և տեխնիկայի ընտրության մասին', faqL: 'Հաճախ տրվող հարցեր', allPosts: 'Բոլոր հոդվածները', readL: 'Կարդալ',
+    spotT: 'Օրվա առաջարկը', blogSub: 'Տեխնիկայի նորություններ, գների ուղեցույցներ և խորհուրդներ', faqL: 'Հաճախ տրվող հարցեր', allPosts: 'Բոլոր նորությունները', readL: 'Կարդալ',
     dealUsual: 'սովորական գնից {n} ֏ ցածր', otherColour: 'Լուսանկարում կարող է այլ գույն լինել', sourcesL: 'Աղբյուրներ', dealDrop: '↓ {n} ֏ {d}-ից', prevL: 'Նախորդը', nextL: 'Հաջորդը',
     formF: 'Տեսակ', forms: { tws: 'Անլար (TWS)', 'in-ear': 'Լարով ականջակալներ', full: 'Գլխին՝ ականջների վրա', neckband: 'Պարանոցի շուրջ', open: 'Բաց / սեղմակով' },
     connF: 'Միացում', glassF: 'Էկրանի ապակի', ntY: 'Նանոտեքստուրա', ntN: 'Ստանդարտ', cellY: 'Wi-Fi + բջջային կապ', conns: { wireless: 'Անլար', wired: 'Լարով' },
@@ -126,7 +126,7 @@ const X = {
     findL: 'Найти', showN: 'Показать {n}', filtersT: 'Фильтры', closeL: 'Закрыть',
     atShop: 'в {shop}', lessDearest: 'на {n} ֏ дешевле самого дорогого магазина',
     histNone: 'История цены для {c} начнётся со следующего ночного обновления', histLow: 'Самая низкая с {d}', histAbove: 'На {p}% выше самой низкой цены ({d})', histLowLine: 'Минимум с {d}: {n} ֏ ({d2})', histWhat: 'самая низкая цена дня, {c}', histKeys: 'Стрелки читают каждый день', histLowest: 'Минимум',
-    spotT: 'Выгода дня', blogSub: 'О ценах, сравнении и выборе техники', faqL: 'Частые вопросы', allPosts: 'Все статьи', readL: 'Читать',
+    spotT: 'Выгода дня', blogSub: 'Новости техники, гиды по ценам и советы', faqL: 'Частые вопросы', allPosts: 'Все новости', readL: 'Читать',
     dealUsual: 'на {n} ֏ ниже обычной цены', otherColour: 'На фото может быть другой цвет', sourcesL: 'Источники', dealDrop: '↓ {n} ֏ с {d}', prevL: 'Назад', nextL: 'Вперёд',
     formF: 'Тип', forms: { tws: 'Беспроводные (TWS)', 'in-ear': 'Проводные вкладыши', full: 'Накладные и полноразмерные', neckband: 'С шейным ободом', open: 'Открытые / клипсы' },
     connF: 'Подключение', glassF: 'Стекло экрана', ntY: 'Нанотекстура', ntN: 'Стандартное', cellY: 'Wi-Fi + сотовая связь', conns: { wireless: 'Беспроводные', wired: 'Проводные' },
@@ -164,7 +164,7 @@ const X = {
     findL: 'Find', showN: 'Show {n}', filtersT: 'Filters', closeL: 'Close',
     atShop: 'at {shop}', lessDearest: '{n} ֏ less than the dearest shop',
     histNone: 'Price history for {c} starts with the next nightly update', histLow: 'Lowest since {d}', histAbove: '{p}% above its lowest price ({d})', histLowLine: 'Lowest since {d}: {n} ֏ on {d2}', histWhat: 'cheapest shop each day, {c}', histKeys: 'Arrow keys read each day', histLowest: 'Lowest',
-    spotT: 'Deal of the day', blogSub: 'On prices, comparing and choosing', faqL: 'Frequently asked questions', allPosts: 'All posts', readL: 'Read',
+    spotT: 'Deal of the day', blogSub: 'Tech news, price guides and buying tips', faqL: 'Frequently asked questions', allPosts: 'All news', readL: 'Read',
     dealUsual: '{n} ֏ below the usual price', otherColour: 'Photo may show another colour', sourcesL: 'Sources', dealDrop: '↓ {n} ֏ since {d}', prevL: 'Previous', nextL: 'Next',
     formF: 'Type', forms: { tws: 'True wireless (TWS)', 'in-ear': 'Wired earphones', full: 'On-ear & over-ear', neckband: 'Neckband', open: 'Open-ear / clip' },
     connF: 'Connection', glassF: 'Display glass', ntY: 'Nano-texture', ntN: 'Standard', cellY: 'Wi-Fi + Cellular', conns: { wireless: 'Wireless', wired: 'Wired' },
@@ -2795,6 +2795,7 @@ function postView(a) {
       ${a.cover ? `<img class="post-cover" src="${esc(a.cover)}" alt="${esc(T.title)}" decoding="async" fetchpriority="high">` : ''}
       ${postBody(T.body, a.giftGuide)}
       ${(T.faq || []).length ? `<h2>${esc(x('faqL'))}</h2>${T.faq.map(f => `<h3>${esc(f.q)}</h3><p>${LIVE(esc(f.a))}</p>`).join('')}` : ''}
+      ${(a.tags || []).length ? `<p class="post-tags">${a.tags.map(g => { const h = g.href ? '#/' + g.href.replace(/^b\//, 'blog/').replace(/\/$/, '') : ''; const l = '#' + esc(g.tag.replace(/\s+/g, '')); return h ? `<a href="${esc(h)}">${l}</a>` : `<span>${l}</span>`; }).join('')}</p>` : ''}
       ${(a.sources || []).length ? `<p class="post-src">${esc(x('sourcesL'))}: ${a.sources.filter(s => /^https:\/\//.test(s.url)).map(s =>
         `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(s.name)}</a>`).join(' · ')}</p>` : ''}
       ${cta ? `<p class="post-cta"><a class="btn" href="${esc(cta.href)}">${esc(cta[st.lang] || cta.en)} →</a></p>` : ''}

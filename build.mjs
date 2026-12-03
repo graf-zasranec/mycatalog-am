@@ -928,7 +928,7 @@ const L = {
     cdesc: (k, a) => `${k} մոդել, ${a}-ից։ Համեմատիր գները Հայաստանի խանութներում Better.am-ում։`,
     cgo: 'Զտել և համեմատել Better.am-ում', models: 'Մոդելներ և գներ',
     facts: (c, cp, w, k, lo, hi, s) => `Ամենամատչելին՝ ${c}՝ ${cp}։ Ամենաշատ խանութներում՝ ${w} (${k} խանութ)։ Գները՝ ${lo}–${hi}, ${s} խանութ։`, others: 'Այլ ապրանքանիշեր՝ ',
-    blog: 'Բլոգ', bdesc: 'Հոդվածներ գների, համեմատման և տեխնիկայի ընտրության մասին։', read: 'Կարդալ Better.am-ում', sources: 'Աղբյուրներ՝ ' },
+    blog: 'Նորություններ', bdesc: 'Տեխնիկայի նորություններ, գների ուղեցույցներ և գնման խորհուրդներ Հայաստանում։', read: 'Կարդալ Better.am-ում', sources: 'Աղբյուրներ՝ ' },
   ru: { locale: 'ru_RU', from: a => `от ${a}`,
     desc: (a, n) => n ? `Цена от ${a}, сравнение цен в ${n} ${ruShops(n)} на Better.am.` : 'Сейчас нет в продаже в магазинах Армении.',
     title: n => `${n}: цена в Ереване | Better.am`,
@@ -940,7 +940,7 @@ const L = {
     cdesc: (k, a) => `Моделей: ${k}, от ${a}. Сравните цены в магазинах Армении на Better.am.`,
     cgo: 'Фильтровать и сравнивать на Better.am', models: 'Модели и цены',
     facts: (c, cp, w, k, lo, hi, s) => `Дешевле всего — ${c}, ${cp}. Больше всего предложений у ${w} (${k} ${ruShops(k)}). Цены: ${lo}–${hi}, магазинов: ${s}.`, others: 'Другие бренды: ',
-    blog: 'Блог', bdesc: 'Статьи о ценах, сравнении и выборе техники.', read: 'Читать на Better.am', sources: 'Источники: ' },
+    blog: 'Новости', bdesc: 'Новости техники, гиды по ценам и советы по покупке в Армении.', read: 'Читать на Better.am', sources: 'Источники: ' },
   en: { locale: 'en_US', from: a => `from ${a}`,
     desc: (a, n) => n ? `From ${a}, prices compared across ${n} shop${n === 1 ? '' : 's'} on Better.am.` : 'Not currently sold in Armenian shops.',
     title: n => `${n} price in Armenia, Yerevan | Better.am`,
@@ -952,7 +952,7 @@ const L = {
     cdesc: (k, a) => `${k} models, from ${a}. Compare prices in Armenian shops on Better.am.`,
     cgo: 'Filter and compare on Better.am', models: 'Models and prices',
     facts: (c, cp, w, k, lo, hi, s) => `Cheapest: ${c} at ${cp}. Most widely sold: ${w} (${k} shop${k === 1 ? '' : 's'}). Prices ${lo}–${hi} across ${s} shop${s === 1 ? '' : 's'}.`, others: 'Other brands: ',
-    blog: 'Blog', bdesc: 'Articles on prices, comparing and choosing tech.', read: 'Read on Better.am', sources: 'Sources: ' },
+    blog: 'News', bdesc: 'Tech news, price guides and buying tips in Armenia.', read: 'Read on Better.am', sources: 'Sources: ' },
 };
 // GSC 2 Dec: buyers search "<model> գնել" / "купить" / "buy ... in Armenia"
 const BUY = { hy: n => ` ${n} գնել Երևանում, gin Yerevan։`, ru: n => ` Где купить ${n} в Ереване.`, en: n => ` Where to buy ${n} in Armenia.` };
@@ -1056,9 +1056,9 @@ a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 // The same logo, menu, languages and footer as the app. A visitor from Google lands on these pages,
 // and they used to look like a different site with no way onward (audit, 2026-11-07).
 const CHROME = {
-  hy: { catalog: 'Կատալոգ', deals: 'Զեղչեր', blog: 'Բլոգ' },
-  ru: { catalog: 'Каталог', deals: 'Скидки', blog: 'Блог' },
-  en: { catalog: 'Catalogue', deals: 'Deals', blog: 'Blog' },
+  hy: { catalog: 'Կատալոգ', deals: 'Զեղչեր', blog: 'Նորություններ' },
+  ru: { catalog: 'Каталог', deals: 'Скидки', blog: 'Новости' },
+  en: { catalog: 'Catalogue', deals: 'Deals', blog: 'News' },
 };
 const LANG_NAMES = { hy: 'ՀԱՅ', ru: 'РУС', en: 'ENG' };
 // A section can hold 445 products. The most popular get cards; the rest fold into one plain list,
@@ -1562,6 +1562,7 @@ ${TOP(lang, 'b/')}
     const ld = [{ '@context': 'https://schema.org', '@type': a.news ? 'NewsArticle' : 'Article', headline: A.title, description: A.lead,
       datePublished: a.date, ...(A.body.some(s => s.startsWith('!items:')) ? {} : { dateModified: a.modified || a.date }), inLanguage: lang, url, mainEntityOfPage: url,
       ...(articleImage ? { image: SITE + articleImage } : {}),
+      ...((a.tags || []).length ? { keywords: a.tags.map(g => g.tag).join(', ') } : {}),
       author: { '@type': 'Organization', name: 'Better.am', url: SITE },
       publisher: { '@type': 'Organization', name: 'Better.am', url: SITE } },
       crumbs([['Better.am', SITE + app], [t.blog, bUrl], [A.title, url]])];
@@ -1581,6 +1582,7 @@ ${TOP(lang, `b/${a.id}/`)}
 <p class="lead">${LIVE(esc(A.lead))}</p>
 ${a.cover && fs.existsSync(a.cover) ? `<img src="${R2}${a.cover}" alt="${esc(A.title)}" width="1600" height="900" style="width:100%;height:auto;border-radius:16px;margin:4px 0 18px">` : ''}
 ${body}
+${(a.tags || []).length ? `<p class="upd tags">${a.tags.map(g => g.href ? `<a href="${R2}${pre}${esc(g.href)}">#${esc(g.tag.replace(/\s+/g, ''))}</a>` : `#${esc(g.tag.replace(/\s+/g, ''))}`).join(' ')}</p>` : ''}
 ${(a.sources || []).length ? `<p class="upd">${t.sources}${a.sources.filter(s => /^https:\/\//.test(s.url)).map(s => `<a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.name)}</a>`).join(' · ')}</p>` : ''}
 <p><a class="go" href="${R2}${app}#/blog/${a.id}">${t.read}</a></p>
 <p class="upd">${a.date.split('-').reverse().join('.')}</p>
@@ -1637,6 +1639,48 @@ ${COUNTER.tag}
   moved++;
 }
 console.log(`${shared} product page(s) under p/, ${cats.length} section page(s) under c/` + (moved ? `, ${moved} redirect(s) for merged products` : ''));
+// A product that leaves the site - pruned, removed with a shop, hidden (Turkish coffee makers) or
+// renamed - keeps its url as a redirect to its closest live relative (same category, longest shared
+// id start, e.g. honor-magic7 -> honor-magic8), else to its category page. Google then reports a
+// quiet "Page with redirect" instead of a new "Not found (404)" (owner 3 Dec 2026: hiding a product
+// must never raise an indexing issue). data/known.json remembers every id ever published, so it
+// is append-only: this build adds today's ids, and git keeps it.
+const KNOWN = fs.existsSync('data/known.json') ? JSON.parse(rd('data/known.json')) : {};
+let knownGrew = false;
+for (const p of sourceProducts) if (!KNOWN[p.id]) { KNOWN[p.id] = { cat: p.category || 'phone', brand: p.brand || '' }; knownGrew = true; }
+if (knownGrew) fs.writeFileSync('data/known.json', JSON.stringify(Object.fromEntries(Object.entries(KNOWN).sort(([a], [b]) => a < b ? -1 : 1)), null, 0).replace(/^\{/, '{\n').replace(/\},"/g, '},\n"') + '\n');
+const livePage = new Set(phones.map(p => p.id));
+const sharedStart = (a, b) => { const x = a.split('-'), y = b.split('-'); let i = 0; while (i < x.length && i < y.length && x[i] === y[i]) i++; return i; };
+const goneTarget = (id, cat) => {
+  let best = null, bs = 1;
+  for (const q of phones) {
+    if (catOf(q) !== cat) continue;
+    const sc = sharedStart(id, q.id);
+    if (sc > bs || (sc === bs && best && shopsOf(q) > shopsOf(best))) { best = q; bs = sc; }
+  }
+  return best && bs >= 2 ? `p/${best.id}/` : cats.includes(cat) ? `c/${cat}/` : '';
+};
+let gone = 0;
+for (const [id, k] of Object.entries(KNOWN)) {
+  if (livePage.has(id) || MERGED[id]) continue;
+  const to = goneTarget(id, catOf({ category: k.cat }));
+  for (const lang of LANGS) {
+    const pre = PRE[lang], dest = `${SITE}${pre}${to}`;
+    fs.mkdirSync(`${pre}p/${id}`, { recursive: true });
+    writePage(`${pre}p/${id}/index.html`, `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' ${COUNTER.script.join(' ')}; connect-src 'self' ${COUNTER.connect.join(' ')}; img-src 'self'${IMG_ORIGIN} ${COUNTER.img.join(' ')};  manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+${COUNTER.tag}
+<meta http-equiv="refresh" content="0;url=${dest}">
+<link rel="canonical" href="${dest}">
+<title>Better.am</title>
+</head><body><a href="${dest}">Better.am</a></body></html>
+`);
+  }
+  gone++;
+}
+if (gone) console.log(`${gone} redirect(s) for products no longer on the site`);
+
 
 // A mistyped product url, or one from a product that has since left the catalogue, gets
 // GitHub's own 404 - a black page in English about a repository. This one is the catalogue's,
