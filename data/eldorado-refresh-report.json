@@ -1,34 +1,21 @@
 {
-  "started": "2026-12-03T14:00:32.623672+00:00",
+  "started": "2026-12-03T14:02:56.256452+00:00",
   "checked": [
-    "https://eldorado.am/en/asus-vivobook-15x-oled-m1503-m1503ia-l1018-90nb0y61-m00590",
-    "https://eldorado.am/en/air-fryer-electrolux-eaf12b",
-    "https://eldorado.am/en/original-samsung-headphone-galaxy-buds-pro-r190-black",
-    "https://eldorado.am/am/electrolux-e5af1-4gb-create-5",
-    "https://eldorado.am/en/jandeks-stancija-lajt-kapuchino-yndx-00025b",
-    "https://eldorado.am/am/tefal-ey101815-easy-fry-compact",
-    "https://eldorado.am/en/jandeks-yndx00025gmm-mint",
-    "https://eldorado.am/en/smart-speaker-yndx-00053t",
-    "https://eldorado.am/en/sonos-arc-black-arcg1eu1blk"
+    "https://eldorado.am/en/electrolux-e5af1-4gb-create-5",
+    "https://eldorado.am/en/tefal-ey101815-easy-fry-compact",
+    "https://eldorado.am/am/original-samsung-headphone-galaxy-buds-pro-r190-black",
+    "https://eldorado.am/am/asus-vivobook-15x-oled-m1503-m1503ia-l1018-90nb0y61-m00590",
+    "https://eldorado.am/am/jandeks-stancija-lajt-kapuchino-yndx-00025b",
+    "https://eldorado.am/am/air-fryer-electrolux-eaf12b",
+    "https://eldorado.am/am/sonos-arc-black-arcg1eu1blk",
+    "https://eldorado.am/am/jandeks-yndx00025gmm-mint",
+    "https://eldorado.am/am/smart-speaker-yndx-00053t"
   ],
   "changed": [
     {
-      "url": "https://eldorado.am/en/air-fryer-electrolux-eaf12b",
+      "url": "https://eldorado.am/en/electrolux-e5af1-4gb-create-5",
       "before": {
         "price": 0,
-        "ram": null,
-        "storage": null
-      },
-      "after": {
-        "price": 129900,
-        "ram": null,
-        "storage": null
-      }
-    },
-    {
-      "url": "https://eldorado.am/am/electrolux-e5af1-4gb-create-5",
-      "before": {
-        "price": 48900,
         "ram": null,
         "storage": null
       },
@@ -39,7 +26,20 @@
       }
     },
     {
-      "url": "https://eldorado.am/en/jandeks-stancija-lajt-kapuchino-yndx-00025b",
+      "url": "https://eldorado.am/en/tefal-ey101815-easy-fry-compact",
+      "before": {
+        "price": 0,
+        "ram": null,
+        "storage": null
+      },
+      "after": {
+        "price": 33900,
+        "ram": null,
+        "storage": null
+      }
+    },
+    {
+      "url": "https://eldorado.am/am/jandeks-stancija-lajt-kapuchino-yndx-00025b",
       "before": {
         "price": 31900,
         "ram": null,
@@ -53,10 +53,10 @@
     }
   ],
   "unavailable": [
-    "https://eldorado.am/en/asus-vivobook-15x-oled-m1503-m1503ia-l1018-90nb0y61-m00590",
-    "https://eldorado.am/en/original-samsung-headphone-galaxy-buds-pro-r190-black",
-    "https://eldorado.am/en/jandeks-stancija-lajt-kapuchino-yndx-00025b"
+    "https://eldorado.am/am/original-samsung-headphone-galaxy-buds-pro-r190-black",
+    "https://eldorado.am/am/asus-vivobook-15x-oled-m1503-m1503ia-l1018-90nb0y61-m00590",
+    "https://eldorado.am/am/jandeks-stancija-lajt-kapuchino-yndx-00025b"
   ],
   "failed": [],
-  "finished": "2026-12-03T14:01:53.444148+00:00"
+  "finished": "2026-12-03T14:04:14.780198+00:00"
 }
