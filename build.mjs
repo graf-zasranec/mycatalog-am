@@ -1365,7 +1365,8 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
 `;
     fs.mkdirSync(pre + path, { recursive: true });
     writePage(`${pre}${path}index.html`, interactiveProduct(page, lang, p, relLinks, priceGuide));
-    if (!thinProduct) sitemapRows.push([url, movedOn(p), 0.7, 'products']);
+    // owner 3 Dec: the sitemap lists only pages that compare 2+ shops (crawl budget); one-shop pages stay live and indexable
+    if (shopsOf(p) >= 2) sitemapRows.push([url, movedOn(p), 0.7, 'products']);
     shared++;
   }
   // One page per section, and one per brand inside it ("Samsung phones") wherever a brand has three
