@@ -1629,7 +1629,7 @@ ${a.cover && fs.existsSync(a.cover) ? `<img src="${R2}${a.cover}" alt="${esc(A.t
 ${body}
 ${(a.tags || []).length ? `<p class="upd tags">${a.tags.map(g => g.href ? `<a href="${R2}${pre}${esc(g.href)}">#${esc(g.tag.replace(/\s+/g, ''))}</a>` : `#${esc(g.tag.replace(/\s+/g, ''))}`).join(' ')}</p>` : ''}
 ${(a.sources || []).length ? `<p class="upd">${t.sources}${a.sources.filter(s => /^https:\/\//.test(s.url)).map(s => `<a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.name)}</a>`).join(' · ')}</p>` : ''}
-<p><a class="go" href="${R2}${app}#/blog/${a.id}">${t.read}</a></p>
+<p>${(m => m ? `<a class="go" href="${R2}${pre}p/${m[1]}/">${esc(a.cta[lang] || a.cta.en)} →</a>` : `<a class="go" href="../">${t.blog} →</a>`)(a.cta && /^#\/p\/([\w-]+)$/.exec(a.cta.href))}</p>
 <p class="upd">${a.date.split('-').reverse().join('.')}</p>
 </main>${FOOT(lang)}</body></html>
 `);
