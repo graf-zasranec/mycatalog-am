@@ -179738,7 +179738,7 @@
     ],
     "tier": "flagship",
     "priceAmd": 2085000,
-    "priceAmdMax": 2085000,
+    "priceAmdMax": 2399000,
     "popularity": 40,
     "accent": "#5C6470",
     "variants": [
@@ -179746,6 +179746,11 @@
         "ram": 32,
         "storage": 1024,
         "priceAmd": 2085000
+      },
+      {
+        "ram": 64,
+        "storage": 4096,
+        "priceAmd": 2399000
       }
     ],
     "display": {
@@ -182358,6 +182363,1499 @@
     ],
     "sources": [
       "https://intl.nothing.tech/products/headphone-a"
+    ]
+  },
+  {
+    "id": "razer-hammerhead-v3-hyperspeed",
+    "category": "headphones",
+    "brand": "Razer",
+    "name": "Hammerhead V3 HyperSpeed",
+    "aliases": [
+      "Razer Hammerhead V3 HyperSpeed"
+    ],
+    "tier": "mid",
+    "priceAmd": 63900,
+    "priceAmdMax": 63900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 63900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "40 h with case"
+    },
+    "audio": {
+      "form": "tws",
+      "conn": "wireless",
+      "gaming": true
+    },
+    "summaryEn": "Razer Hammerhead V3 HyperSpeed.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.razer.com/mobile-earphones/razer-hammerhead-v3-hyperspeed"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "connectivity": {
+      "bluetooth": "6.0"
+    }
+  },
+  {
+    "id": "razer-hammerhead-v3-x-hyperspeed",
+    "category": "headphones",
+    "brand": "Razer",
+    "name": "Hammerhead V3 X HyperSpeed",
+    "aliases": [
+      "Razer Hammerhead V3 X HyperSpeed"
+    ],
+    "tier": "budget",
+    "priceAmd": 39900,
+    "priceAmdMax": 39900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 39900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "35 h with case"
+    },
+    "audio": {
+      "form": "tws",
+      "conn": "wireless",
+      "gaming": true
+    },
+    "summaryEn": "Razer Hammerhead V3 X HyperSpeed.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.razer.com/mobile-earphones/razer-hammerhead-v3-x-hyperspeed"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "connectivity": {
+      "bluetooth": "5.3"
+    }
+  },
+  {
+    "id": "razer-barracuda-x",
+    "category": "headphones",
+    "brand": "Razer",
+    "name": "Barracuda X",
+    "aliases": [
+      "Razer Barracuda X"
+    ],
+    "tier": "budget",
+    "priceAmd": 34900,
+    "priceAmdMax": 34900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 34900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "20 h"
+    },
+    "audio": {
+      "form": "over-ear",
+      "conn": "wireless",
+      "gaming": true
+    },
+    "summaryEn": "Razer Barracuda X.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.razer.com/newsroom/product-news/one-to-rule-them-all-the-new-razer-barracuda-x/"
+    ],
+    "colors": [
+      "White"
+    ],
+    "body": {
+      "weight": 250
+    },
+    "specNA": {
+      "connectivity.bluetooth": "Bluetooth supported; the maker publishes no version number"
+    }
+  },
+  {
+    "id": "razer-kraken-v4",
+    "category": "headphones",
+    "brand": "Razer",
+    "name": "Kraken V4",
+    "aliases": [
+      "Razer Kraken V4"
+    ],
+    "tier": "mid",
+    "priceAmd": 64900,
+    "priceAmdMax": 64900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 64900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "70 h (lighting off)"
+    },
+    "audio": {
+      "form": "over-ear",
+      "conn": "wireless",
+      "gaming": true
+    },
+    "summaryEn": "Razer Kraken V4.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.razer.com/gaming-headsets/razer-kraken-v4"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "body": {
+      "weight": 350
+    },
+    "specNA": {
+      "connectivity.bluetooth": "Bluetooth supported; the maker publishes no version number"
+    }
+  },
+  {
+    "id": "razer-blackshark-v2-hyperspeed",
+    "category": "headphones",
+    "brand": "Razer",
+    "name": "BlackShark V2 HyperSpeed",
+    "aliases": [
+      "Razer BlackShark V2 HyperSpeed"
+    ],
+    "tier": "budget",
+    "priceAmd": 47900,
+    "priceAmdMax": 47900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 47900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "70 h"
+    },
+    "audio": {
+      "form": "over-ear",
+      "conn": "wireless",
+      "gaming": true
+    },
+    "summaryEn": "Razer BlackShark V2 HyperSpeed.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.razer.com/gaming-headsets/razer-blackshark-v2-hyperspeed"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "body": {
+      "weight": 280
+    },
+    "connectivity": {
+      "bluetooth": "5.2"
+    }
+  },
+  {
+    "id": "logitech-g435",
+    "category": "headphones",
+    "brand": "Logitech",
+    "name": "G435 Lightspeed Wireless Gaming Headset",
+    "aliases": [
+      "Logitech G435 Lightspeed Wireless Gaming Headset"
+    ],
+    "tier": "budget",
+    "priceAmd": 49900,
+    "priceAmdMax": 49900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 49900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "18 h"
+    },
+    "audio": {
+      "form": "over-ear",
+      "conn": "wireless",
+      "gaming": true
+    },
+    "summaryEn": "Logitech G435 Lightspeed Wireless Gaming Headset.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.logitechg.com/products/gaming-audio/g435-wireless-gaming-headset.html"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "body": {
+      "weight": 165
+    },
+    "specNA": {
+      "connectivity.bluetooth": "Bluetooth supported; the maker publishes no version number"
+    }
+  },
+  {
+    "id": "lenovo-ideapad-gaming-h100",
+    "category": "headphones",
+    "brand": "Lenovo",
+    "name": "IdeaPad Gaming H100 Headset",
+    "aliases": [
+      "Lenovo IdeaPad Gaming H100 Headset"
+    ],
+    "tier": "budget",
+    "priceAmd": 13500,
+    "priceAmdMax": 13500,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 13500
+      }
+    ],
+    "display": {},
+    "battery": {},
+    "audio": {
+      "form": "over-ear",
+      "conn": "wired",
+      "plug": "3.5",
+      "gaming": true
+    },
+    "summaryEn": "Lenovo IdeaPad Gaming H100 Headset.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://store.lenovo.com/in/en/lenovo-ideapad-gaming-h100-headset-gxd1c67963.html"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "body": {
+      "weight": 223
+    },
+    "specNA": {
+      "connectivity.bluetooth": "wired headphones, no Bluetooth"
+    }
+  },
+  {
+    "id": "jbl-tune-215bt",
+    "category": "headphones",
+    "brand": "JBL",
+    "name": "Tune 215BT",
+    "aliases": [
+      "JBL Tune 215BT"
+    ],
+    "tier": "budget",
+    "priceAmd": 14900,
+    "priceAmdMax": 14900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 14900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "16 h"
+    },
+    "audio": {
+      "form": "in-ear",
+      "conn": "wireless"
+    },
+    "summaryEn": "JBL Tune 215BT.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.jbl.com/earbuds/TUNE+215BT.html"
+    ],
+    "colors": [
+      "White"
+    ],
+    "connectivity": {
+      "bluetooth": "5.0"
+    }
+  },
+  {
+    "id": "jbl-tune-600btnc",
+    "category": "headphones",
+    "brand": "JBL",
+    "name": "Tune 600BTNC",
+    "aliases": [
+      "JBL Tune 600BTNC"
+    ],
+    "tier": "budget",
+    "priceAmd": 22900,
+    "priceAmdMax": 22900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 22900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "12 h (BT + NC)"
+    },
+    "audio": {
+      "form": "on-ear",
+      "conn": "wireless",
+      "anc": true
+    },
+    "summaryEn": "JBL Tune 600BTNC.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://in.jbl.com/on-ear-headphones/TUNE600BTNC.html"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "body": {
+      "weight": 173
+    },
+    "connectivity": {
+      "bluetooth": "4.1"
+    }
+  },
+  {
+    "id": "jbl-e55bt",
+    "category": "headphones",
+    "brand": "JBL",
+    "name": "E55BT",
+    "aliases": [
+      "JBL E55BT"
+    ],
+    "tier": "budget",
+    "priceAmd": 29900,
+    "priceAmdMax": 29900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 29900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "20 h"
+    },
+    "audio": {
+      "form": "over-ear",
+      "conn": "wireless"
+    },
+    "summaryEn": "JBL E55BT.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.jbl.com/wireless-headphones/E55BT.html"
+    ],
+    "colors": [
+      "Blue"
+    ],
+    "body": {
+      "weight": 232
+    },
+    "connectivity": {
+      "bluetooth": "4.1"
+    }
+  },
+  {
+    "id": "jbl-live-650btnc",
+    "category": "headphones",
+    "brand": "JBL",
+    "name": "Live 650BTNC",
+    "aliases": [
+      "JBL Live 650BTNC"
+    ],
+    "tier": "mid",
+    "priceAmd": 72300,
+    "priceAmdMax": 72300,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 72300
+      }
+    ],
+    "display": {},
+    "battery": {},
+    "audio": {
+      "form": "over-ear",
+      "conn": "wireless",
+      "anc": true
+    },
+    "summaryEn": "JBL Live 650BTNC.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://mm.jbl.com/over-ear-headphones/LIVE650BTNC.html"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "body": {
+      "weight": 249
+    },
+    "connectivity": {
+      "bluetooth": "4.2"
+    }
+  },
+  {
+    "id": "jbl-tune-120tws",
+    "category": "headphones",
+    "brand": "JBL",
+    "name": "Tune 120TWS",
+    "aliases": [
+      "JBL Tune 120TWS"
+    ],
+    "tier": "budget",
+    "priceAmd": 38900,
+    "priceAmdMax": 38900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 38900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "16 h with case"
+    },
+    "audio": {
+      "form": "tws",
+      "conn": "wireless"
+    },
+    "summaryEn": "JBL Tune 120TWS.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://kh.jbl.com/true-wireless-headphones/TUNE120TWS.html"
+    ],
+    "colors": [
+      "Blue"
+    ],
+    "connectivity": {
+      "bluetooth": "5.0"
+    }
+  },
+  {
+    "id": "jbl-live-buds-4",
+    "category": "headphones",
+    "brand": "JBL",
+    "name": "Live Buds 4",
+    "aliases": [
+      "JBL Live Buds 4"
+    ],
+    "tier": "mid",
+    "priceAmd": 89900,
+    "priceAmdMax": 89900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 89900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "40 h with case"
+    },
+    "audio": {
+      "form": "tws",
+      "conn": "wireless",
+      "anc": true
+    },
+    "summaryEn": "JBL Live Buds 4.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://global.jbl.com/wireless-earbuds/LIVEBUDS4.html"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "connectivity": {
+      "bluetooth": "6.0"
+    }
+  },
+  {
+    "id": "logitech-g-pro-x-wired",
+    "category": "headphones",
+    "brand": "Logitech",
+    "name": "G PRO X Wired Gaming Headset",
+    "aliases": [
+      "Logitech G PRO X Wired Gaming Headset"
+    ],
+    "tier": "mid",
+    "priceAmd": 69000,
+    "priceAmdMax": 69000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 69000
+      }
+    ],
+    "display": {},
+    "battery": {},
+    "audio": {
+      "form": "over-ear",
+      "conn": "wired",
+      "gaming": true
+    },
+    "summaryEn": "Logitech G PRO X Wired Gaming Headset.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.logitechg.com/products/gaming-audio/pro-x-gaming-headset-blue-voice.html"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "body": {
+      "weight": 320
+    },
+    "specNA": {
+      "connectivity.bluetooth": "wired headphones, no Bluetooth"
+    }
+  },
+  {
+    "id": "logitech-g321-lightspeed",
+    "category": "headphones",
+    "brand": "Logitech",
+    "name": "G321 LIGHTSPEED Wireless Gaming Headset",
+    "aliases": [
+      "Logitech G321 LIGHTSPEED Wireless Gaming Headset"
+    ],
+    "tier": "budget",
+    "priceAmd": 32900,
+    "priceAmdMax": 32900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 32900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "20 h"
+    },
+    "audio": {
+      "form": "over-ear",
+      "conn": "wireless",
+      "gaming": true
+    },
+    "summaryEn": "Logitech G321 LIGHTSPEED Wireless Gaming Headset.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.logitechg.com/products/gaming-audio/g321-lightspeed-wireless-gaming-headset.html"
+    ],
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "body": {
+      "weight": 210
+    },
+    "connectivity": {
+      "bluetooth": "5.2"
+    }
+  },
+  {
+    "id": "logitech-g522-lightspeed",
+    "category": "headphones",
+    "brand": "Logitech",
+    "name": "G522 LIGHTSPEED Wireless Gaming Headset",
+    "aliases": [
+      "Logitech G522 LIGHTSPEED Wireless Gaming Headset"
+    ],
+    "tier": "mid",
+    "priceAmd": 79900,
+    "priceAmdMax": 79900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 79900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "40 h (default lighting), 90 h lighting off"
+    },
+    "audio": {
+      "form": "over-ear",
+      "conn": "wireless",
+      "gaming": true
+    },
+    "summaryEn": "Logitech G522 LIGHTSPEED Wireless Gaming Headset.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://support.logi.com/hc/en-us/articles/29802886720"
+    ],
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "body": {
+      "weight": 290
+    },
+    "connectivity": {
+      "bluetooth": "5.3"
+    }
+  },
+  {
+    "id": "logitech-h151",
+    "category": "headphones",
+    "brand": "Logitech",
+    "name": "H151 Stereo Headset",
+    "aliases": [
+      "Logitech H151 Stereo Headset"
+    ],
+    "tier": "budget",
+    "priceAmd": 10900,
+    "priceAmdMax": 10900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 10900
+      }
+    ],
+    "display": {},
+    "battery": {},
+    "audio": {
+      "form": "on-ear",
+      "conn": "wired",
+      "plug": "3.5"
+    },
+    "summaryEn": "Logitech H151 Stereo Headset.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.bhphotovideo.com/"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "body": {
+      "weight": 79
+    },
+    "specNA": {
+      "connectivity.bluetooth": "wired headphones, no Bluetooth"
+    }
+  },
+  {
+    "id": "razer-kraken-v4-x",
+    "category": "headphones",
+    "brand": "Razer",
+    "name": "Kraken V4 X",
+    "aliases": [
+      "Razer Kraken V4 X"
+    ],
+    "tier": "budget",
+    "priceAmd": 31900,
+    "priceAmdMax": 31900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 31900
+      }
+    ],
+    "display": {},
+    "battery": {},
+    "audio": {
+      "form": "over-ear",
+      "conn": "wired",
+      "gaming": true
+    },
+    "summaryEn": "Razer Kraken V4 X.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.razer.com/gaming-headsets/razer-kraken-v4-x"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "body": {
+      "weight": 310
+    },
+    "specNA": {
+      "connectivity.bluetooth": "wired headphones, no Bluetooth"
+    }
+  },
+  {
+    "id": "razer-kraken-x-lite",
+    "category": "headphones",
+    "brand": "Razer",
+    "name": "Kraken X Lite",
+    "aliases": [
+      "Razer Kraken X Lite"
+    ],
+    "tier": "budget",
+    "priceAmd": 19900,
+    "priceAmdMax": 19900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 19900
+      }
+    ],
+    "display": {},
+    "battery": {},
+    "audio": {
+      "form": "over-ear",
+      "conn": "wired",
+      "plug": "3.5",
+      "gaming": true
+    },
+    "summaryEn": "Razer Kraken X Lite.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.razer.com/newsroom/product-news/the-kraken-x-offers-ultra-light-comfort-for-all-day-gaming/"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "body": {
+      "weight": 250
+    },
+    "specNA": {
+      "connectivity.bluetooth": "wired headphones, no Bluetooth"
+    }
+  },
+  {
+    "id": "razer-barracuda-x-chroma",
+    "category": "headphones",
+    "brand": "Razer",
+    "name": "Barracuda X Chroma",
+    "aliases": [
+      "Razer Barracuda X Chroma"
+    ],
+    "tier": "mid",
+    "priceAmd": 55900,
+    "priceAmdMax": 55900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 55900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "70 h"
+    },
+    "audio": {
+      "form": "over-ear",
+      "conn": "wireless",
+      "gaming": true
+    },
+    "summaryEn": "Razer Barracuda X Chroma.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.razer.com/gaming-headsets/razer-barracuda-x-chroma"
+    ],
+    "colors": [
+      "White"
+    ],
+    "body": {
+      "weight": 285
+    },
+    "connectivity": {
+      "bluetooth": "5.3"
+    }
+  },
+  {
+    "id": "xiaomi-redmi-buds-4-pro",
+    "category": "headphones",
+    "brand": "Xiaomi",
+    "name": "Redmi Buds 4 Pro",
+    "aliases": [
+      "Xiaomi Redmi Buds 4 Pro"
+    ],
+    "tier": "budget",
+    "priceAmd": 16900,
+    "priceAmdMax": 16900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 16900
+      }
+    ],
+    "display": {},
+    "battery": {
+      "life": "9 h, 36 h with case"
+    },
+    "audio": {
+      "form": "tws",
+      "conn": "wireless",
+      "anc": true
+    },
+    "summaryEn": "Xiaomi Redmi Buds 4 Pro.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.mi.com/global/product/xiaomi-buds-4-pro/specs/"
+    ],
+    "colors": [
+      "White"
+    ],
+    "connectivity": {
+      "bluetooth": "5.3"
+    }
+  },
+  {
+    "id": "garmin-fenix-9-pro",
+    "category": "watch",
+    "brand": "Garmin",
+    "name": "fēnix 9 Pro",
+    "aliases": [
+      "Garmin fēnix 9 Pro"
+    ],
+    "tier": "flagship",
+    "priceAmd": 469000,
+    "priceAmdMax": 516000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": 43,
+        "priceAmd": 489000
+      },
+      {
+        "ram": null,
+        "storage": 47,
+        "priceAmd": 469000
+      },
+      {
+        "ram": null,
+        "storage": 51,
+        "priceAmd": 516000
+      }
+    ],
+    "display": {
+      "type": "AMOLED",
+      "resolution": "454x454",
+      "size": 1.4
+    },
+    "battery": {},
+    "summaryEn": "Garmin fēnix 9 Pro multisport smartwatch with a titanium case and AMOLED display.",
+    "unsure": [
+      "popularity",
+      "display.size"
+    ],
+    "sources": [
+      "https://www.garmin.com/en-US/p/fenix-9-pro"
+    ],
+    "colors": [
+      "Graphite",
+      "Cream / French Grey"
+    ],
+    "body": {
+      "material": "Titanium"
+    }
+  },
+  {
+    "id": "garmin-fenix-9-pro-solar-51mm",
+    "category": "watch",
+    "brand": "Garmin",
+    "name": "fēnix 9 Pro Solar 51 mm",
+    "aliases": [
+      "Garmin fēnix 9 Pro Solar 51 mm"
+    ],
+    "tier": "flagship",
+    "priceAmd": 559000,
+    "priceAmdMax": 559000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": 51,
+        "priceAmd": 559000
+      }
+    ],
+    "display": {
+      "type": "AMOLED",
+      "resolution": "454x454",
+      "size": 1.4
+    },
+    "battery": {},
+    "summaryEn": "Garmin fēnix 9 Pro Solar 51 mm multisport smartwatch with a titanium case and AMOLED display.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.garmin.com/en-US/p/fenix-9-pro-solar",
+      "https://garmin.am/"
+    ],
+    "colors": [
+      "Pebble Grey"
+    ],
+    "body": {
+      "material": "Titanium"
+    }
+  },
+  {
+    "id": "lenovo-legion-5-15akp10-83f1003jrk",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "Legion 5 15AKP10 Ryzen AI 7 350 RTX 5050 (83F1003JRK)",
+    "aliases": [
+      "Lenovo Legion 5 15AKP10 Ryzen AI 7 350 RTX 5050 (83F1003JRK)"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 689900,
+    "priceAmdMax": 689900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 689900
+      }
+    ],
+    "display": {
+      "size": 15.1,
+      "resolution": "2560x1600",
+      "type": "OLED"
+    },
+    "battery": {
+      "capacity": 80
+    },
+    "chipset": {
+      "name": "AMD Ryzen AI 7 350"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5050",
+      "type": "dedicated"
+    },
+    "body": {
+      "weight": 2000
+    },
+    "colors": [
+      "Eclipse Black"
+    ],
+    "summaryEn": "Lenovo Legion 5 15AKP10 Ryzen AI 7 350 RTX 5050 (83F1003JRK): 15.1-inch laptop with AMD Ryzen AI 7 350, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_5_15AKP10/Legion_5_15AKP10_Spec.pdf",
+      "https://chip.am/"
+    ]
+  },
+  {
+    "id": "hp-15-fd1132ci-d05wsea",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "15-fd1132ci Core 3 100U (D05WSEA)",
+    "aliases": [
+      "HP 15-fd1132ci Core 3 100U (D05WSEA)"
+    ],
+    "tier": "budget",
+    "priceAmd": 279900,
+    "priceAmdMax": 279900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 8,
+        "storage": 512,
+        "priceAmd": 279900
+      }
+    ],
+    "display": {
+      "size": 15.6,
+      "resolution": "1920x1080",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core 3 100U"
+    },
+    "graphics": {
+      "name": "Intel Graphics",
+      "type": "integrated"
+    },
+    "body": {
+      "weight": 1590
+    },
+    "colors": [
+      "Natural Silver"
+    ],
+    "summaryEn": "HP 15-fd1132ci Core 3 100U (D05WSEA): 15.6-inch laptop with Intel Core 3 100U, 8 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://www.smartbox.am/"
+    ]
+  },
+  {
+    "id": "hp-omen-16-c0bn5ea",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "OMEN 16 i7-14650HX RTX 5060 (C0BN5EA)",
+    "aliases": [
+      "HP OMEN 16 i7-14650HX RTX 5060 (C0BN5EA)"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 1025000,
+    "priceAmdMax": 1025000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 1025000
+      }
+    ],
+    "display": {
+      "size": 16,
+      "resolution": "1920x1200",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core i7-14650HX"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5060",
+      "type": "dedicated"
+    },
+    "colors": [
+      "Black"
+    ],
+    "summaryEn": "HP OMEN 16 i7-14650HX RTX 5060 (C0BN5EA): 16-inch laptop with Intel Core i7-14650HX, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://www.hp.com/us-en/gaming-pc/laptops/2025-omen-16-intel.html"
+    ]
+  },
+  {
+    "id": "hp-omen-16-c0ef0ea",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "OMEN 16 Ultra 7 255H RTX 5070 (C0EF0EA)",
+    "aliases": [
+      "HP OMEN 16 Ultra 7 255H RTX 5070 (C0EF0EA)"
+    ],
+    "tier": "flagship",
+    "priceAmd": 1169000,
+    "priceAmdMax": 1169000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 1169000
+      }
+    ],
+    "display": {
+      "size": 16,
+      "resolution": "1920x1200",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 7 255H"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5070",
+      "type": "dedicated"
+    },
+    "colors": [
+      "White"
+    ],
+    "summaryEn": "HP OMEN 16 Ultra 7 255H RTX 5070 (C0EF0EA): 16-inch laptop with Intel Core Ultra 7 255H, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://www.hp.com/us-en/gaming-pc/laptops/2025-omen-16-intel.html"
+    ]
+  },
+  {
+    "id": "hp-omen-16-d0ym5ea",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "OMEN 16 Ultra 7 255H RTX 5070 (D0YM5EA)",
+    "aliases": [
+      "HP OMEN 16 Ultra 7 255H RTX 5070 (D0YM5EA)"
+    ],
+    "tier": "flagship",
+    "priceAmd": 1435000,
+    "priceAmdMax": 1435000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 32,
+        "storage": 1024,
+        "priceAmd": 1435000
+      }
+    ],
+    "display": {
+      "size": 16,
+      "resolution": "1920x1200",
+      "type": "IPS"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 7 255H"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5070",
+      "type": "dedicated"
+    },
+    "colors": [
+      "Black"
+    ],
+    "summaryEn": "HP OMEN 16 Ultra 7 255H RTX 5070 (D0YM5EA): 16-inch laptop with Intel Core Ultra 7 255H, 32 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://www.hp.com/us-en/gaming-pc/laptops/2025-omen-16-intel.html"
+    ]
+  },
+  {
+    "id": "hp-omnibook-7-16-e7tp8ea",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "OmniBook 7 16 Ultra 7 356H RTX 5050 (E7TP8EA)",
+    "aliases": [
+      "HP OmniBook 7 16 Ultra 7 356H RTX 5050 (E7TP8EA)"
+    ],
+    "tier": "flagship",
+    "priceAmd": 1249000,
+    "priceAmdMax": 1249000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 32,
+        "storage": 1024,
+        "priceAmd": 1249000
+      }
+    ],
+    "display": {
+      "size": 16,
+      "resolution": "2048x1280"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 7 356H"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5050",
+      "type": "dedicated"
+    },
+    "os": "Windows 11 Home",
+    "summaryEn": "HP OmniBook 7 16 Ultra 7 356H RTX 5050 (E7TP8EA): 16-inch laptop with Intel Core Ultra 7 356H, 32 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://support.hp.com/us-en/document/ish_13539798-13539845-16",
+      "https://www.zigzag.am/am/hp-omnibook-7-16-ultra-7-356h-32gb-1tb-rtx5050-w11h-e7tp8ea.html"
+    ]
+  },
+  {
+    "id": "hp-victus-15-bz2x6ea",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "Victus 15 Core 5 210H RTX 5060 (BZ2X6EA)",
+    "aliases": [
+      "HP Victus 15 Core 5 210H RTX 5060 (BZ2X6EA)"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 931000,
+    "priceAmdMax": 931000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 931000
+      }
+    ],
+    "display": {
+      "size": 15.6,
+      "resolution": "1920x1080"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core 5 210H"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5060",
+      "type": "dedicated"
+    },
+    "summaryEn": "HP Victus 15 Core 5 210H RTX 5060 (BZ2X6EA): 15.6-inch laptop with Intel Core 5 210H, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://www.hp.com/"
+    ]
+  },
+  {
+    "id": "hp-victus-15-cp4y9ea",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "Victus 15-fb3016ci Ryzen AI 7 350 RTX 5050 (CP4Y9EA)",
+    "aliases": [
+      "HP Victus 15-fb3016ci Ryzen AI 7 350 RTX 5050 (CP4Y9EA)"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 1125000,
+    "priceAmdMax": 1125000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 24,
+        "storage": 1024,
+        "priceAmd": 1125000
+      }
+    ],
+    "display": {
+      "size": 15.6,
+      "resolution": "1920x1080"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "AMD Ryzen AI 7 350"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5050",
+      "type": "dedicated"
+    },
+    "os": "FreeDOS",
+    "summaryEn": "HP Victus 15-fb3016ci Ryzen AI 7 350 RTX 5050 (CP4Y9EA): 15.6-inch laptop with AMD Ryzen AI 7 350, 24 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://www.hp.com/am-ru/products/laptops/product-details/2103501450"
+    ]
+  },
+  {
+    "id": "asus-vivobook-18-m1807-ryzen-ai-5-430",
+    "category": "laptop",
+    "brand": "ASUS",
+    "name": "Vivobook 18 M1807 Ryzen AI 5 430",
+    "aliases": [
+      "ASUS Vivobook 18 M1807 Ryzen AI 5 430"
+    ],
+    "tier": "mid",
+    "priceAmd": 649000,
+    "priceAmdMax": 649000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 649000
+      }
+    ],
+    "display": {
+      "size": 18,
+      "resolution": "1920x1200",
+      "type": "IPS",
+      "refresh": 144
+    },
+    "battery": {},
+    "chipset": {
+      "name": "AMD Ryzen AI 5 430"
+    },
+    "graphics": {
+      "name": "AMD Radeon 840M",
+      "type": "integrated"
+    },
+    "os": "Windows 11 Home",
+    "colors": [
+      "Quiet Blue"
+    ],
+    "summaryEn": "ASUS Vivobook 18 M1807 Ryzen AI 5 430: 18-inch laptop with AMD Ryzen AI 5 430, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-18-m1807/techspec/"
+    ]
+  },
+  {
+    "id": "asus-vivobook-s16-core-7-350",
+    "category": "laptop",
+    "brand": "ASUS",
+    "name": "Vivobook S16 Core 7 350",
+    "aliases": [
+      "ASUS Vivobook S16 Core 7 350"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 631900,
+    "priceAmdMax": 631900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 631900
+      }
+    ],
+    "display": {
+      "size": 16,
+      "resolution": "1920x1200",
+      "type": "IPS",
+      "refresh": 144
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core 7 350"
+    },
+    "graphics": {
+      "name": "Intel Graphics",
+      "type": "integrated"
+    },
+    "body": {
+      "weight": 1500
+    },
+    "os": "Windows 11 Home",
+    "colors": [
+      "Gray"
+    ],
+    "summaryEn": "ASUS Vivobook S16 Core 7 350: 16-inch laptop with Intel Core 7 350, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-s16-s5652/"
     ]
   }
 ]
