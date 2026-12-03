@@ -2290,6 +2290,30 @@ html.nyear:not(.ny-home) .ny-snow{display:none}
 @media(max-width:800px){html.nyear .topnav,.topnav{position:sticky;top:0}}
 /* A long model code waits on phone cards; the product page and search keep it (owner, 2026-12-03). */
 @media(max-width:800px){.pcard h2 .pcode,.dl-n .pcode{display:none}}
+
+/* owner 3 Dec: Filters/Sort bar is a phone control; desktop has the side panel (the bar showed empty and white there) */
+@media(min-width:801px){.mbar{display:none!important}}
+.mbar-f svg{fill:none;stroke:currentColor;stroke-width:2}
+/* owner 3 Dec: the main banner slides by hand - small arrows on its left and right edges, dots for the current slide under it */
+.bx-stage{grid-column:span 3;grid-row:span 2;position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;touch-action:pan-y}
+.bx-stage>.bx-deal{flex:1 1 auto;grid-column:auto;grid-row:auto}
+.bx-arr{position:absolute;top:calc(50% - 13px);z-index:6;width:32px;height:32px;margin-top:-16px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:var(--surface2,#2a2b31);color:var(--text);cursor:pointer;box-shadow:0 0 0 4px var(--bg),0 2px 8px rgba(0,0,0,.25);transition:background .2s,transform .15s}
+.bx-arr:hover{background:var(--brand);color:var(--brand-ink,#fff)}.bx-arr:active{transform:scale(.9)}
+.bx-arr:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.bx-arr svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bx-prev{left:-16px}.bx-next{right:-16px}
+.bx-dots{display:flex;justify-content:center;gap:0;height:18px;flex:none}
+.bx-dots button{width:22px;height:18px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.bx-dots button::before{content:'';width:7px;height:7px;border-radius:4px;background:var(--line2,#555);transition:width .25s cubic-bezier(.2,.8,.2,1),background .25s}
+.bx-dots button[aria-current="true"]::before{width:20px;background:var(--brand)}
+.bx-dots button:hover::before{background:var(--muted)}.bx-dots button[aria-current="true"]:hover::before{background:var(--brand)}
+@media(max-width:800px){.bx-stage{flex:none;gap:6px}.bx-arr{width:28px;height:28px;margin-top:-14px;top:calc(50% - 12px)}.bx-prev{left:-13px}.bx-next{right:-13px}.bx-arr svg{width:14px;height:14px}}
+@media(prefers-reduced-motion:reduce){.bx-dots button::before{transition:none}}
+/* the arrows sit on the tile's edges, so the tile's text moves in to keep clear of them */
+.bx-stage>.bx-deal:not(.bx-ad){padding-left:32px!important;padding-right:32px!important}.bx-stage .bx-deal-copy{left:32px!important}
+@media(max-width:800px){.bx-stage>.bx-deal:not(.bx-ad){padding-left:26px!important;padding-right:26px!important}.bx-stage .bx-deal-copy{left:26px!important}}
+@media(max-width:360px){.bx-deal.bx-gift .ut{display:none}.bx-deal.bx-gift h2{font-size:14px!important}}
+.chip:not(.clear){padding:0 12px 0 14px}
 </style>
 
 <a class="skip" href="#main" id="skipLink">Main</a>

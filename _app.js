@@ -2046,7 +2046,8 @@ function bnCats() {
 const bnPopular = () => DATA.filter(hasReal).sort((a, b) => b.popularity - a.popularity).slice(0, 4);
 function mastHero(){return bxMastHero();}
 
-const ICON_FILT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
+// owner 3 Dec: a funnel (coffee-filter shape), the icon people know for filters
+const ICON_FILT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z" stroke-linejoin="round"/></svg>';
 const ICON_ARR_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const ICON_ARR_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
 // The arrows are a convenience for a mouse; the row itself scrolls by swipe, wheel and keyboard.
@@ -3488,6 +3489,13 @@ function render(keepScroll) {
     document.title = (a ? (a[st.lang] || a.en).title : t('nav.blog')) + ' | Better.am';
     window.scrollTo(0, 0);
   }
+  // owner 3 Dec: a Secret Santa budget opens the whole catalogue under that price - the home grid without the top tiles
+  else if (h.startsWith('/gifts')) {
+    const v = +h.split('/')[2]; if (!keepScroll && v > 0) { st.q = ''; st.cat = ''; st.pmin = PMIN; st.pmax = Math.min(PMAX, v); save(); }
+    main.innerHTML = catalogView(); refresh();
+    document.title = (({hy:'Գաղտնի Ձմեռ պապի նվերներ',ru:'Подарки для Тайного Санты',en:'Secret Santa gifts'})[st.lang]||'Secret Santa gifts') + ' | Better.am';
+    window.scrollTo(0, keepScroll ? window.scrollY : 0);
+  }
   else if (h === '/catalog' || h === '/construct') { main.innerHTML = constructView(); document.title = t('construct.title') + ' | Better.am'; window.scrollTo(0, keepScroll ? window.scrollY : 0); }
   else if (h === '/compare') { main.innerHTML = compareView(); document.title = t('compare.title') + ' | Better.am'; window.scrollTo(0, 0); }
   else if (h === '/search') {
@@ -3516,7 +3524,7 @@ function render(keepScroll) {
   document.documentElement.classList.remove('route-pending');
   const mh = $('#masthero');
   // the hero belongs to the front page only, not to a single category
-  const home = !m && !mc && !['/catalog', '/construct', '/compare', '/privacy', '/terms', '/contact', '/how', '/search', '/blog', '/deals'].includes(h) && !h.startsWith('/offers/') && !h.startsWith('/blog/');
+  const home = !m && !mc && !['/catalog', '/construct', '/compare', '/privacy', '/terms', '/contact', '/how', '/search', '/blog', '/deals'].includes(h) && !h.startsWith('/gifts') && !h.startsWith('/offers/') && !h.startsWith('/blog/');
   mh.hidden = !home;
   if (!initialHome) mh.innerHTML = home ? mastHero() : '';
   if (home) requestAnimationFrame(dealEdges);
@@ -4051,6 +4059,7 @@ function bxScheduleRotation(home) {
   clearInterval(BX_TIMER);
   const generation = ++bxRotationGeneration;
   if (!home) return;
+  bxPaintDots();   // the prerendered page counts desktop slides; phones have more
   const queue = () => setTimeout(() => {
     if (generation === bxRotationGeneration) { bxRotate(); bxSideRotate(); }
   }, 3000);
@@ -4086,23 +4095,39 @@ function bxSlides(){const phone=matchMedia('(max-width:800px)').matches;const d=
 function bxSlideHTML(x,cls){return x.k==='deal'?bxDealA(x.h,cls):x.k==='ad'?bxAdA(x.a).replace('class="bx-deal','class="bx-deal'+cls):nyGifts('bx-deal bx-gift ny-gifts'+cls);}
 // Deal-tile switch styles under review (owner 2 Dec, "smooth animation"): ?anim=a|b|c|d or localStorage bxAnim. a = current.
 const BX_ANIM=()=>{try{const q=new URLSearchParams(location.search).get('anim');return q||'b'}catch(e){return 'b'}};   // owner 3 Dec: B (slide) chosen
-function bxAnimSwap(V,el,nu,kids,whole,done){const E='cubic-bezier(.65,0,.35,1)',OUT='cubic-bezier(.4,0,1,1)',IN='cubic-bezier(0,0,.2,1)';
+function bxAnimSwap(V,el,nu,kids,whole,done,dir=1){const E='cubic-bezier(.65,0,.35,1)',OUT='cubic-bezier(.4,0,1,1)',IN='cubic-bezier(0,0,.2,1)';
   nu.classList.remove('bx-in');const nk=()=>whole?[nu]:[...nu.children];let fin=false;const end=()=>{if(fin)return;fin=true;done();};
   if(V==='b'){ // slide, velocity-matched: old leaves left, new enters from right, never on screen together
-    Promise.all(kids.map(k=>k.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(-14%)',opacity:0}],{duration:320,easing:OUT,fill:'forwards'}).finished)).then(()=>{el.replaceWith(nu);nk().forEach(k=>k.animate([{transform:'translateX(14%)',opacity:0},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'}));setTimeout(end,540)},end);
+    Promise.all(kids.map(k=>k.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${-14*dir}%)`,opacity:0}],{duration:320,easing:OUT,fill:'forwards'}).finished)).then(()=>{el.replaceWith(nu);nk().forEach(k=>k.animate([{transform:`translateX(${14*dir}%)`,opacity:0},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'}));setTimeout(end,540)},end);
   } else if(V==='c'){ // rack focus: blur out, blur in with a slight zoom
     Promise.all(kids.map(k=>k.animate([{filter:'blur(0)',opacity:1,transform:'scale(1)'},{filter:'blur(10px)',opacity:0,transform:'scale(1.03)'}],{duration:300,easing:OUT,fill:'forwards'}).finished)).then(()=>{el.replaceWith(nu);nk().forEach(k=>k.animate([{filter:'blur(10px)',opacity:0,transform:'scale(.97)'},{filter:'blur(0)',opacity:1,transform:'scale(1)'}],{duration:560,easing:IN}));setTimeout(end,580)},end);
   } else { // d: cascade - lines leave one by one upward, arrive one by one from below
     Promise.all(kids.map((k,i)=>k.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-18px)',opacity:0}],{duration:260,delay:i*50,easing:OUT,fill:'forwards'}).finished)).then(()=>{el.replaceWith(nu);const n=nk();n.forEach((k,i)=>k.animate([{transform:'translateY(22px)',opacity:0},{transform:'none',opacity:1}],{duration:520,delay:i*70,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));setTimeout(end,520+n.length*70)},end);
   }
   setTimeout(end,2200);}
-function bxRotate(){clearInterval(BX_TIMER);let list=bxSlides();if(list.length<2)return;let i=0,busy=false;BX_TIMER=setInterval(()=>{const el=document.querySelector('.bx-deal');if(!el){clearInterval(BX_TIMER);return}if(busy||document.hidden||el.matches(':hover,:focus-within'))return;list=bxSlides();const n=(i+1)%list.length,t=document.createElement('div');t.innerHTML=bxSlideHTML(list[n],' bx-in');const nu=t.firstElementChild,img=nu.querySelector('img');busy=true;(img?.decode?img.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(!el.isConnected){busy=false;return}i=n;const kind=e=>e.classList.contains('bx-ad')?'ad':e.classList.contains('bx-gift')?'gift':'deal',whole=kind(el)!==kind(nu),kids=whole?[el]:[...el.children],swap=()=>{if(el.isConnected)el.replaceWith(nu);if(whole&&nu.animate)nu.animate([{opacity:0},{opacity:1}],{duration:420,easing:'cubic-bezier(0,0,.2,1)'});setTimeout(()=>{nu.classList.remove('bx-in');busy=false},900);};if(!kids.length||!kids[0].animate||matchMedia('(prefers-reduced-motion:reduce)').matches){swap();return}const V=BX_ANIM();if(V!=='a'){bxAnimSwap(V,el,nu,kids,whole,()=>{if(el.isConnected)el.replaceWith(nu);nu.classList.remove('bx-in');busy=false;});return}let left=kids.length;kids.forEach(k=>k.animate([{opacity:1},{opacity:0}],{duration:280,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).finished.then(()=>{if(--left===0)swap()},()=>{if(--left===0)swap()}));setTimeout(()=>{if(left>0){left=0;swap()}},600);});},6000);}
+// owner 3 Dec: the main banner also moves by hand - small arrows left and right, dots for the current slide, swipe on phones.
+// A manual move restarts the 6 s timer so the tile doesn't jump on right after.
+let BX_I=0,BX_BUSY=false;
+const BX_L=()=>({hy:['Նախորդը','Հաջորդը','Սլայդ'],ru:['Назад','Вперёд','Слайд'],en:['Previous','Next','Slide']})[st.lang]||['Previous','Next','Slide'];
+function bxDotsHTML(n){const L=BX_L();return Array.from({length:n},(_,k)=>`<button type="button" data-bx-dot="${k}" aria-label="${esc(L[2])} ${k+1}"${k===BX_I?' aria-current="true"':''}></button>`).join('');}
+function bxNavHTML(){BX_I=0;BX_BUSY=false;const n=bxSlides().length;if(n<2)return '';const L=BX_L(),ch=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  return `<button type="button" class="bx-arr bx-prev" data-bx-go="-1" aria-label="${esc(L[0])}">${ch('M15 18l-6-6 6-6')}</button><button type="button" class="bx-arr bx-next" data-bx-go="1" aria-label="${esc(L[1])}">${ch('M9 6l6 6-6 6')}</button><div class="bx-dots">${bxDotsHTML(n)}</div>`;}
+function bxPaintDots(){const d=document.querySelector('.bx-dots');if(!d)return;const n=bxSlides().length;if(d.children.length!==n){d.innerHTML=bxDotsHTML(n);return}[...d.children].forEach((b,k)=>k===BX_I?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));}
+function bxGo(n,dir=1){const el=document.querySelector('.bx-deal');if(!el||BX_BUSY)return;const list=bxSlides();if(list.length<2)return;n=((n%list.length)+list.length)%list.length;if(n===BX_I)return;BX_I=n;bxPaintDots();const t=document.createElement('div');t.innerHTML=bxSlideHTML(list[n],' bx-in');
+const nu=t.firstElementChild,img=nu.querySelector('img');BX_BUSY=true;(img?.decode?img.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(!el.isConnected){BX_BUSY=false;return}const kind=e=>e.classList.contains('bx-ad')?'ad':e.classList.contains('bx-gift')?'gift':'deal',whole=kind(el)!==kind(nu),kids=whole?[el]:[...el.children],swap=()=>{if(el.isConnected)el.replaceWith(nu);if(whole&&nu.animate)nu.animate([{opacity:0},{opacity:1}],{duration:420,easing:'cubic-bezier(0,0,.2,1)'});setTimeout(()=>{nu.classList.remove('bx-in');BX_BUSY=false},900);};if(!kids.length||!kids[0].animate||matchMedia('(prefers-reduced-motion:reduce)').matches){swap();return}const V=BX_ANIM();if(V!=='a'){bxAnimSwap(V,el,nu,kids,whole,()=>{if(el.isConnected)el.replaceWith(nu);nu.classList.remove('bx-in');BX_BUSY=false;},dir);return}let left=kids.length;kids.forEach(k=>k.animate([{opacity:1},{opacity:0}],{duration:280,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).finished.then(()=>{if(--left===0)swap()},()=>{if(--left===0)swap()}));setTimeout(()=>{if(left>0){left=0;swap()}},600);});}
+function bxTick(){clearInterval(BX_TIMER);if(bxSlides().length<2)return;BX_TIMER=setInterval(()=>{const el=document.querySelector('.bx-deal');if(!el){clearInterval(BX_TIMER);return}if(document.hidden||(el.closest('.bx-stage')||el).matches(':hover,:focus-within'))return;bxGo(BX_I+1,1);},6000);}
+function bxRotate(){bxTick();}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-bx-go],[data-bx-dot]');if(!g)return;e.preventDefault();if(g.dataset.bxDot!=null){const n=+g.dataset.bxDot;bxGo(n,n>BX_I?1:-1);}else{const d=+g.dataset.bxGo;bxGo(BX_I+d,d);}bxTick();});
+let BX_SX=null;
+document.addEventListener('touchstart',e=>{BX_SX=e.target.closest('.bx-stage')?[e.touches[0].clientX,e.touches[0].clientY]:null;},{passive:true});
+document.addEventListener('touchend',e=>{if(!BX_SX)return;const t=e.changedTouches[0],dx=t.clientX-BX_SX[0],dy=t.clientY-BX_SX[1];BX_SX=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){const d=dx<0?1:-1;bxGo(BX_I+d,d);bxTick();}},{passive:true});
 function bxDealA(h,cls=''){const p=byId(h.id),config=initialConfig(p),rows=bxHeroOffers(h.id),lo=rows[0]?.price,sorted=rows.map(o=>o.price),mid=sorted.length?(sorted[Math.floor((sorted.length-1)/2)]+sorted[Math.ceil((sorted.length-1)/2)])/2:0;const saving=lo?Math.round(mid-lo):0;return `<a class="bx-deal${cls}" href="#/p/${esc(h.id)}" data-bx-deal="${esc(h.id)}">${(()=>{const d=(typeof DROPS!=='undefined'?DROPS:[]).find(x=>x.id===h.id);return d?`<span class="bx-save">−${Math.round(d.fall/(d.lo+d.fall)*100)}%</span><span class="bx-baseline"><s>${money(d.lo+d.fall)} ֏</s></span>`:''})()}${bxPhoto(h.photo,fullName(p),true)}<div class="bx-deal-copy"><h2>${esc(fullName(p))}</h2><p class="bx-config">${[config.storage!=null?gb(config.storage):'',config.ram!=null?gb(config.ram):'',config.esim===true?'eSIM':config.esim===false?'Nano-SIM':''].filter(Boolean).map(esc).join(' · ')}</p><p class="bx-price">${lo?money(lo)+' ֏':'—'}</p><p class="bx-deal-date">${esc(bxText('deal'))} · ${esc(updatedOn().slice(0,5))}</p><div class="bx-bars">${rows.slice(0,2).map((o,i)=>`<div><span>${esc(shopName(o.shop))}</span><i><b style="width:${Math.round(lo/o.price*100)}%"></b></i><strong>${money(o.price)}</strong></div>`).join('')}</div></div></a>`;}
 // New Year look (owner approved v2, live 2 Dec 2026 - 10 Jan 2027; switches itself off): lights, snow, gift panel, deal tag
 const NY_ON = (() => { const d = new Date().toISOString().slice(0, 10); return d >= '2026-12-02' && d <= '2027-01-10'; })();
 function nyGifts(cls='bx-summary ny-gifts'){const T=({hy:['Գաղտնի Ձմեռ պապի նվերներ','մինչև','Ավելին →'],ru:['Подарки для Тайного Санты','до','Ещё →'],en:['Secret Santa gifts','up to','More →']})[st.lang]||[];
-  // owner 2 Dec (round 2): name "Secret Santa gifts", only 5k / 10k / 50k and More, same size as the deal tile
-  return `<section class="${cls}" aria-label="${esc(T[0])}"><h2>${GIFT_SVG}${esc(T[0])}</h2><div class="row">${[5000,10000,50000].map(v=>`<button type="button" data-ny-pmax="${v}"><span class="ut">${esc(T[1])} </span>${money(v)} ֏</button>`).join('')}<a class="o" href="#/blog/new-year-2027-gifts-by-budget">${esc(T[2])}</a></div></section>`;}
+  // owner 3 Dec: budgets start at 10k (under 5k had 2 products) and each opens its own gifts page, not the home grid
+  return `<section class="${cls}" aria-label="${esc(T[0])}"><h2>${GIFT_SVG}${esc(T[0])}</h2><div class="row">${NY_BUDGETS.map(v=>`<a href="#/gifts/${v}"><span class="ut">${esc(T[1])} </span>${money(v)} ֏</a>`).join('')}<a class="o" href="#/blog/new-year-2027-gifts-by-budget">${esc(T[2])}</a></div></section>`;}
+const NY_BUDGETS=[10000,20000,50000];
 const GIFT_SVG='<svg class="gift-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
 // products from the New Year gift guides get a monochrome gift tag on their card (owner 2 Dec)
 let NY_GIFT_IDS=null;const isGift=p=>{if(!NY_ON)return false;if(!NY_GIFT_IDS){NY_GIFT_IDS=new Set();try{for(const a of (typeof BLOG!=='undefined'?BLOG:[]))if(a.giftGuide)for(const s of (a.hy&&a.hy.body)||[])if(typeof s==='string'&&s.startsWith('!items:'))s.slice(7).split(',').forEach(x=>x&&NY_GIFT_IDS.add(x))}catch(e){}}return NY_GIFT_IDS.has(p.id)};
@@ -4110,10 +4135,9 @@ function nyStart(){if(!NY_ON)return;document.documentElement.classList.add('nyea
   // owner 2 Dec: snow only on the home page
   const home=()=>document.documentElement.classList.toggle('ny-home',/^#?\/?(\?.*)?$/.test(location.hash));home();addEventListener('hashchange',home);
   const nav=document.querySelector('.topnav');if(nav&&!nav.querySelector('.ny-lights')){const W=Math.max(320,Math.round(nav.getBoundingClientRect().width||innerWidth)),cols=['#CFE3F0','#C24B62','#F5F3EF','#3fae7f'],n=Math.floor((W-20)/45)+1;let d='M0 4';for(let x=90;x<=W+90;x+=180)d+=` Q ${x} 22 ${x+90} 6`;let v=`<svg class="ny-lights" viewBox="0 0 ${W} 24" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="${d}" stroke="#3a2a24" stroke-width="2" fill="none"/>`;for(let i=0;i<n;i++)v+=`<circle cx="${20+i*45}" cy="${(9+5*Math.sin(i*1.4)).toFixed(1)}" r="5" fill="${cols[i%4]}" style="animation-delay:${(i%5)*.6}s"/>`;nav.insertAdjacentHTML('beforeend',v+'</svg>');}
-  if(!document.querySelector('.ny-snow')){const sn=document.createElement('div');sn.className='ny-snow';sn.setAttribute('aria-hidden','true');let r=5,h='';const R=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){const z=(2+R()*4).toFixed(1);h+=`<i style="--y:${(R()*100).toFixed(1)};left:${(R()*100).toFixed(1)}%;width:${z}px;height:${z}px;animation-duration:${(14+R()*16).toFixed(1)}s;animation-delay:-${(R()*30).toFixed(1)}s"></i>`}sn.innerHTML=h;document.body.append(sn);}
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-ny-pmax]');if(!b)return;st.pmin=PMIN;st.pmax=Math.min(PMAX,+b.dataset.nyPmax);save();const go=()=>setTimeout(()=>{const el=document.querySelector('#gridbox')||document.querySelector('#results');if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--bx-header-height'))||70)-10,behavior:'smooth'})},350);if(['','#','#/'].includes(location.hash)){render(true);go();}else{location.hash='#/';setTimeout(go,400);}});}
+  if(!document.querySelector('.ny-snow')){const sn=document.createElement('div');sn.className='ny-snow';sn.setAttribute('aria-hidden','true');let r=5,h='';const R=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){const z=(2+R()*4).toFixed(1);h+=`<i style="--y:${(R()*100).toFixed(1)};left:${(R()*100).toFixed(1)}%;width:${z}px;height:${z}px;animation-duration:${(14+R()*16).toFixed(1)}s;animation-delay:-${(R()*30).toFixed(1)}s"></i>`}sn.innerHTML=h;document.body.append(sn);}}
 function bxMastHero(){const h=bxHero();const listed=DATA.filter(hasReal).length;return `<section class="bx-grid" aria-label="Better.am"><h1 class="vh">${esc(({hy:'Սարքերի գների համեմատություն Հայաստանում',ru:'Сравнение цен на технику в Армении',en:'Compare electronics prices in Armenia'})[st.lang]||'Better.am')}</h1>
-${bxDealA(h)}
+<div class="bx-stage">${bxDealA(h)}${bxNavHTML()}</div>
 
 ${bxAdTop()}
 <div class="bx-categories">${BX_DATA.categories.map(c=>{const cat=catOf(byId(c.product)||{category:c.id});const pool=DATA.filter(p=>catOf(p)===cat&&hasReal(p)),min=Math.min(...pool.map(p=>offersFor(p)[0]?.price).filter(v=>v>0));return `<a class="bx-category bx-${c.id}" href="#/c/${esc(cat)}"><h2>${esc(bxText(c.id))}</h2><p>${esc(bxText('from'))} <b>${Number.isFinite(min)?money(min)+' ֏':'—'}</b></p><span class="bx-art">${bxPhoto(c.photo,byId(c.product)?.name||bxText(c.id))}</span><span class="bx-count">${pool.length} ${esc(bxText('models'))}</span><span class="bx-type">${bxIcon(c.id)}</span></a>`;}).join('')}${`<a class="bx-category bx-all" href="#/catalog"><h2>${esc(({hy:'Բոլորը',ru:'Все',en:'All'})[st.lang]||'All')}</h2><span class="bx-art"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span></a>`}</div></section>`;}
