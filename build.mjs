@@ -58,6 +58,12 @@ const MERGED = fs.existsSync('data/merged.json') ? JSON.parse(rd('data/merged.js
 // articles, newest first; data/blog.json holds each in hy, ru and en
 const BLOG = (fs.existsSync('data/blog.json') ? JSON.parse(rd('data/blog.json')) : []).sort((a, b) => b.date.localeCompare(a.date));
 const PRICES = fs.existsSync('data/prices.json') ? JSON.parse(rd('data/prices.json')) : { shops: {}, offers: {} };
+// owner 3 Dec: articles never name an Armenian shop. 'Pixel' is skipped - it is also Google's phone.
+{ const names = Object.values(PRICES.shops || {}).map(v => v.name).filter(n => n && n.length > 2 && !/^pixel$/i.test(n));
+  const re = names.length && new RegExp(`(?<![\\p{L}\\d.])(${names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\p{L}\\d])`, 'iu');
+  const hits = re ? BLOG.flatMap(a => ['hy', 'ru', 'en'].flatMap(l => [a[l].title, a[l].lead, ...a[l].body.filter(s => !/^!(items|list|fig):/.test(s)),
+    ...(a[l].faq || []).flatMap(f => [f.q, f.a])].filter(s => re.test(s)).map(s => `${a.id} (${l}): ${s.match(re)[0]}`))) : [];
+  if (hits.length) throw new Error('Shop names in articles (not allowed):\n  ' + hits.join('\n  ')); }
 // Shops whose offers are not shown, whatever the crawl kept (owner, 2026-11-08). AppZone's hosting
 // account is suspended - every link opens "Account Suspended" - so its prices are hidden until its
 // site works again; then remove it here. (scrape.mjs also drops a suspended shop on its own.)
