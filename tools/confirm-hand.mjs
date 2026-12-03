@@ -640,3 +640,5 @@ if (refused.length) console.log(`
 ${refused.length} page(s) refused this checker - the page is there, it will not answer us`);
 if (missing.length) { console.log(`
 ${missing.length} page(s) gone - a person decides what happens to these:`); for (const g of missing.slice(0, 15)) console.log('  ', g[0].padEnd(13), g[1].slice(0, 34).padEnd(36), g[3], g[2].slice(0, 52)); }
+// A stalled page can leave its socket open after the hard timeout; don't let it keep the finished run alive.
+setTimeout(() => process.exit(), 1000).unref();
