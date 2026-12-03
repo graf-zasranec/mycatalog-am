@@ -376,7 +376,9 @@ function looksLikeBundle(text) {
     const own = words.filter((w, i) => !/^\d+(gb|tb|mb)$/.test(w) && !/^[45]g$/.test(w) && !COLOR_WORDS.has(w)
       && !/^(32|64|128|256|512|1024|2048)$/.test(w)
       && !COLOR_WORDS.has(w + (words[i + 1] || '')) && !COLOR_WORDS.has((words[i - 1] || '') + w));
-    if (own.some(w => /^[a-z]{3,}$/.test(w)) && own.some(w => /\d/.test(w))) return true;
+    // A 13-digit barcode is the shop's stock number, not a second product's model number: Zigzag's
+    // "Nothing CMF Buds 2 Plus Wireless Earbuds ANC /6974434225114" was thrown away as a bundle.
+    if (own.some(w => /^[a-z]{3,}$/.test(w)) && own.some(w => /\d/.test(w) && !/^\d{8,14}$/.test(w))) return true;
   }
   return false;
 }
@@ -399,9 +401,27 @@ function airpodsMaxId(text) {
 // A shop's edition word that the matched product lacks means a different product: Zigzag's
 // "Kindle Paperwhite Kids ... Starfish" landed on the plain Paperwhite (owner, 28 Nov).
 const EDITION_WORDS = ['kids', 'signature', 'colorsoft', 'scribe', 'essentials'];
+// Nothing prints a model code on every product (B186 Headphone (a), B175 CMF Headphone Pro, D398
+// CMF Watch Pro 2) and the shops copy it. RedStore titles the Headphone (a) "Nothing CMF Headphones
+// Pro Over-Ear Headphones B186", which read as the CMF Headphone Pro at twice its price (owner,
+// 4 Dec). Between two Nothing products the code a catalogue alias carries decides. Only Nothing:
+// elsewhere such codes are also model names (Vivo X200, HP x360) and would steal real matches.
+const NOTHING_CODES = (() => {
+  const m = new Map();
+  for (const p of phones) if (norm(p.brand) === 'nothing') {
+    const own = new Set(norm(p.name).split(' '));
+    for (const al of p.aliases || []) for (const t of norm(al).split(' '))
+      if (/^[abd]\d{3}$/.test(t) && !own.has(t)) m.set(t, m.has(t) && m.get(t) !== p.id ? null : p.id);
+  }
+  return m;
+})();
 function matchPhone(text, meta) {
-  const id = matchPhoneRaw(text, meta);
+  let id = matchPhoneRaw(text, meta);
   if (!id) return id;
+  if (norm((phoneById[id] || {}).brand || '') === 'nothing') {
+    const coded = norm(text).split(' ').map(t => NOTHING_CODES.get(t)).find(Boolean);
+    if (coded && coded !== id && phoneById[coded]) id = coded;
+  }
   let raw = String(text || ''); try { raw = decodeURIComponent(raw); } catch {}
   raw = raw.toLowerCase(); const p = phoneById[id] || {};
   if (!['ereader', 'tablet', 'phone', 'laptop', 'watch'].includes(p.category)) return id; // JBL JR headphones are kids' models by name
@@ -1244,6 +1264,11 @@ if (process.argv[2] === '--selftest') {
     ['xiaomi-redmi-note-15-pro-plus-5g', 'Xiaomi Redmi Note 15 Pro Plus 5G 8GB 256GB Mocha Brown'],
     // ...and the ordinary readings a "+" appears in are not bundles
     ['samsung-galaxy-s26-plus', 'Samsung Galaxy S26+ 256GB'],
+    // a shop's barcode after "Plus" is not a second product (Zigzag, 4 Dec)
+    ['nothing-cmf-buds-2-plus', 'Nothing CMF Buds 2 Plus Wireless Earbuds ANC /6974434225114'],
+    // Nothing's model code beats the words around it: B186 is the Headphone (a), B175 the CMF Pro
+    ['nothing-headphone-a', 'CMF Headphones Pro B186 Yellow'],
+    ['nothing-cmf-headphone-pro', 'Nothing CMF Headphones Pro Over-Ear Headphones B175 Light Green'],
     ['xiaomi-redmi-note-17-pro-max-5g', 'https://redstore.am/en/product/xiaomi-redmi-note-17-pro-max-5g-8gb256g'],
     ['xiaomi-redmi-note-17-pro-max-5g', 'https://mobilecentre.am/product/xiaomi-redmi-note-17-pro-max/34553/'],
     ['xiaomi-17-pro-max', 'https://redstore.am/en/product/xiaomi-17-pro-max-16gb512gb-black'],

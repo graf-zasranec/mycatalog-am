@@ -182304,5 +182304,59 @@
     "sources": [
       "https://www.razer.com/eu-en/gaming-keyboards/razer-huntsman-v2"
     ]
+  },
+  {
+    "id": "nothing-headphone-a",
+    "category": "headphones",
+    "brand": "Nothing",
+    "name": "Headphone (a)",
+    "aliases": [
+      "Nothing Headphone (a)",
+      "Nothing Headphone a",
+      "Headphone (a) B186",
+      "Nothing Headphone (a) B186",
+      "Nothing CMF Headphones Pro Over-Ear Headphones B186"
+    ],
+    "tier": "mid",
+    "popularity": 40,
+    "accent": "#F2C500",
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 129000
+      }
+    ],
+    "priceAmd": 129000,
+    "priceAmdMax": 129000,
+    "audio": {
+      "anc": true,
+      "form": "full",
+      "conn": "wireless"
+    },
+    "battery": {
+      "capacity": 1060,
+      "life": "up to 135 hours ANC off, 75 hours with ANC (AAC)"
+    },
+    "connectivity": {
+      "bluetooth": "5.4"
+    },
+    "body": {
+      "weight": 310,
+      "ip": "IP52"
+    },
+    "colors": [
+      "Black",
+      "Yellow",
+      "White",
+      "Pink"
+    ],
+    "summaryEn": "Nothing's over-ear headphones with adaptive ANC, LDAC and up to 135 hours of playback.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://intl.nothing.tech/products/headphone-a"
+    ]
   }
 ]
