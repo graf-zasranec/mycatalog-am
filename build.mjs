@@ -1453,7 +1453,7 @@ const bodyHTML = (list, lang = 'hy', root = '../../', giftGuide = false) => {
     if (s.startsWith('!items:')) { html += itemsHTML(s.slice(7), lang, root, giftGuide); continue; }
     if (s.startsWith('### ')) { html += `<h3>${esc(s.slice(4))}</h3>\n`; continue; }
     const fig = /^!fig:(images\/blog\/[\w.-]+)\|(.*)$/.exec(s);
-    if (fig) { html += `<figure style="margin:20px 0"><img src="../../${fig[1]}" alt="${esc(fig[2])}" style="width:100%;height:auto;border-radius:12px"><figcaption style="font-size:13px;color:#626974;margin-top:6px">${esc(fig[2])}</figcaption></figure>\n`; continue; }
+    if (fig) { html += `<figure style="margin:20px 0;max-width:560px"><img src="../../${fig[1]}" alt="${esc(fig[2])}" loading="lazy" style="width:100%;height:auto;border-radius:12px"><figcaption style="font-size:13px;color:#626974;margin-top:6px">${esc(fig[2])}</figcaption></figure>\n`; continue; }
     html += s.startsWith('## ') ? `<h2>${esc(s.slice(3))}</h2>\n` : li ? `<li>${LIVE(esc(s.slice(2)))}</li>` : `<p>${LIVE(esc(s))}</p>\n`;
   }
   return html + (inList ? '</ul>\n' : '');
