@@ -4116,11 +4116,17 @@ const BX_ANIM=()=>{try{const q=new URLSearchParams(location.search).get('anim');
 function bxAnimSwap(V,el,nu,kids,whole,done,dir=1){const E='cubic-bezier(.65,0,.35,1)',OUT='cubic-bezier(.4,0,1,1)',IN='cubic-bezier(0,0,.2,1)';
   nu.classList.remove('bx-in');const nk=()=>whole?[nu]:[...nu.children];let fin=false;const end=()=>{if(fin)return;fin=true;done();};
   if(V==='b'){ // slide, velocity-matched: old leaves left, new enters from right, never on screen together
-    // owner 3 Dec "still no smooth animation on desktop": there the card slid out past the page edge and in over the
-    // side panel; on desktop the movement now stays inside the card's own frame (clip follows the shift), a bit slower.
-    const desk=whole&&!matchMedia('(max-width:800px)').matches,R=desk?getComputedStyle(el).borderRadius:'0',d=14*dir,
-      win=(x)=>desk?{clipPath:`inset(0 ${Math.max(0,x)}% 0 ${Math.max(0,-x)}% round ${R})`}:{},o1=desk?420:320,i1=desk?680:520;
-    Promise.all(kids.map(k=>k.animate([{transform:'translateX(0)',opacity:1,...win(0)},{transform:`translateX(${-d}%)`,opacity:0,...win(-d)}],{duration:o1,easing:OUT,fill:'forwards'}).finished)).then(()=>{el.replaceWith(nu);nk().forEach(k=>k.animate([{transform:`translateX(${d}%)`,opacity:0,...win(d)},{transform:'none',opacity:1,...win(0)}],{duration:i1,easing:'cubic-bezier(.16,1,.3,1)'}));setTimeout(end,i1+20)},end);
+    // owner 3 Dec "still not smooth desktop": on desktop it is a real slider - old and new card move together
+    // inside the card's frame (each clipped to it), no fade and no empty gap; phones keep the approved slide.
+    if(whole&&!matchMedia('(max-width:800px)').matches){const R=getComputedStyle(el).borderRadius,D=700,EZ='cubic-bezier(.65,0,.35,1)',
+      cl=(l,r)=>`inset(-6px calc(${r}% - 6px) -6px calc(${l}% - 6px) round ${R})`; // -6px keeps the New Year frost ring visible while moving
+      Object.assign(nu.style,{position:'absolute',left:el.offsetLeft+'px',top:el.offsetTop+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px',margin:'0',zIndex:'1'});
+      el.after(nu);
+      el.animate([{transform:'translateX(0)',clipPath:cl(0,0)},{transform:`translateX(${-100*dir}%)`,clipPath:dir>0?cl(100,0):cl(0,100)}],{duration:D,easing:EZ,fill:'forwards'});
+      nu.animate([{transform:`translateX(${100*dir}%)`,clipPath:dir>0?cl(0,100):cl(100,0)},{transform:'translateX(0)',clipPath:cl(0,0)}],{duration:D,easing:EZ}).finished
+        .then(()=>{el.remove();nu.removeAttribute('style');end();},()=>{el.remove();nu.removeAttribute('style');end();});
+      return;}
+    Promise.all(kids.map(k=>k.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${-14*dir}%)`,opacity:0}],{duration:320,easing:OUT,fill:'forwards'}).finished)).then(()=>{el.replaceWith(nu);nk().forEach(k=>k.animate([{transform:`translateX(${14*dir}%)`,opacity:0},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'}));setTimeout(end,540)},end);
   } else if(V==='c'){ // rack focus: blur out, blur in with a slight zoom
     Promise.all(kids.map(k=>k.animate([{filter:'blur(0)',opacity:1,transform:'scale(1)'},{filter:'blur(10px)',opacity:0,transform:'scale(1.03)'}],{duration:300,easing:OUT,fill:'forwards'}).finished)).then(()=>{el.replaceWith(nu);nk().forEach(k=>k.animate([{filter:'blur(10px)',opacity:0,transform:'scale(.97)'},{filter:'blur(0)',opacity:1,transform:'scale(1)'}],{duration:560,easing:IN}));setTimeout(end,580)},end);
   } else { // d: cascade - lines leave one by one upward, arrive one by one from below
