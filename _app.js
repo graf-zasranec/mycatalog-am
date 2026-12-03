@@ -3003,7 +3003,7 @@ const offerAxisVaries = (p, key) => {
 };
 // owner 30 Nov: a price far under what the other shops ask (Eldorado PS5 Pro 449 000 vs 699 000+) gets a
 // yellow "suspicious price, check it's in stock" tag. Same capacity only; needs 2+ other shops; 30% under their median.
-const SUSP_L = { hy: 'Կասկածելի գին՝ ստուգեք առկայությունը', ru: 'Подозрительная цена — проверьте наличие', en: 'Suspicious price — check availability' };
+const SUSP_L = { hy: 'Կասկածելի՝ ստուգեք առկայությունը', ru: 'Подозрительная цена — проверьте наличие', en: 'Suspicious price — check availability' };
 function suspicious(p, o) {
   if (!p || !o || !(o.price > 0)) return false;
   const best = new Map();
@@ -3011,7 +3011,10 @@ function suspicious(p, o) {
   const v = [...best.values()].sort((a, b) => a - b);
   if (v.length < 2) return false;
   const med = v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
-  return o.price < med * 0.7;
+  if (!(o.price < med * 0.7)) return false;
+  // owner 3 Dec: a price the product has already sold for (at or above its lowest before today) is not suspicious
+  const before = histSeries(p, o.storage ?? null, null).slice(0, -1);
+  return !(before.length && o.price >= Math.min(...before.map(h => h.v)));
 }
 const suspTag = () => ` <i class="susp">${esc(SUSP_L[st.lang] || SUSP_L.en)}</i>`;
 function offerRow(o, lo, i, unit, cls, of, withColor) {

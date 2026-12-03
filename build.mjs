@@ -1656,7 +1656,7 @@ for (const lang of LANGS) {
   for (const [key, d] of Object.entries(docs)) {
     const path = `${key}/`, url = home + path, R = pre ? '../../' : '../';
     const mail = T('contact.email'), email = key === 'contact' && mail && !/_HERE$/.test(mail)
-      ? (/^https?:\/\//i.test(mail) ? `<p><a href="${esc(mail)}" rel="noopener">${esc(mail.replace(/^https?:\/\//, ''))}</a></p>` : `<p><a href="mailto:${esc(mail)}">${esc(mail)}</a></p>`) : '';
+      ? (/^https?:\/\//i.test(mail) ? `<p><a href="${esc(mail)}" rel="noopener">${esc(mail.replace(/^https?:\/\//, ''))}</a></p>` : `<!--email_off--><p><a href="mailto:${esc(mail)}">${esc(mail)}</a></p><!--/email_off-->`) : '';
     const paras = d.paras.filter(Boolean);
     fs.mkdirSync(pre + key, { recursive: true });
     writePage(`${pre}${path}index.html`, HEAD({ title: `${d.title} | Better.am`, desc: paras[0].replace(/^## /, '').slice(0, 155), url, img: SITE + SEO.img,
@@ -1712,14 +1712,9 @@ const goneTarget = (id, cat) => {
   }
   return best && bs >= 2 ? `p/${best.id}/` : cats.includes(cat) ? `c/${cat}/` : '';
 };
-let gone = 0;
-for (const [id, k] of Object.entries(KNOWN)) {
-  if (livePage.has(id) || MERGED[id]) continue;
-  const to = goneTarget(id, catOf({ category: k.cat }));
-  for (const lang of LANGS) {
-    const pre = PRE[lang], dest = `${SITE}${pre}${to}`;
-    fs.mkdirSync(`${pre}p/${id}`, { recursive: true });
-    writePage(`${pre}p/${id}/index.html`, `<!doctype html>
+const writeRedirect = (file, lang, dest) => {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  writePage(file, `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' ${COUNTER.script.join(' ')}; connect-src 'self' ${COUNTER.connect.join(' ')}; img-src 'self'${IMG_ORIGIN} ${COUNTER.img.join(' ')};  manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 ${COUNTER.tag}
@@ -1728,10 +1723,34 @@ ${COUNTER.tag}
 <title>Better.am</title>
 </head><body><a href="${dest}">Better.am</a></body></html>
 `);
+};
+let gone = 0;
+for (const [id, k] of Object.entries(KNOWN)) {
+  if (livePage.has(id) || MERGED[id]) continue;
+  const to = goneTarget(id, catOf({ category: k.cat }));
+  for (const lang of LANGS) {
+    const pre = PRE[lang], dest = `${SITE}${pre}${to}`;
+    writeRedirect(`${pre}p/${id}/index.html`, lang, dest);
   }
   gone++;
 }
 if (gone) console.log(`${gone} redirect(s) for products no longer on the site`);
+// GSC 3 Dec: brand pages (c/<cat>/<brand>/, 3+ products) vanish when a brand drops below three;
+// Google kept requesting them as 404s. Point each at its category instead.
+let goneBrands = 0;
+{ const bslug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const seen = new Set();
+  // known.json keeps a product's first category; these brand pages came from products later moved (GSC 404 list, 3 Dec)
+  const moved = [['appliance', 'Hisense'], ['appliance', 'Samsung'], ['appliance', 'Levoit'], ['appliance', 'Electrolux'], ['largeappliance', 'Panasonic'], ['largeappliance', 'Carrier']];
+  for (const k of [...Object.values(KNOWN), ...moved.map(([cat, brand]) => ({ cat, brand }))]) {
+    const cat = catOf({ category: k.cat }), b = bslug(k.brand || ''), key = `c/${cat}/${b}/`;
+    if (!b || seen.has(key)) continue; seen.add(key);
+    if (generatedPages[`${key}index.html`]) continue;
+    for (const lang of LANGS) writeRedirect(`${PRE[lang]}${key}index.html`, lang, `${SITE}${PRE[lang]}${cats.includes(cat) ? `c/${cat}/` : ''}`);
+    goneBrands++;
+  }
+}
+if (goneBrands) console.log(`${goneBrands} redirect(s) for brand pages no longer on the site`);
 
 
 // A mistyped product url, or one from a product that has since left the catalogue, gets
