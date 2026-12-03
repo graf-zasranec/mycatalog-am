@@ -47,8 +47,13 @@ def product_row(html, url):
     if finish is None:
         # The page's own spec list: <li><div class="detail_name">Color</div><div class="detail_unit">White</div>
         # (KitchenAid 5KEK1701EPL, 28 Nov 2026). The first such list is this product's.
-        main = soup.select_one('.product-info-main, .product.info.detailed, .product-main') or soup   # not recommendations (audit 2 Dec)
-        for li in main.select('ul.details_inner li'):
+        # Live pages keep it in the tabs under the product (.tabs_container), outside .product-info-main
+        # (3 Dec: scoping it to the main block dropped every spec-list colour); recommendations never count.
+        items = soup.select(', '.join(f'{c} ul.details_inner li' for c in
+                                      ('.product-info-main', '.tabs_container', '.product.info.detailed')))
+        items = items or [li for li in soup.select('ul.details_inner li') if not li.find_parent(
+            class_=re.compile(r'related|upsell|crosssell|widget|products-grid|recommend'))]
+        for li in items:
             name, unit = li.select_one('.detail_name'), li.select_one('.detail_unit')
             if name and unit and re.fullmatch(r'colou?r', name.get_text(strip=True), re.I):
                 finish = unit.get_text(' ', strip=True) or None
