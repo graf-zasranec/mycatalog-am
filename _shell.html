@@ -1260,6 +1260,7 @@ a.store:hover .nm{color:var(--brand)}
 .orow .pr{font-size:18px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;text-align:right}
 /* The difference column: one pill of one size on every row, so "Best price" and "+16 000" line up
    as a column instead of reading as two different kinds of thing. */
+.orow .oa{display:contents}
 .orow .od{text-align:center;font-size:12.5px;font-weight:700;line-height:1.2;padding:6px 10px;border-radius:var(--pill);white-space:nowrap;
   background:var(--surface2);background:color-mix(in srgb,var(--bad) 9%,transparent);color:var(--bad)}
 .orow .ar{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 12px;border-radius:var(--pill);
@@ -1279,8 +1280,11 @@ a.store:hover .nm{color:var(--brand)}
 @media (max-width:760px){
   .orow{grid-template-columns:28px 1fr auto;row-gap:3px;padding:13px 14px}
   .orow .vr{grid-column:2/-1;order:3}
-  .orow .od{grid-column:2;order:4;justify-self:start;padding:3px 9px}
-  .orow .ar{grid-column:3;order:4;justify-self:end;min-height:30px;padding:0 10px}
+  /* .oa holds the pill and the shop button: one row beside each other, wrapping on the narrowest phones,
+     and the price column is only as wide as the price */
+  .orow .oa{grid-column:2/-1;order:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+  .orow .od{padding:3px 9px}
+  .orow .ar{margin-left:auto;min-height:30px;padding:0 10px}
 }
 
 
@@ -1320,7 +1324,7 @@ a.store:hover .nm{color:var(--brand)}
 .offers-page .orow .vr{line-height:1.6}
 .offers-page .orow .ar{justify-content:center}
 @media (min-width:1000px){.offers-page .orow{grid-template-columns:28px minmax(140px,1fr) minmax(0,1.25fr) 112px 128px 140px}}
-@media (max-width:999px){.offers-page .orow{min-height:0;grid-template-columns:28px minmax(0,1fr) auto;row-gap:3px;padding:13px 14px}.offers-page .orow .vr{grid-column:2/-1;order:3}.offers-page .orow .od{grid-column:2;order:4;justify-self:start;padding:3px 9px}.offers-page .orow .ar{grid-column:3;order:4;justify-self:end;min-height:30px;padding:0 10px}}
+@media (max-width:999px){.offers-page .orow{min-height:0;grid-template-columns:28px minmax(0,1fr) auto;row-gap:3px;padding:13px 14px}.offers-page .orow .vr{grid-column:2/-1;order:3}.offers-page .orow .oa{grid-column:2/-1;order:4;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.offers-page .orow .od{justify-self:start;padding:3px 9px}.offers-page .orow .ar{margin-left:auto;justify-self:end;min-height:30px;padding:0 10px}}
 .allofflink{margin-top:10px;font-size:0.875rem}
 .allofflink a{color:var(--brand);font-weight:700;border-bottom:1px solid currentColor;padding-bottom:1px}
 .ofhead{display:flex;align-items:center;gap:18px;margin:14px 0 6px}
@@ -2143,8 +2147,8 @@ html[data-theme="dark"] .pprice .trend.up{background:#3D3108;color:#F6D25C}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .susp{background:#3D3108;color:#F6D25C}}
 html[data-theme="dark"] .susp{background:#3D3108;color:#F6D25C}
 .price-shop .susp{display:inline-block;margin-top:3px;font-size:11px}
-/* owner 3 Dec: the whole warning must show on a phone - wrap to a second line rather than run off the row */
-.orow .susp{display:inline-block;max-width:100%;white-space:normal;border-radius:10px;line-height:1.35}
+.orow .sh:has(.susp){display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}
+.orow .sh .susp{font-size:11px;font-weight:700;cursor:help} /* owner 3 Dec: beside the name, or under it on the same left edge */
 
 /* 2 Dec owner: discount tag top-left on the photo, New top-right next to the + */
 .pshot .badge.new{left:auto;right:40px}

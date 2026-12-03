@@ -3011,12 +3011,14 @@ function suspicious(p, o) {
   const v = [...best.values()].sort((a, b) => a - b);
   if (v.length < 2) return false;
   const med = v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
-  if (!(o.price < med * 0.7)) return false;
+  if (!(o.price < med * 0.8)) return false; // owner 3 Dec: 20% under the other shops' median, was 30%
   // owner 3 Dec: a price the product has already sold for (at or above its lowest before today) is not suspicious
   const before = histSeries(p, o.storage ?? null, null).slice(0, -1);
   return !(before.length && o.price >= Math.min(...before.map(h => h.v)));
 }
-const suspTag = () => ` <i class="susp">${esc(SUSP_L[st.lang] || SUSP_L.en)}</i>`;
+// owner 3 Dec: one word beside the shop name keeps the rows even; the full warning is the tooltip
+const SUSP_S = { hy: 'Կասկածելի', ru: 'Подозрительно', en: 'Suspicious' };
+const suspTag = () => ` <i class="susp" title="${esc(SUSP_L[st.lang] || SUSP_L.en)}" aria-label="${esc(SUSP_L[st.lang] || SUSP_L.en)}">${esc(SUSP_S[st.lang] || SUSP_S.en)}</i>`;
 function offerRow(o, lo, i, unit, cls, of, withColor) {
   // A row with no link was still an <a>, and safeHref turns a missing url into "#" - so it looked
   // clickable and clicking it threw you back to the front page. A price somebody read off a shelf
@@ -3027,7 +3029,7 @@ function offerRow(o, lo, i, unit, cls, of, withColor) {
       ? `<a class="orow${best}" href="${esc(safeHref(o.url))}" target="_blank" rel="noopener noreferrer" data-shop="${esc(o.shop)}" data-pid="${esc(of?.id || '')}" data-price="${o.price || ''}">`
       : `<div class="orow nolink${best}">`}
     <span class="rk num">${String(i + 1).padStart(2, '0')}</span>
-    <span class="sh">${esc(shopName(o.shop))}</span>
+    <span class="sh">${esc(shopName(o.shop))}${suspicious(of, o) ? suspTag() : ''}</span>
     <!-- Every axis the buyer is choosing between, in one order on every row: screen, capacity,
          memory, SIM build. A row that states only some of them is not tidier, it is ambiguous -
          two rows at different prices with nothing on them to say why. Anything the shop did not
@@ -3046,13 +3048,13 @@ function offerRow(o, lo, i, unit, cls, of, withColor) {
       ].filter(Boolean).join(' · ')}${!(of && simChoice(of)) ? ''
         : o.esim === true ? ' <i class="esim">eSIM</i>'
         : o.esim === false ? ' <i class="esim nano">Nano-SIM</i>' : ''}${o.checkColor || (!o.color && ((of && of.colors) || []).length > 1)
-        ? ` <i class="chk" title="${esc(x('checkColorHint'))}">${esc(t('offer.check_color'))}</i>` : ''}${o.preorder ? ` <i class="esim po">${esc(x('preorder'))}</i>` : ''}${suspicious(of, o) ? suspTag() : ''}${seenTag(o)}</span>
+        ? ` <i class="chk" title="${esc(x('checkColorHint'))}">${esc(t('offer.check_color'))}</i>` : ''}${o.preorder ? ` <i class="esim po">${esc(x('preorder'))}</i>` : ''}${seenTag(o)}</span>
     <span class="pr num">${money(o.price)} ֏</span>
     <!-- No stock line. "In stock" was the shop's word for it on the day we read the page and
          "stock not known" said nothing at all, so the column was two thirds noise. What a reader
          is here for is the cheapest price and how much every other shop adds to it. -->
-    <span class="od num">${o.price === lo ? esc(x('bestShort')) : '+' + money(o.price - lo) + ' ֏'}</span>
-    ${live ? `<span class="ar">${esc(x('goShop'))}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></span>` : '<span class="ar"></span>'}${live ? '</a>' : '</div>'}</li>`;
+    <span class="oa"><span class="od num">${o.price === lo ? esc(x('bestShort')) : '+' + money(o.price - lo) + ' ֏'}</span>
+    ${live ? `<span class="ar">${esc(x('goShop'))}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></span>` : '<span class="ar"></span>'}</span>${live ? '</a>' : '</div>'}</li>`;
 }
 
 function offersView(p) {
