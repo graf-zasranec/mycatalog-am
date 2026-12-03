@@ -4093,8 +4093,9 @@ function bxScheduleRotation(home) {
 // Top tile (owner 2 Dec): the 3 biggest deals, then the LA Solar ad, then (phones, New Year) the Secret Santa gifts,
 // one slide at a time. Same box: only the content fades. A different kind of slide (ad, gifts) fades the whole
 // tile out and the new one in - never two on screen at once (no ghosting).
-const AD_SLIDES=[{img:'/images/ads/la-solar-1074x576.webp',wide:'/images/ads/la-solar-1376x320.webp',alt:'LA Solar',url:l=>`https://lasolar.am/${l}/quote/?utm_source=better.am&utm_medium=banner&utm_campaign=home-top`}];
-function bxAdTop(){const a=AD_SLIDES[0],l=['hy','ru','en'].includes(st.lang)?st.lang:'hy';return `<a class="bx-summary bx-adtop" href="${esc(a.url(l))}" target="_blank" rel="sponsored noopener" data-ad="${esc(a.alt)}"><img src="${esc(a.wide)}" srcset="${esc(a.wide)} 1376w, ${esc(a.wide.replace('.webp','@2x.webp'))} 2752w" sizes="(max-width:1600px) 50vw, 900px" alt="${esc(a.alt)}" decoding="async"><span class="ad-tag">${esc(({hy:'Գովազդ',ru:'Реклама',en:'Ad'})[st.lang]||'Ad')}</span></a>`;}
+// owner 3 Dec: LA Solar's own banners per language (v2 text; their revised copy may follow)
+const AD_SLIDES=[{img:l=>`/images/ads/la-solar-1074x576-${l}.webp`,wide:l=>`/images/ads/la-solar-1376x320-${l}.webp`,alt:'LA Solar',alts:{hy:'LA Solar՝ ձեռք բեր հիմա, մինչև գարուն ոչինչ մի վճարիր',ru:'LA Solar: купите сейчас, до весны ничего не платите',en:'LA Solar: buy now, pay nothing until spring'},url:l=>`https://lasolar.am/${l}/quote/?utm_source=better.am&utm_medium=banner&utm_campaign=home-top`}];
+function bxAdTop(){const a=AD_SLIDES[0],l=['hy','ru','en'].includes(st.lang)?st.lang:'hy';return `<a class="bx-summary bx-adtop" href="${esc(a.url(l))}" target="_blank" rel="sponsored noopener" data-ad="${esc(a.alt)}"><img src="${esc(a.wide(l))}" width="1376" height="320" alt="${esc(a.alts[l])}" decoding="async"><span class="ad-tag">${esc(({hy:'Գովազդ',ru:'Реклама',en:'Ad'})[st.lang]||'Ad')}</span></a>`;}
 // owner 2 Dec: on desktop the top-right slot switches LA Solar ad <-> Secret Santa, like the deal pictures (offset by 3 s)
 let SIDE_TIMER=0;
 function bxSideRotate(){clearInterval(SIDE_TIMER);clearTimeout(SIDE_TIMER);if(!NY_ON)return;let i=0;const kinds=['ad','gift'];
@@ -4103,7 +4104,7 @@ function bxSideRotate(){clearInterval(SIDE_TIMER);clearTimeout(SIDE_TIMER);if(!N
     const go=()=>{if(!el.isConnected)return;el.replaceWith(nu);if(nu.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)nu.animate([{opacity:0},{opacity:1}],{duration:420,easing:'cubic-bezier(0,0,.2,1)'});};
     const im=nu.querySelector('img');(im?.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(el.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el.animate([{opacity:1},{opacity:0}],{duration:280,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).finished.then(go,go);else go();});
   },6000)},3000);}
-function bxAdA(a){const l=['hy','ru','en'].includes(st.lang)?st.lang:'hy';return `<a class="bx-deal bx-ad" href="${esc(a.url(l))}" target="_blank" rel="sponsored noopener" data-ad="${esc(a.alt)}"><img src="${esc(a.img)}" alt="${esc(a.alt)}" decoding="async"><span class="ad-tag">${esc(({hy:'Գովազդ',ru:'Реклама',en:'Ad'})[st.lang]||'Ad')}</span></a>`;}
+function bxAdA(a){const l=['hy','ru','en'].includes(st.lang)?st.lang:'hy';return `<a class="bx-deal bx-ad" href="${esc(a.url(l))}" target="_blank" rel="sponsored noopener" data-ad="${esc(a.alt)}"><img src="${esc(a.img(l))}" width="1074" height="576" alt="${esc(a.alts[l])}" decoding="async"><span class="ad-tag">${esc(({hy:'Գովազդ',ru:'Реклама',en:'Ad'})[st.lang]||'Ad')}</span></a>`;}
 // count ad clicks in GA (event ad_click) - numbers for the advertiser
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-ad]');if(a)window.gtag?.('event','ad_click',{ad_name:a.dataset.ad,link_url:a.href,language:st.lang});},true);
 // owner 2 Dec: phones - the 1074x576 ad is a slide; desktop - the 1376x320 ad sits fixed top-right, so the slides are deals + gifts
