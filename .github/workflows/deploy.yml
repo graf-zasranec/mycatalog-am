@@ -25,6 +25,10 @@ concurrency:
   group: refresh
   cancel-in-progress: false
 
+env:
+  # Shops whose servers omit an intermediate certificate (viva.am since 2026-12-01). Still verified.
+  NODE_EXTRA_CA_CERTS: certs/missing-intermediates.pem
+
 jobs:
   # The Mac crawler (tools/mac-refresh.sh) sets MAC_CRAWLER_AT when it starts. While that is under
   # six hours old a scheduled run stands aside; when the Mac is asleep or away this one still runs.

@@ -14,6 +14,10 @@ concurrency:
   group: refresh-retry-${{ github.event.workflow_run.id }}
   cancel-in-progress: false
 
+env:
+  # Shops whose servers omit an intermediate certificate (viva.am since 2026-12-01). Still verified.
+  NODE_EXTRA_CA_CERTS: certs/missing-intermediates.pem
+
 jobs:
   retry:
     if: >-

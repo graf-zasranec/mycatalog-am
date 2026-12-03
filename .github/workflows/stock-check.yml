@@ -17,6 +17,10 @@ concurrency:
   group: refresh             # never at the same time as the price refresh; waits instead
   cancel-in-progress: false
 
+env:
+  # Shops whose servers omit an intermediate certificate (viva.am since 2026-12-01). Still verified.
+  NODE_EXTRA_CA_CERTS: certs/missing-intermediates.pem
+
 jobs:
   # The Mac crawler checks stock in the same run, so this stands aside as deploy.yml does.
   gate:
