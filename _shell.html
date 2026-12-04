@@ -2180,6 +2180,8 @@ html[data-theme="dark"] .pshot .badge.dchg.up{background:#3D3108!important;color
 
 /* New Year 2027 (html.nyear, set by nyStart until 10 Jan): owner-approved v2 - icy frame, green tag, white/wine/green lights, no yellow */
 html.nyear .topnav{position:relative}
+/* the lights hang 12px under the header: the back row moves down by as much, so its pill never sits under the bulbs */
+html:has(.ny-lights) .navrow{padding-top:30px}
 .ny-lights{position:absolute;left:0;right:0;bottom:-12px;width:100%;height:24px;z-index:60;pointer-events:none}
 .ny-lights circle{animation:ny-tw 3s ease-in-out infinite}
 @keyframes ny-tw{50%{opacity:.45}}
