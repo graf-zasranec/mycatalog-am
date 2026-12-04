@@ -2239,6 +2239,11 @@ const SHOPS = {
       return rows.map(o=>{if(o.storage!=null)return o;const st=storageOf(String(o.title).replace(/ssd(?=\d)/gi,'SSD '));return st!=null?{...o,storage:st}:o;});
     }
   },
+  // IP Mobile, Gyumri (owner, 4 Dec 2026): sitemap + each product page's schema.org Offers
+  ipmobile:{
+    name:'IP Mobile',site:'https://ipmobile.am',note:'electronics retailer, Gyumri',
+    async run(){const {collectIpmobile}=await import('./tools/ipmobile.mjs');return collectIpmobile({get,pause:()=>sleep(DELAY_MS),matchPhone,colorFor:(id,c)=>colorOf(c,(phoneById[id]||{}).colors)});}
+  },
   // likemobile removed from better.am (owner, 23 Nov 2026): reader kept in tools/likemobile.mjs, not crawled
   miarmenia: {
     name:'Mi Armenia',site:'https://miarmenia.am',note:'Reviewed product pages and cash prices',
