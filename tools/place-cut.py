@@ -94,7 +94,7 @@ def main():
     # a pid that already names a variant ("...__lavender") keeps it; a bare one means the main shot
     dst = ROOT / 'images' / 'cut' / ((pid if '__' in pid else f'{pid}__main') + '.webp')
     out.save(dst, 'WEBP', quality=90)
-    print(f'{pid}: {out.size[0]}x{out.size[1]}  (ink {bb[2]-bb[0]}x{bb[3]-bb[1]}) -> {dst.name}')
+    print(f'{pid}: {out.size[0]}x{out.size[1]}  (ink {bb[2]-bb[0]}x{bb[3]-bb[1]}) -> {dst.name}', flush=True)
     # a photo under the wrong colour name, or a copy of a sibling colour's photo, is caught here
     # rather than by a buyer; it only reports (tools/colour-check.py)
     check = ROOT / 'tools' / 'colour-check.py'

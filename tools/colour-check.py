@@ -31,10 +31,12 @@ OK = ROOT / 'data' / 'colour-check-ok.json'
 ROWS_JS = r"""
 import fs from 'node:fs';
 const { canonicalColorPhotos, canonicalColors } = await import(process.cwd() + '/tools/canonical-colors.mjs');
+const { applyVlvTitleColors } = await import(process.cwd() + '/tools/vlv-colors.mjs');
 const app = fs.readFileSync('_app.js', 'utf8');
 const swatch = new Function(app.slice(app.indexOf('const SWATCH = {'), app.indexOf('const CIMG =')) + '\nreturn swatch;')();
 const P = JSON.parse(fs.readFileSync('data/phones.json', 'utf8')), list = Array.isArray(P) ? P : P.phones || Object.values(P);
 const AL = JSON.parse(fs.readFileSync('data/color-aliases.json', 'utf8'));
+applyVlvTitleColors(list, JSON.parse(fs.readFileSync('data/prices.json', 'utf8')).offers || {}, AL);  // as build.mjs does
 const DUP = fs.existsSync('data/photo-dupes.json') ? JSON.parse(fs.readFileSync('data/photo-dupes.json', 'utf8')) : {};
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const m = {};
