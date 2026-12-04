@@ -103,7 +103,11 @@
       });
       actions.append(button);
     }
-    box.append(text, actions); document.body.append(box);
+    // New Year cookie and a glass of milk in a Santa hat (owner, 4 Dec); decorative only.
+    const icon = document.createElement('span'); icon.setAttribute('aria-hidden', 'true');
+    icon.style.cssText = `flex:none;display:flex;width:${phone ? 38 : 44}px;height:${phone ? 38 : 44}px`;
+    icon.innerHTML = '<svg viewBox="0 0 48 48" width="100%" height="100%"><path d="M27 13h15l-2.2 29a2 2 0 0 1-2 1.9h-6.6a2 2 0 0 1-2-1.9z" fill="#fff" stroke="currentColor" stroke-opacity=".4" stroke-width="1.4"/><path d="M27.5 19h14" stroke="currentColor" stroke-opacity=".18" stroke-width="1.2"/><path d="M28 11.5C30 4 37 .5 44 4l-2.5 7.5z" fill="#c0283a"/><rect x="25.5" y="10" width="18" height="4.2" rx="2.1" fill="#fff" stroke="currentColor" stroke-opacity=".3" stroke-width="1"/><circle cx="44" cy="4.5" r="2.6" fill="#fff" stroke="currentColor" stroke-opacity=".3" stroke-width="1"/><circle cx="16" cy="32" r="13" fill="#d9a066" stroke="#a96b37" stroke-width="1.4"/><g fill="#5a3722"><ellipse cx="11" cy="34" rx="1.9" ry="1.5"/><ellipse cx="19" cy="38.5" rx="1.7" ry="1.4"/><ellipse cx="21.5" cy="29" rx="1.8" ry="1.5"/><ellipse cx="13.5" cy="40" rx="1.3" ry="1.1"/><ellipse cx="24.5" cy="35" rx="1.3" ry="1.1"/></g><path d="M9.5 24.5c2-3.6 5.8-4 7.6-2.4-1.4.3-2 1.6-1.7 3-1.8-1-3.9-.6-5.9-.6zM17.6 22.6c3.8-1.7 7.3.1 7.8 2.4-1.2-.8-2.6-.3-3.4.9-.7-1.9-2.6-3-4.4-3.3z" fill="#2f8a57"/><circle cx="16.4" cy="23.8" r="1.6" fill="#c0283a"/><circle cx="18.6" cy="25.1" r="1.4" fill="#c0283a"/><g fill="#9cc7e6"><circle cx="4" cy="9" r="1.2"/><circle cx="10" cy="4" r=".9"/><circle cx="20" cy="9" r="1"/></g></svg>';
+    box.append(icon, text, actions); document.body.append(box);
   };
   document.addEventListener('click', e => { if (e.target.closest('[data-analytics-settings]')) showChoice(); });
   new MutationObserver(() => { if (document.getElementById('analytics-choice')) showChoice(); })
