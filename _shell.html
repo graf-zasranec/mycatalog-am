@@ -1527,6 +1527,8 @@ a.store:hover .nm{color:var(--brand)}
  #main>.shell:has(>#gridbox)>.resbar{margin-top:0;scroll-margin-top:105px}
  #main>.shell:has(>#gridbox)>#searchhint:empty{display:none}
  #main>.shell:has(>#gridbox)>.chips:empty{display:none}
+ /* owner 4 Dec: the filter chips sat flush on the first card row (the page grid has no row gap); same 16px as between cards */
+ #main>.shell:has(>#gridbox)>.chips:not(:empty){margin-bottom:16px}
  #fbar [data-drop=sort]>summary{font-size:12px;white-space:nowrap;gap:4px}
 }
 @media(max-width:800px){.mbar{top:var(--bx-header-height,100px)}.bx-summary h2{font-size:18px}}
