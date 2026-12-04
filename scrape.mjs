@@ -462,8 +462,9 @@ function consoleBundle(text) {
 // undefined = not a game listing (consoles, controllers fall through to the usual matcher);
 // null = a game this catalogue does not carry.
 const GAME_PLATFORM = { 'PS5': 'ps5', 'Xbox': 'xbox', 'Nintendo Switch': 'switch' };
-const gameText = t => ' ' + norm(String(t).replace(/&#0?39;|&rsquo;|[\u2018\u2019]/g, "'").replace(/&amp;/g, '&')
-  .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/'/g, '')) + ' ';
+// a url slug splits a possessive ("assassin-s-creed", "director-s-cut"); the title drops the apostrophe instead
+const gameText = t => (' ' + norm(String(t).replace(/&#0?39;|&rsquo;|[\u2018\u2019`]/g, "'").replace(/&amp;/g, '&')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/'/g, '')) + ' ').replace(/([a-z0-9]) s(?= )/g, '$1s');
 const GAMES = phones.filter(p => p.category === 'game').flatMap(p => [p.name, ...(p.aliases || []).map(a => a.slice(p.brand.length))]
   .map(t => ({ id: p.id, plat: GAME_PLATFORM[p.brand], key: gameText(t), own: gameText(p.name) })))
   .sort((a, b) => b.key.length - a.key.length);
@@ -472,13 +473,14 @@ function gameMatch(text) {
   let raw = String(text || ''); try { raw = decodeURIComponent(raw); } catch {}
   if (/^https?:/i.test(raw)) raw = (raw.split(/[?#]/)[0].split('/').filter(Boolean).pop() || '').replace(/\.html?$/, '');
   const h = gameText(raw), body = h.replace(/^ (video )?game (sony )?/, ' ');
-  const isGame = h.startsWith(' game ') || /^ (ps ?5|playstation ?5|xbox|nintendo) /.test(body);
+  const isGame = h.startsWith(' game ') || /^ (sony |ps game (\w+ )?)?(ps ?5|playstation ?(ps ?)?5|xbox|nintendo) /.test(body);   // AllSell: "playstation-ps5-assassin-s-creed-valhalla"
   if (!isGame || / (console|controller|dualsense|gamepad|joy ?con|headset|wheel|camera|charging|charger|stand|case|cover|skin|card|amiibo|portal|slim|digital edition|\d+ ?(gb|tb))( |$)/.test(h)
       || /^ (ps ?5|playstation ?5) pro /.test(body) || /^ xbox series [xs] /.test(body)) return undefined;
   const plat = / (ps ?5|playstation ?5) /.test(h) ? 'ps5' : / nintendo /.test(h) ? 'switch' : / xbox /.test(h) ? 'xbox' : null;
   const hit = plat && GAMES.find(g => g.plat === plat && h.includes(g.key));
   if (!hit) return h.startsWith(' game ') ? null : undefined;
   if (GAME_EDITIONS.some(w => h.includes(' ' + w + ' ') && !hit.own.includes(' ' + w + ' '))) return null;
+  if (plat === 'switch' && / switch 2 /.test(h) && !/ switch 2 /.test(hit.key)) return null;   // a Switch 2 edition ("nintendo-switch-2-fc26") is not the Switch 1 disc
   return hit.id;
 }
 function matchPhoneRaw(text, meta) {
@@ -1322,6 +1324,19 @@ if (process.argv[2] === '--selftest') {
     ['sony-ps5-pro-gta-vi', 'Sony PlayStation 5 Pro 2TB + GTA VI White'],
     ['sony-ps5-slim-digital-gta-vi', 'Sony PlayStation 5 Slim Digital Edition 825GB + GTA VI White'],
     [null, 'Xbox Series X 1TB + Forza Horizon 5'],
+    ['ps5-ea-sports-fc-26', 'https://allsell.am/en/playstation-5-fc26'],
+    [null, 'https://allsell.am/en/nintendo-switch-2-fc26'],
+    ['nintendo-switch-2', 'https://allsell.am/en/nintendo-switch-2'],
+    ['ps5-assassins-creed-valhalla', 'https://allsell.am/en/playstation-ps5-assassin-s-creed-valhalla'],
+    ['switch-assassins-creed-the-ezio-collection', 'https://allsell.am/en/nintendo-switch-assassin-s-creed-the-ezio-collection'],
+    ['ps5-ghost-of-tsushima-directors-cut', 'https://allsell.am/en/playstation-5-ghost-of-tsushima-director-s-cut'],
+    ['ps5-the-nioh-collection', 'PS GAME (SC) PS5 Nioh Collection 1CSC20005034 Games for PS5'],
+    ['ps5-returnal', 'SONY PS5 Returnal (PS719815198) Games for PS5'],
+    ['ps5-mortal-kombat-11-ultimate-edition', 'PS5 Mortal Kombat 11: Ultimate Edition'],
+    ['ps5-the-last-of-us-part-ii-remastered', 'https://allsell.am/en/playstation-5-the-last-of-us-part-ii'],
+    [null, 'Game Xbox Back 4 Blood Special Edition'],
+    ['ps5-horizon-forbidden-west-complete-edition', 'PS5 Horizon Forbidden West Complete'],
+    ['ps5-horizon-forbidden-west', 'PS5 Horizon: Forbidden West'],
     // a game is one title on one platform; consoles and controllers never become games (owner, 4 Dec)
     ['ps5-grand-theft-auto-vi', 'PS5 Grand Theft Auto VI (GTA 6)'],
     ['ps5-grand-theft-auto-v', 'PS5 Grand Theft Auto V (GTA 5)'],
@@ -1335,7 +1350,7 @@ if (process.argv[2] === '--selftest') {
     [null, 'Game Sony Play Station Heavy Rain PS4'],
     [null, 'Game Call of Duty Vanguard XBOX'],
     [null, "PS5 Assassin's Creed Black Flag Launch Resynced Edition"],
-    [null, 'PS5 Resident Evil Village Gold Edition'],
+    ['ps5-resident-evil-village-gold-edition', 'PS5 Resident Evil Village Gold Edition'],
     ['sony-ps5-pro', 'Playstation 5 Pro Console 2TB /CFI-7000B01*'],
     ['sony-ps5-dualsense-astro-bot', 'Sony PS5 DualSense Astro Bot'],
     ['nintendo-switch-2', 'Nintendo Switch 2'],
@@ -2417,7 +2432,7 @@ const SHOPS = {
         'domestic-appliances/vacuum-cleaners', 'domestic-appliances/vacuum-cleaners-wireless', 'domestic-appliances/vacuum-cleaners-robot',
         'domestic-appliances/steamers', 'personal-care/hair-dryers', 'personal-care/hair-stylers', 'personal-care/shavers',
         'personal-care/hair-clippers-trimmers', 'personal-care/tooth-care-and-irrigators', 'game-systems/playstation',
-        'game-systems/game-controllers'];
+        'game-systems/game-controllers', 'game-systems/games-for-playstation'];
       const out = [], seen = new Set();
       for (const section of SECTIONS) for (let page = 1; page <= 40; page++) {
         // robots.txt disallows limit/sort/order/search params — page is allowed

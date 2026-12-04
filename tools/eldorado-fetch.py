@@ -44,6 +44,8 @@ CATEGORIES = [
     'computer-equipments/computer-devices/monitors',
     'computer-equipments/accessories-for-computer-equipments/speakers',
     'games-and-entertainment/game-consoles',
+    # game discs (owner, 2026-12-04: "much more games on every store"): PS5, Xbox and Switch titles
+    'games-and-entertainment/accessories/cd-for-games',
     'dyson-products-eldorado/dyson-hair-care-armenia-eldorado',
     'dyson-products-eldorado/dyson-vacuum-cleaners-eldorado',
     # appliances and personal care (2026-10-24): the catalogue carries these sections and
