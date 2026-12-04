@@ -1974,6 +1974,12 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 .ft .shell>b{font-size:13px}.ft-note{flex-basis:100%;order:3;font-size:12px}
 .ft-links{width:auto;flex-basis:100%;order:4;gap:2px 14px;padding-top:4px}.ft-links a,.ft-links button{padding-block:6px;font-size:12px}}
 .ft-links button{margin:0;border:0;background:none;font:inherit;color:inherit;padding-inline:0;line-height:1.4;align-self:center}
+/* Facebook and Instagram (owner, 4 Dec): muted glyphs, 40px touch targets, brand colour on hover */
+.ft-soc{display:inline-flex;gap:4px;margin-left:-8px}.ft-links+.ft-soc{margin-left:0}
+.ft-soc a{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--muted);transition:color .2s,background-color .2s}
+.ft-soc svg{width:20px;height:20px}
+.ft-soc a:hover{color:var(--text);background:var(--line)}
+@media(max-width:800px){.ft-soc{order:5;flex-basis:100%;margin-left:-10px}}
 @media(max-width:800px){.ft .shell{padding-block:10px 12px}.ft{margin-top:16px}}
 
 /* compare (owner 28 Nov) */

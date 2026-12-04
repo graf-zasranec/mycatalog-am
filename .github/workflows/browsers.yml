@@ -34,8 +34,10 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium firefox webkit
       # the pages are built at publish time, not committed (2026-11-08)
+      # IMG_HOST= keeps photos local: a new photo reaches img.better.am only when the publish job
+      # uploads it, and checking before that failed every push that added photos (3-4 Dec 2026)
       - name: Build the site
-        run: node build.mjs | tail -3
+        run: IMG_HOST= node build.mjs | tail -3
       - name: Check every route in Chromium, Firefox and WebKit
         env:
           PW: ${{ github.workspace }}/node_modules/playwright
@@ -50,8 +52,8 @@ jobs:
           PRODUCT_STARTUP_ENGINES: chromium,firefox,webkit
           CHEAPEST_ENGINES: chromium,firefox,webkit
         run: |
-          # Each test gets one retry: they load real photos from img.better.am, and a slow first
-          # response on the runner timed out a passing test (2026-11-19).
+          # Each test gets one retry: a slow first response on the runner timed out a passing
+          # test (2026-11-19).
           for t in image-loading-browser-test responsive-interaction-test filter-browser-test \
                    interaction-regressions-browser-test product-startup-browser-test cheapest-config-browser-test; do
             node tools/$t.mjs || { echo "::warning::$t failed once, retrying"; sleep 10; node tools/$t.mjs; }
