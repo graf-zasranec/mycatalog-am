@@ -2158,6 +2158,12 @@ const counterPath = () => {
     : /^\/c\/[a-z]+$/.test(h) ? h : '/';
   return location.pathname + (path === '/' ? '' : '#' + path);
 };
+// Cookie-free event in GoatCounter: counts every visitor (GA and Meta only see those who allowed
+// cookies, about 1 in 10), skipped when the browser asks not to be tracked.
+function gcEvent(path, title) {
+  try { if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+    window.goatcounter?.count?.({ path, title: title || path, event: true }); } catch (e) { }
+}
 // Every click through to a shop's page: which shop, which product, at what price. GA sends it only
 // with the visitor's consent; GoatCounter is cookie-free and records it as an event path.
 document.addEventListener('click', e => {
@@ -2169,8 +2175,7 @@ document.addEventListener('click', e => {
     // Meta gets the same click as a Lead, so ads can optimise for people who reach a shop (owner,
     // 2026-11-11). fbq exists only when the visitor allowed advertising cookies.
     window.fbq?.('track', 'Lead', { content_ids: [pid], content_name: shop, value: +price || undefined, currency: 'AMD' });
-    if (!(navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1'))
-      window.goatcounter?.count?.({ path: `shop-click/${shop}/${pid}`, title: `${shop} · ${pid}`, event: true });
+    gcEvent(`shop-click/${shop}/${pid}/${st.lang}`, `${shop} · ${pid}`);
   } catch (err) { }
 }, true);
 const countView = () => {
@@ -4024,7 +4029,12 @@ function submitSearch() {
   if (st.q) { const term = String(st.q).slice(0, 100), found = catalogueReady() ? searchMatches(st.q).hits.size : undefined;
     window.gtag?.('event', 'view_search_results', { search_term: term, results: found });
     // what people look for and we do not carry: the list of products to add next
-    if (found === 0) window.gtag?.('event', 'search_no_results', { search_term: term }); }
+    if (found === 0) window.gtag?.('event', 'search_no_results', { search_term: term });
+    if (found !== undefined) gcEvent(`search/${found ? 'found' : 'none'}/${st.lang}`);
+    // the words of a search that found nothing, only when they look like a product name: letters and
+    // short numbers, no e-mail or phone-like digit runs (search text otherwise never leaves the page)
+    const words = term.toLowerCase().replace(/[^\p{L}\p{N} +.-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (found === 0 && words.length >= 2 && !/\d{5,}|@/.test(term)) gcEvent(`search-none/${words.replace(/ /g, '-')}`, words); }
   if (location.hash !== '#/search') location.hash = '#/search'; else render();
 }
 // Most people tap a suggestion instead of pressing Enter, so the search is reported there too.
