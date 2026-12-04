@@ -11,17 +11,17 @@
   let choice;
   try { choice = localStorage.getItem(consentKey); } catch {}
   let accepted = choice === 'granted';
-  // Analytics cookies only after the visitor allows them; advertising stays disabled. Until then (or
-  // after Decline) GA gets consent-mode cookieless pings: no cookies, no identifiers (owner, 4 Dec).
+  window['ga-disable-G-VN0T8DTQWX'] = !accepted;
+  // Analytics storage is enabled only by the visitor; advertising stays disabled.
   gtag('consent', 'default', {
     analytics_storage: accepted ? 'granted' : 'denied', ad_storage: 'denied',
     ad_user_data: 'denied', ad_personalization: 'denied'
   });
   gtag('js', new Date());
-  gtag('set', 'ads_data_redaction', true);
   gtag('config', 'G-VN0T8DTQWX', { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
   let lastPath;
   const view = () => {
+    if (!accepted) return;
     const route = location.hash.slice(1).split('?')[0];
     const publicRoute = /^\/(?:p|offers|c|blog)\/[a-z0-9-]+$/.test(route)
       || /^\/(?:compare|search|privacy|terms|contact|blog|catalog)$/.test(route);
@@ -37,7 +37,7 @@
   // Queue measurements immediately, then load the library after the first render.
   let loaded = false;
   const load = () => {
-    if (loaded) return;
+    if (loaded || !accepted) return;
     loaded = true;
     const script = document.createElement('script');
     script.async = true;
@@ -80,7 +80,8 @@
       button.style.cssText = `min-height:44px;padding:6px 16px;border:1px solid var(--line2,#bbb);border-radius:22px;background:${value === 'granted' ? 'var(--text,#161c28)' : 'var(--surface2,#f1ebe1)'};color:${value === 'granted' ? 'var(--surface,#fff)' : 'inherit'};cursor:pointer;font:inherit;font-size:${phone ? 13 : 14}px;font-weight:600`;
       button.addEventListener('click', () => {
         accepted = value === 'granted';
-              try { localStorage.setItem(consentKey, value); } catch {}
+        window['ga-disable-G-VN0T8DTQWX'] = !accepted;
+        try { localStorage.setItem(consentKey, value); } catch {}
         if (marketingEnabled) {
           marketingChoice = value;
           try { localStorage.setItem(marketingKey, marketingChoice); } catch {}

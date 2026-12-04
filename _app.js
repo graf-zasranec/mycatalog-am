@@ -1752,7 +1752,57 @@ function activeFilterCount() {
   return n;
 }
 // Read what the panel is showing into the state, close it, and redraw once.
+// Things that slide or pop open used to snap shut (owner, 4 Dec 2026: "very bad return
+// animation"). outro() plays the way out - the entrance backwards, a little faster, easing in -
+// and only then runs done(), which hides the thing. Reduced motion keeps just the fade.
+function outro(el, frames, ms, done) {
+  if (!el || !el.animate || !el.getClientRects().length) { done(); return null; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) frames = [{ opacity: 1 }, { opacity: 0 }];
+  const a = el.animate(frames, { duration: ms, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+  a.onfinish = () => { done(); a.cancel(); };   // hide first, then drop the held last frame
+  return a;
+}
+let sheetOut = [];
+const stopSheetOut = () => { sheetOut.forEach(a => a?.cancel()); sheetOut = []; };
+// <details> open and shut the same way: a floating panel pops in and fades back out, an
+// accordion grows to its height and folds back to its summary.
+function foldDetails(d, open) {
+  if (d._out) { d._out.cancel(); d._out = null; if (open) return; }   // tapped again mid-close: stay open
+  const pn = d.querySelector(':scope > .panel');
+  const floating = pn && /^(absolute|fixed)$/.test(getComputedStyle(pn).position);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const from = d.offsetHeight;
+  d._in?.cancel(); d._in = null;
+  if (open) {
+    if (d.open) return;
+    d.open = true;
+    if (floating || calm || !d.animate) return;   // the panel's own CSS pop plays
+    const to = d.offsetHeight;
+    d.style.overflow = 'hidden';
+    d._in = d.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    d._in.onfinish = d._in.oncancel = () => { d.style.overflow = ''; d._in = null; };
+    return;
+  }
+  if (!d.open) return;
+  const shut = () => { d._out = null; d.style.overflow = ''; d.open = false; };
+  if (floating) { d._out = outro(pn, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-4px) scale(.985)' }], 120, shut); return; }
+  const sm = d.querySelector(':scope > summary'), cs = getComputedStyle(d);
+  if (calm || !sm) { shut(); return; }
+  const to = sm.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+  d.style.overflow = 'hidden';
+  d._out = d.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 180, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+  d._out.onfinish = () => { const a = d._out; shut(); a?.cancel(); };
+  d._out.oncancel = () => { d.style.overflow = ''; };
+}
+document.addEventListener('click', e => {
+  const sm = e.target.closest?.('details > summary');
+  if (!sm || e.defaultPrevented || e.button) return;
+  e.preventDefault();
+  const d = sm.parentNode;
+  foldDetails(d, !d.open || !!d._out);
+});
 function openSheet() {
+  stopSheetOut();
   document.documentElement.classList.add('fs-open');
   if(document.querySelector('.bx-filter-sidebar'))return; // The visible form owns its draft controls.
   // Groups start closed (owner, 2026-10-02): opened all at once, Brand alone was a screen of
@@ -1767,10 +1817,15 @@ function openSheet() {
 }
 // Closing without "Show" throws the drafts away: the boxes go back to what is applied.
 function closeSheet() {
-  if (!document.documentElement.classList.contains('fs-open')) return;
-  document.documentElement.classList.remove('fs-open');
+  const html = document.documentElement;
+  if (!html.classList.contains('fs-open') || sheetOut.length) return;
   $$('#fbar .fdrop').forEach(d => { d.open = false; d.classList.remove('dirty'); });
   syncFilters();
+  // the sheet slides back down and the scrim fades; the class goes only once they are out
+  const sheet = $$('.bx-filter-sidebar, #fbar').find(el => el.getClientRects().length && getComputedStyle(el).position === 'fixed');
+  if (!sheet) { html.classList.remove('fs-open'); return; }
+  sheetOut = [outro($('.fscrim'), [{ opacity: 1 }, { opacity: 0 }], 200, () => {}),
+    outro(sheet, [{ transform: 'none' }, { transform: 'translateY(100%)' }], 200, () => { sheetOut = []; html.classList.remove('fs-open'); })];
 }
 // What a panel is showing, as the state it would produce - read without committing anything,
 // so the Apply button can say how many results it leads to before it is pressed.
@@ -3493,7 +3548,7 @@ const keepsQuery = route => !(route === '' || route === '/' || route.startsWith(
 let painted = false;
 function render(keepScroll) {
   forgetRoute();
-  document.documentElement.classList.remove('fs-open');   // a route change never leaves the sheet up
+  stopSheetOut(); document.documentElement.classList.remove('fs-open');   // a route change never leaves the sheet up
   const raw = location.hash.replace(/^#/, '');
   const initialId=document.getElementById('main')?.dataset.prerenderProduct;
   const localProduct=initialId && (raw==='/p/'+initialId||raw==='/offers/'+initialId||(raw&&raw[0]!=='/'&&document.getElementById(raw)));
@@ -3892,7 +3947,7 @@ document.addEventListener('click', e => {
   // one dropdown open at a time; click outside closes
   const d = e.target.closest('[data-drop]');
   if (!document.documentElement.classList.contains('fs-open'))
-    $$('[data-drop][open]').forEach(o => { if (o !== d) o.open = false; });
+    $$('[data-drop][open]').forEach(o => { if (o !== d) foldDetails(o, false); });
 });
 document.addEventListener('keydown', e => {
   if (e.target.id === 'q' && !e.isComposing && e.keyCode !== 229) {
@@ -3912,7 +3967,7 @@ document.addEventListener('keydown', e => {
   if (e.target.id === 'q') { e.preventDefault(); clearTimeout(qT); }
   closeSuggest();
   closeSheet();
-  $$('[data-drop][open]').forEach(o => o.open = false);
+  $$('[data-drop][open]').forEach(o => foldDetails(o, false));
   closeAdd();
 });
 document.addEventListener('change', e => {
@@ -3934,7 +3989,7 @@ document.addEventListener('change', e => {
     paintDraftCount(panel);
     return;
   }
-  if (f === 'sort') { st.sort = el.value; const dd = el.closest('[data-drop]'); if (dd) dd.open = false; }
+  if (f === 'sort') { st.sort = el.value; const dd = el.closest('[data-drop]'); if (dd) foldDetails(dd, false); }
   else if (FILT[f] && FILT[f].kind === 'set') {
     const a = FILT[f].arr;
     st[a] = el.checked ? [...new Set([...(st[a] || []), el.value])] : (st[a] || []).filter(v => v !== el.value);
@@ -4383,21 +4438,35 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-bx-mobile-home]
 document.addEventListener('click',e=>{if(e.target.closest('[data-p2-specs]'))document.getElementById('specs')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
 document.addEventListener('click',e=>{const q=e.target.closest('[data-bx-search]');if(q){st.q=q.dataset.bxSearch;save();if(location.hash==='#/search')render();else location.hash='/search';}});
 
-// Phone header (owner 23 Nov): language dropdown and the search button.
+// Phone header (owner 23 Nov): language dropdown and the search button. Both pop in and fade back
+// out the same way (outro), instead of vanishing.
+let langsOut = null, srchOut = null;
+function closeLangs(langs) {
+  if (!langs?.classList.contains('open') || langsOut) return;
+  langs.querySelector('.lang-btn')?.setAttribute('aria-expanded', 'false');
+  langsOut = outro(langs.querySelector('.lang-list'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-4px) scale(.985)' }], 120,
+    () => { langsOut = null; langs.classList.remove('open'); });
+}
+function closeSrch() {
+  const b = document.body;
+  if (!b.classList.contains('srch-open') || srchOut) return;
+  srchOut = outro(document.querySelector('.topnav .srch'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-6px)' }], 140,
+    () => { srchOut = null; b.classList.remove('srch-open'); });
+}
 document.addEventListener('click', e => {
   const langs = document.getElementById('langs');
   if (e.target.closest('.lang-btn')) {
-    const open = !langs.classList.contains('open');
-    langs.classList.toggle('open', open);
-    e.target.closest('.lang-btn').setAttribute('aria-expanded', String(open));
+    if (langsOut) { langsOut.cancel(); langsOut = null; }
+    else if (langs.classList.contains('open')) { closeLangs(langs); return; }
+    langs.classList.add('open');
+    e.target.closest('.lang-btn').setAttribute('aria-expanded', 'true');
     return;
   }
-  if (langs && langs.classList.contains('open') && (!e.target.closest('#langs') || e.target.closest('[data-lang]'))) {
-    langs.classList.remove('open'); langs.querySelector('.lang-btn')?.setAttribute('aria-expanded', 'false');
-  }
+  if (langs && langs.classList.contains('open') && (!e.target.closest('#langs') || e.target.closest('[data-lang]'))) closeLangs(langs);
   if (e.target.closest('#msrchBtn')) {
     // the icon toggles: a second tap closes the bar again (owner 23 Nov)
-    if (document.body.classList.contains('srch-open')) { document.body.classList.remove('srch-open'); document.getElementById('q')?.blur(); return; }
+    if (srchOut) { srchOut.cancel(); srchOut = null; }
+    else if (document.body.classList.contains('srch-open')) { closeSrch(); document.getElementById('q')?.blur(); return; }
     document.body.classList.add('srch-open');
     window.scrollTo(0, 0);
     const q = document.getElementById('q'); if (q) setTimeout(() => q.focus(), 30);
@@ -4406,9 +4475,9 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   const langs = document.getElementById('langs');
-  if (langs?.classList.contains('open')) { langs.classList.remove('open'); langs.querySelector('.lang-btn')?.focus(); }
+  if (langs?.classList.contains('open')) { closeLangs(langs); langs.querySelector('.lang-btn')?.focus(); }
 });
-window.addEventListener('hashchange', () => { document.body.classList.remove('mbar-up', 'hdr-hide'); if (location.hash !== '#/search') document.body.classList.remove('srch-open'); });
+window.addEventListener('hashchange', () => { document.body.classList.remove('mbar-up', 'hdr-hide'); if (location.hash !== '#/search') closeSrch(); });
 // Filters/Sort bar on phones: hide while scrolling down, show again on any scroll up (owner 23 Nov).
 { let lastY = window.scrollY;
   window.addEventListener('scroll', () => {
@@ -4416,7 +4485,7 @@ window.addEventListener('hashchange', () => { document.body.classList.remove('mb
     b.classList.toggle('scrolled', b.classList.contains('scrolled') ? y > 8 : y > 90); // hysteresis: the header shrinking moved the page under the 40px line and it flickered (owner 29 Nov) // phone header slims down once the page scrolls (owner 23 Nov)
     if (!matchMedia('(max-width:800px)').matches) { b.classList.remove('mbar-up', 'hdr-hide'); lastY = y; return; }
     // the opened search bar folds away on scroll down unless someone is typing in it
-    if (y > lastY + 6 && b.classList.contains('srch-open') && location.hash !== '#/search' && document.activeElement?.id !== 'q') b.classList.remove('srch-open');
+    if (y > lastY + 6 && b.classList.contains('srch-open') && location.hash !== '#/search' && document.activeElement?.id !== 'q') closeSrch();
     // Filters/Sort no longer float (owner, 2026-12-03): only the header comes back on a scroll up and goes on a scroll down
     if (y > lastY + 6 && y > 120 && !b.classList.contains('srch-open')) b.classList.add('hdr-hide'); else if (y < lastY - 24 || y <= 120) b.classList.remove('hdr-hide'); // 24: ignore the 16 px jump when the header slims
     if (y > lastY + 6 || y < lastY - 24) lastY = y;
