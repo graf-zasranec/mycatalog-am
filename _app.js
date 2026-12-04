@@ -4017,57 +4017,14 @@ window.addEventListener('hashchange', e => {
   if(from.startsWith('/')&&!/^\/(?:p|offers)\//.test(from)&&from!=='/compare'&&/^\/p\//.test(to))SEL={id:null};
   // Leaving the comparison used to end it, so the Back button threw a comparison away. The picks
   // are not invisible state: the nav's Compare link carries their count. Only Clear all empties it.
-  // The card becomes the page, and Back turns the page into the card again: photo, name and price
-  // each morph into their place on the other view (View Transitions API; owner 2026-12-04, after a
-  // reel by The Glide Studio). Browsers without it, and anyone who asked for less motion, get the
-  // plain render.
-  const img = vtFrom; vtFrom = null;
-  routeMorph(from, to, img);
+  // No card-to-page morph: the owner tried it and turned it down (4 Dec 2026).
+  render(false);
 });
-function routeMorph(from, to, img) {
-  const canMorph = document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fromCard = img && img.isConnected && /^\/p\//.test(to) ? img.closest('.pcard') : null;
-  const backId = /^\/p\//.test(from) && !/^\/(?:p|offers)\//.test(to) && to !== '/compare' ? decodeURIComponent(from.split('/')[2] || '') : '';
-  if (canMorph && (fromCard || (backId && $('#hpShot')))) {
-    // the product page fills in only once its detail chunk is here: fetch first, morph after, or
-    // the transition would land on the Loading screen
-    const want = fromCard && byId(decodeURIComponent(to.split('/')[2] || ''));
-    if (want && (!catalogueReady() || !detailReady(want))) {
-      const go = () => { if ((location.hash.replace(/^#/, '') || '/') === to) routeMorph(from, to, img); };
-      // a slow network does not get a frozen page: after 1.2 s it is the plain Loading render
-      let late = false; const t = setTimeout(() => { late = true; render(false); }, 1200);
-      (catalogueReady() ? ensureDetail(want) : ensureCatalogue().then(() => ensureDetail(want)))
-        .then(() => { clearTimeout(t); if (!late) go(); }, () => { clearTimeout(t); if (!late) render(false); });
-      return;
-    }
-    const cardOf = id => { const c = document.querySelector(`.pcard[data-id="${CSS.escape(id)}"]`), r = c && c.getBoundingClientRect();
-      return r && r.bottom > 0 && r.top < innerHeight ? c : null; };   // only a card you can see takes the morph
-    nameMorph(fromCard || document, fromCard ? 0 : 1);
-    const vt = document.startViewTransition(() => {
-      nameMorph(document, null);
-      render(false);
-      const land = fromCard ? document : cardOf(backId);
-      if (land) nameMorph(land, fromCard ? 1 : 0);
-    });
-    // a skipped transition (hidden tab, a second click mid-flight) rejects these; the page itself is fine
-    vt.ready.catch(() => {});
-    vt.finished.catch(() => {}).then(() => nameMorph(document, null));
-  } else render(false);
-}
-// [name, on a card, on the product page]
-const MORPH = [['pshot', '.pimg', '#hpShot'], ['pname', '.pbody h2 a', '.pname .pn'], ['pprice', '.pprice', '.pprice2 .pp-row > b']];
-// side 0 names a card's parts, 1 the product page's, null clears every name in root
-function nameMorph(root, side) {
-  for (const [n, card, page] of MORPH) {
-    if (side === null) { root.querySelectorAll(`${card},${page}`).forEach(el => { if (el.style.viewTransitionName) el.style.viewTransitionName = ''; }); continue; }
-    const el = root.querySelector(side ? page : card); if (el) el.style.viewTransitionName = n;
-  }
-}
-let vtFrom = null;
-// only a click that opens the product arms the morph - not the card's compare button
-document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.pcard a[href^="#/p/"], .pcard a[data-route^="#/p/"]'); vtFrom = a ? a.closest('.pcard').querySelector('.pimg') : null;
+// A card opens its product on the colour the card was showing (owner 4 Dec 2026).
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.pcard a[href^="#/p/"], .pcard a[data-route^="#/p/"]');
+  const img = a && a.closest('.pcard').querySelector('.pimg');
   // photo names end <id>__<colour>[-hash][-size].webp; "main" is a product with one photo
-  const m = vtFrom && /__([a-z0-9-]+?)(?:-[0-9a-f]{12})?(?:-\d+)?\.webp/.exec(vtFrom.dataset.cur || vtFrom.currentSrc || vtFrom.src);
+  const m = img && /__([a-z0-9-]+?)(?:-[0-9a-f]{12})?(?:-\d+)?\.webp/.exec(img.dataset.cur || img.currentSrc || img.src);
   openColor = m && m[1] !== 'main' ? { id: a.closest('.pcard').dataset.id, slug: m[1] } : null; }, true);
 
 document.addEventListener('click',e=>{if(e.target.closest('[data-detail-retry]'))render(true)});
