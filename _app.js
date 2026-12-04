@@ -4211,10 +4211,13 @@ function navFxRun(from, to) {
   const ghost = z => { const g = navGhost(z); parts.push(() => g.remove()); return g; };
   const scrim = (z, a, b, ms) => { const s = document.createElement('div'); s.className = 'navscrim'; s.style.zIndex = z; document.body.append(s); parts.push(() => s.remove());
     return s.animate([{ opacity: a }, { opacity: b }], { duration: ms, easing: b ? 'cubic-bezier(.2,0,0,1)' : 'cubic-bezier(.4,0,1,1)', fill: 'both' }).finished; };
-  // Reduce Motion: nothing slides or flies, the old view just fades off (owner: fades stay even then)
+  // Reduce Motion: nothing slides or flies - a calm crossfade, the old view fading off while the new
+  // one comes up (owner 5 Dec: "calm transition for those who turn off animation", on his Mac)
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
     const g = ghost(60);
-    return () => { navDone = finish; done([g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'linear', fill: 'forwards' }).finished]); };
+    return () => { navDone = finish; const soft = 'cubic-bezier(.4,0,.2,1)';
+      done([g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: soft, fill: 'forwards' }).finished,
+        main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 460, delay: 60, easing: soft, fill: 'backwards' }).finished]); };
   }
   if (open && phone) {           // C up: ~380 ms, the catalogue stays put underneath
     ghost(30);
@@ -4246,9 +4249,10 @@ function navFxRun(from, to) {
       parts.push(() => els.forEach(el => el.getAnimations().forEach(a => a.cancel())));
       done(jobs); };
   }
-  // A back: the photo flies home into its card while the page fades off it, ~300 ms
+  // A back: the photo flies home into its card while the page fades off it. Owner 5 Dec "smoother":
+  // 420 ms flight on a long soft ease, the page (opaque, so its text never sits over the cards) fades in 320 ms
   const hi = $('.product-page .pshotwrap img'), hr = hi?.getBoundingClientRect(), hsrc = hi?.currentSrc || hi?.src, id = from.slice(3).split(/[/?]/)[0];
-  const g = ghost(60); g.style.background = 'transparent';
+  const g = ghost(60);
   const gi = g.querySelector('.pshotwrap img'); if (gi) gi.style.opacity = 0;
   return () => { navDone = finish;
     const ci = $$('.pcard').find(c => c.dataset.id === id)?.querySelector('.pimg'), r = ci?.getBoundingClientRect(), jobs = [];
@@ -4257,10 +4261,10 @@ function navFxRun(from, to) {
       if (ci && r.width && r.bottom > 0 && r.top < innerHeight) {
         ci.style.opacity = 0; parts.push(() => { ci.style.opacity = ''; });
         jobs.push(f.animate([{ transform: 'none' }, { transform: `translate(${r.left - hr.left}px,${r.top - hr.top}px) scale(${r.width / hr.width},${r.height / hr.height})` }],
-          { duration: 300, easing: 'cubic-bezier(.2,0,0,1)', fill: 'forwards' }).finished);
-      } else jobs.push(f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished);
+          { duration: 420, easing: 'cubic-bezier(.25,.1,.1,1)', fill: 'forwards' }).finished);
+      } else jobs.push(f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).finished);
     }
-    jobs.push(g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'linear', fill: 'forwards' }).finished);  // quick, or the text ghosts over the cards
+    jobs.push(g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).finished);
     done(jobs); };
 }
 // A card opens its product on the colour the card was showing (owner 4 Dec 2026).
@@ -4369,11 +4373,11 @@ function bxAnimSwap(V,el,nu,kids,whole,done,dir=1){const E='cubic-bezier(.65,0,.
     // owner 4 Dec: "laggy, make it smooth and slow". Only transform and opacity move now (the GPU does
     // those; the clip-path it used before was repainted on every frame), the incoming slide starts one
     // frame after it is inserted so the swap's layout never lands inside the motion, and it is calmer:
-    // 0.55 s out, 1 s in; owner 4 Dec evening: "a little faster" -> 0.4 s out, 0.7 s in. Desktop shifts 32 px, phones 10% of the card.
+    // 0.55 s out, 1 s in; owner 4 Dec evening: "a little faster" -> 0.4 s out, 0.7 s in; 5 Dec again -> 0.3 s out, 0.55 s in. Desktop shifts 32 px, phones 10% of the card.
     const desk=whole&&!matchMedia('(max-width:800px)').matches,u=desk?'px':'%',d=desk?32:10,sh=`${d*dir}${u}`,back=`${-d*dir}${u}`,SOFT='cubic-bezier(.22,1,.36,1)';
     const enter=()=>{nu.style.opacity='0';el.replaceWith(nu);requestAnimationFrame(()=>requestAnimationFrame(()=>{nu.style.opacity='';
-      Promise.all(nk().map(k=>k.animate([{transform:`translateX(${sh})`,opacity:0},{transform:'none',opacity:1}],{duration:700,easing:SOFT}).finished)).then(end,end);}));};
-    Promise.all(kids.map(k=>k.animate([{transform:'none',opacity:1},{transform:`translateX(${back})`,opacity:0}],{duration:400,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'}).finished)).then(enter,end);
+      Promise.all(nk().map(k=>k.animate([{transform:`translateX(${sh})`,opacity:0},{transform:'none',opacity:1}],{duration:550,easing:SOFT}).finished)).then(end,end);}));};
+    Promise.all(kids.map(k=>k.animate([{transform:'none',opacity:1},{transform:`translateX(${back})`,opacity:0}],{duration:300,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'}).finished)).then(enter,end);
   } else if(V==='c'){ // rack focus: blur out, blur in with a slight zoom
     Promise.all(kids.map(k=>k.animate([{filter:'blur(0)',opacity:1,transform:'scale(1)'},{filter:'blur(10px)',opacity:0,transform:'scale(1.03)'}],{duration:300,easing:OUT,fill:'forwards'}).finished)).then(()=>{el.replaceWith(nu);nk().forEach(k=>k.animate([{filter:'blur(10px)',opacity:0,transform:'scale(.97)'},{filter:'blur(0)',opacity:1,transform:'scale(1)'}],{duration:560,easing:IN}));setTimeout(end,580)},end);
   } else { // d: cascade - lines leave one by one upward, arrive one by one from below
