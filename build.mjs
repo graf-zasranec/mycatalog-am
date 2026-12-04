@@ -98,10 +98,12 @@ for (const [id, offers] of Object.entries(PRICES.offers || {})) {
 attachOfferConfigs(phones, PRICES.offers || {});
 applyVlvTitleColors(phones, PRICES.offers || {}, COLOR_ALIASES);
 // Popularity nobody set (unsure) was a flat default of 40 on 1,100 products, so "popular" sorted
-// them in file order. How many shops stock a product is a real, nightly-updated signal: 1 shop -> 20,
-// 8+ -> 60. A number somebody set by hand is never touched.
+// them in file order. How many shops stock a product is a real, nightly-updated signal. It used to
+// replace the estimate outright, capped at 60, so a Galaxy S26 Ultra in 14 shops (estimate 92) sat at
+// 60 under every hand-set iPhone and the front page was all Apple (owner, 4 Dec). Now the estimate
+// and the shop signal (1 shop -> 19, 15+ shops -> 90) count half each. A number set by hand is never touched.
 for (const p of phones) if ((p.unsure || []).includes('popularity'))
-  p.popularity = Math.min(60, 14 + 6 * new Set((PRICES.offers[p.id] || []).map(o => o.shop)).size);
+  p.popularity = Math.round(((p.popularity || 40) + Math.min(90, 14 + 5 * new Set((PRICES.offers[p.id] || []).map(o => o.shop)).size)) / 2);
 // Blog price guides (owner, 2026-11-13): "!list:cat=phone&brand=Apple&max=200000&n=8" in an
 // article body is resolved here, on every build, into "!items:<id>,<id>,..." - the products that
 // match, cheapest in-stock offer first. Both the app and the static b/ pages render !items as
@@ -928,7 +930,15 @@ const METHOD = { hy: 'Better.am-ը խանութ չէ։ Համեմատում են
 const homeContent = (lang, interactive = false, images = {}) => {
   const pre = PRE[lang], title = { hy: 'Սարքերի գների համեմատություն Հայաստանում', ru: 'Сравнение цен на электронику в Армении', en: 'Compare electronics prices in Armenia' }[lang];
   const method = METHOD[lang];
-  const products = phones.filter(p => offersOf(p).length).sort((a, b) => b.popularity - a.popularity).slice(0, 50);
+  // same brand mix as the app's default order (no brand in more than 2 of any 5 cards), so the
+  // pre-rendered front page matches what the app paints over it
+  const byPop = phones.filter(p => offersOf(p).length).sort((a, b) => b.popularity - a.popularity), products = [];
+  while (products.length < 50 && byPop.length) {
+    const recent = products.slice(-4), seen = b => recent.filter(p => p.brand === b).length;
+    let i = 0;
+    for (let k = 0; k < Math.min(40, byPop.length); k++) if (seen(byPop[k].brand) < 2) { i = k; break; }
+    products.push(byPop.splice(i, 1)[0]);
+  }
   const cards = interactive ? `<div class="grid" data-nosnippet>${products.map(p => {
     const photo = images[p.id] || '';
     return `<article class="pcard"><div class="pshot">${photo ? `<img class="pimg" src="${esc(photo)}" alt="${esc(nameOf(p))}" loading="lazy" decoding="async">` : ''}</div><div class="pbody"><span class="eyebrow">${esc(p.brand || '')}</span><h2><a href="${pre}p/${p.id}/">${esc(nameOf(p))}</a></h2><div class="pfoot"><span class="pprice num">${amd(bestOf(p))}</span></div></div></article>`;

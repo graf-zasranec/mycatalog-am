@@ -1276,8 +1276,22 @@ const SORT_ALL = ['popular', 'drop', 'price_asc', 'price_desc', 'savings', 'shop
 if (!SORT_ALL.includes(st.sort)) st.sort = D.sort;   // a sort key we removed must not survive in saved state
 const sortKeys = () => { const v = inView(); return SORT_ALL.filter(k => !SORT_NEEDS[k] || v.some(SORT_NEEDS[k])); };
 const sortLabel = k => (X[st.lang].sorts && X[st.lang].sorts[k]) || t('sort.' + k);
+// Popularity alone put iPhones, MacBooks and AirPods in almost every early card (owner 4 Dec: "why all
+// apple, no samsung"). The default order keeps popularity but lets no brand hold more than 2 of
+// any 5 cards in a row; a search, a brand filter or any other sort keeps the plain order.
+const mixBrands = (list, win = 5, cap = 2) => {
+  const out = [], rest = list.slice();
+  while (rest.length) {
+    const recent = out.slice(-(win - 1)), seen = b => recent.filter(p => p.brand === b).length;
+    let i = 0;
+    for (let k = 0; k < Math.min(40, rest.length); k++) if (seen(rest[k].brand) < cap) { i = k; break; }
+    out.push(rest.splice(i, 1)[0]);
+  }
+  return out;
+};
 const results = () => { const w = String(st.q || '').trim().toLowerCase(), by = SORTS[st.sort] || SORTS.popular;
-  return DATA.filter(p => matches(p, st)).sort(w && st.sort === 'popular' ? (a, b) => (exactName(b, w) - exactName(a, w)) || by(a, b) : by); };
+  const list = DATA.filter(p => matches(p, st)).sort(w && st.sort === 'popular' ? (a, b) => (exactName(b, w) - exactName(a, w)) || by(a, b) : by);
+  return !w && (st.sort || 'popular') === 'popular' && !(st.brands || []).length ? mixBrands(list) : list; };
 // One merged state per count, not one per product: the spread used to run 1304 times for every
 // option in every filter panel, on every repaint.
 const cnt = extra => { const s = { ...st, ...extra }; let n = 0; for (const p of DATA) if (matches(p, s)) n++; return n; };
