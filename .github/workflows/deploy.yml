@@ -5,7 +5,11 @@ name: Better — refresh prices
 
 on:
   schedule:
-    - cron: '45 23 * * *'    # 03:45 Yerevan (UTC+4): the one daily crawl. It runs after the Mac's night reads (00:30-01:15), takes 1.5-3.5 h, and every price is in by 08:00 (owner, 2026-12-04). The 01:00 and 11:00 runs were dropped.
+    # The Mac starts the nightly crawl itself once its shop reads are pushed (better-jobs/night-chain.sh,
+    # from 00:30, crawl usually ~03:15), so the crawl never meets a Mac push. Every price is in by 08:00
+    # (owner, 2026-12-04). This 04:30 Yerevan (UTC+4) run is only the fallback for a night the Mac is off:
+    # the gate below skips it when a crawl already started in the last 5 hours.
+    - cron: '30 0 * * *'
   workflow_dispatch:
     inputs:
       scope:
@@ -40,9 +44,12 @@ jobs:
         env:
           MAC_AT: ${{ vars.MAC_CRAWLER_AT }}
           EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           skip=false
           if [ "$EVENT" = schedule ] && [ -n "$MAC_AT" ] && [ $(( $(date +%s) - MAC_AT )) -lt 21600 ]; then skip=true; fi
+          # the Mac's night chain already started tonight's crawl
+          if [ "$EVENT" = schedule ] && [ "$(gh run list -R "$GITHUB_REPOSITORY" --workflow deploy.yml -L 5 --json databaseId,createdAt -q "[.[]|select(.databaseId != ${{ github.run_id }} and (now - (.createdAt|fromdateiso8601)) < 18000)]|length")" != 0 ]; then skip=true; fi
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
 
   refresh:

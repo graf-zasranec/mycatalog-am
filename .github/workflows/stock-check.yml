@@ -7,7 +7,7 @@ name: Better — stock check
 
 on:
   schedule:
-    - cron: '0 17 * * *'     # 21:00 Yerevan - finished long before the 03:45 price refresh
+    - cron: '0 17 * * *'     # 21:00 Yerevan - finished long before the night price crawl (~03:15)
   workflow_dispatch:
 
 permissions:
