@@ -5,8 +5,7 @@ name: Better — refresh prices
 
 on:
   schedule:
-    - cron: '0 21 * * *'     # 01:00 Yerevan (UTC+4, owner 2026-11-20) - main run, done ~04:30: fresh prices and stock by morning
-    - cron: '0 7 * * *'      # 11:00 Yerevan (owner, 2026-10-30) - catches morning price changes
+    - cron: '45 23 * * *'    # 03:45 Yerevan (UTC+4): the one daily crawl. It runs after the Mac's night reads (00:30-01:15), takes 1.5-3.5 h, and every price is in by 08:00 (owner, 2026-12-04). The 01:00 and 11:00 runs were dropped.
   workflow_dispatch:
     inputs:
       scope:
