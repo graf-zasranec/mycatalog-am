@@ -345,6 +345,18 @@ for (const a of BLOG) for (const lang of ['hy', 'ru', 'en']) if (a[lang]?.body)
   // the ones people actually land on first: a missing photo costs most where the shops agree
   need.sort((a, b) => (a.what === b.what ? 0 : a.what === 'missing' ? -1 : 1)
     || b.shops - a.shops || (b.width ? 1 : 0) - (a.width ? 1 : 0) || a.id.localeCompare(b.id));
+  // Colours a buyer can pick that have no photo of their own: the page keeps another colour's
+  // picture and says "Photo may show another colour". Same rule as colorPhoto() in _app.js - a
+  // main shot only answers a product with one colour. Wrong-colour photos: tools/colour-check.py.
+  const colourGaps = [];
+  for (const p of phones) {
+    const ph = productImages[p.id] || {}, palette = [...new Set((p.colors || []).map(colourSlug))];
+    const lone = palette.length === 1 && ph.main && Object.keys(ph).every(k => k === 'main' || k === palette[0] || k.startsWith(palette[0] + '-'));
+    const gaps = (p.colors || []).filter(c => !ph[colourSlug(c)] && !lone);
+    if (gaps.length) colourGaps.push({ id: p.id, brand: p.brand, name: p.name,
+      shops: new Set(((PRICES.offers || {})[p.id] || []).map(o => o.shop)).size, colours: gaps });
+  }
+  colourGaps.sort((a, b) => b.shops - a.shops || a.id.localeCompare(b.id));
   fs.writeFileSync('data/photos-needed.json', JSON.stringify({
     generated: new Date().toISOString().slice(0, 10),
     floorPx: FLOOR,
@@ -355,9 +367,12 @@ for (const a of BLOG) for (const lang of ['hy', 'ru', 'en']) if (a[lang]?.body)
     missing: need.filter(n => n.what === 'missing').length,
     tooSmall: need.filter(n => n.what === 'too small').length,
     products: need,
+    colourPhotosMissing: colourGaps.reduce((n, g) => n + g.colours.length, 0),
+    colourPhotos: colourGaps,
   }, null, 1));
   console.log(`  photos-needed.json: ${need.filter(n => n.what === 'missing').length} missing, ` +
-              `${need.filter(n => n.what === 'too small').length} under ${FLOOR}px visible body, ${need.filter(n => n.what === 'unmeasured').length} unmeasured`);
+              `${need.filter(n => n.what === 'too small').length} under ${FLOOR}px visible body, ${need.filter(n => n.what === 'unmeasured').length} unmeasured, ` +
+              `${colourGaps.reduce((n, g) => n + g.colours.length, 0)} colour(s) on ${colourGaps.length} product(s) without their own photo`);
 }
 
 
