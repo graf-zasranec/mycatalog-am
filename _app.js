@@ -4116,20 +4116,20 @@ const BX_ANIM=()=>{try{const q=new URLSearchParams(location.search).get('anim');
 function bxAnimSwap(V,el,nu,kids,whole,done,dir=1){const E='cubic-bezier(.65,0,.35,1)',OUT='cubic-bezier(.4,0,1,1)',IN='cubic-bezier(0,0,.2,1)';
   nu.classList.remove('bx-in');const nk=()=>whole?[nu]:[...nu.children];let fin=false;const end=()=>{if(fin)return;fin=true;done();};
   if(V==='b'){ // slide, velocity-matched: old leaves left, new enters from right, never on screen together
-    // owner 3 Dec: desktop moves like the phone - a short calm shift with a fade, old out then new in - but the
-    // distance is a fixed few pixels (14% of a wide card was too far) and the clip keeps it inside the card's frame.
-    if(whole&&!matchMedia('(max-width:800px)').matches){const R=getComputedStyle(el).borderRadius,px=48*dir,
-      cl=(l,r)=>`inset(-6px ${r-6}px -6px ${l-6}px round ${R})`,CALM='cubic-bezier(.33,0,.2,1)';
-      el.animate([{transform:'translateX(0)',opacity:1,clipPath:cl(0,0)},{transform:`translateX(${-px}px)`,opacity:0,clipPath:dir>0?cl(48,0):cl(0,48)}],{duration:420,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).finished
-        .then(()=>{el.replaceWith(nu);nu.animate([{transform:`translateX(${px}px)`,opacity:0,clipPath:dir>0?cl(0,48):cl(48,0)},{transform:'translateX(0)',opacity:1,clipPath:cl(0,0)}],{duration:760,easing:CALM}).finished.then(end,end);},end);
-      return;}
-    Promise.all(kids.map(k=>k.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${-14*dir}%)`,opacity:0}],{duration:320,easing:OUT,fill:'forwards'}).finished)).then(()=>{el.replaceWith(nu);nk().forEach(k=>k.animate([{transform:`translateX(${14*dir}%)`,opacity:0},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'}));setTimeout(end,540)},end);
+    // owner 4 Dec: "laggy, make it smooth and slow". Only transform and opacity move now (the GPU does
+    // those; the clip-path it used before was repainted on every frame), the incoming slide starts one
+    // frame after it is inserted so the swap's layout never lands inside the motion, and it is calmer:
+    // 0.55 s out, 1 s in. Desktop shifts 32 px, phones 10% of the card.
+    const desk=whole&&!matchMedia('(max-width:800px)').matches,u=desk?'px':'%',d=desk?32:10,sh=`${d*dir}${u}`,back=`${-d*dir}${u}`,SOFT='cubic-bezier(.22,1,.36,1)';
+    const enter=()=>{nu.style.opacity='0';el.replaceWith(nu);requestAnimationFrame(()=>requestAnimationFrame(()=>{nu.style.opacity='';
+      Promise.all(nk().map(k=>k.animate([{transform:`translateX(${sh})`,opacity:0},{transform:'none',opacity:1}],{duration:1000,easing:SOFT}).finished)).then(end,end);}));};
+    Promise.all(kids.map(k=>k.animate([{transform:'none',opacity:1},{transform:`translateX(${back})`,opacity:0}],{duration:550,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'}).finished)).then(enter,end);
   } else if(V==='c'){ // rack focus: blur out, blur in with a slight zoom
     Promise.all(kids.map(k=>k.animate([{filter:'blur(0)',opacity:1,transform:'scale(1)'},{filter:'blur(10px)',opacity:0,transform:'scale(1.03)'}],{duration:300,easing:OUT,fill:'forwards'}).finished)).then(()=>{el.replaceWith(nu);nk().forEach(k=>k.animate([{filter:'blur(10px)',opacity:0,transform:'scale(.97)'},{filter:'blur(0)',opacity:1,transform:'scale(1)'}],{duration:560,easing:IN}));setTimeout(end,580)},end);
   } else { // d: cascade - lines leave one by one upward, arrive one by one from below
     Promise.all(kids.map((k,i)=>k.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-18px)',opacity:0}],{duration:260,delay:i*50,easing:OUT,fill:'forwards'}).finished)).then(()=>{el.replaceWith(nu);const n=nk();n.forEach((k,i)=>k.animate([{transform:'translateY(22px)',opacity:0},{transform:'none',opacity:1}],{duration:520,delay:i*70,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));setTimeout(end,520+n.length*70)},end);
   }
-  setTimeout(end,2200);}
+  setTimeout(end,2600);}
 // owner 3 Dec: the main banner also moves by hand - small arrows left and right, dots for the current slide, swipe on phones.
 // A manual move restarts the 6 s timer so the tile doesn't jump on right after.
 let BX_I=0,BX_BUSY=false;
