@@ -166,6 +166,7 @@ const fullName = p => p.name.toLowerCase().startsWith(p.brand.toLowerCase()) ? p
 // so "iphone 17" never steals a listing for "iphone 17 pro max".
 const KEYS = [];
 for (const p of phones) {
+  if (p.category === 'game') continue;   // games are read by gameMatch alone: a "PS5 Astro Bot" disc is not the Astro Bot DualSense
   const V = new Set();
   const add = k => {
     k = norm(k);
@@ -442,7 +443,7 @@ function matchPhone(text, meta) {
 const GAME_ALIASES = [[/\b(grand theft auto|gta) ?(vi|6)\b/, 'gta vi'], [/\bgrand theft auto ?(v|5)\b/, 'gta v']];
 function consoleBundle(text) {
   let raw = String(text || ''); try { raw = decodeURIComponent(raw); } catch {}
-  if (!/\b(playstation|ps ?5|xbox)\b/i.test(raw)) return undefined;
+  if (!/\b(playstation|ps ?5|xbox|nintendo)\b/i.test(raw)) return undefined;
   const parts = raw.split(/\s*\+\s*|\s(?:plus|with|bundle)\s/i);
   if (parts.length !== 2) return undefined;
   const base = matchPhoneRaw(parts[0]);
@@ -452,6 +453,33 @@ function consoleBundle(text) {
   const words = game.split(' ').filter(w => w && !COLOR_WORDS.has(w) && !/^\d+(gb|tb)$/.test(w) && !/^(edition|game|bundle|console)$/.test(w));
   const id = words.length ? `${base}-${words.join('-')}` : '';
   return phoneById[id] ? id : null;
+}
+// Video games (owner, 4 Dec 2026: games for PS5 / PS5 Pro, Switch 1 and 2 and Xbox Series S|X only).
+// A game is one title on one platform: Zigzag writes "PS5 Grand Theft Auto VI (GTA 6)", Eldorado
+// "Game Nintendo Mario Party Superstars", either as a slug too. The platform and the title are read
+// separately, so a PS4 disc or another platform's copy never takes a PS5 game's price, and a
+// different edition (Deluxe, Gold, Launch...) is not the standard box unless the product says so.
+// undefined = not a game listing (consoles, controllers fall through to the usual matcher);
+// null = a game this catalogue does not carry.
+const GAME_PLATFORM = { 'PS5': 'ps5', 'Xbox': 'xbox', 'Nintendo Switch': 'switch' };
+const gameText = t => ' ' + norm(String(t).replace(/&#0?39;|&rsquo;|[\u2018\u2019]/g, "'").replace(/&amp;/g, '&')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/'/g, '')) + ' ';
+const GAMES = phones.filter(p => p.category === 'game').flatMap(p => [p.name, ...(p.aliases || []).map(a => a.slice(p.brand.length))]
+  .map(t => ({ id: p.id, plat: GAME_PLATFORM[p.brand], key: gameText(t), own: gameText(p.name) })))
+  .sort((a, b) => b.key.length - a.key.length);
+const GAME_EDITIONS = ['deluxe', 'ultimate', 'gold', 'premium', 'complete', 'collector', 'collectors', 'special', 'anniversary', 'definitive', 'launch', 'standard plus', 'vr2'];
+function gameMatch(text) {
+  let raw = String(text || ''); try { raw = decodeURIComponent(raw); } catch {}
+  if (/^https?:/i.test(raw)) raw = (raw.split(/[?#]/)[0].split('/').filter(Boolean).pop() || '').replace(/\.html?$/, '');
+  const h = gameText(raw), body = h.replace(/^ (video )?game (sony )?/, ' ');
+  const isGame = h.startsWith(' game ') || /^ (ps ?5|playstation ?5|xbox|nintendo) /.test(body);
+  if (!isGame || / (console|controller|dualsense|gamepad|joy ?con|headset|wheel|camera|charging|charger|stand|case|cover|skin|card|amiibo|portal|slim|digital edition|\d+ ?(gb|tb))( |$)/.test(h)
+      || /^ (ps ?5|playstation ?5) pro /.test(body) || /^ xbox series [xs] /.test(body)) return undefined;
+  const plat = / (ps ?5|playstation ?5) /.test(h) ? 'ps5' : / nintendo /.test(h) ? 'switch' : / xbox /.test(h) ? 'xbox' : null;
+  const hit = plat && GAMES.find(g => g.plat === plat && h.includes(g.key));
+  if (!hit) return h.startsWith(' game ') ? null : undefined;
+  if (GAME_EDITIONS.some(w => h.includes(' ' + w + ' ') && !hit.own.includes(' ' + w + ' '))) return null;
+  return hit.id;
 }
 function matchPhoneRaw(text, meta) {
   // The pin first, as the comment below says, ahead of the AirPods Max reading too: iBolit's
@@ -471,6 +499,8 @@ function matchPhoneRaw(text, meta) {
   text = String(text || '').replace(/\bApple\s+(M[1-9]\d?)\b/gi, '$1').replace(/\bRetina\s+\d(?:[.,]\d)?K\b/gi, '');
   const bundled = consoleBundle(text);
   if (bundled !== undefined) return bundled;
+  const game = gameMatch(text);
+  if (game !== undefined) return game;
   if (looksLikeAccessory(text)) return null;
   if (looksLikeBundle(text)) return null;
   // "iPad 10.2" is the 7th/8th/9th-generation iPad, never the 10th-generation "iPad 10" (10.9"),
@@ -1292,6 +1322,26 @@ if (process.argv[2] === '--selftest') {
     ['sony-ps5-pro-gta-vi', 'Sony PlayStation 5 Pro 2TB + GTA VI White'],
     ['sony-ps5-slim-digital-gta-vi', 'Sony PlayStation 5 Slim Digital Edition 825GB + GTA VI White'],
     [null, 'Xbox Series X 1TB + Forza Horizon 5'],
+    // a game is one title on one platform; consoles and controllers never become games (owner, 4 Dec)
+    ['ps5-grand-theft-auto-vi', 'PS5 Grand Theft Auto VI (GTA 6)'],
+    ['ps5-grand-theft-auto-v', 'PS5 Grand Theft Auto V (GTA 5)'],
+    ['ps5-grand-theft-auto-vi', 'https://www.zigzag.am/am/ps5-grand-theft-auto-vi-gta-6.html'],
+    ['ps5-ea-sports-fc-27', 'PS5 EA Sports FC 27 [FIFA 27]'],
+    ['ps5-astro-bot', 'PS5 Astro Bot'],
+    ['ps5-assassins-creed-shadows', 'PS5 Assassin’s Creed Shadows'],
+    ['ps5-resident-evil-requiem', 'PS5 Resident Evil 9: Requiem'],
+    ['xbox-diablo-iv', 'Game Xbox Diablo IV (4) Xbox One) /Xbox X'],
+    ['switch-pokemon-legends-arceus', 'Game Nintendo Leggende Pokemon Arceus'],
+    [null, 'Game Sony Play Station Heavy Rain PS4'],
+    [null, 'Game Call of Duty Vanguard XBOX'],
+    [null, "PS5 Assassin's Creed Black Flag Launch Resynced Edition"],
+    [null, 'PS5 Resident Evil Village Gold Edition'],
+    ['sony-ps5-pro', 'Playstation 5 Pro Console 2TB /CFI-7000B01*'],
+    ['sony-ps5-dualsense-astro-bot', 'Sony PS5 DualSense Astro Bot'],
+    ['nintendo-switch-2', 'Nintendo Switch 2'],
+    ['nintendo-switch-oled', 'Nintendo Switch OLED Model White'],
+    ['nintendo-switch-lite', 'Nintendo Switch Lite Turquoise'],
+    [null, 'Nintendo Switch 2 + Pokémon Pokopia Gaming console'],
     ['sony-ps5-slim-digital', 'Sony PlayStation 5 Slim 1TB Digital Edition White'],
     // ...and the ordinary readings a "+" appears in are not bundles
     ['samsung-galaxy-s26-plus', 'Samsung Galaxy S26+ 256GB'],

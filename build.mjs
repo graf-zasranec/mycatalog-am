@@ -1139,6 +1139,7 @@ const CAT_NOUN = {
   vacuum: { hy: "Փոշեկուլների", ru: "Пылесосы", en: "Vacuum cleaner" },
   kitchen: { hy: "Խոհանոցային տեխնիկայի", ru: "Кухонная техника", en: "Kitchen appliance" },
   console: { hy: "Խաղային կոնսոլների", ru: "Игровые приставки", en: "Game console" },
+  game: { hy: "Վիդեոխաղերի", ru: "Видеоигры", en: "Video game" },
   monitor: { hy: "Մոնիտորների", ru: "Мониторы", en: "Monitor" },
   camera: { hy: "Ֆոտոխցիկների", ru: "Фотоаппараты", en: "Camera" },
   speaker: { hy: "Բարձրախոսների", ru: "Колонки", en: "Speaker" },
@@ -1176,6 +1177,11 @@ const CAT_GUIDE = {
     hy: "Եթե սկավառակներով խաղեր ունեք, ստուգեք սկավառակակրի առկայությունը։ Համեմատեք նաև հիշողությունն ու փաթեթի պարունակությունը։",
     ru: "Если у вас игры на дисках, проверьте наличие дисковода. Сравните объём памяти и комплектацию.",
     en: "Check for a disc drive if you own physical games. Compare storage and what comes in the box.",
+  },
+  game: {
+    hy: "Ստուգեք հարթակը․ PS5-ի սկավառակը չի աշխատում Xbox-ում կամ Switch-ում, իսկ Digital Edition կոնսոլը սկավառակակիր չունի։",
+    ru: "Проверьте платформу: диск для PS5 не работает на Xbox или Switch, а у консоли Digital Edition нет дисковода.",
+    en: "Check the platform: a PS5 disc does not play on Xbox or Switch, and a Digital Edition console has no disc drive.",
   },
   monitor: {
     hy: "Համեմատեք անկյունագիծը, լուծաչափը և թարմացման հաճախականությունը։ Ստուգեք՝ ձեր սարքն ինչ միացքով է ապահովում ցանկալի ռեժիմը։",
