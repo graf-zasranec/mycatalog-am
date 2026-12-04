@@ -2846,22 +2846,57 @@ const HOW_T = {"hy": ["Ինչպես ենք ստուգում գները", "Ամե
 const reportHref = name => { const c = t('contact.email'); return /_HERE$/.test(c) || /^https?:/i.test(c) ? '#/contact' : 'mailto:' + c + '?subject=' + encodeURIComponent((HOW_T[st.lang] || HOW_T.en)[5] + ' ' + (name || '')); };
 function howView() { const L = HOW_T[st.lang] || HOW_T.en;
   return `<div class="shell"><div class="navrow">${backLink('#/', t('nav.catalog'))}</div><article class="doc"><h1>${esc(L[0])}</h1>${L.slice(1, 5).map(p => `<p>${esc(p)}</p>`).join('')}<h2>${esc(L[5])}</h2><p>${esc(L[6])} <a href="${esc(reportHref(''))}">${esc(t('contact.email'))}</a></p></article></div>`; }
+// Cooperate page (owner 4 Dec, after a reel): three quick taps instead of a bare address. It ends
+// in the visitor's mail app with everything pre-typed, so there is no form backend to run.
+const CQ_T = {
+  hy: { q1: 'Ինչո՞վ կարող ենք օգնել', q3: 'Ինչպե՞ս կապվենք Ձեզ հետ', ph3: 'Հեռախոս կամ էլ. փոստ', next: 'Հաջորդը', back: 'Հետ', send: 'Ուղարկել', alt: 'կամ գրեք՝', done: 'Ձեր փոստի հավելվածը բացվեց։ Չբացվե՞ց՝ գրեք', step: 'Քայլ',
+    k: { shop: ['Ավելացնել իմ խանութը', 'Խանութի անունը և կայքը կամ Instagram-ը'], ads: ['Գովազդ', 'Ընկերությունը կամ ապրանքանիշը'], price: ['Սխալ գին կամ տվյալ', 'Ո՞ր ապրանքը և ի՞նչն է սխալ'], model: ['Բացակայող մոդել', 'Ո՞ր մոդելը'], other: ['Այլ', 'Ձեր հաղորդագրությունը'] } },
+  ru: { q1: 'Чем можем помочь?', q3: 'Как с вами связаться?', ph3: 'Телефон или e-mail', next: 'Далее', back: 'Назад', send: 'Отправить', alt: 'или напишите:', done: 'Открылось почтовое приложение. Если нет, напишите на', step: 'Шаг',
+    k: { shop: ['Добавить мой магазин', 'Название магазина и сайт или Instagram'], ads: ['Реклама', 'Компания или бренд'], price: ['Неверная цена или данные', 'Какой товар и что не так?'], model: ['Нет модели', 'Какая модель?'], other: ['Другое', 'Ваше сообщение'] } },
+  en: { q1: 'What do you need?', q3: 'How can we reach you?', ph3: 'Phone or email', next: 'Next', back: 'Back', send: 'Send', alt: 'or write to', done: 'Your mail app should have opened. If not, write to', step: 'Step',
+    k: { shop: ['Add my shop', 'Shop name and website or Instagram'], ads: ['Advertise', 'Company or brand'], price: ['Wrong price or info', "Which product, and what's wrong?"], model: ['Missing model', 'Which model?'], other: ['Other', 'Your message'] } },
+};
+const cqT = () => CQ_T[st.lang] || CQ_T.en;
+function contactQuick(mail) {
+  const T = cqT();
+  return `<div class="kq" data-kq data-mail="${esc(mail)}">
+      <p class="kq-n" aria-live="polite">${esc(T.step)} <b>1</b> / 3</p>
+      <div class="kq-s" data-s="1"><h2>${esc(T.q1)}</h2><div class="kq-chips">${Object.entries(T.k).map(([k, [l]]) => `<button type="button" data-kq-pick="${k}">${esc(l)}</button>`).join('')}</div></div>
+      <form class="kq-s" data-s="2" hidden><h2><label for="kq2"></label></h2><textarea id="kq2" rows="3" required></textarea>
+        <div class="kq-row"><button type="button" class="btn ghost" data-kq-back>${esc(T.back)}</button><button class="btn">${esc(T.next)}</button></div></form>
+      <form class="kq-s" data-s="3" hidden><h2><label for="kq3">${esc(T.q3)}</label></h2><input id="kq3" placeholder="${esc(T.ph3)}" autocomplete="tel">
+        <div class="kq-row"><button type="button" class="btn ghost" data-kq-back>${esc(T.back)}</button><button class="btn">${esc(T.send)}</button></div></form>
+      <p class="kq-s kq-done" data-s="4" hidden>${esc(T.done)} <a href="mailto:${esc(mail)}">${esc(mail)}</a></p>
+    </div>
+    <p class="kq-alt">${esc(T.alt)} <a href="mailto:${esc(mail)}">${esc(mail)}</a></p>`;
+}
+function cqGo(box, n) {
+  for (const el of box.querySelectorAll('.kq-s')) el.hidden = +el.dataset.s !== n;
+  box.querySelector('.kq-n').hidden = n > 3;
+  box.querySelector('.kq-n b').textContent = n;
+  const f = box.querySelector(`[data-s="${n}"] textarea, [data-s="${n}"] input`); if (f) f.focus();
+}
+document.addEventListener('click', e => {
+  const box = e.target.closest('[data-kq]'); if (!box) return;
+  const pick = e.target.closest('[data-kq-pick]');
+  if (pick) { box.dataset.kind = pick.dataset.kqPick; box.querySelector('label[for="kq2"]').textContent = cqT().k[pick.dataset.kqPick][1]; cqGo(box, 2); }
+  else if (e.target.closest('[data-kq-back]')) cqGo(box, +e.target.closest('.kq-s').dataset.s - 1);
+});
+document.addEventListener('submit', e => {
+  const box = e.target.closest('[data-kq]'); if (!box) return;
+  e.preventDefault();
+  const n = +e.target.dataset.s;
+  if (n === 2) return cqGo(box, 3);
+  const T = cqT(), kind = T.k[box.dataset.kind] || T.k.other, reach = box.querySelector('#kq3').value.trim();
+  const body = `${kind[1]}\n${box.querySelector('#kq2').value.trim()}\n\n${T.q3}\n${reach || '-'}\n\n${location.href}`;
+  location.href = `mailto:${box.dataset.mail}?subject=${encodeURIComponent('Better.am: ' + kind[0])}&body=${encodeURIComponent(body)}`;
+  cqGo(box, 4);
+});
 function docView(key, paras) {
   return `<div class="shell"><div class="navrow">${backLink('#/', t('nav.catalog'))}</div>
     <article class="doc"><h1>${esc(t(key + '.title'))}</h1>
     ${paras.map(p => { const s = t(key + '.' + p); return s.startsWith('## ') ? `<h2>${esc(s.slice(3))}</h2>` : `<p>${esc(s)}</p>`; }).join('')}
-    ${key === 'contact' && !/_HERE$/.test(t('contact.email')) ? (() => {
-      // The page invites people to write; it needs somewhere for them to write TO. An address
-      // starting with http is a link, anything else is an email - so swapping one for the other
-      // is a change to data/strings.json and nothing else.
-      const c = t('contact.email'), web = /^https?:\/\//i.test(c);
-      return `<p><a href="${esc(web ? safeHref(c) : 'mailto:' + c)}"${web ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(c.replace(/^https?:\/\//, ''))}</a></p>`;
-    })() : ''}
-    ${key === 'contact' && !/_HERE$/.test(t('contact.email')) && !/^https?:/i.test(t('contact.email')) ? (() => {
-      // owner 23 Nov: a separate line for cooperation, same address for now
-      const c = t('contact.email');
-      return `<p>${esc(t('contact.coop'))}: <a href="mailto:${esc(c)}">${esc(c)}</a></p>`;
-    })() : ''}
+    ${key === 'contact' && !/_HERE$/.test(t('contact.email')) && !/^https?:/i.test(t('contact.email')) ? contactQuick(t('contact.email')) : ''}
     </article></div>`;
 }
 
