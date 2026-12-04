@@ -501,7 +501,12 @@ a.bn-t:hover{transform:translateY(-2px)}
 @media (max-width:520px){.pager .pg{min-width:34px;height:34px;padding:0 8px}}
 /* Filter results arriving. The stagger is per-card via --d, set in gridIn(). */
 /* card photo -> product photo (see the hashchange handler); the rest of the page just cross-fades, quickly */
-::view-transition-group(pshot){animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+::view-transition-group(pshot),::view-transition-group(pname),::view-transition-group(pprice){animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+/* text keeps its shape while it grows or shrinks: scale by height, anchored left, never stretched */
+::view-transition-old(pname),::view-transition-new(pname),::view-transition-old(pprice),::view-transition-new(pprice){height:100%;object-fit:contain;object-position:left center}
+/* what leaves stays solid while it flies and the arrival fades in over it: never a blank box while
+   the big photo loads, and Safari, which paints the arriving snapshots late, still shows a name and price */
+::view-transition-old(pshot),::view-transition-old(pname),::view-transition-old(pprice){animation:none}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 @keyframes gridin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes gridinFade{from{opacity:0}to{opacity:1}}
