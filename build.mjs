@@ -1433,6 +1433,9 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
       C.intro += ` ${guide}`;
       C.faq.push([BUYER_Q[lang], guide]);
     }
+    // "kindle price" typed in Latin letters finds the Armenian page at #4-5 with 0 clicks in 4 weeks
+    // (Search Console, Nov 2026): the Armenian title carries the Latin words people actually typed
+    if (c === 'ereader' && lang === 'hy') { C.title = `Kindle գին Հայաստանում (Kindle price)՝ ${amd(bestOf(lo))}-ից, ${n} մոդել | Better.am`; C.desc = `Kindle price in Armenia — ${C.desc}`; }
     return C;
   };
   // thin: a brand or type sub-section of 3 products or fewer - reachable, not indexed (audit 2026-11-28)
