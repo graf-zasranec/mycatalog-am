@@ -4184,17 +4184,38 @@ function navImg(src, r) {
   Object.assign(f.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
   document.body.append(f); return f;
 }
+// A tap before the catalogue data has arrived renders "Loading..." first (route-pending): keep the
+// copy of the old view up and start the motion only when the real page is there (live test, 5 Dec).
+let navLast = null;
 function navFx(from, to) {
+  const f = navFxRun(from, to); if (!f) return null;
+  const fin = navLast;
+  return () => {
+    const h = document.documentElement;
+    if (!h.classList.contains('route-pending')) return f();
+    let t = 0; const mo = new MutationObserver(() => { if (!h.classList.contains('route-pending')) go(); });
+    const go = () => { mo.disconnect(); clearTimeout(t); if (navDone === stop) f(); };
+    const stop = () => { mo.disconnect(); clearTimeout(t); fin(); };
+    navDone = stop; mo.observe(h, { attributes: true, attributeFilter: ['class'] }); t = setTimeout(go, 6000);
+  };
+}
+function navFxRun(from, to) {
   navDone?.(); navDone = null;
   const card = navCard; navCard = null;
   const open = NAV_LIST(from) && /^\/p\//.test(to), back = /^\/p\//.test(from) && NAV_LIST(to);
-  if ((!open && !back) || matchMedia('(prefers-reduced-motion:reduce)').matches || !document.body.animate) return null;
+  if ((!open && !back) || !document.body.animate) return null;
   const phone = matchMedia('(max-width:800px)').matches, main = $('#main'), parts = [];
   const finish = () => { for (const f of parts.splice(0)) f(); main.classList.remove('navin'); main.getAnimations().forEach(a => a.cancel()); };
+  navLast = finish;
   const done = all => Promise.all(all).catch(() => {}).then(() => { if (navDone === finish) { navDone = null; finish(); } });
   const ghost = z => { const g = navGhost(z); parts.push(() => g.remove()); return g; };
   const scrim = (z, a, b, ms) => { const s = document.createElement('div'); s.className = 'navscrim'; s.style.zIndex = z; document.body.append(s); parts.push(() => s.remove());
     return s.animate([{ opacity: a }, { opacity: b }], { duration: ms, easing: b ? 'cubic-bezier(.2,0,0,1)' : 'cubic-bezier(.4,0,1,1)', fill: 'both' }).finished; };
+  // Reduce Motion: nothing slides or flies, the old view just fades off (owner: fades stay even then)
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const g = ghost(60);
+    return () => { navDone = finish; done([g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'linear', fill: 'forwards' }).finished]); };
+  }
   if (open && phone) {           // C up: ~380 ms, the catalogue stays put underneath
     ghost(30);
     return () => { navDone = finish; main.classList.add('navin');
