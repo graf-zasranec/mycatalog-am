@@ -1376,7 +1376,8 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
   // prices; no shop counts, no claims we cannot check.
   const catSeo = (c, list) => {
     const N = CAT_NOUN[c]; if (!N) return null;
-    const by = list.slice().sort((a, b) => bestOf(a) - bestOf(b)), lo = by[0], hiP = Math.max(...list.map(p => offersOf(p).at(-1).price));
+    // "coffee machine price" must not be answered with a grinder (2026-12-04)
+    const by = list.filter(p => !(c === 'coffee' && p.appliance?.type === 'coffee_grinder')).sort((a, b) => bestOf(a) - bestOf(b)), lo = by[0], hiP = Math.max(...list.map(p => offersOf(p).at(-1).price));
     const top = list.slice(0, 3), n = list.length, f = t.from, nm = nameOf;
     const topTxt = top.map(p => `${nm(p)} (${f(amd(bestOf(p)))})`).join(', ');
     const C = { hy: {
@@ -1400,6 +1401,8 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
       faq: [[`How much is the cheapest model?`, `Today the cheapest is ${nm(lo)} at ${amd(bestOf(lo))}.`],
         [`What do they cost in Armenia?`, `${n} models, priced from ${amd(bestOf(lo))} to ${amd(hiP)}.`],
         [`Which models are the most popular?`, `Most popular on Better.am: ${topTxt}.`]] } }[lang];
+    // the heading says what people type ("kindle price", "պլանշետ գին"), not the bare section name (2026-12-04)
+    C.h1 = { hy: `${N.hy} գներ Հայաստանում`, ru: `${N.ru} в Армении: цены`, en: `${N.en} prices in Armenia` }[lang];
     const guide = CAT_GUIDE[c]?.[lang];
     if (guide) {
       C.intro += ` ${guide}`;
@@ -1409,21 +1412,31 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
   };
   // thin: a brand or type sub-section of 3 products or fewer - reachable, not indexed (audit 2026-11-28)
   // UX review 2 Dec: the models grid sits straight after the button (on phones it was 3 screens down)
-  const listPage = ({ list, path, label, trail, appHash, brands = [], others = [], sections = [], thin = false }) => {
+  // A brand page answers "Dyson vacuum price" the way a head category does (Search Console, Dec 2026:
+  // "dyson vacuum", "toshiba vacuum cleaners" at positions 10-15 under a bare "Dyson — Vacuum cleaners").
+  const brandSeo = (c, brand, list) => {
+    const N = CAT_NOUN[c]; if (!N || !brand) return null;
+    const lo = amd(Math.min(...list.map(bestOf))), n = list.length;
+    const en = N.en.replace(/^(?!TV|Kindle)./, ch => ch.toLowerCase()), hy = N.hy.replace(/^(?!Kindle)./, ch => ch.toLowerCase());
+    const h1 = { hy: `${brand} ${hy} գներ Հայաստանում`, ru: `${N.ru} ${brand} в Армении: цены`, en: `${brand} ${en} prices in Armenia` }[lang];
+    const tail = { hy: `՝ ${lo}-ից, ${n} մոդել`, ru: ` от ${lo}, ${SECTION_N.ru(n)}`, en: `: from ${lo}, ${n} models` }[lang];
+    return { h1, title: `${h1}${tail} | Better.am`, lead: `${h1}${tail}${lang === "hy" ? "։" : "."}` };
+  };
+  const listPage = ({ list, path, label, trail, appHash, brands = [], others = [], sections = [], thin = false, brand = '' }) => {
     // one sentence of facts only this list has, so a brand page is more than a list of links
     const factsOf = l => { const c = l.slice().sort((a, b) => bestOf(a) - bestOf(b)), w = l.slice().sort((a, b) => shopsOf(b) - shopsOf(a))[0];
       return t.facts(nameOf(c[0]), amd(bestOf(c[0])), nameOf(w), shopsOf(w), amd(bestOf(c[0])), amd(Math.max(...l.map(p => offersOf(p).at(-1).price))), new Set(l.flatMap(p => offersOf(p).map(o => o.shop))).size); };
     const R = '../'.repeat(path.split('/').length - 1 + (pre ? 1 : 0)), url = home + path;
-    const seo = !trail.length ? catSeo(path.split('/')[1], list) : null;
-    const desc = seo ? seo.desc : label + '. ' + t.cdesc(list.length, amd(Math.min(...list.map(bestOf))));
+    const seo = !trail.length ? catSeo(path.split('/')[1], list) : null, bseo = brandSeo(path.split('/')[1], brand, list);
+    const desc = seo ? seo.desc : bseo ? `${bseo.lead} ${factsOf(list)}` : label + '. ' + t.cdesc(list.length, amd(Math.min(...list.map(bestOf))));
     const faqLd = seo ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seo.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [];
     // people search "Kindle price", not "e-reader": 36 impressions a month at position 5 (Search Console, Nov 2026)
-    const page = HEAD({ title: seo ? seo.title : t.ctitle(path === 'c/ereader/' ? `Kindle, ${label}` : label), desc, url, img: SITE + SEO.img,
+    const page = HEAD({ title: seo ? seo.title : bseo ? bseo.title : t.ctitle(path === 'c/ereader/' ? `Kindle, ${label}` : label), desc, url, img: SITE + SEO.img,
       ld: [crumbs([['Better.am', SITE + app], ...trail.map(([n, u]) => [n, home + u]), [label, url]]), ...faqLd], lang, path, robots: thin ? 'noindex,follow' : '' }) + `
 ${TOP(lang, path)}
 <nav class="bc" aria-label="Breadcrumb"><a href="${R}${app}">Better.am</a> › ${trail.map(([n, u]) => `<a href="${R}${pre}${u}">${esc(n)}</a> › `).join('')}<span>${esc(label)}</span></nav>
 <main>
-<h1>${esc(label)}</h1>
+<h1>${esc(seo?.h1 || bseo?.h1 || label)}</h1>
 <p class="lead">${esc(seo ? seo.intro : desc)}</p>
 ${!trail.length && lang === 'ru' && ruAppleLinks(path.split('/')[1]) ? `<nav class="tn" aria-label="Цены Apple">${ruAppleLinks(path.split('/')[1])}</nav>` : ''}
 <a class="go" href="${R}${app}#/${appHash}">${t.cgo}</a>
@@ -1453,7 +1466,7 @@ ${seo ? `<h2>${FAQ_W[lang]}</h2>\n${seo.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\
     const byBrand = Object.entries(Object.groupBy(list, p => p.brand)).filter(([, l]) => l.length >= 3)
       .sort((x, y) => y[1].length - x[1].length);
     for (const [brand, l] of byBrand)
-      listPage({ list: l, path: `c/${c}/${slug(brand)}/`, label: `${brand} — ${label}`, trail: [[label, `c/${c}/`]], appHash: `c/${c}`, thin: l.length <= 3,
+      listPage({ list: l, path: `c/${c}/${slug(brand)}/`, label: `${brand} — ${label}`, trail: [[label, `c/${c}/`]], appHash: `c/${c}`, thin: l.length <= 3, brand,
         others: byBrand.filter(([b]) => b !== brand).map(([b]) => [b, `c/${c}/${slug(b)}/`]) });
     // Sub-sections by product type (fridges, washing machines, capsule coffee machines...): a big
     // category is one long list otherwise (owner, 2026-11-11: "make a lot new sections").
