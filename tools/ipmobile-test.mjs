@@ -26,7 +26,8 @@ const guard = await collectIpmobile({
     { name: 'Sony PlayStation 5 Slim 825GB Digital Edition · White', price: 349000, priceCurrency: 'AMD', availability: 'InStock' },
     { name: 'Sony PlayStation 5 Pro 2TB + GTA VI · White', price: 821000, priceCurrency: 'AMD', availability: 'InStock' },
     { name: 'Sony PlayStation 5 Slim 1TB · White', price: 401000, priceCurrency: 'AMD', availability: 'InStock' }] } }),
-  pause: async () => {}, matchPhone: () => 'sony-ps5-slim', warn: () => {} });
+  // the real matcher answers a bundle with its own id or null (scrape.mjs consoleBundle); never the bare console
+  pause: async () => {}, matchPhone: t => /\+/.test(t) ? null : 'sony-ps5-slim', warn: () => {} });
 assert.deepEqual(guard.map(r => r.title), ['Sony PlayStation 5 Slim 1TB White'], 'bundles and Digital Editions never land on the disc console');
 await assert.rejects(collectIpmobile({ get: async () => '', pause: async () => {}, matchPhone: () => null }), /no product pages/);
 console.log('IP Mobile: sitemap, per-variant offers, stock, pre-order and currency checks passed');

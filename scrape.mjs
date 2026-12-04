@@ -434,6 +434,25 @@ function matchPhone(text, meta) {
   for (const w of EDITION_WORDS) if (new RegExp(`\\b${w}\\b`).test(raw) && !own.includes(w)) return null;
   return id;
 }
+// A console sold with a game is a product of its own (owner, 4 Dec 2026: "add xbox and playstation
+// bundles, they will be separate from main products"). IP Mobile's "Sony PlayStation 5 Pro 2TB +
+// GTA VI White" read as the bare PS5 Pro, at the bundle's price. The console is read from the left
+// of the joiner, the game from the right; the bundle's id is "<console id>-<game>". A bundle the
+// catalogue does not carry is null - never the bare console.
+const GAME_ALIASES = [[/\b(grand theft auto|gta) ?(vi|6)\b/, 'gta vi'], [/\bgrand theft auto ?(v|5)\b/, 'gta v']];
+function consoleBundle(text) {
+  let raw = String(text || ''); try { raw = decodeURIComponent(raw); } catch {}
+  if (!/\b(playstation|ps ?5|xbox)\b/i.test(raw)) return undefined;
+  const parts = raw.split(/\s*\+\s*|\s(?:plus|with|bundle)\s/i);
+  if (parts.length !== 2) return undefined;
+  const base = matchPhoneRaw(parts[0]);
+  if (!base || phoneById[base]?.category !== 'console' || !(phoneById[base].variants || []).some(v => v.storage)) return undefined;
+  let game = tokenized(parts[1]).replace(/  +/g, ' ').trim();
+  for (const [re, to] of GAME_ALIASES) game = game.replace(re, to);
+  const words = game.split(' ').filter(w => w && !COLOR_WORDS.has(w) && !/^\d+(gb|tb)$/.test(w) && !/^(edition|game|bundle|console)$/.test(w));
+  const id = words.length ? `${base}-${words.join('-')}` : '';
+  return phoneById[id] ? id : null;
+}
 function matchPhoneRaw(text, meta) {
   // The pin first, as the comment below says, ahead of the AirPods Max reading too: iBolit's
   // "Apple AirPods Max  Red" is the Pink 2020 model and only data/links.csv can say so.
@@ -450,6 +469,8 @@ function matchPhoneRaw(text, meta) {
   // Vega writes the chip as "MacBook Air 13 (Apple M5)" / "iMac 24 (Apple M6)": the extra "Apple"
   // broke every Apple-silicon match, so none of Vega's Macs reached the site (2026-11-20).
   text = String(text || '').replace(/\bApple\s+(M[1-9]\d?)\b/gi, '$1').replace(/\bRetina\s+\d(?:[.,]\d)?K\b/gi, '');
+  const bundled = consoleBundle(text);
+  if (bundled !== undefined) return bundled;
   if (looksLikeAccessory(text)) return null;
   if (looksLikeBundle(text)) return null;
   // "iPad 10.2" is the 7th/8th/9th-generation iPad, never the 10th-generation "iPad 10" (10.9"),
@@ -1267,6 +1288,11 @@ if (process.argv[2] === '--selftest') {
     // A bundle is rejected whichever of its two products the catalogue happens to carry.
     [null, 'Xiaomi POCO C85 8GB 256GB Green plus Redmi Buds 6 Active'],
     ['xiaomi-redmi-note-15-pro-plus-5g', 'Xiaomi Redmi Note 15 Pro Plus 5G 8GB 256GB Mocha Brown'],
+    // a console sold with a game is its own product, and never the bare console (owner, 4 Dec)
+    ['sony-ps5-pro-gta-vi', 'Sony PlayStation 5 Pro 2TB + GTA VI White'],
+    ['sony-ps5-slim-digital-gta-vi', 'Sony PlayStation 5 Slim Digital Edition 825GB + GTA VI White'],
+    [null, 'Xbox Series X 1TB + Forza Horizon 5'],
+    ['sony-ps5-slim-digital', 'Sony PlayStation 5 Slim 1TB Digital Edition White'],
     // ...and the ordinary readings a "+" appears in are not bundles
     ['samsung-galaxy-s26-plus', 'Samsung Galaxy S26+ 256GB'],
     // a shop's barcode after "Plus" is not a second product (Zigzag, 4 Dec)

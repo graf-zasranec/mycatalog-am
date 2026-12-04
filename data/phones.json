@@ -90279,7 +90279,9 @@
       "PS5 Slim Digital Edition",
       "PlayStation 5 Slim Digital",
       "PlayStation5 Slim Digital",
-      "Sony PS5 Slim Digital Edition"
+      "Sony PS5 Slim Digital Edition",
+      "PlayStation 5 Slim 1TB Digital Edition",
+      "PlayStation 5 Slim 825GB Digital Edition"
     ],
     "tier": "upper-mid",
     "released": "2023-11",
@@ -90331,6 +90333,130 @@
     ],
     "specNA": {
       "body.weight": "Depends on the CFI-20xx or CFI-21xx hardware revision"
+    }
+  },
+  {
+    "id": "sony-ps5-pro-gta-vi",
+    "category": "console",
+    "brand": "Sony",
+    "name": "PlayStation 5 Pro + GTA VI",
+    "aliases": [
+      "PS5 Pro + GTA VI",
+      "PlayStation 5 Pro + GTA VI",
+      "Sony PlayStation 5 Pro + Grand Theft Auto VI"
+    ],
+    "tier": "flagship",
+    "released": "2026-11",
+    "popularity": 47,
+    "accent": "#E4E6EA",
+    "display": {},
+    "chipset": {
+      "name": "AMD Zen 2 custom",
+      "cpu": "8-core"
+    },
+    "graphics": {
+      "name": "AMD RDNA custom, 16.7 teraflops with PSSR upscaling",
+      "type": "integrated"
+    },
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 2048,
+        "priceAmd": null
+      }
+    ],
+    "battery": {},
+    "body": {
+      "materials": "Plastic tower with removable side panels",
+      "weight": 3100,
+      "width": 388,
+      "height": 89,
+      "depth": 216
+    },
+    "connectivity": {
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "5.1",
+      "ports": "HDMI, 2 × USB-C, 2 × USB-A, Gigabit Ethernet, M.2 SSD expansion, disc drive connector"
+    },
+    "cardSlot": false,
+    "os": "PlayStation 5 system software",
+    "colors": [
+      "White"
+    ],
+    "summaryEn": "The PlayStation 5 Pro sold together with Grand Theft Auto VI in one box: the same console as on its own page, plus the game.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.ipmobile.am/en",
+      "https://www.playstation.com/content/dam/global_pdc/en-gb/corporate/support/manuals/ps5-docs/7000/CFI-7021_PS5_Safety_Guide_Web%24en-gb.pdf"
+    ],
+    "bundle": {
+      "of": "sony-ps5-pro",
+      "game": "Grand Theft Auto VI"
+    }
+  },
+  {
+    "id": "sony-ps5-slim-digital-gta-vi",
+    "category": "console",
+    "brand": "Sony",
+    "name": "PlayStation 5 Slim Digital Edition + GTA VI",
+    "aliases": [
+      "PS5 Slim Digital + GTA VI",
+      "PlayStation 5 Slim Digital Edition + GTA VI",
+      "Sony PlayStation 5 Slim Digital Edition + Grand Theft Auto VI"
+    ],
+    "tier": "upper-mid",
+    "released": "2026-11",
+    "popularity": 45,
+    "accent": "#E4E6EA",
+    "display": {},
+    "chipset": {
+      "name": "AMD Zen 2 custom",
+      "cpu": "8-core"
+    },
+    "graphics": {
+      "name": "AMD RDNA 2, 10.3 teraflops",
+      "type": "integrated"
+    },
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 1024,
+        "priceAmd": null
+      }
+    ],
+    "battery": {},
+    "body": {
+      "materials": "Plastic tower with removable side panels",
+      "dimensions": "358 × 80 × 216 mm"
+    },
+    "connectivity": {
+      "wifi": "Wi-Fi 6",
+      "bluetooth": "5.1",
+      "ports": "HDMI 2.1, 2× USB-A (10 Gbps), USB-C (10 Gbps), USB-C (Hi-Speed), Gigabit Ethernet, M.2 SSD expansion, disc drive connector"
+    },
+    "cardSlot": false,
+    "os": "PlayStation 5 system software",
+    "colors": [
+      "White"
+    ],
+    "summaryEn": "The PlayStation 5 Slim Digital Edition sold together with Grand Theft Auto VI in one box: the same console as on its own page, plus the game.",
+    "unsure": [
+      "popularity"
+    ],
+    "sources": [
+      "https://www.ipmobile.am/en",
+      "https://direct.playstation.com/en-us/buy-consoles/playstation5-digital-edition-console-825-gb",
+      "https://vesta.am/hamakargichner-monitorner/tesaxagher/sony-ps5-slim-digital-1tb-game-pack-top-bundle",
+      "https://www.playstation.com/en-gb/ps5/ps5-tech-specs/"
+    ],
+    "specNA": {
+      "body.weight": "Depends on the CFI-20xx or CFI-21xx hardware revision"
+    },
+    "bundle": {
+      "of": "sony-ps5-slim-digital",
+      "game": "Grand Theft Auto VI"
     }
   },
   {

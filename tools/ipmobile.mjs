@@ -42,10 +42,9 @@ export async function collectIpmobile({ get, pause, matchPhone, colorFor = () =>
     if (html && !page.length && !/"@type":\s*"Product"/.test(html)) warn(`IP Mobile: no product data on ${url}`);
     for (const o of page) {
       // A console + game bundle is its own product, never the bare console's offer (owner, 4 Dec:
-      // bundles are listed separately). "Digital Edition" and "Classic" are separate models too:
-      // the matcher filed a Digital Edition under the disc console and a Watch 8 Classic under the
-      // Watch 8, so a title naming one must land on a product id that names it as well.
-      if (/\s\+\s/.test(o.title)) { skipped.push(o.title); continue; }
+      // bundles are listed separately); matchPhone answers its bundle id, or nothing. "Digital
+      // Edition" and "Classic" are separate models too: a title naming one must land on a product
+      // id that names it as well (the matcher once filed a Watch 8 Classic under the Watch 8).
       const id = matchPhone(o.title, { price: o.price, url });
       if (!id) continue;
       if (['digital', 'classic'].some(w => new RegExp(`\\b${w}\\b`, 'i').test(o.title) && !id.includes(w))) { skipped.push(o.title); continue; }
@@ -53,6 +52,6 @@ export async function collectIpmobile({ get, pause, matchPhone, colorFor = () =>
       rows.push({ ...o, id, ...(color ? { color } : {}) });
     }
   }
-  if (skipped.length) warn(`IP Mobile: ${skipped.length} bundle or edition offer(s) left out: ${[...new Set(skipped)].join('; ')}`);
+  if (skipped.length) warn(`IP Mobile: ${skipped.length} edition offer(s) left out: ${[...new Set(skipped)].join('; ')}`);
   return rows;
 }
