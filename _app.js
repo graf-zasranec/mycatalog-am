@@ -4155,13 +4155,99 @@ window.addEventListener('hashchange', e => {
   // Leaving the comparison used to end it, so the Back button threw a comparison away. The picks
   // are not invisible state: the nav's Compare link carries their count. Only Clear all empties it.
   // No card-to-page morph: the owner tried it and turned it down (4 Dec 2026).
+  // Owner 5 Dec: the animation lab's picks go live instead - see navFx below.
+  const fx = navFx(from, to);
   render(false);
+  fx?.();
 });
+// Opening a product and going back (owner picked these in the animation lab, 4-5 Dec 2026).
+// Phones, C: the product slides up as a sheet over the catalogue, and Back drops it down with the
+// catalogue already underneath at your scroll. Desktop: open H - the card's photo flies to its
+// place and the text slides in from the right; back A - the photo flies home into its card.
+// render() rebuilds #main, so the old view is kept for the motion as a sharp DOM copy fixed in
+// place (.navghost, inert, appended last so getElementById still finds the live page first).
+let navCard = null, navDone = null;
+const NAV_LIST = h => remembers(h) || ['/deals', '/search', '/catalog'].includes(h) || h.startsWith('/gifts');
+function navGhost(z) {
+  const g = document.createElement('div'); g.className = 'navghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true; g.style.zIndex = z;
+  for (const el of [$('#masthero'), $('#main')]) {
+    if (!el || el.hidden) continue;
+    const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
+    const c = el.cloneNode(true); c.removeAttribute('tabindex');
+    Object.assign(c.style, { position: 'absolute', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', margin: 0, boxSizing: 'border-box' });
+    g.append(c);
+  }
+  document.body.append(g); return g;
+}
+function navImg(src, r) {
+  const f = new Image(); f.src = src; f.className = 'navfly'; f.alt = '';
+  Object.assign(f.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  document.body.append(f); return f;
+}
+function navFx(from, to) {
+  navDone?.(); navDone = null;
+  const card = navCard; navCard = null;
+  const open = NAV_LIST(from) && /^\/p\//.test(to), back = /^\/p\//.test(from) && NAV_LIST(to);
+  if ((!open && !back) || matchMedia('(prefers-reduced-motion:reduce)').matches || !document.body.animate) return null;
+  const phone = matchMedia('(max-width:800px)').matches, main = $('#main'), parts = [];
+  const finish = () => { for (const f of parts.splice(0)) f(); main.classList.remove('navin'); main.getAnimations().forEach(a => a.cancel()); };
+  const done = all => Promise.all(all).catch(() => {}).then(() => { if (navDone === finish) { navDone = null; finish(); } });
+  const ghost = z => { const g = navGhost(z); parts.push(() => g.remove()); return g; };
+  const scrim = (z, a, b, ms) => { const s = document.createElement('div'); s.className = 'navscrim'; s.style.zIndex = z; document.body.append(s); parts.push(() => s.remove());
+    return s.animate([{ opacity: a }, { opacity: b }], { duration: ms, easing: b ? 'cubic-bezier(.2,0,0,1)' : 'cubic-bezier(.4,0,1,1)', fill: 'both' }).finished; };
+  if (open && phone) {           // C up: ~380 ms, the catalogue stays put underneath
+    ghost(30);
+    return () => { navDone = finish; main.classList.add('navin');
+      const d = Math.max(200, innerHeight - main.getBoundingClientRect().top);
+      done([scrim(31, 0, .5, 380), main.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.32,.72,0,1)' }).finished]); };
+  }
+  if (back && phone) {           // C down: ~260 ms, eases in
+    const g = ghost(60);
+    return () => { navDone = finish;
+      done([scrim(59, .5, 0, 260), g.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: 260, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished]); };
+  }
+  if (open) {                    // H: photo flight + text slides in from the right, ~300 ms
+    const ci = card?.isConnected && card.querySelector('.pimg'), cr = ci?.getBoundingClientRect(), src = ci?.currentSrc || ci?.src;
+    return () => { navDone = finish;
+      const hi = $('.product-page .pshotwrap img'), jobs = [];
+      if (hi && cr && cr.bottom > 0 && cr.top < innerHeight) {
+        const b = hi.getBoundingClientRect();
+        if (b.width && cr.width) {
+          const f = navImg(hi.complete && hi.naturalWidth ? hi.currentSrc || hi.src : src, b);
+          hi.style.opacity = 0; parts.push(() => { f.remove(); hi.style.opacity = ''; });
+          jobs.push(f.animate([{ transform: `translate(${cr.left - b.left}px,${cr.top - b.top}px) scale(${cr.width / b.width},${cr.height / b.height})` }, { transform: 'none' }],
+            { duration: 300, easing: 'cubic-bezier(.2,0,0,1)' }).finished);
+        }
+      }
+      const els = [...$$('.product-page .navrow, .product-page .pname, .product-page .pside')];
+      els.forEach((el, j) => jobs.push(el.animate([{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 260, delay: 60 + j * 35, easing: 'cubic-bezier(.2,0,0,1)', fill: 'backwards' }).finished));
+      parts.push(() => els.forEach(el => el.getAnimations().forEach(a => a.cancel())));
+      done(jobs); };
+  }
+  // A back: the photo flies home into its card while the page fades off it, ~300 ms
+  const hi = $('.product-page .pshotwrap img'), hr = hi?.getBoundingClientRect(), hsrc = hi?.currentSrc || hi?.src, id = from.slice(3).split(/[/?]/)[0];
+  const g = ghost(60); g.style.background = 'transparent';
+  const gi = g.querySelector('.pshotwrap img'); if (gi) gi.style.opacity = 0;
+  return () => { navDone = finish;
+    const ci = $$('.pcard').find(c => c.dataset.id === id)?.querySelector('.pimg'), r = ci?.getBoundingClientRect(), jobs = [];
+    if (hr?.width && hsrc) {
+      const f = navImg(hsrc, hr); parts.push(() => f.remove());
+      if (ci && r.width && r.bottom > 0 && r.top < innerHeight) {
+        ci.style.opacity = 0; parts.push(() => { ci.style.opacity = ''; });
+        jobs.push(f.animate([{ transform: 'none' }, { transform: `translate(${r.left - hr.left}px,${r.top - hr.top}px) scale(${r.width / hr.width},${r.height / hr.height})` }],
+          { duration: 300, easing: 'cubic-bezier(.2,0,0,1)', fill: 'forwards' }).finished);
+      } else jobs.push(f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished);
+    }
+    jobs.push(g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'linear', fill: 'forwards' }).finished);  // quick, or the text ghosts over the cards
+    done(jobs); };
+}
 // A card opens its product on the colour the card was showing (owner 4 Dec 2026).
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.pcard a[href^="#/p/"], .pcard a[data-route^="#/p/"]');
   const img = a && a.closest('.pcard').querySelector('.pimg');
   // photo names end <id>__<colour>[-hash][-size].webp; "main" is a product with one photo
   const m = img && /__([a-z0-9-]+?)(?:-[0-9a-f]{12})?(?:-\d+)?\.webp/.exec(img.dataset.cur || img.currentSrc || img.src);
+  navCard = a ? a.closest('.pcard') : null;
   openColor = m && m[1] !== 'main' ? { id: a.closest('.pcard').dataset.id, slug: m[1] } : null; }, true);
 
 document.addEventListener('click',e=>{if(e.target.closest('[data-detail-retry]'))render(true)});
