@@ -4174,7 +4174,17 @@ function bxSideRotate(){clearInterval(SIDE_TIMER);clearTimeout(SIDE_TIMER);if(!N
   },6000)},3000);}
 function bxAdA(a){const l=['hy','ru','en'].includes(st.lang)?st.lang:'hy';return `<a class="bx-deal bx-ad" href="${esc(a.url(l))}" target="_blank" rel="sponsored noopener" data-ad="${esc(a.alt)}"><img src="${esc(a.img(l))}" width="1074" height="576" alt="${esc(a.alts[l])}" decoding="async"><span class="ad-tag">${esc(({hy:'Գովազդ',ru:'Реклама',en:'Ad'})[st.lang]||'Ad')}</span></a>`;}
 // count ad clicks in GA (event ad_click) - numbers for the advertiser
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-ad]');if(a)window.gtag?.('event','ad_click',{ad_name:a.dataset.ad,link_url:a.href,language:st.lang});},true);
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-ad]');if(!a)return;window.gtag?.('event','ad_click',{ad_name:a.dataset.ad,link_url:a.href,language:st.lang});adCount('ad-click',a);},true);
+// GA counts only visitors who allowed cookies; GoatCounter is cookie-free and counts everyone (unless
+// Do Not Track), so the advertiser gets full numbers: ad-view = half the banner on screen for 1 s,
+// once per page load and placement; ad-click = every click. Path: ad-view/<ad>/<top|slide>/<lang>
+const adSlug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const adCount=(kind,a)=>{try{if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;const where=a.classList.contains('bx-adtop')?'top':'slide';
+  window.goatcounter?.count?.({path:`${kind}/${adSlug(a.dataset.ad)}/${where}/${st.lang}`,title:`${a.dataset.ad} · ${kind} · ${where}`,event:true});}catch(e){}};
+const AD_SEEN=new Set(),AD_IO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const en of es){const a=en.target;
+  if(en.isIntersecting){a._adT=setTimeout(()=>{const k=a.dataset.ad+(a.classList.contains('bx-adtop')?'|top':'|slide');if(!AD_SEEN.has(k)){AD_SEEN.add(k);adCount('ad-view',a);}AD_IO.unobserve(a);},1000);}
+  else clearTimeout(a._adT);}},{threshold:.5}):null;
+if(AD_IO)new MutationObserver(()=>{for(const a of document.querySelectorAll('a[data-ad]:not([data-adw])')){a.dataset.adw='1';AD_IO.observe(a);}}).observe(document.documentElement,{childList:true,subtree:true});
 // owner 2 Dec: phones - the 1074x576 ad is a slide; desktop - the 1376x320 ad sits fixed top-right, so the slides are deals + gifts
 // phones (owner 2 Dec): deal 1, Secret Santa, the ad, then the other deals
 function bxSlides(){const phone=matchMedia('(max-width:800px)').matches;const d=bxTopDeals().slice(0,3).map(h=>({k:'deal',h}));if(!phone)return d;const out=d.slice(0,1);if(NY_ON)out.push({k:'gift'});for(const a of AD_SLIDES)out.push({k:'ad',a});return out.concat(d.slice(1));}
