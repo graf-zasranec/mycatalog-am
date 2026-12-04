@@ -114,10 +114,15 @@ const scraplingGet = url => (scraplingQueue = scraplingQueue.then(() => new Prom
 // Actual successful URL reads allow later same-day stock evidence to restore an offer.
 // Cached rows and unread siblings never inherit a timestamp from the run itself.
 const FETCH_CHECKED = new Map();
+// iStore, AllSell and Pixel refuse GitHub's servers but answer Cloudflare's (tested 4 Dec 2026), so in CI
+// they are read through the owner's relay Worker (relay.better.am: these hosts only, keyed, GET only).
+const RELAY_HOSTS = new Set(['istore.am', 'www.istore.am', 'allsell.am', 'www.allsell.am', 'pixel.am', 'www.pixel.am']);
+const RELAY = process.env.BETTER_RELAY && process.env.BETTER_RELAY_KEY ? process.env.BETTER_RELAY : '';
 async function get(url, tries = 2, ua = UA) {
   let host = ''; try { host = new URL(url).hostname; } catch { }
   let html;
-  if (process.env.BETTER_FORCE_SCRAPLING && SCRAPLING_HOSTS.has(host)) html = await scraplingGet(url);
+  if (RELAY && RELAY_HOSTS.has(host)) html = await plainGet(url, tries, ua, true);
+  else if (process.env.BETTER_FORCE_SCRAPLING && SCRAPLING_HOSTS.has(host)) html = await scraplingGet(url);
   else {
     html = await plainGet(url, tries, ua);
     if (!html && SCRAPLING_HOSTS.has(host) && lastStatus() !== 404) html = await scraplingGet(url);
@@ -125,7 +130,7 @@ async function get(url, tries = 2, ua = UA) {
   if (html && lastStatus() === 200) FETCH_CHECKED.set(url, new Date().toISOString());
   return html;
 }
-async function plainGet(url, tries = 2, ua = UA) {
+async function plainGet(url, tries = 2, ua = UA, relay = false) {
   setStatus(0);
   let wait = 15;
   for (let i = 0; i < tries; i++) {
@@ -133,8 +138,8 @@ async function plainGet(url, tries = 2, ua = UA) {
       return await timed(async signal => {
         // BETTER_FETCH_PROXY: a local relay that fetches through the owner's browser (ego), for shops
         // whose firewall refuses plain requests (Pixel, 2026-11-11). Unset in CI.
-        const via = process.env.BETTER_FETCH_PROXY ? process.env.BETTER_FETCH_PROXY + '?u=' + encodeURIComponent(url) : url;
-        const r = await fetch(via, { headers: { 'user-agent': ua, accept: 'text/html,application/xhtml+xml,*/*' }, signal, redirect: 'follow' });
+        const via = relay ? RELAY + '?u=' + encodeURIComponent(url) : process.env.BETTER_FETCH_PROXY ? process.env.BETTER_FETCH_PROXY + '?u=' + encodeURIComponent(url) : url;
+        const r = await fetch(via, { headers: { 'user-agent': ua, accept: 'text/html,application/xhtml+xml,*/*', ...(relay ? { 'x-relay-key': process.env.BETTER_RELAY_KEY } : {}) }, signal, redirect: 'follow' });
         setStatus(r.status);
         if (r.status === 429) wait = Math.min(+r.headers.get('retry-after') || wait, 60);
         if (!r.ok) throw new Error('HTTP ' + r.status);

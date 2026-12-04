@@ -108,6 +108,11 @@ jobs:
           BETTER_ROW_LIMIT: '400' # the full pass is stock-check.yml's job; this run is already ~5.5 of its 6 hours
           SCRAPE_LANES: '4'       # four shops fetched at once; each still one page at a time
           BETTER_FORCE_SCRAPLING: '1' # AllSell/iStore refuse GitHub's servers to a plain request (approved shops)
+          # iStore, AllSell and Pixel are read through the owner's Cloudflare relay (relay.better.am, 4 Dec 2026):
+          # they refuse GitHub's servers to every kind of request but answer Cloudflare's. ZigZag and Eldorado
+          # refuse both, so those two still come from the Mac.
+          BETTER_RELAY: https://relay.better.am/
+          BETTER_RELAY_KEY: ${{ secrets.BETTER_RELAY_KEY }}
           BETTER_REFRESH_SCOPE: ${{ inputs.scope || 'all' }}
           BETTER_REFRESH_RESUME: ${{ github.run_attempt > 1 && '1' || '0' }}
         run: node tools/refresh.mjs
