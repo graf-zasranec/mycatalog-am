@@ -1365,7 +1365,8 @@ a.store:hover .nm{color:var(--brand)}
 .backbtn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:var(--pill);
   border:1px solid var(--line2);background:var(--surface);font-weight:600;font-size:0.875rem;flex:none}
 .backbtn:hover{border-color:var(--text);background:var(--surface2)}
-.backbtn span{font-size:1rem;line-height:1}
+.backbtn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.backbtn{line-height:1}
 .navrow .crumb{padding:0}
 
 /* Reduced motion is about things MOVING, not about things fading: a cross-fade has no
@@ -1891,10 +1892,9 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 .nav-deal i:nth-of-type(2){bottom:4px;left:2px;width:6px;height:6px;animation-delay:1.2s}
 @keyframes dealSweep{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}
 @keyframes dealTw{0%,100%{transform:scale(0) rotate(0);opacity:0}45%{transform:scale(1) rotate(45deg);opacity:1}70%{transform:scale(.6) rotate(90deg);opacity:.6}}
-/* product open/back motion (navFx in _app.js, owner 5 Dec): a fixed copy of the old view, a scrim, the flying photo */
+/* product open/back motion (navFx in _app.js, owner 5 Dec): a fixed copy of the old view and a scrim */
 .navghost{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:var(--bg);contain:layout paint}
 .navscrim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
-.navfly{position:fixed;z-index:65;margin:0;object-fit:contain;pointer-events:none;transform-origin:0 0;will-change:transform}
 #main.navin{position:relative;z-index:32;background:var(--bg);will-change:transform}
 /* home deal tile swap */
 .bx-grid{position:relative}
