@@ -491,15 +491,19 @@ function simPicker(p) {
 // Data uses a few tier synonyms; show them through the four translated tiers, or not at all.
 const TIER_ALIAS = { midrange: 'mid', premium: 'flagship', upper: 'upper-mid' };
 const tierLabel = p => (X[st.lang] || X.en).tier[TIER_ALIAS[p.tier] || p.tier] || '';
-function initialConfig(p) {
+function initialConfig(p, slug) {
   // A new product visit starts at its real lowest price, independently of listing
   // filters. For equal prices prefer the smaller purchasable memory combination.
-  const all=offersFor(p),minimum=all[0]?.price;
+  // slug: the colour the card showed when it was clicked - the page opens on it, at that
+  // colour's lowest price, when a shop sells it (or no shop names colours at all).
+  const all0=offersFor(p),pick=slug?all0.filter(o=>o.color&&slugOf(o.color)===slug):[];
+  const want=slug&&(pick.length||!all0.some(o=>o.color))?(p.colors||[]).find(c=>slugOf(c)===slug):null;
+  const all=pick.length?pick:all0,minimum=all[0]?.price;
   const smaller=(a,b)=>['storage','ram'].reduce((n,k)=>n||((a[k]??Number.MAX_SAFE_INTEGER)-(b[k]??Number.MAX_SAFE_INTEGER)),0);
   const o=all.filter(o=>+o.price===+minimum).slice().sort((a,b)=>smaller(offerConfig(p,a),offerConfig(p,b)))[0];
   const v = o ? offerConfig(p, o) : (p.variants||[]).slice().sort(smaller)[0] || {};
   const capacities=(p.variants||[]).map(v=>v.storage).filter(v=>v!=null);
-  return { id: p.id, color: o?.color || p.colors?.[0] || null, ram: v.ram ?? null,
+  return { id: p.id, color: want || o?.color || p.colors?.[0] || null, ram: v.ram ?? null,
     storage: v.storage ?? (p.variantUnit!=='mm'&&capacities.length?Math.min(...capacities):null), size: v.size ?? null,
     band: v.band ?? null, cpu: v.cpu ?? null, configSpecs: v.configSpecs || null, esim: simPicker(p) && typeof o?.esim === 'boolean' ? o.esim : null,
     cell: typeof o?.cell === 'boolean' ? o.cell : null, nt: typeof o?.nt === 'boolean' ? o.nt : null };
@@ -2548,8 +2552,11 @@ document.addEventListener('pointerover', e => { const b = e.target.closest && e.
 document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('cdot')) cardShow(e.target); });
 
 let SEL = { id: null, color: null, storage: null, ram: null, esim: null, size: null, band: null, cell: null };
+// the colour a clicked card was showing: { id, slug }, used once by the next initSel
+let openColor = null;
 function initSel(p) {
-  if (SEL.id !== p.id) SEL = initialConfig(p);
+  if (SEL.id !== p.id) { SEL = initialConfig(p, openColor && openColor.id === p.id ? openColor.slug : null); }
+  openColor = null;
 }
 // Narrow the offer list to the chosen options.
 // A named colour must match alongside RAM and storage. A shop that omits its
@@ -4058,7 +4065,10 @@ function nameMorph(root, side) {
 }
 let vtFrom = null;
 // only a click that opens the product arms the morph - not the card's compare button
-document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.pcard a[href^="#/p/"], .pcard a[data-route^="#/p/"]'); vtFrom = a ? a.closest('.pcard').querySelector('.pimg') : null; }, true);
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.pcard a[href^="#/p/"], .pcard a[data-route^="#/p/"]'); vtFrom = a ? a.closest('.pcard').querySelector('.pimg') : null;
+  // photo names end <id>__<colour>[-hash][-size].webp; "main" is a product with one photo
+  const m = vtFrom && /__([a-z0-9-]+?)(?:-[0-9a-f]{12})?(?:-\d+)?\.webp/.exec(vtFrom.dataset.cur || vtFrom.currentSrc || vtFrom.src);
+  openColor = m && m[1] !== 'main' ? { id: a.closest('.pcard').dataset.id, slug: m[1] } : null; }, true);
 
 document.addEventListener('click',e=>{if(e.target.closest('[data-detail-retry]'))render(true)});
 
