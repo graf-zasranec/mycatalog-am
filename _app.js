@@ -385,6 +385,26 @@ const bestOf = p => hasReal(p) ? offersFor(p)[0].price : p.priceAmd;
 // Viva's /en/ product pages do not open (owner, 28 Nov); its plain address does.
 const safeHref = u => /^https?:\/\//i.test(String(u)) ? String(u).replace(/^(https:\/\/shop\.viva\.am)\/en\/product\//, '$1/product/') : '#';
 const shopName = k => (P.shops && P.shops[k] && P.shops[k].name) || k;
+// Partner shops with no website (owner 4 Dec): the button opens their WhatsApp with the question
+// already typed in the visitor's language; Instagram-only shops open the profile (it can't pre-fill).
+const ASK_SHOP = {
+  hy: ['Հարցնել առկայությունը', 'Բարև Ձեզ։ Ինձ հետաքրքրում է Better.am-ում գտածս այս ապրանքը՝ {item}, {price} ֏\n{link}\nԱրդյո՞ք առկա է։'],
+  ru: ['Узнать наличие', 'Здравствуйте! Меня интересует этот товар с Better.am: {item}, {price} ֏\n{link}\nЕсть ли он в наличии?'],
+  en: ['Ask availability', "Hello! I'm interested in this product I found on Better.am: {item}, {price} ֏\n{link}\nI'm checking the availability."],
+};
+function askHref(o, p) {
+  const s = (P.shops && P.shops[o.shop]) || {}, wa = String(s.whatsapp || '').replace(/\D/g, '');
+  if (!wa) return s.instagram ? 'https://www.instagram.com/' + encodeURIComponent(String(s.instagram).replace(/^@/, '')) + '/' : null;
+  const item = p ? [fullName(p), o.storage && gb(o.storage), o.ram && gb(o.ram), o.color].filter(Boolean).join(' ') : o.title || '';
+  const link = location.origin + (st.lang === 'hy' ? '/' : '/' + st.lang + '/') + (p ? 'p/' + p.id + '/' : '');
+  return 'https://wa.me/' + wa + '?text=' + encodeURIComponent((ASK_SHOP[st.lang] || ASK_SHOP.en)[1].replace('{item}', item).replace('{price}', money(o.price)).replace('{link}', link));
+}
+// Where an offer's button goes and what it says: the shop's page, else the partner's chat, else nothing.
+function offerLink(o, p) {
+  if (/^https?:\/\//i.test(String(o.url || ''))) return { href: safeHref(o.url), lbl: x('goShop') };
+  const h = askHref(o, p);
+  return h ? { href: h, lbl: (ASK_SHOP[st.lang] || ASK_SHOP.en)[0] } : null;
+}
 // one phone can have many offers per shop (storage x colour), so never count rows as shops
 const shopCount = list => new Set(list.map(o => o.shop)).size;
 const shopSite = k => (P.shops && P.shops[k] && P.shops[k].site) || '#';
@@ -2705,7 +2725,7 @@ function detailView(p) {
           <button type="button" class="p2-more" data-p2-specs>${esc(t('detail.full_specs'))}<span>${nSpecs}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}
           <div class="pprice2">
             ${offs.length ? '' : `<span class="lb">${esc(noOffersLabel)}</span>`}
-            <div class="pp-row"><b class="num">${hasShownPrice ? money(shownPrice) + ' ֏' : '—'}</b>${rows.length ? `<a class="pp-at" href="${esc(safeHref(rows[0].url))}" target="_blank" rel="noopener noreferrer" data-shop="${esc(rows[0].shop)}" data-pid="${esc(p.id)}" data-price="${rows[0].price || ''}">${esc(x('atShop').replace('{shop}', shopName(rows[0].shop)))}</a>` : ''}</div>
+            <div class="pp-row"><b class="num">${hasShownPrice ? money(shownPrice) + ' ֏' : '—'}</b>${rows.length && offerLink(rows[0], p) ? `<a class="pp-at" href="${esc(offerLink(rows[0], p).href)}" target="_blank" rel="noopener noreferrer" data-shop="${esc(rows[0].shop)}" data-pid="${esc(p.id)}" data-price="${rows[0].price || ''}">${esc(x('atShop').replace('{shop}', shopName(rows[0].shop)))}</a>` : ''}</div>
             ${rows.length > 1 || verdict ? `<div class="pp-pills">${rows.length > 1 && rows[rows.length - 1].price > lo
               ? `<span class="hp good">${esc(x('lessDearest').replace('{n}', money(rows[rows.length - 1].price - lo)))}</span>` : ''}${verdict}</div>` : ''}
           </div>
@@ -2735,7 +2755,7 @@ function detailView(p) {
 
     ${similarHTML(p)}
     ${PDP2 && top ? `<div class="p2-bar"><div><small>${esc(x('bestPrice'))}</small><strong class="num">${money(lo)} ֏</strong><span>${esc([shopName(top.shop), cfgLbl].filter(Boolean).join(' · '))}</span></div>
-      <a class="p2-go" href="${esc(safeHref(top.url))}" target="_blank" rel="noopener noreferrer" data-shop="${esc(top.shop)}" data-pid="${esc(p.id)}" data-price="${top.price || ''}">${esc(x('goShop'))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>` : ''}
+      ${(L => L ? `<a class="p2-go" href="${esc(L.href)}" target="_blank" rel="noopener noreferrer" data-shop="${esc(top.shop)}" data-pid="${esc(p.id)}" data-price="${top.price || ''}">${esc(L.lbl)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>` : '')(offerLink(top, p))}</div>` : ''}
   </div>`;
 }
 // Similar models (owner, 2026-10-16): the four on sale in the same section nearest in price. It
@@ -3030,10 +3050,10 @@ function offerRow(o, lo, i, unit, cls, of, withColor) {
   // A row with no link was still an <a>, and safeHref turns a missing url into "#" - so it looked
   // clickable and clicking it threw you back to the front page. A price somebody read off a shelf
   // is worth showing; pretending it leads somewhere is not. No url, no link, and no arrow.
-  const live = /^https?:\/\//i.test(String(o.url || ''));
+  const L = offerLink(o, of), live = !!L;
   const best = o.price === lo ? ' best' : '';
   return `<li${cls ? ` class="${cls}"` : ''}>${live
-      ? `<a class="orow${best}" href="${esc(safeHref(o.url))}" target="_blank" rel="noopener noreferrer" data-shop="${esc(o.shop)}" data-pid="${esc(of?.id || '')}" data-price="${o.price || ''}">`
+      ? `<a class="orow${best}" href="${esc(L.href)}" target="_blank" rel="noopener noreferrer" data-shop="${esc(o.shop)}" data-pid="${esc(of?.id || '')}" data-price="${o.price || ''}">`
       : `<div class="orow nolink${best}">`}
     <span class="rk num">${String(i + 1).padStart(2, '0')}</span>
     <span class="sh">${esc(shopName(o.shop))}${suspicious(of, o) ? suspTag() : ''}</span>
@@ -3061,7 +3081,7 @@ function offerRow(o, lo, i, unit, cls, of, withColor) {
          "stock not known" said nothing at all, so the column was two thirds noise. What a reader
          is here for is the cheapest price and how much every other shop adds to it. -->
     <span class="oa"><span class="od num">${o.price === lo ? esc(x('bestShort')) : '+' + money(o.price - lo) + ' ֏'}</span>
-    ${live ? `<span class="ar">${esc(x('goShop'))}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></span>` : '<span class="ar"></span>'}</span>${live ? '</a>' : '</div>'}</li>`;
+    ${live ? `<span class="ar">${esc(L.lbl)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></span>` : '<span class="ar"></span>'}</span>${live ? '</a>' : '</div>'}</li>`;
 }
 
 function offersView(p) {

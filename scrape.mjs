@@ -3861,8 +3861,12 @@ const HAND = {
   // could be crawled rather than carried by hand - the rows are here because the export was what
   // arrived, not because the shop refuses anything.
   viva: { name: 'Viva', site: 'https://shop.viva.am', note: 'mobile operator shop' },
+  // A partner with no website (owner 4 Dec 2026): give it whatsapp (international digits, e.g.
+  // '37491123456') and/or instagram (handle), and its listings.csv rows with an empty url get an
+  // "Ask availability" button that opens that chat instead of a shop page. e.g.
+  // partnerkey: { name: 'Partner', site: '', note: 'partner shop', whatsapp: '37491123456', instagram: 'partner.am' },
 };
-for (const [k, v] of Object.entries(HAND)) if (!shops[k]) shops[k] = { ...v };
+for (const [k, v] of Object.entries(HAND)) if (!shops[k] || v.whatsapp || v.instagram) shops[k] = { ...v };
 
 // "eSIM" in the name does NOT mean eSIM-only. 3DPlanet's two options read "E-Sim" and
 // "1 Սիմ քարտ + Esim" - the second is the phone WITH a nano tray, and matching on esim alone
