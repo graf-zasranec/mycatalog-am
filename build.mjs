@@ -1339,6 +1339,9 @@ const NEWS_W = { hy: 'Նորություն', ru: 'Новости', en: 'News' };
 const SECTION_N = { hy: n => `${n} մոդել`, ru: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'модель' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'модели' : 'моделей'}`, en: n => `${n} model${n === 1 ? '' : 's'}` };
 const DEAL_LINK = { hy: 'Զեղչեր', ru: 'Скидки', en: 'Deals' };
 const cats = [...new Set(phones.map(catOf))];
+// A section page exists only once something in it has a price (see the c/ loop); until then links and
+// redirects must not point at it, or Google files them as 404s (new Games section, 4 Dec).
+const BUILT_CATS = new Set(phones.filter(p => offersOf(p).length).map(catOf));
 for (const lang of LANGS) {
   // R: back up to the site root from a page two folders deep (three under ru/ and en/)
   const t = L[lang], pre = PRE[lang], home = SITE + pre, app = lang === 'hy' ? '' : `?lang=${lang}`;
@@ -1347,7 +1350,7 @@ for (const lang of LANGS) {
     const card = `images/social/${p.id}.jpg`;
     const hero = productImage(p);
     const src = fs.existsSync(card) ? card : hero || SEO.img, img = ON_R2.test(src) && IMG_HOST ? pub(src) : SITE + src;
-    const path = `p/${p.id}/`, url = home + path, cat = catOf(p), catUrl = `${home}c/${cat}/`;
+    const path = `p/${p.id}/`, url = home + path, cat = catOf(p), catUrl = BUILT_CATS.has(cat) ? `${home}c/${cat}/` : null;
     const offs = offersOf(p), lo = offs.length ? offs[0].price : null, hi = offs.length ? offs[offs.length - 1].price : null;
     const low = low30(p), seen = offs.map(o => o.seen).filter(Boolean).sort().pop();
     // the same photo the app shows on the card and opens the page on: the first listed colour's own
@@ -1358,11 +1361,11 @@ for (const lang of LANGS) {
     // The app redraws #main with #/ links, which Google does not follow, so every product page was a
     // dead end for the crawler (2026-10-18: product pages "Discovered - currently not indexed").
     // These plain links sit in the footer, outside what the app redraws.
-    const relLinks = `<span class="ft-links"><a href="/${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a>${near.length ? `<span>${simLabel}:</span>${near.map(q => `<a href="/${pre}p/${q.id}/">${esc(nameOf(q))}</a>`).join('')}` : ''}</span>`;
+    const relLinks = `<span class="ft-links">${catUrl ? `<a href="/${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a>` : ''}${near.length ? `<span>${simLabel}:</span>${near.map(q => `<a href="/${pre}p/${q.id}/">${esc(nameOf(q))}</a>`).join('')}` : ''}</span>`;
     const ld = [
       { '@context': 'https://schema.org', '@type': 'Product', name: n, brand: { '@type': 'Brand', name: p.brand },
         category: cat, ...(hero ? { image: SITE + hero } : {}), description: DESC(p, lang), url, offers: offerOf(p) },
-      crumbs([['Better.am', SITE + app], [catLabel(cat, lang), catUrl], [n, url]]),
+      crumbs([['Better.am', SITE + app], ...(catUrl ? [[catLabel(cat, lang), catUrl]] : []), [n, url]]),
     ];
     // A page with one shop or none compares nothing; it stays reachable but out of the index until a
     // second shop sells it (audit 2026-11-28: such pages were "Discovered - currently not indexed").
@@ -1793,7 +1796,7 @@ let goneBrands = 0;
     const cat = catOf({ category: k.cat }), b = bslug(k.brand || ''), key = `c/${cat}/${b}/`;
     if (!b || seen.has(key)) continue; seen.add(key);
     if (generatedPages[`${key}index.html`]) continue;
-    for (const lang of LANGS) writeRedirect(`${PRE[lang]}${key}index.html`, lang, `${SITE}${PRE[lang]}${cats.includes(cat) ? `c/${cat}/` : ''}`);
+    for (const lang of LANGS) writeRedirect(`${PRE[lang]}${key}index.html`, lang, `${SITE}${PRE[lang]}${BUILT_CATS.has(cat) ? `c/${cat}/` : ''}`);
     goneBrands++;
   }
 }
