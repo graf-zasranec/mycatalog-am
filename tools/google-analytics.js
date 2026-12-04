@@ -57,45 +57,33 @@
     ru: ['Необязательная статистика', 'Разрешить статистические cookie Google Analytics для улучшения сайта? Рекламное отслеживание отключено.', 'Разрешить', 'Отказаться'],
     en: ['Optional analytics', 'Allow Google Analytics cookies to help improve the website? Advertising tracking stays disabled.', 'Allow', 'Decline']
   };
+  // One compact bar (owner, 4 Dec): a single sentence and two buttons. Allow covers Google
+  // Analytics and, when it is on, the Meta Pixel; Decline refuses both.
   const showChoice = () => {
     document.getElementById('analytics-choice')?.remove();
-    const copy = labels[document.documentElement.lang] || labels.hy;
+    const lang = document.documentElement.lang;
+    const copy = labels[lang] || labels.hy;
     const box = document.createElement('section');
     box.id = 'analytics-choice'; box.setAttribute('aria-label', copy[0]);
-    box.style.cssText = 'position:fixed;z-index:1000;bottom:12px;left:12px;right:12px;margin:auto;max-width:680px;padding:16px;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--surface,#fff);color:var(--text,#161c28);box-shadow:0 4px 24px #0002;font:inherit';
-    const title = document.createElement('strong'); title.textContent = copy[0];
-    const text = document.createElement('p'); text.textContent = marketingEnabled ? ({
-      hy:'Թույլատրե՞լ Google Analytics-ի վիճակագրական cookie-ները՝ կայքը բարելավելու համար։ Գովազդային cookie-ները կամընտիր են։',
-      ru:'Разрешить статистические cookie Google Analytics для улучшения сайта? Рекламные cookie необязательны.',
-      en:'Allow Google Analytics cookies to help improve the website? Advertising cookies are optional.'
-    })[document.documentElement.lang] || 'Allow optional analytics cookies?' : copy[1];
     const phone = innerWidth < 600;
-    if (phone) box.style.padding = '12px';
-    text.style.cssText = `margin:6px 0 ${phone ? 8 : 12}px;font-size:${phone ? 13 : 14}px;line-height:1.4`;
-    const actions = document.createElement('div'); actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px';
-    let marketing;
-    if (marketingEnabled) {
-      const label = document.createElement('label');
-      label.style.cssText = `display:flex;align-items:center;gap:10px;min-height:44px;margin:${phone ? 4 : 8}px 0;font-size:${phone ? 13 : 14}px;line-height:1.4;cursor:pointer`;
-      marketing = document.createElement('input'); marketing.type = 'checkbox';
-      marketing.checked = marketingChoice === 'granted';
-      const description = document.createElement('span');
-      description.textContent = ({
-        hy:'Թույլատրել նաև Meta Pixel-ը՝ գովազդի արդյունավետությունը չափելու համար (էջի դիտումներ և գովազդային cookie-ներ)։',
-        ru:'Также разрешить Meta Pixel для измерения эффективности рекламы (просмотры страниц и рекламные cookie).',
-        en:'Also allow Meta Pixel to measure advertising performance (page views and advertising cookies).'
-      })[document.documentElement.lang] || 'Also allow Meta advertising cookies.';
-      label.append(marketing, description); box.append(title, text, label);
-    }
+    box.style.cssText = `position:fixed;z-index:1000;bottom:${phone ? 8 : 12}px;left:${phone ? 8 : 12}px;right:${phone ? 8 : 12}px;margin:auto;max-width:640px;padding:${phone ? '10px 12px' : '10px 12px 10px 18px'};display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--surface,#fff);color:var(--text,#161c28);box-shadow:0 4px 24px #0002;font:inherit`;
+    const text = document.createElement('p');
+    text.textContent = marketingEnabled ? ({
+      hy:'Թույլատրե՞լ վիճակագրական և գովազդային cookie-ները (Google Analytics, Meta Pixel)։',
+      ru:'Разрешить cookie статистики и рекламы (Google Analytics, Meta Pixel)?',
+      en:'Allow analytics and advertising cookies (Google Analytics, Meta Pixel)?'
+    })[lang] || 'Allow analytics and advertising cookies?' : copy[1];
+    text.style.cssText = `flex:1 1 240px;margin:0;font-size:${phone ? 13 : 14}px;line-height:1.4`;
+    const actions = document.createElement('div'); actions.style.cssText = 'display:flex;gap:8px;flex:none;margin-left:auto';
     for (const [value, label] of [['granted',copy[2]],['denied',copy[3]]]) {
       const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
-      button.style.cssText = 'min-height:44px;padding:8px 18px;border:1px solid var(--line2,#bbb);border-radius:24px;background:var(--surface2,#f1ebe1);color:inherit;cursor:pointer;font:inherit';
+      button.style.cssText = `min-height:44px;padding:6px 16px;border:1px solid var(--line2,#bbb);border-radius:22px;background:${value === 'granted' ? 'var(--text,#161c28)' : 'var(--surface2,#f1ebe1)'};color:${value === 'granted' ? 'var(--surface,#fff)' : 'inherit'};cursor:pointer;font:inherit;font-size:${phone ? 13 : 14}px;font-weight:600`;
       button.addEventListener('click', () => {
         accepted = value === 'granted';
         window['ga-disable-G-VN0T8DTQWX'] = !accepted;
         try { localStorage.setItem(consentKey, value); } catch {}
         if (marketingEnabled) {
-          marketingChoice = accepted && marketing.checked ? 'granted' : 'denied';
+          marketingChoice = value;
           try { localStorage.setItem(marketingKey, marketingChoice); } catch {}
           window.dispatchEvent(new CustomEvent('better:marketing-consent', {detail:marketingChoice}));
         }
@@ -115,17 +103,7 @@
       });
       actions.append(button);
     }
-    if (!marketingEnabled) box.append(title,text);
-    // On a short phone the panel must not hide the page: the wording folds away, one tap from view.
-    if (phone && innerHeight < 720) {
-      const more = document.createElement('details'), summary = document.createElement('summary');
-      summary.textContent = ({hy:'Մանրամասն',ru:'Подробнее',en:'Details'})[document.documentElement.lang] || 'Details';
-      summary.style.cssText = 'min-height:32px;font-size:13px;cursor:pointer';
-      more.append(summary, ...[...box.children].filter(el => el !== title));
-      box.append(more);
-      if (innerHeight < 600 || innerWidth < 300) { box.style.top = '12px'; box.style.bottom = 'auto'; }
-    }
-    box.append(actions); document.body.append(box);
+    box.append(text, actions); document.body.append(box);
   };
   document.addEventListener('click', e => { if (e.target.closest('[data-analytics-settings]')) showChoice(); });
   new MutationObserver(() => { if (document.getElementById('analytics-choice')) showChoice(); })

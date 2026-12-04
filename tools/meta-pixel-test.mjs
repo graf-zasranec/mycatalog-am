@@ -57,24 +57,24 @@ console.log('Meta Pixel: consent, async loading, SPA deduplication, revocation a
 function consentUI() {
   const elements=[], events=[], storage=new Map([['better.analytics-consent.v1','granted']]);
   const element=tag=>{const el={tag,style:{},children:[],setAttribute(){},append(...xs){this.children.push(...xs);},remove(){},addEventListener(n,f){this[n]=f;}};elements.push(el);return el;};
-  const doc={currentScript:{dataset:{metaPixel:'true'}},documentElement:{lang:'en'},readyState:'complete',
+  const doc={cookie:'',currentScript:{dataset:{metaPixel:'true'}},documentElement:{lang:'en'},readyState:'complete',
     getElementById:()=>null,createElement:element,body:element('body'),head:element('head'),addEventListener(){}};
   const ctx={navigator:{},document:doc,location:{pathname:'/en/',hash:'',origin:'https://better.am',hostname:'better.am'},
     localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
-    requestAnimationFrame:()=>{},addEventListener(){},dispatchEvent:e=>events.push(e),
+    requestAnimationFrame:()=>{},setTimeout:()=>{},innerWidth:390,addEventListener(){},dispatchEvent:e=>events.push(e),
     CustomEvent:class {constructor(type,options){this.type=type;this.detail=options.detail;}},
     MutationObserver:class {observe(){}}};ctx.window=ctx;
   vm.runInNewContext(fs.readFileSync('tools/google-analytics.js','utf8'),ctx);
   return {elements,events,storage};
 }
 const ui=consentUI();
-const check=ui.elements.find(x=>x.type==='checkbox');
-assert.ok(check,'advertising has an independent checkbox');
-assert.equal(check.checked,false,'existing analytics permission does not grant advertising');
-check.checked=true;
+assert.ok(!ui.elements.some(x=>x.type==='checkbox'),'one choice covers analytics and advertising (owner, 4 Dec)');
+assert.equal(ui.storage.get('better.marketing-consent.v1'),undefined,'existing analytics permission does not grant advertising');
 ui.elements.find(x=>x.tag==='button').click();
 assert.equal(ui.storage.get('better.marketing-consent.v1'),'granted');
+assert.equal(ui.storage.get('better.analytics-consent.v1'),'granted');
 assert.ok(ui.events.some(x=>x.type==='better:marketing-consent'&&x.detail==='granted'));
-const untouched=consentUI();untouched.elements.find(x=>x.tag==='button').click();
-assert.equal(untouched.storage.get('better.marketing-consent.v1'),'denied','unchecked advertising stays disabled');
-console.log('Consent UI: separate advertising choice and analytics-only permission passed');
+const refused=consentUI();refused.elements.filter(x=>x.tag==='button')[1].click();
+assert.equal(refused.storage.get('better.marketing-consent.v1'),'denied','Decline refuses advertising');
+assert.equal(refused.storage.get('better.analytics-consent.v1'),'denied','Decline refuses analytics');
+console.log('Consent UI: one Allow for analytics and advertising, one Decline for both passed');
