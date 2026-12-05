@@ -769,6 +769,10 @@ function ensureDetail(p) {
   }).finally(()=>detailRequests.delete(n));
   detailRequests.set(n,promise);return promise;
 }
+// A product's details (specs, price history) come in a separate download the first time it opens,
+// and the page waited on it with the list frozen. Start it when the finger lands on the card - by
+// the time the tap ends it is usually there.
+document.addEventListener('pointerdown', e => { const c = e.target.closest?.('.pcard'), p = c && byId(c.dataset.id); if (p) ensureDetail(p).catch(() => {}); }, { capture: true, passive: true });
 function hydrateCardPhotos() {
   if (typeof DETAIL_CHUNKS === 'undefined') return;
   // Mobile cards have no colour dots; loading whole detail chunks for hidden
