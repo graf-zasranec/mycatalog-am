@@ -4201,6 +4201,7 @@ window.addEventListener('hashchange', e => {
   render(false);
   if (navUnder) { navUnder.g.remove(); navUnder = null; mn.classList.remove('navin'); }   // render took the list back out of it
   fx?.();
+  if (navHeld) setTimeout(() => navHold(false), 360);   // a swipe-down's way back: thaw once the page has dropped (<= 320 ms)
 });
 // Opening a product and going back (owner picked these in the animation lab, 4-5 Dec 2026).
 // Phones, C: the product slides up as a sheet over the catalogue, and Back drops it down with the
@@ -4312,6 +4313,17 @@ function navUnderShow(m) {
   navUnder = { g, sc, a: dark ? .3 : .45 };
 }
 function navUnderDrop() { if (!navUnder) return; navUnder.g.remove(); navUnder = null; $('#main').classList.remove('navin'); }
+// While a pull is held everything on screen stands still, so only the drag moves (owner 5 Dec: "make all
+// elements frozen, so all move smooth"): the looping decorations (New Year lights, deal shimmer) pause and
+// the header's transitions are off. One-shot entries (the grid's fade-in) are left alone - paused, they
+// would hold the cards invisible.
+let navHeld = null;
+function navHold(on) {
+  const h = document.documentElement;
+  if (on) { if (navHeld) return; h.classList.add('navfx');
+    navHeld = document.getAnimations().filter(x => x.playState === 'running' && x.effect?.getComputedTiming().iterations === Infinity); navHeld.forEach(x => x.pause()); }
+  else if (navHeld) { navHeld.forEach(x => { if (x.playState === 'paused') x.play(); }); navHeld = null; if (!navDone) h.classList.remove('navfx'); }
+}
 
 (() => {
   const touch = matchMedia('(hover:none) and (pointer:coarse)'), main = () => $('#main');
@@ -4330,7 +4342,7 @@ function navUnderDrop() { if (!navUnder) return; navUnder.g.remove(); navUnder =
       if (Math.abs(ddy) < 8 && Math.abs(ddx) < 8) return;
       on = ddy > 0 && ddy > Math.abs(ddx) * 1.2 && scrollY <= 0; if (!on) return;
       y0 = t.clientY; main().style.willChange = 'transform';   // its own layer: the drag moves it, never repaints it
-      navUnderShow(main());
+      navUnderShow(main()); navHold(true);
     }
     e.preventDefault();
     dy = Math.max(0, t.clientY - y0);
@@ -4349,13 +4361,13 @@ function navUnderDrop() { if (!navUnder) return; navUnder.g.remove(); navUnder =
       m.style.transform = '';
       const a = m.animate([{ transform: `translateY(${dy}px)` }, { transform: `translateY(${to}px)` }], { duration: Math.max(120, (to - dy) / sp), easing: 'linear', fill: 'forwards' });
       if (navUnder) navUnder.sc.animate([{ opacity: navUnder.sc.style.opacity }, { opacity: 0 }], { duration: Math.max(120, (to - dy) / sp), fill: 'forwards' });
-      const at = location.hash; setTimeout(() => { if (location.hash === at) { a.cancel(); m.style.willChange = ''; navFling = 0; navUnderDrop(); } }, 1500);   // the way back never came
+      const at = location.hash; setTimeout(() => { if (location.hash === at) { a.cancel(); m.style.willChange = ''; navFling = 0; navUnderDrop(); navHold(false); } }, 1500);   // the way back never came
       if (pdpFrom && history.length === pdpFrom.len) history.back(); else location.hash = '#' + (pdpFrom?.hash || '/');
       return;
     }
     m.style.transform = '';
-    if (dy) m.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished.then(() => { m.style.willChange = ''; navUnderDrop(); }, () => {});
-    else { m.style.willChange = ''; navUnderDrop(); }
+    if (dy) m.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished.then(() => { m.style.willChange = ''; navUnderDrop(); navHold(false); }, () => {});
+    else { m.style.willChange = ''; navUnderDrop(); navHold(false); }
   };
   document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
 })();
