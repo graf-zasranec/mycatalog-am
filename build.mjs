@@ -109,7 +109,7 @@ for (const p of phones) if ((p.unsure || []).includes('popularity'))
 // match, cheapest in-stock offer first. Both the app and the static b/ pages render !items as
 // product cards, so "the cheapest X today" is true on the day it is read, not the day it was written.
 // Keys: cat, brand, type (appliance.type), size (display inches), min, max (AMD), q (regex on the
-// name and aliases), shops (at least this many shops), n (default 8),
+// name and aliases), shops (at least this many shops), hz (display refresh at least), n (default 8),
 // sort=price|shops|drop (shops: most shops first; drop: the real price drops, biggest first).
 const lowNow = (id, ready = false) => { const l = (PRICES.offers[id] || []).filter(o => o.inStock !== false && o.price > 0 && (!ready || !o.preorder)); return l.length ? Math.min(...l.map(o => o.price)) : null; };
 const shopsNow = id => new Set((PRICES.offers[id] || []).filter(o => o.inStock !== false).map(o => o.shop)).size;
@@ -128,6 +128,7 @@ const blogList = (spec, ready = false, list = phones) => {
     if (q.min && lo < +q.min) return false;
     if (q.max && lo > +q.max) return false;
     if (q.shops && shopsNow(p.id) < +q.shops) return false;
+    if (q.hz && (p.display?.refresh || 0) < +q.hz) return false;
     if (q.sort === 'drop' && !DROPS.some(d => d.id === p.id)) return false;
     if (re && !re.test([p.brand, p.name, ...(p.aliases || [])].join(' '))) return false;
     return true;
@@ -1032,6 +1033,13 @@ function altNames(p, lang = 'en', bare = false) {
   }
   return out.slice(0, 4);
 }
+// Game pages name the short form people search in the title too ("gta 6 գին", owner 5 Dec: "use gta for boosting"):
+// "PS5 Grand Theft Auto VI (GTA 6) գին Երևանում". Only when it still fits; otherwise the plain title.
+const gameTitle = (p, n, lang) => {
+  const t = L[lang], a = p.category === 'game' && (b => b.find(x => /\d/.test(x)) || b[0])(altNames(p, lang, true));
+  const f = a && fitTitle(t.title(`${n} (${a})`), `${n} (${a})`, lang);
+  return f && f.length <= 65 ? f : fitTitle(t.title(n), n, lang);
+};
 const AKA = { hy: 'Նաև', ru: 'Также ищут', en: 'Also known as' };
 const DESC = (p, l = 'hy') => { const a = altNames(p, l, true).slice(0, 2); return nameOf(p) + (a.length ? ` (${a.join(', ')})` : '') + '. ' + L[l].desc(amd(bestOf(p)), shopsOf(p)) + (shopsOf(p) ? BUY[l](nameOf(p)) : ''); };
 const homeListLD = lang => ({ ...SEO.ld, itemListElement: SEO.ld.itemListElement.map(entry => {
@@ -1424,7 +1432,7 @@ for (const lang of LANGS) {
 <div style="overflow-x:auto"><table><thead><tr><th>Магазин</th><th>Конфигурация</th><th>Цена</th></tr></thead>
 <tbody>${offs.filter(o => o.inStock !== false).map(o => `<tr><td>${esc(shopName(o.shop))}</td><td>${esc(configLabel(p, o, t))}</td><td>${amd(o.price)}${o.preorder ? ' · Предзаказ' : ''}</td></tr>`).join('')}</tbody></table></div>
 </details></section>` : '';
-    const page = HEAD({ title: guideTitle ? (guideTitle.length > 60 ? guideTitle.replace(/ \| Better\.am$/, '') : guideTitle) : fitTitle(t.title(n), n, lang), desc: guideIntro || DESC(p, lang), url, img, ld, lang, path, robots: thinProduct ? 'noindex,follow' : '' }) + `
+    const page = HEAD({ title: guideTitle ? (guideTitle.length > 60 ? guideTitle.replace(/ \| Better\.am$/, '') : guideTitle) : gameTitle(p, n, lang), desc: guideIntro || DESC(p, lang), url, img, ld, lang, path, robots: thinProduct ? 'noindex,follow' : '' }) + `
 <header><a href="${R}${app}">Better.am</a></header>
 <nav class="bc" aria-label="Breadcrumb"><a href="${R}${app}">Better.am</a> › <a href="${R}${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a> › <span>${esc(n)}</span></nav>
 <main>
