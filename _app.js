@@ -4158,7 +4158,9 @@ window.addEventListener('hashchange', e => {
   // are not invisible state: the nav's Compare link carries their count. Only Clear all empties it.
   // No card-to-page morph: the owner tried it and turned it down (4 Dec 2026).
   // Owner 5 Dec: the animation lab's picks go live instead - see navFx below.
-  const fx = navFx(from, to);
+  if (NAV_LIST(from) && /^\/p\//.test(to)) pdpFrom = { hash: from, len: history.length };
+  const fx = navFx(from, to); navFling = 0;
+  $('#main').style.transform = '';   // a swipe-down left the page where the finger let go; the ghost copy carries it now
   render(false);
   fx?.();
 });
@@ -4175,8 +4177,11 @@ function navGhost(z) {
   for (const el of [$('#masthero'), $('#main')]) {
     if (!el || el.hidden) continue;
     const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
-    const c = el.cloneNode(true); c.removeAttribute('tabindex');
-    Object.assign(c.style, { position: 'absolute', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', margin: 0, boxSizing: 'border-box' });
+    // The live nodes move into the copy instead of being cloned: render() replaces both with
+    // innerHTML anyway, and a clone's photos (lazy, not decoded) painted blank for the first frames -
+    // the page "flashed" as a product opened (owner 5 Dec: "make freeze and just open").
+    const c = el.cloneNode(false); c.append(...el.childNodes); c.removeAttribute('tabindex');
+    Object.assign(c.style, { position: 'absolute', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', margin: 0, boxSizing: 'border-box', transform: 'none' });
     g.append(c);
   }
   document.body.append(g); return g;
@@ -4232,11 +4237,54 @@ function navFxRun(from, to) {
       const d = Math.max(200, innerHeight - main.getBoundingClientRect().top);
       done([scrim(31, 0, dark ? .3 : .45, 380), main.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.32,.72,0,1)' }).finished]); };
   }
-  // C down: ~260 ms, eases in
+  // C down: ~260 ms, eases in. After a swipe-down the page is already moving: it carries on at speed
+  // from where the finger let go, under a scrim already part-faded.
   const g = ghost(60), html = document.documentElement, dark = html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  const flung = navFling;
   return () => { navDone = finish;
-    done([scrim(59, dark ? .3 : .45, 0, 260), g.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: 260, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished]); };
+    done([scrim(59, (dark ? .3 : .45) * (1 - Math.min(1, flung / innerHeight)), 0, 260),
+      g.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: flung ? 220 : 260, easing: flung ? 'cubic-bezier(.3,.5,.6,1)' : 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished]); };
 }
+// Phones: on a product page scrolled to the very top, pulling down drops it back to the list it was
+// opened from (owner 5 Dec: "swipe down gesture to return, but only when on top"). Holding the pull
+// also keeps the browser's own pull-to-refresh from reloading the page under it.
+let pdpFrom = null, navFling = 0;
+(() => {
+  const touch = matchMedia('(hover:none) and (pointer:coarse)'), main = () => $('#main');
+  let on = false, y0 = 0, x0 = 0, dy = 0, py = 0, pt = 0, v = 0;
+  const can = e => touch.matches && e.touches.length === 1 && scrollY <= 0 && !navDone && /^#\/p\//.test(location.hash)
+    && !document.documentElement.classList.contains('fs-open') && !e.target.closest('input,textarea,select,[role=dialog],.cmodal');
+  document.addEventListener('touchstart', e => {
+    on = can(e) ? null : false; if (on === false) return;
+    y0 = py = e.touches[0].clientY; x0 = e.touches[0].clientX; pt = e.timeStamp; dy = v = 0;
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (on === false) return;
+    const t = e.touches[0];
+    if (on === null) {   // decide once: a downward, mostly vertical pull from the top
+      const ddy = t.clientY - y0, ddx = t.clientX - x0;
+      if (Math.abs(ddy) < 8 && Math.abs(ddx) < 8) return;
+      on = ddy > 0 && ddy > Math.abs(ddx) * 1.2 && scrollY <= 0; if (!on) return;
+      y0 = t.clientY;
+    }
+    e.preventDefault();
+    dy = Math.max(0, t.clientY - y0);
+    if (e.timeStamp > pt) { v = (t.clientY - py) / (e.timeStamp - pt); py = t.clientY; pt = e.timeStamp; }
+    main().style.transform = dy ? `translateY(${dy}px)` : '';
+  }, { passive: false });
+  const end = () => {
+    if (!on) { on = false; return; } on = false;
+    const m = main();
+    if (dy > Math.min(140, innerHeight * .18) || (dy > 40 && v > .45)) {
+      navFling = dy;
+      if (pdpFrom && history.length === pdpFrom.len) history.back(); else location.hash = '#' + (pdpFrom?.hash || '/');
+      return;
+    }
+    m.style.transform = '';
+    if (dy) m.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,0,0,1)' });
+  };
+  document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
+})();
 // A card opens its product on the colour the card was showing (owner 4 Dec 2026).
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.pcard a[href^="#/p/"], .pcard a[data-route^="#/p/"]');
   const img = a && a.closest('.pcard').querySelector('.pimg');
