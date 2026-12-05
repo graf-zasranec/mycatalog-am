@@ -772,7 +772,9 @@ function ensureDetail(p) {
 // A product's details (specs, price history) come in a separate download the first time it opens,
 // and the page waited on it with the list frozen. Start it when the finger lands on the card - by
 // the time the tap ends it is usually there.
-document.addEventListener('pointerdown', e => { const c = e.target.closest?.('.pcard'), p = c && byId(c.dataset.id); if (p) ensureDetail(p).catch(() => {}); }, { capture: true, passive: true });
+// A search suggestion the same (owner 5 Dec: its photo flies into the page, which must not change colour on landing).
+document.addEventListener('pointerdown', e => { const c = e.target.closest?.('.pcard, #sugg a.sg-i');
+  const p = c && byId(c.dataset.id || /\/p\/([^/?#]+)/.exec(c.dataset.route || c.getAttribute('href') || '')?.[1]); if (p) ensureDetail(p).catch(() => {}); }, { capture: true, passive: true });
 function hydrateCardPhotos() {
   if (typeof DETAIL_CHUNKS === 'undefined') return;
   // Mobile cards have no colour dots; loading whole detail chunks for hidden
@@ -2536,7 +2538,10 @@ function tickCount(el, to) {
 function gridIn(box) {
   const cards = box.children;
   if (!cards.length || box.firstElementChild.classList.contains('empty')) return;
-  box.classList.remove('gridin'); void box.offsetWidth;
+  box.classList.remove('gridin');
+  // a list rebuilt under a product that is dropping away is already there - no entrance behind it
+  if (document.documentElement.classList.contains('navfx')) return;
+  void box.offsetWidth;
   for (let i = 0; i < cards.length; i++) {
     cards[i].style.setProperty('--d', (Math.min(i, 14) * 22) + 'ms');
   }
@@ -4232,7 +4237,14 @@ function closeAdd() {
   setTimeout(() => { m.hidden = true; }, 200);
   addOpener?.focus(); addOpener = null;   // put the keyboard back where it was
 }
+// Each history entry carries its place in the trail (navI), so a hash change knows Back from a new visit:
+// on phones Back from a product to the product before it drops the page too (owner 5 Dec: "slide down
+// everywhere mobile"). A new entry has no state; Back/Forward bring an entry's own number back.
+let navIdx = 0, navBackDir = false;
+try { if (typeof history.state?.navI !== 'number') history.replaceState({ ...(history.state || {}), navI: 0 }, ''); navIdx = history.state.navI; } catch {}
 window.addEventListener('hashchange', e => {
+  { const si = history.state?.navI; navBackDir = typeof si === 'number' && si < navIdx;
+    if (typeof si === 'number') navIdx = si; else { navIdx++; try { history.replaceState({ ...(history.state || {}), navI: navIdx }, ''); } catch {} } }
   const from = new URL(e.oldURL).hash.replace(/^#/, '') || '/';
   if (remembers(from)) scrollMem.set(from, window.scrollY);
   const to = location.hash.replace(/^#/, '') || '/';
@@ -4278,6 +4290,8 @@ function navGhost(z) {
   }
   document.body.append(g); return g;
 }
+// the colour in a photo's file name: <id>__<colour>[-hash][-size].webp
+const shotColour = u => /__([a-z0-9-]+?)(?:-[0-9a-f]{12})?(?:-\d+)?\.webp/.exec(String(u || '').split('?')[0])?.[1] || null;
 function navFx(from, to) {
   const f = navFxRun(from, to); if (!f) return null;
   const fin = navLast;
@@ -4297,7 +4311,7 @@ function navFxRun(from, to) {
   // (owner 5 Dec: "keep slide down animation everywhere mobile").
   const viaSearch = navSearch && /^\/p\//.test(to); navSearch = false;
   const open = (NAV_LIST(from) || viaSearch) && /^\/p\//.test(to),
-    back = /^\/p\//.test(from) && (NAV_LIST(to) || (!/^\/p\//.test(to) && matchMedia('(max-width:800px)').matches));
+    back = /^\/p\//.test(from) && (NAV_LIST(to) || ((!/^\/p\//.test(to) || navBackDir) && matchMedia('(max-width:800px)').matches));
   if ((!open && !back) || !document.body.animate) return null;
   const main = $('#main'), parts = [];
   const finish = () => { for (const f of parts.splice(0)) f(); main.classList.remove('navin'); main.getAnimations().forEach(a => a.cancel()); };
@@ -4323,6 +4337,8 @@ function navFxRun(from, to) {
   const standIn = () => {
     const hi = $('#hpShot');
     if (!hi || !thumb || (hi.complete && hi.naturalWidth)) return;
+    // only a photo of the same colour: a colour no shop sells opens on one that is sold (initialConfig)
+    if (shotColour(thumb) !== shotColour(hi.getAttribute('src') || hi.src)) return;
     hi.style.background = `url("${thumb}") center/contain no-repeat content-box`;
     hi.addEventListener('load', () => { hi.style.background = ''; }, { once: true });
   };
@@ -4334,11 +4350,60 @@ function navFxRun(from, to) {
       done([g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: soft, fill: 'forwards' }).finished,
         main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 460, delay: 60, easing: soft, fill: 'backwards' }).finished]); };
   }
-  if (open && viaSearch) {       // search: the old page fades off, the product fades up 12 px (~350 ms in all)
+  // Search: the suggestion's photo flies up and becomes the product's big photo while the list fades
+  // off and the page rises in under it (owner 5 Dec picked "photo from row" in the lab). The copy is
+  // made now, before render() closes the suggestions, so it holds the tapped spot while details load.
+  if (open && viaSearch) {
     const g = ghost(60);
-    return () => { navDone = finish; standIn();
-      done([g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished,
-        main.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 90, easing: 'cubic-bezier(0,0,.2,1)', fill: 'backwards' }).finished]); };
+    const ri = [...document.querySelectorAll('#sugg a.sg-i')].find(a => new RegExp(`/p/${id}(/|$)`).test(a.dataset.route || a.getAttribute('href')))?.querySelector('img');
+    const rr = ri?.complete && ri.naturalWidth ? ri.getBoundingClientRect() : null;
+    let f = null;
+    if (rr?.width) {
+      f = document.createElement('img'); f.className = 'navfly'; f.alt = ''; f.draggable = false; f.src = ri.currentSrc || ri.src;
+      Object.assign(f.style, { left: rr.left + 'px', top: rr.top + 'px', width: rr.width + 'px', height: rr.height + 'px' });
+      document.body.append(f); parts.push(() => f.remove());
+    }
+    const rise = () => main.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: 110, easing: 'cubic-bezier(0,0,.2,1)', fill: 'backwards' }).finished;
+    return async () => { navDone = finish; standIn();
+      // The copy of the list still covers everything, so the short waits below show nothing. Until its
+      // details land the page shows the product's first photo, which may be a colour no shop sells (the
+      // page then turns to a sold one): wait a moment for them (usually there - they start on touch).
+      const H = document.documentElement; if (f) { H.classList.add('navfly-on'); parts.push(() => H.classList.remove('navfly-on')); }
+      const t0 = performance.now();
+      while (main.classList.contains('pdp-wait') && performance.now() - t0 < 300) await new Promise(r => requestAnimationFrame(r));
+      if (navDone !== finish) return;
+      const pending = main.classList.contains('pdp-wait');
+      const hi = $('#hpShot'), jobs = []; let hr = hi?.getBoundingClientRect(); const off = () => jobs.push(g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished);
+      // (the big photo is hidden by a class above, not on the element: the page is drawn again when its
+      // details land, and the new photo showed under the flying one - two photos on screen, phones, 5 Dec)
+      if (!f || !hr?.width || hr.bottom < 0 || hr.top > innerHeight) { f?.remove(); H.classList.remove('navfly-on'); off(); jobs.push(rise()); done(jobs); return; }
+      // Land with the big photo itself when it is here (decoded first, so no blank frame); otherwise the
+      // small one lands where it also stands in until the big one loads. A colour no shop sells opens on
+      // one that is sold: then only the page's own photo may fly, never one that changes colour on
+      // landing (owner 5 Dec: Pixel 10 flew black and landed Frost) - or, if it is not ready, none.
+      const heroC = shotColour(hi.getAttribute('src') || hi.src), selC = SEL.color ? slugOf(SEL.color) : null;
+      // still waiting and the photo shown is not the colour the page will settle on: no flight, a calm fade
+      if (pending && selC && heroC !== selC) { f.remove(); H.classList.remove('navfly-on'); off(); jobs.push(rise()); done(jobs); return; }
+      const same = shotColour(f.src) === heroC;
+      if (same ? hi.complete && hi.naturalWidth : true) { const b = new Image(); b.src = hi.currentSrc || hi.src;
+        const ok = await Promise.race([b.decode().then(() => true, () => false), new Promise(r => setTimeout(r, same ? 120 : 350, false))]);
+        if (ok) f.src = b.src; else if (!same) { if (navDone !== finish) return; f.remove(); H.classList.remove('navfly-on'); off(); jobs.push(rise()); done(jobs); return; } }
+      if (navDone !== finish) return;
+      // the copy takes the big photo's box and fit; it starts scaled down onto the row's photo, centres matched
+      const hr0 = hr; hr = { left: hr0.left, top: hr0.top, width: hr0.width, height: hr0.height };
+      const cs = getComputedStyle(hi), pad = parseFloat(cs.paddingLeft) || 0, side = Math.min(hr.width, hr.height) - 2 * pad;
+      Object.assign(f.style, { left: hr.left + 'px', top: hr.top + 'px', width: hr.width + 'px', height: hr.height + 'px', padding: cs.padding, objectFit: cs.objectFit || 'contain', boxSizing: 'border-box' });
+      const k = Math.min(rr.width, rr.height) / Math.max(1, side), dx = rr.left + rr.width / 2 - (hr.left + hr.width / 2), dy = rr.top + rr.height / 2 - (hr.top + hr.height / 2);
+      const fa = f.animate([{ transform: `translate(${dx}px,${dy}px) scale(${k})` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,0,0,1)', fill: 'both' });
+      off(); jobs.push(fa.finished, rise());
+      // if that redraw moves the big photo, the flight lands where it is now
+      const follow = () => { if (fa.playState !== 'running') return; const r = $('#hpShot')?.getBoundingClientRect();
+        if (r?.width && (Math.abs(r.left - hr.left) > .5 || Math.abs(r.top - hr.top) > .5 || Math.abs(r.width - hr.width) > .5 || Math.abs(r.height - hr.height) > .5)) {
+          Object.assign(hr, { left: r.left, top: r.top, width: r.width, height: r.height });
+          Object.assign(f.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); }
+        requestAnimationFrame(follow); };
+      requestAnimationFrame(follow);
+      done(jobs); };
   }
   if (open) {                    // C up: ~480 ms (380 until owner 5 Dec: "make lil slower"), the catalogue stays put underneath
     ghost(30);
@@ -4484,11 +4549,14 @@ function navHold(on) {
   (typeof requestIdleCallback === 'function' ? requestIdleCallback : f => f())(() => ensureCatalogue().catch(() => {})); }, 2500);
   if (document.readyState === 'complete') warm(); else if (typeof addEventListener === 'function') addEventListener('load', warm, { once: true }); }   // this script may arrive after load
 // A card opens its product on the colour the card was showing (owner 4 Dec 2026).
-document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.pcard a[href^="#/p/"], .pcard a[data-route^="#/p/"]');
-  const img = a && a.closest('.pcard').querySelector('.pimg');
+// A search suggestion does the same: its photo flies up into the page, so the page must be that colour
+// (owner 5 Dec: an orange iPhone 17 Pro flew in and landed silver).
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.pcard a[href^="#/p/"], .pcard a[data-route^="#/p/"], #sugg a.sg-i');
+  const card = a && a.closest('.pcard'), img = card ? card.querySelector('.pimg') : a && a.querySelector('img');
+  const pid = card ? card.dataset.id : a && /\/p\/([^/?#]+)/.exec(a.dataset.route || a.getAttribute('href') || '')?.[1];
   // photo names end <id>__<colour>[-hash][-size].webp; "main" is a product with one photo
   const m = img && /__([a-z0-9-]+?)(?:-[0-9a-f]{12})?(?:-\d+)?\.webp/.exec(img.dataset.cur || img.currentSrc || img.src);
-  openColor = m && m[1] !== 'main' ? { id: a.closest('.pcard').dataset.id, slug: m[1] } : null; }, true);
+  openColor = m && m[1] !== 'main' && pid ? { id: pid, slug: m[1] } : null; }, true);
 
 document.addEventListener('click',e=>{if(e.target.closest('[data-detail-retry]'))render(true)});
 
