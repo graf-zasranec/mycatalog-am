@@ -1773,10 +1773,10 @@ function activeFilterCount() {
 // Things that slide or pop open used to snap shut (owner, 4 Dec 2026: "very bad return
 // animation"). outro() plays the way out - the entrance backwards, a little faster, easing in -
 // and only then runs done(), which hides the thing. Reduced motion keeps just the fade.
-function outro(el, frames, ms, done) {
+function outro(el, frames, ms, done, easing = 'cubic-bezier(.4,0,1,1)') {
   if (!el || !el.animate || !el.getClientRects().length) { done(); return null; }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) frames = [{ opacity: 1 }, { opacity: 0 }];
-  const a = el.animate(frames, { duration: ms, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+  const a = el.animate(frames, { duration: ms, easing, fill: 'forwards' });
   a.onfinish = () => { done(); a.cancel(); };   // hide first, then drop the held last frame
   return a;
 }
@@ -1834,7 +1834,7 @@ function openSheet() {
   $('#fbar')?.focus?.();
 }
 // Closing without "Show" throws the drafts away: the boxes go back to what is applied.
-function closeSheet() {
+function closeSheet(fromY = 0, fromA = 1, ms = 200) {
   const html = document.documentElement;
   if (!html.classList.contains('fs-open') || sheetOut.length) return;
   $$('#fbar .fdrop').forEach(d => { d.open = false; d.classList.remove('dirty'); });
@@ -1842,9 +1842,53 @@ function closeSheet() {
   // the sheet slides back down and the scrim fades; the class goes only once they are out
   const sheet = $$('.bx-filter-sidebar, #fbar').find(el => el.getClientRects().length && getComputedStyle(el).position === 'fixed');
   if (!sheet) { html.classList.remove('fs-open'); return; }
-  sheetOut = [outro($('.fscrim'), [{ opacity: 1 }, { opacity: 0 }], 200, () => {}),
-    outro(sheet, [{ transform: 'none' }, { transform: 'translateY(100%)' }], 200, () => { sheetOut = []; html.classList.remove('fs-open'); })];
+  const ez = fromY ? 'linear' : undefined;   // a let-go sheet keeps the finger's speed
+  sheetOut = [outro($('.fscrim'), [{ opacity: fromA }, { opacity: 0 }], ms, () => {}, ez),
+    outro(sheet, [{ transform: fromY ? `translateY(${fromY}px)` : 'none' }, { transform: 'translateY(100%)' }], ms, () => { sheetOut = []; html.classList.remove('fs-open'); }, ez)];
+  sheet.style.transform = ''; const sc = $('.fscrim'); if (sc) sc.style.opacity = '';
 }
+// Phones: the filter sheet follows a finger pulling it down - from its header, or anywhere once its list
+// is scrolled to the top - and a long or quick pull closes it, like the product page (owner 5 Dec).
+(() => {
+  const touch = matchMedia('(hover:none) and (pointer:coarse)');
+  let el = null, on = false, y0 = 0, x0 = 0, dy = 0, py = 0, pt = 0, v = 0;
+  const sheet = () => $$('.bx-filter-sidebar, #fbar').find(x => x.getClientRects().length && getComputedStyle(x).position === 'fixed');
+  document.addEventListener('touchstart', e => {
+    on = false; el = null;
+    if (!touch.matches || e.touches.length !== 1 || sheetOut.length || !document.documentElement.classList.contains('fs-open')) return;
+    const sh = sheet(); if (!sh || !sh.contains(e.target) || e.target.closest('input,textarea,select')) return;
+    el = sh; on = null; y0 = py = e.touches[0].clientY; x0 = e.touches[0].clientX; pt = e.timeStamp; dy = v = 0;
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!el || on === false) return;
+    const t = e.touches[0];
+    if (on === null) {   // decide once: down, mostly vertical, with nothing above to scroll back to
+      const ddy = t.clientY - y0, ddx = t.clientX - x0;
+      if (Math.abs(ddy) < 8 && Math.abs(ddx) < 8) return;
+      on = ddy > 0 && ddy > Math.abs(ddx) * 1.2 && el.scrollTop <= 0; if (!on) return;
+      y0 = t.clientY; el.style.willChange = 'transform';
+    }
+    e.preventDefault();
+    dy = Math.max(0, t.clientY - y0);
+    if (e.timeStamp > pt) { v = (t.clientY - py) / (e.timeStamp - pt); py = t.clientY; pt = e.timeStamp; }
+    el.style.transform = dy ? `translateY(${dy}px)` : '';
+    const sc = $('.fscrim'); if (sc) sc.style.opacity = 1 - Math.min(1, dy / el.offsetHeight);
+  }, { passive: false });
+  const end = () => {
+    const sh = el; el = null; if (!on || !sh) { on = false; return; } on = false;
+    sh.style.willChange = '';
+    const h = sh.offsetHeight, sc = $('.fscrim');
+    if (dy > Math.min(140, h * .25) || (dy > 40 && v > .45)) {
+      // carry on at the finger's speed, so the sheet never stops where it was let go
+      closeSheet(dy, sc ? +sc.style.opacity || 0 : 1, Math.min(260, Math.max(120, (h - dy) / Math.max(1.6, v))));
+      bxCloseFilterFocus(); return;
+    }
+    sh.style.transform = ''; if (sc) sc.style.opacity = '';
+    if (dy) { sh.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      sc?.animate([{ opacity: 1 - Math.min(1, dy / h) }, { opacity: 1 }], { duration: 260 }); }
+  };
+  document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
+})();
 // What a panel is showing, as the state it would produce - read without committing anything,
 // so the Apply button can say how many results it leads to before it is pressed.
 function panelDraft(panel, key) {
