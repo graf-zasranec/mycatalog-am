@@ -2837,6 +2837,9 @@ const SHOPS = {
 
   istore: {
     name: 'iStore', site: 'https://istore.am', note: 'authorised Apple reseller',
+    // owner, 5 Dec 2026: iStore is removed except the Apple Pencil (USB-C), the one product it
+    // sells cheapest. Only these ids are read or priced; add an id here to bring one back.
+    keep: new Set(['apple-pencil-usb-c']),
     async run() {
       // istore publishes a product sitemap with descriptive slugs, so only pages that already
       // look like one of our phones are fetched. robots.txt disallows /product/search - unused.
@@ -2853,7 +2856,7 @@ const SHOPS = {
         const back = [];
         for (const r of istoreCachedRows(saved, TODAY)) {
           const id = matchPhone(r.url);
-          if (id && r.price && safeUrl(r.url)) back.push({ ...r, id });
+          if (id && SHOPS.istore.keep.has(id) && r.price && safeUrl(r.url)) back.push({ ...r, id });
         }
         console.log(`  [iStore] refused live; ${back.length} dated rows from data/istore.json`);
         return back;
@@ -2862,7 +2865,7 @@ const SHOPS = {
       const out = [], perPhone = {};
       for (const u of urls) {
         const id = matchPhone(u);
-        if (!id) continue;
+        if (!id || !SHOPS.istore.keep.has(id)) continue;
         perPhone[id] = (perPhone[id] || 0) + 1;
         // was 8: the sitemap lists a model's pages black-first, so iPhone 18 Pro (32 pages: 4 sizes x
         // colours x SIM) was read in black only (2026-11-21). 40 covers a whole line; ~480 pages a run.
