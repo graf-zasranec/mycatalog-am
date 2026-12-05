@@ -3612,7 +3612,10 @@ let painted = false;
 function render(keepScroll) {
   forgetRoute();
   stopSheetOut(); document.documentElement.classList.remove('fs-open');   // a route change never leaves the sheet up
-  const raw = location.hash.replace(/^#/, '');
+  // A trailing slash (a canonical /p/<id>/ path pasted into the hash) or a tracker's ?fbclid tail
+  // made a real product read as "not found" (owner 5 Dec). Clean the route and keep it in the bar.
+  const raw0 = location.hash.replace(/^#/, ''), raw = raw0.replace(/^(\/(?:p|offers|c|blog)\/[^?]*?)\/?(?:\?.*)?$/, '$1');
+  if (raw !== raw0) history.replaceState(history.state, '', location.pathname + location.search + '#' + raw);
   const initialId=document.getElementById('main')?.dataset.prerenderProduct;
   const localProduct=initialId && (raw==='/p/'+initialId||raw==='/offers/'+initialId||(raw&&raw[0]!=='/'&&document.getElementById(raw)));
   const ticket=++catalogueRenderTicket;
@@ -3850,7 +3853,8 @@ document.addEventListener('click', e => {
   const card = e.target.closest('.pcard');
   if (card && !e.target.closest('a,button')) {
     const link = card.querySelector('h2 a[href^="#/p/"], h2 a[data-route^="#/p/"]');
-    if (link) { location.hash = link.getAttribute('href'); return; }
+    // its href is the canonical /p/<id>/ path once canonicalLinks ran; the route is in data-route
+    if (link) { location.hash = link.dataset.route || link.getAttribute('href'); return; }
   }
   const act = e.target.closest('[data-act]');
   const tag = e.target.closest('[data-cmtag]');
