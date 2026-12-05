@@ -1,8 +1,7 @@
 name: Better — browser check
 
-# Firefox cannot run on the owner's PC (Windows blocks Playwright's build of it), so the three
-# engines are checked here instead: Chromium, Firefox and WebKit (Safari's engine), every route
-# at nine widths from 2560 to 280px. Read-only: it never commits anything.
+# Chromium and WebKit (Safari's engine), every route at nine widths from 2560 to 280px.
+# Firefox was dropped on the owner's word (3 Dec 2026: "disregard Firefox"). Read-only: it never commits anything.
 
 on:
   push:
@@ -32,7 +31,7 @@ jobs:
       - name: Install Playwright and its three browsers
         run: |
           npm ci
-          npx playwright install --with-deps chromium firefox webkit
+          npx playwright install --with-deps chromium webkit
       # Thumbnails are made at publish time too, so the committed ones go stale when a photo is
       # re-cut; with local photos the check then 404s on the new hash. Make them the same way.
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -47,19 +46,19 @@ jobs:
       # uploads it, and checking before that failed every push that added photos (3-4 Dec 2026)
       - name: Build the site
         run: IMG_HOST= node build.mjs | tail -3
-      - name: Check every route in Chromium, Firefox and WebKit
+      - name: Check every route in Chromium and WebKit
         env:
           PW: ${{ github.workspace }}/node_modules/playwright
-          PW_ENGINES: chromium,firefox,webkit
+          PW_ENGINES: chromium,webkit
         run: node tools/browser-check.mjs
       - name: Check image loading, responsive controls and filters in all browsers
         env:
-          IMAGE_ENGINES: chromium,firefox,webkit
-          RESPONSIVE_ENGINES: chromium,firefox,webkit
-          FILTER_ENGINES: chromium,firefox,webkit
-          INTERACTION_ENGINES: chromium,firefox,webkit
-          PRODUCT_STARTUP_ENGINES: chromium,firefox,webkit
-          CHEAPEST_ENGINES: chromium,firefox,webkit
+          IMAGE_ENGINES: chromium,webkit
+          RESPONSIVE_ENGINES: chromium,webkit
+          FILTER_ENGINES: chromium,webkit
+          INTERACTION_ENGINES: chromium,webkit
+          PRODUCT_STARTUP_ENGINES: chromium,webkit
+          CHEAPEST_ENGINES: chromium,webkit
         run: |
           # Each test gets one retry: a slow first response on the runner timed out a passing
           # test (2026-11-19).
