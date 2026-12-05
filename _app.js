@@ -4805,3 +4805,12 @@ window.addEventListener('hashchange', () => { document.body.classList.remove('mb
   }, { passive: true }); }
 render();
 nyStart();bxObserveHeader();bxObserveCatalogue();bxWatchCatalogueIcons();bxStartFilters();bxStartMobileC();
+// Safari (every iPhone browser) starts a lazy photo only as it reaches the screen, so on mobile data
+// the cards scrolled in empty and filled a second or two later (owner 5 Dec: "why not load sometimes").
+// Chromium already looks ~2 screens ahead; do the same everywhere by switching a photo to eager there.
+if (typeof IntersectionObserver === 'function' && typeof MutationObserver === 'function') {
+  const ahead = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { ahead.unobserve(e.target); e.target.loading = 'eager'; } }, { rootMargin: '1600px 0px' });
+  const watch = n => { if (n.matches('img[loading="lazy"]')) ahead.observe(n); else for (const i of n.querySelectorAll('img[loading="lazy"]')) ahead.observe(i); };
+  watch(document.body);
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) watch(n); }).observe(document.body, { childList: true, subtree: true });
+}
