@@ -4253,7 +4253,8 @@ function navFxRun(from, to) {
   const done = all => Promise.all(all).catch(() => {}).then(() => { if (navDone === finish) { navDone = null; finish(); } });
   const ghost = z => { const g = navGhost(z); parts.push(() => g.remove());
     // the catalogue's own nodes now sit in the copy; keep them for the way back
-    const m = open && [...g.children].find(c => c.id === 'main'); if (m) navKeep = { hash: from, sig: navSig(), nodes: [...m.childNodes], top: parseFloat(m.style.top) };
+    const m = open && [...g.children].find(c => c.id === 'main'); if (m) navKeep = { hash: from, sig: navSig(), nodes: [...m.childNodes], top: parseFloat(m.style.top),
+      hero: [...g.children].find(c => c.id === 'masthero') || null };   // the front page's banner, for the pull-down underlay only (render rebuilds the real one)
     return g; };
   const scrim = (z, a, b, ms) => { const s = document.createElement('div'); s.className = 'navscrim'; s.style.zIndex = z; document.body.append(s); parts.push(() => s.remove());
     return s.animate([{ opacity: a }, { opacity: b }], { duration: ms, easing: b ? 'cubic-bezier(.2,0,0,1)' : 'cubic-bezier(.4,0,1,1)', fill: 'both' }).finished; };
@@ -4300,15 +4301,16 @@ function navFxRun(from, to) {
 let pdpFrom = null, navFling = 0, navV = 1.6, navUnder = null;
 // While the page is pulled down, the list it came from shows behind it, dimmed, where you left it -
 // the same nodes the way back puts in place (navKeep), so letting go simply uncovers them
-// (owner 5 Dec: the pull showed an empty dark gap). Not on the front page: its hero is not kept.
+// (owner 5 Dec: the pull showed an empty dark gap). On the front page its banner goes behind too.
 function navUnderShow(m) {
-  const k = navKeep; if (!k || k.hash === '/' || k.hash !== pdpFrom?.hash) return;
+  const k = navKeep; if (!k || k.hash !== pdpFrom?.hash) return;
   const html = document.documentElement, dark = html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
   const g = document.createElement('div'); g.className = 'navghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true; g.style.zIndex = 31;
   const c = m.cloneNode(false); c.removeAttribute('tabindex'); c.classList.remove('navin', 'pdp-wait'); c.style.cssText = '';
   Object.assign(c.style, { position: 'absolute', left: 0, top: k.top + 'px', width: '100%', margin: 0, boxSizing: 'border-box' });
   c.append(...k.nodes);
   const sc = document.createElement('div'); sc.className = 'navscrim'; sc.style.cssText = `position:absolute;inset:0;opacity:${dark ? .3 : .45}`;
+  if (k.hero) g.append(k.hero);   // keeps its id for its styles; the live #masthero comes first in the page, so lookups still find it
   g.append(c, sc); document.body.append(g); m.classList.add('navin');
   navUnder = { g, sc, a: dark ? .3 : .45 };
 }
