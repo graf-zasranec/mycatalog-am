@@ -4346,16 +4346,38 @@ let pdpFrom = null, navFling = 0, navV = 1.6, navUnder = null;
 // While the page is pulled down, the list it came from shows behind it, dimmed, where you left it -
 // the same nodes the way back puts in place (navKeep), so letting go simply uncovers them
 // (owner 5 Dec: the pull showed an empty dark gap). On the front page its banner goes behind too.
+// Nothing kept - the product page was opened by a link, a reload, or the browser bringing the tab back
+// (owner 5 Dec, "not fixed yet": the pull still showed a dark gap): build the page letting go leads to,
+// the front page with its banner or the section, from the first page of its cards.
+function navUnderBuild(m) {
+  const h = pdpFrom?.hash || '/', c0 = h.startsWith('/c/') ? h.slice(3).split('/')[0] : '';
+  if ((h !== '/' && !c0) || !catalogueReady() || typeof DATA === 'undefined') return null;
+  const was = st.cat, tmp = document.createElement('div');
+  try {
+    st.cat = c0 && DATA.some(p => catOf(p) === c0) ? c0 : '';
+    tmp.innerHTML = catalogView();
+    const box = tmp.querySelector('#gridbox'); if (box) box.innerHTML = results().slice(0, 12).map(p => card(p)).join('');   // a screen or two is all a pull uncovers
+  } catch { return null; } finally { st.cat = was; }
+  let hero = null;
+  if (h === '/') { hero = document.createElement('div'); hero.className = 'shell mast-hero'; hero.id = 'masthero'; try { hero.innerHTML = mastHero(); } catch { hero = null; } }
+  return { hash: h, nodes: [...tmp.childNodes], hero, top: m.getBoundingClientRect().top + scrollY, flow: true };
+}
 function navUnderShow(m) {
-  const k = navKeep; if (!k || k.hash !== pdpFrom?.hash) return;
+  let k = navKeep; if (!k || k.hash !== pdpFrom?.hash) k = navUnderBuild(m); if (!k) return;
   const html = document.documentElement, dark = html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
   const g = document.createElement('div'); g.className = 'navghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true; g.style.zIndex = 31;
   const c = m.cloneNode(false); c.removeAttribute('tabindex'); c.classList.remove('navin', 'pdp-wait'); c.style.cssText = '';
   Object.assign(c.style, { position: 'absolute', left: 0, top: k.top + 'px', width: '100%', margin: 0, boxSizing: 'border-box' });
   c.append(...k.nodes);
   const sc = document.createElement('div'); sc.className = 'navscrim'; sc.style.cssText = `position:absolute;inset:0;opacity:${dark ? .3 : .45}`;
-  if (k.hero) g.append(k.hero);   // keeps its id for its styles; the live #masthero comes first in the page, so lookups still find it
-  g.append(c, sc); document.body.append(g); m.classList.add('navin');
+  if (k.flow) {   // built: banner and list stacked in the page's own flow, from where the page starts
+    const w = document.createElement('div'); Object.assign(w.style, { position: 'absolute', left: 0, top: k.top + 'px', width: '100%' });
+    Object.assign(c.style, { position: 'static', top: '' }); if (k.hero) w.append(k.hero); w.append(c); g.append(w, sc);
+  } else {
+    if (k.hero) g.append(k.hero);   // keeps its id for its styles; the live #masthero comes first in the page, so lookups still find it
+    g.append(c, sc);
+  }
+  document.body.append(g); m.classList.add('navin');
   navUnder = { g, sc, a: dark ? .3 : .45 };
 }
 function navUnderDrop() { if (!navUnder) return; navUnder.g.remove(); navUnder = null; $('#main').classList.remove('navin'); }
