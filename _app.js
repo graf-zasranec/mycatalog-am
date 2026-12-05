@@ -4204,24 +4204,38 @@ function navFxRun(from, to) {
   const ghost = z => { const g = navGhost(z); parts.push(() => g.remove()); return g; };
   const scrim = (z, a, b, ms) => { const s = document.createElement('div'); s.className = 'navscrim'; s.style.zIndex = z; document.body.append(s); parts.push(() => s.remove());
     return s.animate([{ opacity: a }, { opacity: b }], { duration: ms, easing: b ? 'cubic-bezier(.2,0,0,1)' : 'cubic-bezier(.4,0,1,1)', fill: 'both' }).finished; };
+  // First open of a product: its big photo is not downloaded yet, and the sheet slid up with an
+  // empty dark box that filled in only after it landed (owner, 5 Dec: "goes full dark than opens").
+  // The card's own photo is already loaded - it stands in until the big one arrives (and stays if
+  // that fails). Read from the live card, before render() swaps the page: a clone has no currentSrc.
+  const id = open && to.slice(3).split(/[/?]/)[0];
+  const thumb = open && [...document.querySelectorAll('#main .pcard')].find(c => c.dataset.id === id)?.querySelector('.pimg')?.currentSrc;
+  const standIn = () => {
+    const hi = $('#hpShot');
+    if (!hi || !thumb || (hi.complete && hi.naturalWidth)) return;
+    hi.style.background = `url("${thumb}") center/contain no-repeat content-box`;
+    hi.addEventListener('load', () => { hi.style.background = ''; }, { once: true });
+  };
   // Reduce Motion: nothing slides or flies - a calm crossfade, the old view fading off while the new
   // one comes up (owner 5 Dec: "calm transition for those who turn off animation", on his Mac)
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
     const g = ghost(60);
-    return () => { navDone = finish; const soft = 'cubic-bezier(.4,0,.2,1)';
+    return () => { navDone = finish; standIn(); const soft = 'cubic-bezier(.4,0,.2,1)';
       done([g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: soft, fill: 'forwards' }).finished,
         main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 460, delay: 60, easing: soft, fill: 'backwards' }).finished]); };
   }
   if (open) {                    // C up: ~380 ms, the catalogue stays put underneath
     ghost(30);
-    return () => { navDone = finish; main.classList.add('navin');
+    return () => { navDone = finish; main.classList.add('navin'); standIn();
+      // dark pages need less dimming, or the catalogue behind the sheet reads as black
+      const html = document.documentElement, dark = html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
       const d = Math.max(200, innerHeight - main.getBoundingClientRect().top);
-      done([scrim(31, 0, .5, 380), main.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.32,.72,0,1)' }).finished]); };
+      done([scrim(31, 0, dark ? .3 : .45, 380), main.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.32,.72,0,1)' }).finished]); };
   }
   // C down: ~260 ms, eases in
-  const g = ghost(60);
+  const g = ghost(60), html = document.documentElement, dark = html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
   return () => { navDone = finish;
-    done([scrim(59, .5, 0, 260), g.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: 260, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished]); };
+    done([scrim(59, dark ? .3 : .45, 0, 260), g.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: 260, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished]); };
 }
 // A card opens its product on the colour the card was showing (owner 4 Dec 2026).
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.pcard a[href^="#/p/"], .pcard a[data-route^="#/p/"]');
