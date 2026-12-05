@@ -3684,7 +3684,10 @@ function render(keepScroll) {
       document.documentElement.classList.remove('route-pending');document.title=fullName(routeProduct)+' | Better.am';window.scrollTo(0,0);}catch(e){quick=false;}
     if(!quick){document.documentElement.classList.add('route-pending');
       main.dataset.loading=({hy:'Բեռնվում է…',ru:'Загрузка…',en:'Loading…'})[st.lang];}
-    Promise.all(pendingDetails.map(ensureDetail)).then(()=>{if(location.hash.replace(/^#/,'')!==h)return;
+    // Safari dropped frames when the full page was rebuilt mid-slide: it waits for the sheet to land
+    // (at most 0.7 s). The search flight is left alone - it waits for this page to pick its colour.
+    const landed=f=>{const t0=performance.now(),w=()=>{if(document.querySelector('.navfly'))f();else if(!document.querySelector('.navghost')||performance.now()-t0>700)requestAnimationFrame(()=>f());else requestAnimationFrame(w);};w();};   // a frame of its own, not the one the copy is cleared in
+    Promise.all(pendingDetails.map(ensureDetail)).then(()=>new Promise(landed)).then(()=>{if(location.hash.replace(/^#/,'')!==h)return;
       if(!quick){render(keepScroll);return;}
       const bg=oldShot()?.style.background;SEL={id:null};openColor=oc;render(true);
       // the first page's photo may still be the card's stand-in; the new copy keeps it until the big one loads
@@ -3748,7 +3751,7 @@ function render(keepScroll) {
     // Back from a product: the catalogue it was opened from is put back as it was, not rebuilt -
     // rebuilding froze the page ~80 ms before the product could start dropping (owner 5 Dec).
     const k = navKeep; navKeep = null;
-    if (k && k.hash === h && k.sig === navSig()) main.replaceChildren(...k.nodes);
+    if (k && k.hash === h && k.sig === navSig()) { navUntrim(k.off); main.replaceChildren(...k.nodes); }
     else if (!initialHome) { main.innerHTML = catalogView(); refresh(); }
     // the section row scrolls sideways; the one you are in may sit past the edge or under "More"
     const on = $('.ctabs .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 14;
@@ -4270,6 +4273,8 @@ window.addEventListener('hashchange', e => {
 // render() rebuilds #main, so the old view is kept for the motion as a sharp DOM copy fixed in
 // place (.navghost, inert, appended last so getElementById still finds the live page first).
 let navDone = null, navKeep = null, navSearch = false;
+// no text selection while a page moves (it was a user-select rule on every element; restyling them all cost Safari a frame)
+document.addEventListener('selectstart', e => { if (document.documentElement.classList.contains('navfx')) e.preventDefault(); }, true);
 // a tapped suggestion (Enter on one clicks it too) - read by navFxRun on the hashchange that follows
 document.addEventListener('click', e => { if (e.target.closest?.('a.sg-i')) navSearch = true; }, true);
 // what the catalogue's cards are built from: if any of it changed while a product was open, rebuild
@@ -4284,12 +4289,18 @@ function navGhost(z) {
     // The live nodes move into the copy instead of being cloned: render() replaces both with
     // innerHTML anyway, and a clone's photos (lazy, not decoded) painted blank for the first frames -
     // the page "flashed" as a product opened (owner 5 Dec: "make freeze and just open").
+    // Safari laid out and painted the whole list in the copy as a card opened - only the screen of it
+    // is ever seen, so what lies wholly below the screen is set aside until the nodes are used again.
+    const off = g._off ||= [], trim = (p, d) => { for (const k of p.children) { const q = k.getBoundingClientRect();
+      if (q.top > innerHeight) { off.push([k, k.style.display]); k.style.display = 'none'; } else if (d < 6 && q.bottom > innerHeight) trim(k, d + 1); } };
+    trim(el, 0);
     const c = el.cloneNode(false); c.append(...el.childNodes); c.removeAttribute('tabindex');
     Object.assign(c.style, { position: 'absolute', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', margin: 0, boxSizing: 'border-box', transform: 'none' });
     g.append(c); (g._src ||= []).push([el, c]);
   }
   document.body.append(g); return g;
 }
+const navUntrim = off => { for (const [k, d] of off?.splice(0) || []) k.style.display = d; };
 // the colour in a photo's file name: <id>__<colour>[-hash][-size].webp
 const shotColour = u => /__([a-z0-9-]+?)(?:-[0-9a-f]{12})?(?:-\d+)?\.webp/.exec(String(u || '').split('?')[0])?.[1] || null;
 function navFx(from, to) {
@@ -4323,9 +4334,9 @@ function navFxRun(from, to) {
   // A transition dropped before the new page was drawn (it was still loading, and an in-page link like
   // the skip link came first) hands the live nodes back, or the page stayed empty and the catalogue
   // was drawn in its place (browser check, route-race, since 4 Dec).
-  const ghost = z => { const g = navGhost(z); parts.push(() => { for (const [el, c] of g._src || []) if (!el.childNodes.length && c.childNodes.length) el.append(...c.childNodes); g.remove(); });
+  const ghost = z => { const g = navGhost(z); parts.push(() => { for (const [el, c] of g._src || []) if (!el.childNodes.length && c.childNodes.length) { navUntrim(g._off); el.append(...c.childNodes); } g.remove(); });
     // the catalogue's own nodes now sit in the copy; keep them for the way back
-    const m = open && [...g.children].find(c => c.id === 'main'); if (m) navKeep = { hash: from, sig: navSig(), nodes: [...m.childNodes], top: parseFloat(m.style.top),
+    const m = open && [...g.children].find(c => c.id === 'main'); if (m) navKeep = { hash: from, sig: navSig(), nodes: [...m.childNodes], off: g._off, top: parseFloat(m.style.top),
       hero: [...g.children].find(c => c.id === 'masthero') || null };   // the front page's banner, for the pull-down underlay only (render rebuilds the real one)
     return g; };
   const scrim = (z, a, b, ms) => { const s = document.createElement('div'); s.className = 'navscrim'; s.style.zIndex = z; document.body.append(s); parts.push(() => s.remove());
@@ -4703,7 +4714,10 @@ let NY_GIFT_IDS=null;const isGift=p=>{if(!NY_ON)return false;if(!NY_GIFT_IDS){NY
 function nyStart(){if(!NY_ON)return;document.documentElement.classList.add('nyear');
   // owner 2 Dec: snow only on the home page
   const home=()=>document.documentElement.classList.toggle('ny-home',/^#?\/?(\?.*)?$/.test(location.hash));home();addEventListener('hashchange',home);
-  const nav=document.querySelector('.topnav');if(nav&&!nav.querySelector('.ny-lights')){const W=Math.max(320,Math.round(nav.getBoundingClientRect().width||innerWidth)),cols=['#CFE3F0','#C24B62','#F5F3EF','#3fae7f'],n=Math.floor((W-20)/45)+1;let d='M0 4';for(let x=90;x<=W+90;x+=180)d+=` Q ${x} 22 ${x+90} 6`;let v=`<svg class="ny-lights" viewBox="0 0 ${W} 24" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="${d}" stroke="#3a2a24" stroke-width="2" fill="none"/>`;for(let i=0;i<n;i++)v+=`<circle cx="${20+i*45}" cy="${(9+5*Math.sin(i*1.4)).toFixed(1)}" r="5" fill="${cols[i%4]}" style="animation-delay:${(i%5)*.6}s"/>`;nav.insertAdjacentHTML('beforeend',v+'</svg>');}
+  const nav=document.querySelector('.topnav');if(nav&&!nav.querySelector('.ny-lights')){const W=Math.max(320,Math.round(nav.getBoundingClientRect().width||innerWidth)),cols=['#CFE3F0','#C24B62','#F5F3EF','#3fae7f'],n=Math.floor((W-20)/45)+1;let d='M0 4';for(let x=90;x<=W+90;x+=180)d+=` Q ${x} 22 ${x+90} 6`;const sv=(c,x)=>`<svg class="ny-lights${c}" viewBox="0 0 ${W} 24" preserveAspectRatio="xMinYMid slice" aria-hidden="true"${x}>`;let v=sv('','')+`<path d="${d}" stroke="#3a2a24" stroke-width="2" fill="none"/></svg>`;
+    // one layer per twinkle phase, faded whole: Safari repainted the strip every frame when each circle faded on its own
+    for(let k=0;k<5;k++){v+=sv(' tw',` style="animation-delay:${k*.6}s"`);for(let i=k;i<n;i+=5)v+=`<circle cx="${20+i*45}" cy="${(9+5*Math.sin(i*1.4)).toFixed(1)}" r="5" fill="${cols[i%4]}"/>`;v+='</svg>';}
+    nav.insertAdjacentHTML('beforeend',v);}
   if(!document.querySelector('.ny-snow')){const sn=document.createElement('div');sn.className='ny-snow';sn.setAttribute('aria-hidden','true');let r=5,h='';const R=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){const z=(2+R()*4).toFixed(1);h+=`<i style="--y:${(R()*100).toFixed(1)};left:${(R()*100).toFixed(1)}%;width:${z}px;height:${z}px;animation-duration:${(14+R()*16).toFixed(1)}s;animation-delay:-${(R()*30).toFixed(1)}s"></i>`}sn.innerHTML=h;document.body.append(sn);}}
 function bxMastHero(){const h=bxHero();const listed=DATA.filter(hasReal).length;return `<section class="bx-grid" aria-label="Better.am"><h1 class="vh">${esc(({hy:'Սարքերի գների համեմատություն Հայաստանում',ru:'Сравнение цен на технику в Армении',en:'Compare electronics prices in Armenia'})[st.lang]||'Better.am')}</h1>
 <div class="bx-stage">${bxDealA(h)}${bxNavHTML()}</div>

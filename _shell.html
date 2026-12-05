@@ -1653,13 +1653,16 @@ body,button,input,select,textarea,.bx-price,.bx-stats b,.bx-category h2{font-fam
  .pdp2 .pside>.og:has(.cs)>label b{font-size:14px;font-weight:500;color:var(--muted)}
  .pdp2 .pside>.og:has(.cs button:nth-child(6)){flex-direction:column-reverse;align-items:flex-start;gap:6px}
  .pdp2 .pside>.og .cs{flex-wrap:wrap}
- body:has(.pdp2) .bx-mobile-nav{display:none}
- body:has(.product-page) .topnav .srch{display:none}
- body:has(.product-page) .topnav{min-height:0}
- body:has(.product-page) .topnav{border-bottom:0}
+ /* :not(.navghost *): the copy a page transition keeps on screen is not the page. Counting it kept these
+    on through the drop back to the list and flipped them as the copy went - a whole-page relayout on the
+    last frame, the worst on iPhones (owner 5 Dec: "optimize mobile for safari") */
+ body:has(.pdp2:not(.navghost *)) .bx-mobile-nav{display:none}
+ body:has(.product-page:not(.navghost *)) .topnav .srch{display:none}
+ body:has(.product-page:not(.navghost *)) .topnav{min-height:0}
+ body:has(.product-page:not(.navghost *)) .topnav{border-bottom:0}
  .product-page>.navrow{display:none}
- body:has(.pdp2){padding-bottom:0}
- body.has-compare-selection:has(.pdp2){padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+ body:has(.pdp2:not(.navghost *)){padding-bottom:0}
+ body.has-compare-selection:has(.pdp2:not(.navghost *)){padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
  .pdp2 .pside>.og{border:0;padding:0;margin:14px 0 0}
  .pdp2 .pside>.og:not(:has(.cs))>label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .pdp2 .pside>.og .bs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
@@ -1901,7 +1904,9 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 .navscrim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
 html.navfly-on #hpShot{opacity:0!important}
 .navfly{position:fixed;z-index:1000;margin:0;pointer-events:none;transform-origin:50% 50%;will-change:transform;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html.navfx,html.navfx *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+/* set on <html> only and inherited: "html.navfx *" restyled every element of the page twice per open
+   and back, 8-20 ms a time here, several times that on iPhones (owner 5 Dec: "optimize mobile for safari") */
+html.navfx{-webkit-touch-callout:none}   /* no text selection either: a selectstart listener in _app.js (user-select here cost 2+ ms) */
 @media (hover:none) and (pointer:coarse){.pname .pn{-webkit-user-select:auto;user-select:auto}}
 html.navfx .topnav,html.navfx .topnav *{transition:none!important}
 /* a product opened before its details downloaded: name and photo first, the rest fades in */
@@ -2189,14 +2194,14 @@ html.nyear .topnav{position:relative}
 /* the lights hang 12px under the header: the back row moves down by as much, so its pill never sits under the bulbs */
 html:has(.ny-lights) .navrow{padding-top:30px}
 .ny-lights{position:absolute;left:0;right:0;bottom:-12px;width:100%;height:24px;z-index:60;pointer-events:none}
-.ny-lights circle{animation:ny-tw 3s ease-in-out infinite}
+.ny-lights.tw{animation:ny-tw 3s ease-in-out infinite}
 @keyframes ny-tw{50%{opacity:.45}}
 .ny-snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .ny-snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.7;animation:ny-fall linear infinite}
 @keyframes ny-fall{to{transform:translate3d(30px,105vh,0)}}
 :root:not([data-theme="dark"]) .ny-snow i{background:#B9CCDA}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ny-snow i{background:#fff}}
-@media (prefers-reduced-motion:reduce){.ny-snow i,.ny-lights circle{animation:none}.ny-snow i{top:auto;bottom:calc(var(--y,50)*1%)}}
+@media (prefers-reduced-motion:reduce){.ny-snow i,.ny-lights.tw{animation:none}.ny-snow i{top:auto;bottom:calc(var(--y,50)*1%)}}
 html.nyear .bx-deal{box-shadow:0 0 0 3px #CFE3F0,0 0 44px #9fd0ff33}
 html.nyear .bx-deal:not(.bx-ad):not(.bx-gift)::after{content:"🎄 Նոր տարվա առաջարկ";position:absolute;right:18px;top:16px;font:800 13px var(--ui);background:#1f6b49;color:#fff;padding:6px 12px;border-radius:999px;z-index:5;pointer-events:none}
 html.nyear:lang(ru) .bx-deal:not(.bx-ad):not(.bx-gift)::after{content:"🎄 Новогоднее предложение"}
