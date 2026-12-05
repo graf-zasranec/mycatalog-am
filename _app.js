@@ -4192,9 +4192,10 @@ let navDone = null;
 const NAV_LIST = h => remembers(h) || ['/deals', '/search', '/catalog'].includes(h) || h.startsWith('/gifts');
 function navGhost(z) {
   const g = document.createElement('div'); g.className = 'navghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true; g.style.zIndex = z;
-  for (const el of [$('#masthero'), $('#main')]) {
-    if (!el || el.hidden) continue;
-    const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
+  // Measure both before moving either: emptying the hero collapsed it, and #main measured after that
+  // sat a hero's height too high - the catalogue behind an opening product jumped up (owner 5 Dec).
+  for (const [el, r] of [$('#masthero'), $('#main')].map(el => [el, el && !el.hidden && el.getBoundingClientRect()])) {
+    if (!r || r.bottom < 0 || r.top > innerHeight) continue;
     // The live nodes move into the copy instead of being cloned: render() replaces both with
     // innerHTML anyway, and a clone's photos (lazy, not decoded) painted blank for the first frames -
     // the page "flashed" as a product opened (owner 5 Dec: "make freeze and just open").
