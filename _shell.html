@@ -1833,6 +1833,12 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
  .sec-tabs .grp-tabs .ctab{flex-basis:calc((100% - (var(--c,3) - 1) * 4px) / var(--c,3));min-height:42px;border-color:transparent;background:transparent;border-radius:18px}
  .sec-tabs .grp-tabs .ctab.on{background:var(--text);color:var(--bg)}
 }
+/* types: small wine pills, the size of the desktop filter chips (owner 5 Dec: "small tags like on pc, red small pills") */
+.sec-tabs .sub-tabs{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;overflow:visible}
+.sec-tabs .sub-tabs .ctab{flex:none;height:30px;min-height:0;padding:0 12px;border-radius:999px;font-size:13px;font-weight:650;line-height:1;
+  border:1px solid color-mix(in srgb,var(--brand-2) 55%,transparent);background:color-mix(in srgb,var(--brand-2) 10%,transparent);color:var(--brand-2)}
+.sec-tabs .sub-tabs .ctab:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.sec-tabs .sub-tabs .ctab.on{background:var(--brand);border-color:var(--brand);color:#fff}
 
 /* Mobile catalog (owner 2026-11-21): the bottom bar's middle button opens #/catalog, shown like desktop as many square tiles */
 @media(max-width:640px){

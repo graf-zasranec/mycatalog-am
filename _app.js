@@ -2336,9 +2336,7 @@ function catTabs() {
   if (!st.cat) return '';
   const g = groupOf(st.cat), stocked = new Set(DATA.filter(hasReal).map(catOf));
   const sibs = g ? g.cats.filter(c => stocked.has(c)) : [];
-  // phones: even rows. Section names are long single words in Armenian, so the family goes two
-  // across; the short type names go three (6 as 3+3, 4 as 2+2)
-  const cols = n => n <= 3 ? n : n === 4 ? 2 : 3;
+  // phones: the family in even rows, two across - section names are long single words in Armenian
   const fam = sibs.length > 1 ? `<nav class="ctabs grp-tabs" style="--c:${Math.min(sibs.length, 2)}" aria-label="${esc(g[st.lang] || g.en)}">${sibs.map(c =>
     `<a class="ctab${c === st.cat ? ' on' : ''}" href="#/c/${esc(c)}"${c === st.cat ? ' aria-current="page"' : ''}>${esc(catName(c))}</a>`).join('')}</nav>` : '';
   const sec = SECTION_TABS[st.cat];
@@ -2347,7 +2345,7 @@ function catTabs() {
     // what the section stocks, not what the current filters leave - a picked tab must not hide the others
     const available = new Set(DATA.filter(p => catOf(p) === st.cat && hasReal(p)).map(sec.of));
     const types = ['', ...sec.order.filter(type => available.has(type))];
-    if (types.length >= 3) sub = `<div class="ctabs sub-tabs" style="--c:${cols(types.length)}" role="group" aria-label="${esc(catName(st.cat))}">${types.map(type =>
+    if (types.length >= 3) sub = `<div class="ctabs sub-tabs" role="group" aria-label="${esc(catName(st.cat))}">${types.map(type =>
       `<button class="ctab" type="button" data-sec-type="${esc(type)}" aria-pressed="false">${esc(type ? sec.label(type) : x('catAll'))}</button>`
     ).join('')}</div>`;
   }
@@ -2754,7 +2752,30 @@ document.addEventListener('focusin', e => { if (e.target.classList && e.target.c
 let SEL = { id: null, color: null, storage: null, ram: null, esim: null, size: null, band: null, cell: null };
 // the colour a clicked card was showing: { id, slug }, used once by the next initSel
 let openColor = null;
+// A product link carries its choice: #/p/<id>?color=black&storage=256&esim=1 opens that exact
+// configuration, and the address bar follows every pick, so copying it shares what you chose
+// (owner 5 Dec: "i choose iphone, black, esim, 256gb, copy link, it opens that").
+const SEL_KEYS = ['color', 'size', 'cpu', 'storage', 'ram', 'band', 'esim', 'cell'];
+// eSIM "either" is a choice too: written as any, or the link would reopen on the eSIM default
+const selQuery = sel => { const sim = byId(sel.id) && simPicker(byId(sel.id));
+  return SEL_KEYS.filter(k => (sel[k] != null && sel[k] !== '') || (k === 'esim' && sim)).map(k => k + '=' +
+    encodeURIComponent(k === 'esim' && sel[k] == null ? 'any' : k === 'color' ? slugOf(sel[k]) : typeof sel[k] === 'boolean' ? (sel[k] ? 1 : 0) : sel[k])).join('&'); };
+let linkSel = null;   // { id, q }: read from the address by render(), applied once by initSel
+function selFromLink(p, q) {
+  const v = new URLSearchParams(q), col = v.get('color');
+  let s = initialConfig(p, col || null);
+  for (const k of SEL_KEYS.slice(1)) {
+    if (!v.has(k)) continue;
+    const raw = v.get(k), val = k === 'cpu' || k === 'band' ? raw : k === 'esim' && raw === 'any' ? null : k === 'esim' || k === 'cell' ? raw === '1' : +raw;
+    if (typeof val === 'number' && !(val > 0)) continue;   // a mangled number is ignored, not obeyed
+    s = chooseConfig(p, s, k, val);
+  }
+  const name = col && (p.colors || []).find(c => slugOf(c) === col);
+  if (name && name !== s.color) s = chooseConfig(p, s, 'color', name);
+  return s;
+}
 function initSel(p) {
+  if (linkSel && linkSel.id === p.id) { SEL = selFromLink(p, linkSel.q); linkSel = null; openColor = null; return; }
   if (SEL.id !== p.id) { SEL = initialConfig(p, openColor && openColor.id === p.id ? openColor.slug : null); }
   openColor = null;
 }
@@ -3656,6 +3677,10 @@ function render(keepScroll) {
   // A trailing slash (a canonical /p/<id>/ path pasted into the hash) or a tracker's ?fbclid tail
   // made a real product read as "not found" (owner 5 Dec). Clean the route and keep it in the bar.
   const raw0 = location.hash.replace(/^#/, ''), raw = raw0.replace(/^(\/(?:p|offers|c|blog)\/[^?]*?)\/?(?:\?.*)?$/, '$1');
+  // ...but a product link's own choices (selQuery) are read before the tail goes
+  const lq = !keepScroll && raw0.match(/^\/p\/([^/?]+)\/?\?(.*)$/);
+  if (lq) { const v = new URLSearchParams(lq[2]); for (const k of [...v.keys()]) if (!SEL_KEYS.includes(k)) v.delete(k);
+    if ([...v.keys()].length) linkSel = { id: lq[1], q: v.toString() }; }
   if (raw !== raw0) history.replaceState(history.state, '', location.pathname + location.search + '#' + raw);
   const initialId=document.getElementById('main')?.dataset.prerenderProduct;
   const localProduct=initialId && (raw==='/p/'+initialId||raw==='/offers/'+initialId||(raw&&raw[0]!=='/'&&document.getElementById(raw)));
@@ -3751,6 +3776,8 @@ function render(keepScroll) {
     }
     else main.innerHTML = detailView(p);
     document.title = fullName(p) + ' | Better.am'; window.scrollTo(0, keepScroll ? y : 0);
+    const q = SEL.id === p.id ? selQuery(SEL) : '', want = '#/p/' + p.id + (q ? '?' + q : '');
+    if (location.hash !== want) history.replaceState(history.state, '', location.pathname + location.search + want);
   }
   else if ((mo = h.match(/^\/offers\/(.+)$/)) && byId(mo[1])) {
     const y = window.scrollY;
