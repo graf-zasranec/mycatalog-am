@@ -44,6 +44,8 @@ try{for(const name of await installed((process.env.RESPONSIVE_ENGINES||'chromium
   const apply=p.locator('.bx-apply');assert.ok(await apply.isVisible());
   const hit=await apply.evaluate(el=>{const r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===el});
   assert.ok(hit,'landscape Apply button remains tappable');await apply.tap();
+  // the sheet slides down for 200 ms before fs-open goes (close animations, 4 Dec)
+  await p.waitForFunction(()=>!document.documentElement.classList.contains('fs-open'),null,{timeout:3000}).catch(()=>{});
   assert.equal(await p.locator('html.fs-open').count(),0,'touch Apply closes the landscape filter sheet');
   assert.deepEqual(errors,[]);await ctx.close();console.log(`${name} ${lang} ${theme}: nine viewports, focus, resize, landscape OK`);
  }
