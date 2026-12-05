@@ -4311,7 +4311,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-ad]');if(
 const adSlug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const adCount=(kind,a)=>{try{if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;const where=a.classList.contains('bx-adtop')?'top':'slide';
   window.goatcounter?.count?.({path:`${kind}/${adSlug(a.dataset.ad)}/${where}/${st.lang}`,title:`${a.dataset.ad} · ${kind} · ${where}`,event:true});}catch(e){}};
-const AD_SEEN=new Set(),AD_IO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const en of es){const a=en.target;
+const AD_SEEN=new Set(),AD_IO=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>{for(const en of es){const a=en.target;
   if(en.isIntersecting){a._adT=setTimeout(()=>{const k=a.dataset.ad+(a.classList.contains('bx-adtop')?'|top':'|slide');if(!AD_SEEN.has(k)){AD_SEEN.add(k);adCount('ad-view',a);}AD_IO.unobserve(a);},1000);}
   else clearTimeout(a._adT);}},{threshold:.5}):null;
 if(AD_IO)new MutationObserver(()=>{for(const a of document.querySelectorAll('a[data-ad]:not([data-adw])')){a.dataset.adw='1';AD_IO.observe(a);}}).observe(document.documentElement,{childList:true,subtree:true});
