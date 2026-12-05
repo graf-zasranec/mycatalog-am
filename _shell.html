@@ -139,7 +139,8 @@
 }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+/* no blue/grey box flashing over a tapped card or button on phones (owner, 5 Dec); keyboard focus rings stay */
 /* rem, not px: a reader who raises their browser's default text size gets a bigger UI.
    Structural values (borders, small gaps) stay in px on purpose. */
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui);font-size:1rem;line-height:1.6;

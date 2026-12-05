@@ -1958,7 +1958,7 @@ function dealPct(p) {
   const pct = Math.round((1 - c.price / med) * 100); return pct >= 10 && pct < 60 ? pct : 0;
 }
 // Card badge: only price moves of 5% or more either way (owner 23 Nov); smaller ones are noise.
-function card(p, giftGuide) {
+function card(p, giftGuide, eager) {
   // A card used to say "3 shops" and stop there, which is the one thing a price-comparison
   // card must not do: it names a spread without showing it. Now the big number carries the shop
   // it belongs to and the next two shops sit under it with their own prices.
@@ -1978,7 +1978,7 @@ function card(p, giftGuide) {
       <button class="fav" data-cmp="${esc(p.id)}" data-cat="${esc(catOf(p))}" aria-pressed="${st.cmp.includes(p.id)}"
         aria-label="${esc(t('detail.add_compare'))}: ${esc(fullName(p))}">
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-      <img class="pimg" src="${THUMB(p.id)}" ${thumbSet(p.id, CARD_IMAGE_SIZE)} alt="${esc(fullName(p))}" width="480" height="480" loading="lazy" decoding="async">
+      <img class="pimg" src="${THUMB(p.id)}" ${thumbSet(p.id, CARD_IMAGE_SIZE)} alt="${esc(fullName(p))}" width="480" height="480" ${eager ? `loading="eager"${eager === 1 ? ' fetchpriority="high"' : ''}` : 'loading="lazy"'} decoding="async">
       ${cdotsHTML(p)}${rows.length && !giftOffer && suspicious(p, cheapest) ? `<span class="suspi${isGift(p) ? ' wg' : ''}" role="img" title="${esc(SUSP_L[st.lang] || SUSP_L.en)}" aria-label="${esc(SUSP_L[st.lang] || SUSP_L.en)}">!</span>` : ''}
     </div>
     <div class="pbody">
@@ -2382,7 +2382,8 @@ function refresh() {
   // offer the button only when it has something to undo.
   const ch = activeChips();
   const lost = !all.length && !!st.q.trim() && !ch.length;   // a word nothing matches, no filter to undo
-  const html = all.length ? r.map(card).join('')
+  // the first row is the phone's largest paint: fetch it at once, not after layout says it is in view (Lighthouse, 5 Dec)
+  const html = all.length ? r.map((p, i) => card(p, false, i < 4 && i + 1)).join('')
     : `<div class="empty"><b>${esc(x('emptyT'))}</b>${ch.length ? esc(x('emptyS')) : ''}${
         ch.length || st.q ? `<button class="btn ghost" data-rm="all" style="margin-top:14px">${esc(t('common.reset'))}</button>` : ''}${
         lost ? `<div class="nfcats"><span>${esc(x('nfCats'))}</span>${bigCats().map(c => `<a class="chip" href="#/c/${esc(c)}">${esc(catName(c))}</a>`).join('')}</div>` : ''}<h3 class="empty-pop-h">${esc(({hy:'Հանրաճանաչ',ru:'Популярное',en:'Popular'})[st.lang] || 'Popular')}</h3></div>${
@@ -4293,7 +4294,8 @@ function bxScheduleRotation(home) {
 // tile out and the new one in - never two on screen at once (no ghosting).
 // owner 3 Dec: LA Solar's own banners per language (v2 text; revised Russian files 3 Dec evening; ?v busts caches)
 const AD_SLIDES=[{img:l=>`/images/ads/la-solar-1074x576-${l}.webp?v=2`,wide:l=>`/images/ads/la-solar-1376x320-${l}.webp?v=2`,alt:'LA Solar',alts:{hy:'LA Solar՝ ձեռք բեր հիմա, մինչև գարուն ոչինչ մի վճարիր',ru:'LA Solar: купите сейчас, до весны ничего не платите',en:'LA Solar: buy now, pay nothing until spring'},url:l=>`https://lasolar.am/${l}/quote/?utm_source=better.am&utm_medium=banner&utm_campaign=home-top`}];
-function bxAdTop(){const a=AD_SLIDES[0],l=['hy','ru','en'].includes(st.lang)?st.lang:'hy';return `<a class="bx-summary bx-adtop" href="${esc(a.url(l))}" target="_blank" rel="sponsored noopener" data-ad="${esc(a.alt)}"><img src="${esc(a.wide(l))}" width="1376" height="320" alt="${esc(a.alts[l])}" decoding="async"><span class="ad-tag">${esc(({hy:'Գովազդ',ru:'Реклама',en:'Ad'})[st.lang]||'Ad')}</span></a>`;}
+// lazy: phones hide this desktop ad (display:none), so it is never fetched there - 35 KB saved on mobile
+function bxAdTop(){const a=AD_SLIDES[0],l=['hy','ru','en'].includes(st.lang)?st.lang:'hy';return `<a class="bx-summary bx-adtop" href="${esc(a.url(l))}" target="_blank" rel="sponsored noopener" data-ad="${esc(a.alt)}"><img src="${esc(a.wide(l))}" width="1376" height="320" alt="${esc(a.alts[l])}" loading="lazy" decoding="async"><span class="ad-tag">${esc(({hy:'Գովազդ',ru:'Реклама',en:'Ad'})[st.lang]||'Ad')}</span></a>`;}
 // owner 2 Dec: on desktop the top-right slot switches LA Solar ad <-> Secret Santa, like the deal pictures (offset by 3 s)
 let SIDE_TIMER=0;
 function bxSideRotate(){clearInterval(SIDE_TIMER);clearTimeout(SIDE_TIMER);if(!NY_ON)return;let i=0;const kinds=['ad','gift'];
