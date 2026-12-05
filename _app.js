@@ -1117,8 +1117,8 @@ const SPK = [
 ];
 const lensOf = p => { const l = String(p.glasses?.lens || ''); return !l ? null : /transitions/i.test(l) ? 'transitions' : /^clear\b/i.test(l) ? 'clear' : 'sun'; };
 const KINDS = {
-  console: [['wheel', /\bwheel\b|driving force|\bg9\d\d\b|\bg29\b/i], ['vr', /\bvr\d?\b/i], ['handheld', /\bally\b|legion go|\bportal\b/i],
-            ['controller', /dualsense|controller|backbone/i], ['console', /playstation 5|\bps5 (pro|slim)\b|xbox series/i], ['other', /./]],
+  console: [['wheel', /\bwheel\b|driving force|\bg9\d\d\b|\bg29\b/i], ['vr', /\bvr\d?\b|vision pro/i], ['handheld', /\bally\b|legion go|\bportal\b/i],
+            ['controller', /dualsense|controller|backbone|joy-con|gamepad/i], ['console', /playstation 5|\bps5 (pro|slim)\b|xbox series|\bswitch\b/i], ['other', /./]],
   drone:   [['mic', /\bmic\b/i], ['drone', /mavic|\bmini \d|\bair \d|avata|\bneo\b/i], ['gimbal', /osmo mobile|\brs ?\d/i], ['camera', /osmo|pocket|action|360/i], ['other', /./]],
 };
 const kindOf = p => { const k = KINDS[p.category]; return k ? (k.find(([, re]) => re.test(p.name)) || [])[0] || null : null; };
@@ -2309,14 +2309,46 @@ const countView = () => {
 
 // Categories are navigation, not a filter: one always-visible row, current item marked.
 // Counts come from the data, so a category appears the moment its first item lands.
+// Sections live in families (owner 5 Dec: "gaming will be console and video games, kitchen will be
+// coffee, washing etc, accessories power bank, smart watch etc"). The catalogue page lists them
+// under these headings and a section page shows its family as tabs. Every category is in one.
+const CAT_GROUPS = [
+  { id: 'mobile',  hy: 'Հեռախոսներ և պլանշետներ', ru: 'Смартфоны и планшеты', en: 'Phones & tablets', cats: ['phone', 'tablet', 'ereader'] },
+  { id: 'computer', hy: 'Համակարգիչներ', ru: 'Компьютеры', en: 'Computers', cats: ['laptop', 'desktop', 'monitor', 'component', 'graphicstablet', 'network'] },
+  { id: 'tvaudio', hy: 'Հեռուստացույց և աուդիո', ru: 'ТВ и аудио', en: 'TV & audio', cats: ['tv', 'projector', 'streamer', 'headphones', 'speaker'] },
+  { id: 'gaming',  hy: 'Խաղեր և կոնսոլներ', ru: 'Игры и консоли', en: 'Gaming', cats: ['console', 'game'] },
+  { id: 'gadgets', hy: 'Աքսեսուարներ և գաջեթներ', ru: 'Аксессуары и гаджеты', en: 'Accessories & wearables', cats: ['watch', 'powerbank', 'accessory', 'smartglasses'] },
+  { id: 'kitchen', hy: 'Խոհանոց և կենցաղային տեխնիկա', ru: 'Кухня и бытовая техника', en: 'Kitchen & appliances', cats: ['kitchen', 'coffee', 'largeappliance', 'appliance'] },
+  { id: 'home',    hy: 'Տուն և կլիմա', ru: 'Дом и климат', en: 'Home & climate', cats: ['vacuum', 'climate', 'purifier'] },
+  { id: 'care',    hy: 'Գեղեցկություն և խնամք', ru: 'Красота и уход', en: 'Beauty & care', cats: ['haircare', 'grooming'] },
+  { id: 'photo',   hy: 'Ֆոտո և դրոններ', ru: 'Фото и дроны', en: 'Photo & drones', cats: ['camera', 'drone'] },
+];
+const groupOf = c => CAT_GROUPS.find(g => g.cats.includes(c));
+// Sub-sections drawn as tabs over a section's grid: each tab is one value of one filter, so a tab
+// and the matching filter chip are the same choice. Coffee by machine type; games by platform
+// (their brand); consoles by kind.
+const SECTION_TABS = {
+  coffee:  { arr: 'atypes', of: p => p.appliance?.type, order: ['capsule_coffee', 'automatic_coffee', 'coffee_grinder'], label: v => t('section.' + v) },
+  game:    { arr: 'brands', of: p => p.brand, order: ['PS5', 'Nintendo Switch', 'Xbox'], label: v => v },
+  console: { arr: 'kinds', of: p => kindOf(p), order: ['console', 'handheld', 'controller', 'wheel', 'vr'], label: v => x('kinds')[v] || v },
+};
 function catTabs() {
-  if (st.cat !== 'coffee') return '';
-  const available = new Set(inView().map(p => p.appliance?.type));
-  const types = ['', ...['capsule_coffee', 'automatic_coffee', 'coffee_grinder'].filter(type => available.has(type))];
-  if (types.length < 2) return '';
-  return `<div class="ctabs coffee-tabs" role="group" aria-label="${esc(x('atypeF'))}">${types.map(type =>
-    `<button class="ctab" type="button" data-coffee-type="${type}" aria-pressed="false">${esc(type ? t('section.' + type) : x('catAll'))}</button>`
-  ).join('')}</div>`;
+  if (!st.cat) return '';
+  const g = groupOf(st.cat), stocked = new Set(DATA.filter(hasReal).map(catOf));
+  const sibs = g ? g.cats.filter(c => stocked.has(c)) : [];
+  const fam = sibs.length > 1 ? `<nav class="ctabs grp-tabs" aria-label="${esc(g[st.lang] || g.en)}">${sibs.map(c =>
+    `<a class="ctab${c === st.cat ? ' on' : ''}" href="#/c/${esc(c)}"${c === st.cat ? ' aria-current="page"' : ''}>${esc(catName(c))}</a>`).join('')}</nav>` : '';
+  const sec = SECTION_TABS[st.cat];
+  let sub = '';
+  if (sec) {
+    // what the section stocks, not what the current filters leave - a picked tab must not hide the others
+    const available = new Set(DATA.filter(p => catOf(p) === st.cat && hasReal(p)).map(sec.of));
+    const types = ['', ...sec.order.filter(type => available.has(type))];
+    if (types.length >= 3) sub = `<div class="ctabs sub-tabs" role="group" aria-label="${esc(catName(st.cat))}">${types.map(type =>
+      `<button class="ctab" type="button" data-sec-type="${esc(type)}" aria-pressed="false">${esc(type ? sec.label(type) : x('catAll'))}</button>`
+    ).join('')}</div>`;
+  }
+  return fam || sub ? `<div class="sec-tabs">${fam}${sub}</div>` : '';
 }
 
 // One stroke icon per section, drawn on a 24px grid (stroke, no fill - see .ctab svg)
@@ -2463,9 +2495,9 @@ function refresh() {
   $('#chips').innerHTML = ch.map(([k, l]) =>
     `<button class="chip" data-rm="${esc(k)}">${esc(l)}<span aria-hidden="true">×</span></button>`).join('') +
     (ch.length ? `<button class="chip clear" data-rm="all">${esc(t('common.reset'))}</button>` : '');
-  for (const button of $$('[data-coffee-type]')) {
-    const type = button.dataset.coffeeType;
-    const active = type ? st.atypes.length === 1 && st.atypes[0] === type : !st.atypes.length;
+  for (const button of $$('[data-sec-type]')) {
+    const type = button.dataset.secType, cur = st[SECTION_TABS[st.cat]?.arr] || [];
+    const active = type ? cur.length === 1 && cur[0] === type : !cur.length;
     button.classList.toggle('on', active);
     button.setAttribute('aria-pressed', String(active));
   }
@@ -3062,8 +3094,8 @@ function constructView() {
   const label = c => (X[st.lang].cats || {})[c] || c;
   const pool = DATA.filter(p => st.cat && catOf(p) === st.cat);
 
-  const catCards = cats.map(c => `<button class="ccard${st.cat === c ? ' on' : ''}" data-ccat="${esc(c)}"
-      aria-pressed="${st.cat === c}"><b>${esc(label(c))}</b><span class="num">${DATA.filter(p => catOf(p) === c).length}</span></button>`).join('');
+  const catCard = c => `<button class="ccard${st.cat === c ? ' on' : ''}" data-ccat="${esc(c)}"
+      aria-pressed="${st.cat === c}"><b>${esc(label(c))}</b><span class="num">${DATA.filter(p => catOf(p) === c).length}</span></button>`;
 
   const chip = (key, val, text, on) =>
     `<button class="cchip${on ? ' on' : ''}" data-cq="${esc(key)}" data-cqv="${esc(String(val))}" aria-pressed="${on}">${esc(text)}</button>`;
@@ -3127,7 +3159,8 @@ function constructView() {
     <p class="clead">${esc(t('construct.lead'))}</p>
 
     <h2 class="sh" style="margin-top:24px">${esc(t('construct.pick_cat'))}</h2>
-    <div class="cgrid">${catCards}</div>
+    ${CAT_GROUPS.map(g => [g, g.cats.filter(c => cats.includes(c))]).concat([[{ id: 'other', hy: 'Այլ', ru: 'Другое', en: 'Other' }, cats.filter(c => !groupOf(c))]])
+      .filter(([, cs]) => cs.length).map(([g, cs]) => `<h3 class="cgh" id="g-${g.id}">${esc(g[st.lang] || g.en)}</h3><div class="cgrid">${cs.map(catCard).join('')}</div>`).join('')}
 
     ${st.cat ? `${questions}
       ${fixed.length ? `<p class="cfixed"><b>${esc(t('construct.fixed'))}:</b> ${fixed.map(esc).join('  ·  ')}</p>` : ''}
@@ -3907,12 +3940,12 @@ document.addEventListener('click', e => {
   }
   const tg = e.target.closest('button[data-f]');
   if (tg) { const k = tg.dataset.f; st[k] = !st[k]; refresh(); return; }
-  const coffeeType = e.target.closest('[data-coffee-type]');
-  if (coffeeType) {
-    const type = coffeeType.dataset.coffeeType;
-    st.atypes = type ? [type] : [];
+  const secType = e.target.closest('[data-sec-type]');
+  if (secType && SECTION_TABS[st.cat]) {
+    const type = secType.dataset.secType;
+    st[SECTION_TABS[st.cat].arr] = type ? [type] : [];
     st.page = 1;
-    if (location.hash.startsWith('#/c/coffee/')) history.replaceState(history.state, '', '#/c/coffee');
+    if (location.hash.startsWith('#/c/' + st.cat + '/')) history.replaceState(history.state, '', '#/c/' + st.cat);
     refresh();
     return;
   }

@@ -1820,9 +1820,10 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
    at 24svh the photo was 158px tall (owner, 2026-11-15: "why pics are still so small"). */
 /* owner 11-21: a height tied to the visible screen jumped while scrolling (the browser bar hides
    and shows, which flips this query), so phones get one fixed height. */
-.ctabs.coffee-tabs{flex-wrap:wrap}
-.ctabs.coffee-tabs .ctab{height:44px}
-@media(min-width:801px){#main>.shell:has(>#gridbox)>.coffee-tabs{grid-column:2;grid-row:2;margin:0 0 12px}}
+.sec-tabs{margin:18px 0 4px}.sec-tabs .ctabs{flex-wrap:wrap;margin:0 0 8px}.sec-tabs .sub-tabs .ctab{height:38px}
+.sec-tabs .grp-tabs .ctab{height:44px}
+.cgh{font:600 0.9375rem var(--ui);color:var(--text);margin:26px 0 0}
+@media(min-width:801px){#main>.shell:has(>#gridbox)>.sec-tabs{grid-column:2;grid-row:2;margin:0 0 12px}}
 
 /* Mobile catalog (owner 2026-11-21): the bottom bar's middle button opens #/catalog, shown like desktop as many square tiles */
 @media(max-width:640px){
