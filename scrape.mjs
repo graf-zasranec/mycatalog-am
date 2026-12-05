@@ -1348,7 +1348,7 @@ if (process.argv[2] === '--selftest') {
     ['xbox-diablo-iv', 'Game Xbox Diablo IV (4) Xbox One) /Xbox X'],
     ['switch-pokemon-legends-arceus', 'Game Nintendo Leggende Pokemon Arceus'],
     [null, 'Game Sony Play Station Heavy Rain PS4'],
-    [null, 'Game Call of Duty Vanguard XBOX'],
+    ['xbox-call-of-duty-vanguard', 'Game Call of Duty Vanguard XBOX'],
     [null, "PS5 Assassin's Creed Black Flag Launch Resynced Edition"],
     ['ps5-resident-evil-village-gold-edition', 'PS5 Resident Evil Village Gold Edition'],
     ['sony-ps5-pro', 'Playstation 5 Pro Console 2TB /CFI-7000B01*'],
