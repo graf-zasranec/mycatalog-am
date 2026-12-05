@@ -841,7 +841,7 @@ const hay = p => { let h = HAY.get(p);
   // product type in words, so "air fryer" or "nespresso" find the machines (owner, 2026-11-11).
   // only home appliances: a graphics tablet's "pen tablet" type must not answer a search for tablets
   const type = p.appliance?.type && /^(coffee|kitchen|vacuum|largeappliance|climate|haircare|grooming|appliance|purifier)$/.test(p.category) ? ' ' + p.appliance.type.replace(/_/g, ' ') + (p.appliance.type === 'capsule_coffee' ? ' nespresso' : '') : '';
-  if (h === undefined) HAY.set(p, h = (p.brand + ' ' + String(p.brand).replace(/[^\p{L}\d]+/gu, '') + ' ' + fullName(p) + ' ' + (p.chipset?.name || '') + (p.category === 'laptop' ? ' laptop' : p.category === 'tablet' ? ' tablet' : '') + type + screensWords(p) + gameWords(p)).toLowerCase());
+  if (h === undefined) HAY.set(p, h = (p.brand + ' ' + String(p.brand).replace(/[^\p{L}\d]+/gu, '') + ' ' + fullName(p) + ' ' + (p.chipset?.name || '') + (p.category === 'laptop' ? ' laptop' : p.category === 'tablet' ? ' tablet' : '') + type + screensWords(p) + gameWords(p) + (/[\w)]\+(?=\s|$)|\s\+$/.test(p.name) ? ' plus' : '')).toLowerCase());
   return h; };
 const SEARCH_CACHE = new Map();
 // Local brand names are aliases of the same query, never of a model number.
@@ -858,7 +858,7 @@ const SEARCH_ALIASES = new Map([
   ['айпад','ipad'],['այպադ','ipad'],['макбук','macbook'],['մակբուք','macbook'],['эйрподс','airpods'],['էյրփոդս','airpods'],['эирподс','airpods'],
   ['сяоми','xiaomi'],['ксиоми','xiaomi'],['ксяоми','xiaomi'],['շաոմի','xiaomi'],['քսիաոմի','xiaomi'],['пиксель','pixel'],['պիքսել','pixel'],
   ['галакси','galaxy'],['գալաքսի','galaxy'],['плейстейшн','playstation'],['փլեյսթեյշն','playstation'],['дайсон','dyson'],['դայսոն','dyson'],
-  ['сони','sony'],['fifa','fc'],['սոնի','sony'],['леново','lenovo'],['լենովո','lenovo'],['асус','asus'],['ասուս','asus']
+  ['сони','sony'],['fifa','fc'],['плюс','plus'],['պլյուս','plus'],['սոնի','sony'],['леново','lenovo'],['լենովո','lenovo'],['асус','asus'],['ասուս','asus']
 ]);
 const canonicalSearch = q => String(q || '').normalize('NFKC').toLowerCase().slice(0,120).replace(/[\p{L}]+/gu, word => {
   if (SEARCH_ALIASES.has(word)) return SEARCH_ALIASES.get(word);

@@ -987,7 +987,53 @@ const L = {
 };
 // GSC 2 Dec: buyers search "<model> գնել" / "купить" / "buy ... in Armenia"
 const BUY = { hy: n => ` ${n} գնել Երևանում, gin Yerevan։`, ru: n => ` Где купить ${n} в Ереване.`, en: n => ` Where to buy ${n} in Armenia.` };
-const DESC = (p, l = 'hy') => nameOf(p) + '. ' + L[l].desc(amd(bestOf(p)), shopsOf(p)) + (shopsOf(p) ? BUY[l](nameOf(p)) : '');
+// Other names people search a product by (owner 5 Dec: "GTA and grand theft auto, fifa, Samsung Galaxy +
+// and plus"): series short names (GTA, FIFA, CoD, RDR...), Roman numerals as digits, "+" said as "Plus",
+// Galaxy without the word, and on the Armenian and Russian pages the name as typed in their own letters
+// (այֆոն 17 պրո մաքս). They go into the page's description, its structured data (alternateName) and a
+// plain "also known as" line, so Google can match them; the app's search reads the same spellings.
+const ALT_SERIES = [[/^Grand Theft Auto\b/, 'GTA'], [/^Call of Duty:?/, 'CoD'], [/^Red Dead Redemption\b/, 'RDR'],
+  [/^The Last of Us\b/, 'TLOU'], [/^Need for Speed:?/, 'NFS'], [/^Mortal Kombat\b/, 'MK'], [/^God of War\b/, 'GoW'],
+  [/^Assassin['’]s Creed:?/, 'AC'], [/^Resident Evil\b/, 'RE'], [/^The Legend of Zelda:?/, 'Zelda'], [/^EA Sports FC\b/, 'FIFA'],
+  [/^EA Sports FC\b/, 'FC'], [/^Marvel['’]s Spider-Man\b/, 'Spider-Man'], [/^Marvel['’]s Spider-Man\b/, 'Spiderman'],
+  [/^Gran Turismo\b/, 'GT'], [/^Tom Clancy['’]s /, ''], [/^Pokémon\b/, 'Pokemon']];
+const ROMAN_N = { II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
+const NATIVE = (() => {   // the app's own table of native spellings, read so the two never disagree
+  const src = rd('_app.js'), m = /const SEARCH_ALIASES = new Map\((\[[\s\S]*?\])\);/.exec(src);
+  const pairs = m ? Function('return ' + m[1])() : [], out = { hy: new Map(), ru: new Map() };
+  for (const [w, latin] of pairs) { const l = /[԰-֏]/.test(w) ? 'hy' : /[Ѐ-ӿ]/.test(w) ? 'ru' : null; if (l && !out[l].has(latin)) out[l].set(latin, w); }
+  for (const l of ['hy', 'ru']) for (const k of ['laptop', 'tablet', 'fc']) out[l].delete(k);
+  return out;
+})();
+const ALT_LINES = new Set(['iphone', 'ipad', 'macbook', 'airpods', 'galaxy', 'redmi', 'pixel', 'playstation']), ALT_WORDS = new Set(['pro', 'max', 'mini', 'ultra', 'plus']);
+const MODEL_CATS = new Set(['phone', 'tablet', 'watch', 'headphones', 'speaker', 'console']);
+function altNames(p, lang = 'en', bare = false) {
+  const n = nameOf(p), out = [], add = s => { s = s.replace(/\s+/g, ' ').replace(/\s+:/g, ':').trim(); if (s && s.toLowerCase() !== n.toLowerCase() && !out.some(o => o.toLowerCase() === s.toLowerCase())) out.push(s); };
+  const digits = s => s.replace(/\b(II|III|IV|V|VI|VII|VIII|IX|X)\b/g, r => ROMAN_N[r]);
+  if (p.category === 'game') {
+    const plat = bare ? '' : { PS5: 'PS5', Xbox: 'Xbox', 'Nintendo Switch': 'Switch' }[p.brand] || p.brand, t = p.name;
+    for (const [re, short] of ALT_SERIES) if (re.test(t)) { const s = t.replace(re, short); add(`${s} ${plat}`); add(`${digits(s)} ${plat}`); }
+    if (digits(t) !== t) add(`${digits(t)} ${plat}`);
+    if (/[^\x00-\x7f]/.test(t)) add(`${t.normalize('NFKD').replace(/[̀-ͯ]/g, '')} ${plat}`);
+  } else {
+    if (/[\w)]\+(?=\s|$)|\s\+$/.test(n)) add(n.replace(/\s?\+(?=\s|$)/g, ' Plus'));
+    if (MODEL_CATS.has(p.category) && /\bPlus\b/.test(n)) add(n.replace(/\s?\bPlus\b/g, '+'));
+    if (p.brand === 'Samsung' && /^Galaxy /.test(p.name)) add('Samsung ' + p.name.slice(7).replace(/\s?\+(?=\s|$)/g, ' Plus'));
+  }
+  const nat = NATIVE[lang];
+  if (nat) {   // only when the model line itself has a native spelling: "այֆոն 17 պրո", not "Dell" with one word changed
+    const words = (p.name.toLowerCase().startsWith(p.brand.toLowerCase()) ? p.name.slice(p.brand.length) : p.name).trim().split(/\s+/);
+    const first = words[0]?.toLowerCase(), brandN = nat.get(String(p.brand).toLowerCase());
+    // model words only ("pro", "max"...); "Air" stays Latin unless the line is an Apple one (MacBook Air)
+    const said = (ws, air) => ws.join(' ').replace(/\s?\+(?=\s|$)/g, ' plus').split(' ').map(w => { const k = w.toLowerCase();
+      return (ALT_LINES.has(k) || ALT_WORDS.has(k) || (air && k === 'air')) && nat.get(k) || w; }).join(' ');
+    if (ALT_LINES.has(first)) add((brandN && p.brand !== 'Apple' ? brandN + ' ' : '') + said(words, p.brand === 'Apple'));
+    else if (brandN && (MODEL_CATS.has(p.category) || p.category === 'tv') && p.category !== 'game') add(brandN + ' ' + said(words, false));
+  }
+  return out.slice(0, 4);
+}
+const AKA = { hy: 'Նաև', ru: 'Также ищут', en: 'Also known as' };
+const DESC = (p, l = 'hy') => { const a = altNames(p, l, true).slice(0, 2); return nameOf(p) + (a.length ? ` (${a.join(', ')})` : '') + '. ' + L[l].desc(amd(bestOf(p)), shopsOf(p)) + (shopsOf(p) ? BUY[l](nameOf(p)) : ''); };
 const homeListLD = lang => ({ ...SEO.ld, itemListElement: SEO.ld.itemListElement.map(entry => {
   const p = phones.find(p => entry.item.url === SITE + 'p/' + p.id + '/');
   return { ...entry, item: { ...entry.item, ...(p ? { description: DESC(p, lang) } : {}) } };
@@ -1354,16 +1400,16 @@ for (const lang of LANGS) {
     const offs = offersOf(p), lo = offs.length ? offs[0].price : null, hi = offs.length ? offs[offs.length - 1].price : null;
     const low = low30(p), seen = offs.map(o => o.seen).filter(Boolean).sort().pop();
     // the same photo the app shows on the card and opens the page on: the first listed colour's own
-    const n = nameOf(p), sr = specRows(p, lang);
+    const n = nameOf(p), sr = specRows(p, lang), alts = altNames(p, lang);
     const base = lo != null ? lo : bestOf(p) || 0;
     const near = phones.filter(q => q.id !== p.id && catOf(q) === cat && bestOf(q)).sort((x, y) => Math.abs(bestOf(x) - base) - Math.abs(bestOf(y) - base)).slice(0, 8);
     const simLabel = ({hy:'Նման մոդելներ',ru:'Похожие модели',en:'Similar models'})[lang];
     // The app redraws #main with #/ links, which Google does not follow, so every product page was a
     // dead end for the crawler (2026-10-18: product pages "Discovered - currently not indexed").
     // These plain links sit in the footer, outside what the app redraws.
-    const relLinks = `<span class="ft-links">${catUrl ? `<a href="/${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a>` : ''}${near.length ? `<span>${simLabel}:</span>${near.map(q => `<a href="/${pre}p/${q.id}/">${esc(nameOf(q))}</a>`).join('')}` : ''}</span>`;
+    const relLinks = `${alts.length ? `<p style="margin:0 0 12px;font-size:.85em;opacity:.75">${AKA[lang]}: ${esc(alts.join(' · '))}</p>` : ''}<span class="ft-links">${catUrl ? `<a href="/${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a>` : ''}${near.length ? `<span>${simLabel}:</span>${near.map(q => `<a href="/${pre}p/${q.id}/">${esc(nameOf(q))}</a>`).join('')}` : ''}</span>`;
     const ld = [
-      { '@context': 'https://schema.org', '@type': 'Product', name: n, brand: { '@type': 'Brand', name: p.brand },
+      { '@context': 'https://schema.org', '@type': 'Product', name: n, ...(alts.length ? { alternateName: alts } : {}), brand: { '@type': 'Brand', name: p.brand },
         category: cat, ...(hero ? { image: SITE + hero } : {}), description: DESC(p, lang), url, offers: offerOf(p) },
       crumbs([['Better.am', SITE + app], ...(catUrl ? [[catLabel(cat, lang), catUrl]] : []), [n, url]]),
     ];
