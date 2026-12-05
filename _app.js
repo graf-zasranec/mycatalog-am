@@ -2336,7 +2336,10 @@ function catTabs() {
   if (!st.cat) return '';
   const g = groupOf(st.cat), stocked = new Set(DATA.filter(hasReal).map(catOf));
   const sibs = g ? g.cats.filter(c => stocked.has(c)) : [];
-  const fam = sibs.length > 1 ? `<nav class="ctabs grp-tabs" aria-label="${esc(g[st.lang] || g.en)}">${sibs.map(c =>
+  // phones: even rows. Section names are long single words in Armenian, so the family goes two
+  // across; the short type names go three (6 as 3+3, 4 as 2+2)
+  const cols = n => n <= 3 ? n : n === 4 ? 2 : 3;
+  const fam = sibs.length > 1 ? `<nav class="ctabs grp-tabs" style="--c:${Math.min(sibs.length, 2)}" aria-label="${esc(g[st.lang] || g.en)}">${sibs.map(c =>
     `<a class="ctab${c === st.cat ? ' on' : ''}" href="#/c/${esc(c)}"${c === st.cat ? ' aria-current="page"' : ''}>${esc(catName(c))}</a>`).join('')}</nav>` : '';
   const sec = SECTION_TABS[st.cat];
   let sub = '';
@@ -2344,7 +2347,7 @@ function catTabs() {
     // what the section stocks, not what the current filters leave - a picked tab must not hide the others
     const available = new Set(DATA.filter(p => catOf(p) === st.cat && hasReal(p)).map(sec.of));
     const types = ['', ...sec.order.filter(type => available.has(type))];
-    if (types.length >= 3) sub = `<div class="ctabs sub-tabs" role="group" aria-label="${esc(catName(st.cat))}">${types.map(type =>
+    if (types.length >= 3) sub = `<div class="ctabs sub-tabs" style="--c:${cols(types.length)}" role="group" aria-label="${esc(catName(st.cat))}">${types.map(type =>
       `<button class="ctab" type="button" data-sec-type="${esc(type)}" aria-pressed="false">${esc(type ? sec.label(type) : x('catAll'))}</button>`
     ).join('')}</div>`;
   }

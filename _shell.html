@@ -1824,6 +1824,15 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 .sec-tabs .grp-tabs .ctab{height:44px}
 .cgh{font:600 0.9375rem var(--ui);color:var(--text);margin:26px 0 0}
 @media(min-width:801px){#main>.shell:has(>#gridbox)>.sec-tabs{grid-column:2;grid-row:2;margin:0 0 12px}}
+/* phones: the family is one segmented control and the types an even grid, every tab the same width (owner 5 Dec: "make beautiful symmetric") */
+@media(max-width:800px){
+ .sec-tabs{margin:14px 0 8px;display:grid;gap:10px}
+ .sec-tabs .ctabs{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:6px;margin:0;padding:0;overflow:visible;scroll-snap-type:none}
+ .sec-tabs .ctabs .ctab{flex:0 0 calc((100% - (var(--c,3) - 1) * 6px) / var(--c,3));min-width:0;height:auto;min-height:40px;padding:6px 8px;justify-content:center;text-align:center;white-space:normal;line-height:1.2;font-size:0.875rem}
+ .sec-tabs .grp-tabs{gap:4px;padding:4px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+ .sec-tabs .grp-tabs .ctab{flex-basis:calc((100% - (var(--c,3) - 1) * 4px) / var(--c,3));min-height:42px;border-color:transparent;background:transparent;border-radius:18px}
+ .sec-tabs .grp-tabs .ctab.on{background:var(--text);color:var(--bg)}
+}
 
 /* Mobile catalog (owner 2026-11-21): the bottom bar's middle button opens #/catalog, shown like desktop as many square tiles */
 @media(max-width:640px){
