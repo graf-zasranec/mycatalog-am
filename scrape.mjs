@@ -1325,7 +1325,7 @@ if (process.argv[2] === '--selftest') {
     ['sony-ps5-slim-digital-gta-vi', 'Sony PlayStation 5 Slim Digital Edition 825GB + GTA VI White'],
     [null, 'Xbox Series X 1TB + Forza Horizon 5'],
     ['ps5-ea-sports-fc-26', 'https://allsell.am/en/playstation-5-fc26'],
-    [null, 'https://allsell.am/en/nintendo-switch-2-fc26'],
+    ['switch-ea-sports-fc-26-switch-2-edition', 'https://allsell.am/en/nintendo-switch-2-fc26'],
     ['nintendo-switch-2', 'https://allsell.am/en/nintendo-switch-2'],
     ['ps5-assassins-creed-valhalla', 'https://allsell.am/en/playstation-ps5-assassin-s-creed-valhalla'],
     ['switch-assassins-creed-the-ezio-collection', 'https://allsell.am/en/nintendo-switch-assassin-s-creed-the-ezio-collection'],
