@@ -4257,7 +4257,9 @@ window.addEventListener('hashchange', e => {
 // pc" after the photo flight was removed); under Reduce Motion both get a calm crossfade.
 // render() rebuilds #main, so the old view is kept for the motion as a sharp DOM copy fixed in
 // place (.navghost, inert, appended last so getElementById still finds the live page first).
-let navDone = null, navKeep = null;
+let navDone = null, navKeep = null, navSearch = false;
+// a tapped suggestion (Enter on one clicks it too) - read by navFxRun on the hashchange that follows
+document.addEventListener('click', e => { if (e.target.closest?.('a.sg-i')) navSearch = true; }, true);
 // what the catalogue's cards are built from: if any of it changed while a product was open, rebuild
 const navSig = () => JSON.stringify([st, catalogueReady(), lazyDone, DATA.length, location.search]);
 const NAV_LIST = h => remembers(h) || ['/deals', '/search', '/catalog'].includes(h) || h.startsWith('/gifts');
@@ -4290,7 +4292,12 @@ function navFx(from, to) {
 }
 function navFxRun(from, to) {
   navDone?.(); navDone = null;
-  const open = NAV_LIST(from) && /^\/p\//.test(to), back = /^\/p\//.test(from) && NAV_LIST(to);
+  // A search suggestion opens with a short fade-up, not the card's sheet (owner 5 Dec: the sheet is
+  // for tapping a card). On phones the product always drops down when you leave it, wherever to
+  // (owner 5 Dec: "keep slide down animation everywhere mobile").
+  const viaSearch = navSearch && /^\/p\//.test(to); navSearch = false;
+  const open = (NAV_LIST(from) || viaSearch) && /^\/p\//.test(to),
+    back = /^\/p\//.test(from) && (NAV_LIST(to) || (!/^\/p\//.test(to) && matchMedia('(max-width:800px)').matches));
   if ((!open && !back) || !document.body.animate) return null;
   const main = $('#main'), parts = [];
   const finish = () => { for (const f of parts.splice(0)) f(); main.classList.remove('navin'); main.getAnimations().forEach(a => a.cancel()); };
@@ -4311,7 +4318,8 @@ function navFxRun(from, to) {
   // The card's own photo is already loaded - it stands in until the big one arrives (and stays if
   // that fails). Read from the live card, before render() swaps the page: a clone has no currentSrc.
   const id = open && to.slice(3).split(/[/?]/)[0];
-  const thumb = open && [...document.querySelectorAll('#main .pcard')].find(c => c.dataset.id === id)?.querySelector('.pimg')?.currentSrc;
+  const thumb = open && ([...document.querySelectorAll('#main .pcard')].find(c => c.dataset.id === id)?.querySelector('.pimg')?.currentSrc
+    || [...document.querySelectorAll('#sugg a.sg-i')].find(a => new RegExp(`/p/${id}(/|$)`).test(a.dataset.route || a.getAttribute('href')))?.querySelector('img')?.currentSrc);
   const standIn = () => {
     const hi = $('#hpShot');
     if (!hi || !thumb || (hi.complete && hi.naturalWidth)) return;
@@ -4325,6 +4333,12 @@ function navFxRun(from, to) {
     return () => { navDone = finish; standIn(); const soft = 'cubic-bezier(.4,0,.2,1)';
       done([g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: soft, fill: 'forwards' }).finished,
         main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 460, delay: 60, easing: soft, fill: 'backwards' }).finished]); };
+  }
+  if (open && viaSearch) {       // search: the old page fades off, the product fades up 12 px (~350 ms in all)
+    const g = ghost(60);
+    return () => { navDone = finish; standIn();
+      done([g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished,
+        main.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 90, easing: 'cubic-bezier(0,0,.2,1)', fill: 'backwards' }).finished]); };
   }
   if (open) {                    // C up: ~480 ms (380 until owner 5 Dec: "make lil slower"), the catalogue stays put underneath
     ghost(30);
