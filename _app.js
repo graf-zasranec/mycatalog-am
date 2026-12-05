@@ -4240,7 +4240,7 @@ window.addEventListener('hashchange', e => {
   // No card-to-page morph: the owner tried it and turned it down (4 Dec 2026).
   // Owner 5 Dec: the animation lab's picks go live instead - see navFx below.
   if (NAV_LIST(from) && /^\/p\//.test(to)) pdpFrom = { hash: from, len: history.length };
-  const fx = navFx(from, to); navFling = 0;
+  const fx = navFx(from, to); navFling = 0; navFlingAnim = null;
   const mn = $('#main'); mn.style.transform = mn.style.willChange = ''; mn.getAnimations().forEach(a => a.cancel());   // a swipe-down left the page moving; the ghost copy carries it on from there
   render(false);
   if (navUnder) { navUnder.g.remove(); navUnder = null; mn.classList.remove('navin'); }   // render took the list back out of it
@@ -4333,20 +4333,29 @@ function navFxRun(from, to) {
   // C down: ~320 ms, eases in. After a swipe-down the page is already mid-fling: it carries on from
   // where it is now over what is left, under a scrim already part-faded.
   const off = navFling ? Math.min(innerHeight, Math.max(0, new DOMMatrix(getComputedStyle(main).transform).m42)) : 0, left = 1 - off / innerHeight;
+  // a swipe's own fall carries on in the copy - same curve, same clock - so the hand-over has no seam
+  const fa = navFling && navFlingAnim, ft = fa && fa.effect?.getTiming(), fk = fa && fa.effect?.getKeyframes(), t0 = fa ? Number(fa.currentTime) || 0 : 0, born = performance.now();
   const g = ghost(60), html = document.documentElement, dark = html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
   // after a swipe the product already sits low: the copy's own page-coloured box (from the top of the
   // screen) hid the page above it while it fell - a blank band under the banner (owner 5 Dec, iPhone).
   // The product carries its own background (.navin), so the box needs none.
   if (off) g.style.background = 'none';
+  const cont = !!(ft && fk?.length && off);
+  if (cont) { for (const c of g.children) c.style.top = (parseFloat(c.style.top) - off) + 'px'; g.style.transform = `translateY(${off}px)`; }
   const ms = navFling ? Math.min(320, Math.max(90, Math.round((innerHeight - off) / navV))) : 320;   // at the finger's speed
   return () => { navDone = finish;
+    if (cont) {
+      const ga = g.animate(fk.map(k => ({ transform: k.transform })), { duration: ft.duration, easing: ft.easing, fill: 'forwards' });
+      const t = Math.min(ft.duration - 1, t0 + performance.now() - born); ga.currentTime = t;
+      done([scrim(59, (dark ? .3 : .45) * left, 0, Math.max(60, ft.duration - t)), ga.finished]); return;
+    }
     done([scrim(59, (dark ? .3 : .45) * left, 0, ms),
       g.animate([{ transform: 'none' }, { transform: `translateY(${innerHeight - off}px)` }], { duration: ms, easing: off ? 'linear' : 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished]); };
 }
 // Phones: on a product page scrolled to the very top, pulling down drops it back to the list it was
 // opened from (owner 5 Dec: "swipe down gesture to return, but only when on top"). Holding the pull
 // also keeps the browser's own pull-to-refresh from reloading the page under it.
-let pdpFrom = null, navFling = 0, navV = 1.6, navUnder = null;
+let pdpFrom = null, navFling = 0, navV = 1.6, navUnder = null, navFlingAnim = null;
 // While the page is pulled down, the list it came from shows behind it, dimmed, where you left it -
 // the same nodes the way back puts in place (navKeep), so letting go simply uncovers them
 // (owner 5 Dec: the pull showed an empty dark gap). On the front page its banner goes behind too.
@@ -4432,11 +4441,16 @@ function navHold(on) {
       navFling = dy;
       // keep it moving at the finger's speed at once: going back takes a moment to arrive, and the page
       // used to stop dead where the finger let go until it did (owner 5 Dec: "much more smoother")
-      const sp = navV = Math.max(1.6, v), to = innerHeight;
+      // ...starting at the finger's own speed: a finger that stopped half way let go into a sudden
+      // 1.6 px/ms - a little jump (owner 5 Dec). Slow: ease in from that speed; fast: carry on linear.
+      const to = innerHeight, D = Math.max(1, to - dy), sp = Math.max(0, v); navV = Math.max(1.6, v);
+      let T = Math.round(Math.min(340, Math.max(160, 2 * D / (sp + 2.4)))), ease;
+      if (sp * T >= D) { T = Math.max(120, Math.round(D / sp)); ease = 'linear'; }
+      else ease = `cubic-bezier(.4,${(.4 * sp * T / D).toFixed(3)},1,1)`;   // start slope = the finger's speed
       m.style.transform = '';
-      const a = m.animate([{ transform: `translateY(${dy}px)` }, { transform: `translateY(${to}px)` }], { duration: Math.max(120, (to - dy) / sp), easing: 'linear', fill: 'forwards' });
-      if (navUnder) navUnder.sc.animate([{ opacity: navUnder.sc.style.opacity }, { opacity: 0 }], { duration: Math.max(120, (to - dy) / sp), fill: 'forwards' });
-      const at = location.hash; setTimeout(() => { if (location.hash === at) { a.cancel(); m.style.willChange = ''; navFling = 0; navUnderDrop(); navHold(false); } }, 1500);   // the way back never came
+      const a = navFlingAnim = m.animate([{ transform: `translateY(${dy}px)` }, { transform: `translateY(${to}px)` }], { duration: T, easing: ease, fill: 'forwards' });
+      if (navUnder) navUnder.sc.animate([{ opacity: navUnder.sc.style.opacity }, { opacity: 0 }], { duration: T, easing: ease, fill: 'forwards' });
+      const at = location.hash; setTimeout(() => { if (location.hash === at) { a.cancel(); m.style.willChange = ''; navFling = 0; navFlingAnim = null; navUnderDrop(); navHold(false); } }, 1500);   // the way back never came
       if (pdpFrom && history.length === pdpFrom.len) history.back(); else location.hash = '#' + (pdpFrom?.hash || '/');
       return;
     }
