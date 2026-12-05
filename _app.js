@@ -4286,7 +4286,7 @@ function navGhost(z) {
     // the page "flashed" as a product opened (owner 5 Dec: "make freeze and just open").
     const c = el.cloneNode(false); c.append(...el.childNodes); c.removeAttribute('tabindex');
     Object.assign(c.style, { position: 'absolute', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', margin: 0, boxSizing: 'border-box', transform: 'none' });
-    g.append(c);
+    g.append(c); (g._src ||= []).push([el, c]);
   }
   document.body.append(g); return g;
 }
@@ -4320,7 +4320,10 @@ function navFxRun(from, to) {
   // jumps the scroll, and that transition re-laid out the whole page on every frame of the slide.
   document.documentElement.classList.add('navfx'); parts.push(() => document.documentElement.classList.remove('navfx'));
   const done = all => Promise.all(all).catch(() => {}).then(() => { if (navDone === finish) { navDone = null; finish(); } });
-  const ghost = z => { const g = navGhost(z); parts.push(() => g.remove());
+  // A transition dropped before the new page was drawn (it was still loading, and an in-page link like
+  // the skip link came first) hands the live nodes back, or the page stayed empty and the catalogue
+  // was drawn in its place (browser check, route-race, since 4 Dec).
+  const ghost = z => { const g = navGhost(z); parts.push(() => { for (const [el, c] of g._src || []) if (!el.childNodes.length && c.childNodes.length) el.append(...c.childNodes); g.remove(); });
     // the catalogue's own nodes now sit in the copy; keep them for the way back
     const m = open && [...g.children].find(c => c.id === 'main'); if (m) navKeep = { hash: from, sig: navSig(), nodes: [...m.childNodes], top: parseFloat(m.style.top),
       hero: [...g.children].find(c => c.id === 'masthero') || null };   // the front page's banner, for the pull-down underlay only (render rebuilds the real one)
