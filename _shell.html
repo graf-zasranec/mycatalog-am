@@ -141,6 +141,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 /* no blue/grey box flashing over a tapped card or button on phones (owner, 5 Dec); keyboard focus rings stay */
+:where(a,button,summary,label,input,select,textarea,[role=button],[tabindex],[data-cmp]){-webkit-tap-highlight-color:transparent}
 /* rem, not px: a reader who raises their browser's default text size gets a bigger UI.
    Structural values (borders, small gaps) stay in px on purpose. */
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui);font-size:1rem;line-height:1.6;
@@ -292,7 +293,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   transition:transform .18s cubic-bezier(.2,.7,.3,1),opacity .18s ease,
              background-color .18s ease,border-color .18s ease,color .18s ease}
 .ctabs .ctab:active,.fmore:active,.fapply button:active,.toggle:active{transform:scale(.97)}
-.pcard:hover{transform:translateY(-2px)}
+@media (hover:hover){.pcard:hover{transform:translateY(-2px)}}
 .js .pcard.leave{opacity:0;transform:scale(.96);transition:opacity .15s ease,transform .15s ease}
 .dl:hover{transform:translateY(-2px)}
 .fdrop .panel{transform-origin:top left;animation:pop .16s cubic-bezier(.2,.7,.3,1)}
@@ -713,9 +714,9 @@ a.bn-t:hover{transform:translateY(-2px)}
 /* Hover used to change a border and nothing else. Lifting the card and deepening its shadow
    says "this one is under your hand", and the script advances the colour crossfade at the same
    moment, so hovering a row reads as browsing rather than as pointing. */
-.pcard:hover{border-color:var(--line2);box-shadow:var(--shadow-m);transform:translateY(-3px)}
-/* a finger is not a pointer: on touch the lift would stick after the tap */
-@media (hover:none){.pcard:hover{transform:none;box-shadow:var(--shadow-s);border-color:var(--text)}}
+@media (hover:hover){.pcard:hover{border-color:var(--line2);box-shadow:var(--shadow-m);transform:translateY(-3px)}}
+/* a finger is not a pointer: hover styles are for mice only, so a tapped card keeps no lift, ring or
+   border on phones (owner 5 Dec, Brave on iPhone: a white frame stayed on the tapped card) */
 .pshot{position:relative;background:var(--shot);border-radius:var(--r-md);height:190px;display:block;padding:14px;overflow:hidden}
 @media (max-width:520px){.pshot{height:140px;padding:10px}}
 /* The card is 312x445 and its only link was the 22px title, so the photograph - the thing a
@@ -728,7 +729,7 @@ a.bn-t:hover{transform:translateY(-2px)}
 .fav svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;transition:transform .15s ease}
 /* already compared: the plus turns into the x that removes it */
 .fav[aria-pressed="true"] svg{transform:rotate(45deg)}
-.fav:hover svg{stroke:var(--brand)}
+@media (hover:hover){.fav:hover svg{stroke:var(--brand)}}
 .fav[aria-pressed="true"]{background:var(--brand);border-color:var(--brand)}
 .fav[aria-pressed="true"] svg{stroke:var(--brand-ink)}
 /* a card that cannot join the current comparison fades back rather than disappearing */
@@ -777,8 +778,8 @@ a.bn-t:hover{transform:translateY(-2px)}
 .pcard .go{position:relative;z-index:2;width:34px;height:34px;border-radius:50%;background:var(--surface2);
   display:grid;place-items:center;flex:none}
 .pcard .go svg{width:15px;height:15px;stroke:var(--brand);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.pcard:hover .go{background:var(--brand)}
-.pcard:hover .go svg{stroke:var(--brand-ink)}
+@media (hover:hover){.pcard:hover .go{background:var(--brand)}}
+@media (hover:hover){.pcard:hover .go svg{stroke:var(--brand-ink)}}
 .empty{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--muted)}
 .empty b,.empty .emptyh{display:block;color:var(--text);font-size:18px;font-weight:700;margin:0 0 6px;line-height:1.3}
 
@@ -1201,7 +1202,7 @@ a.store:hover .nm{color:var(--brand)}
 .cdot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c,var(--ink-36));
   box-shadow:0 0 0 1px var(--ink-30),0 0 0 2px var(--surface)}
 .cdot[aria-pressed="true"]::before{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--text)}
-.cdot:hover::before{transform:scale(1.15)}
+@media (hover:hover){.cdot:hover::before{transform:scale(1.15)}}
 .cdots .cmore{font:600 12px var(--mono);color:var(--muted);margin-top:2px}
 @media (pointer:coarse){.cdot{width:30px;height:30px}}
 /* a phone card's photo is 140px tall: the column grows up from the bottom, clear of the badge */
@@ -2011,7 +2012,7 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 /* card arrow looked disabled in dark (wine on near-black): light arrow, wine on hover */
 :root[data-theme=dark] .pcard .go svg{stroke:var(--text)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pcard .go svg{stroke:var(--text)}}
-:root[data-theme=dark] .pcard:hover .go svg{stroke:#fff}
+@media (hover:hover){:root[data-theme=dark] .pcard:hover .go svg{stroke:#fff}}
 
 /* UI review remainder (28 Nov) */
 .pp-at{color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
