@@ -58446,6 +58446,60 @@
     }
   },
   {
+    "id": "xiaomi-smart-band-10-ceramic",
+    "category": "watch",
+    "brand": "Xiaomi",
+    "name": "Smart Band 10 Ceramic Edition",
+    "aliases": [
+      "Xiaomi Smart Band 10 Ceramic Edition",
+      "Xiaomi Mi Band 10 Ceramic Edition",
+      "Xiaomi Band 10 Ceramic"
+    ],
+    "tier": "budget",
+    "released": "2025-06",
+    "priceAmd": 25000,
+    "priceAmdMax": 25000,
+    "popularity": 50,
+    "accent": "#F2F1EE",
+    "display": {
+      "type": "AMOLED",
+      "size": 1.72,
+      "resolution": "212x520"
+    },
+    "body": {
+      "ip": "5 ATM",
+      "weight": 23.05
+    },
+    "battery": {
+      "capacity": 233,
+      "life": "21 days"
+    },
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 25000
+      }
+    ],
+    "connectivity": {
+      "bluetooth": "5.4"
+    },
+    "colors": [
+      "Pearl White"
+    ],
+    "summaryEn": "The Smart Band 10 in a white ceramic frame with a ceramic clasp and fluororubber strap.",
+    "sources": [
+      "https://www.mi.com/global/product/xiaomi-smart-band-10/specs/"
+    ],
+    "specNA": {
+      "connectivity.gps": "Not published by Xiaomi",
+      "connectivity.lte": "Not published by Xiaomi"
+    },
+    "unsure": [
+      "popularity"
+    ]
+  },
+  {
     "id": "xiaomi-smart-band-7",
     "category": "watch",
     "brand": "Xiaomi",
@@ -105302,6 +105356,60 @@
         "ram": null,
         "storage": null,
         "priceAmd": 49000
+      }
+    ]
+  },
+  {
+    "id": "xiaomi-smart-band-10-pro-ceramic",
+    "category": "watch",
+    "brand": "Xiaomi",
+    "name": "Smart Band 10 Pro Ceramic Edition",
+    "aliases": [
+      "Xiaomi Smart Band 10 Pro Ceramic Edition",
+      "Xiaomi Mi Band 10 Pro Ceramic Edition",
+      "Xiaomi Band 10 Pro Ceramic"
+    ],
+    "tier": "budget",
+    "released": "2026-05",
+    "popularity": 45,
+    "accent": "#F2F1EE",
+    "display": {
+      "type": "AMOLED",
+      "size": 1.74,
+      "resolution": "480x336",
+      "refresh": 60,
+      "brightness": 2000
+    },
+    "battery": {
+      "capacity": 350,
+      "life": "Up to 21 days in light mode"
+    },
+    "body": {
+      "ip": "5 ATM",
+      "weight": 28.7
+    },
+    "connectivity": {
+      "bluetooth": "5.4",
+      "gps": "GPS, GLONASS, BeiDou, Galileo, QZSS"
+    },
+    "colors": [
+      "Pearl White"
+    ],
+    "summaryEn": "The Smart Band 10 Pro with its own GPS, in a white ceramic case on a fluororubber strap.",
+    "sources": [
+      "https://www.mi.com/global/product/xiaomi-smart-band-10-pro/specs/",
+      "https://www.mi.com/global/product/xiaomi-smart-band-10-pro/"
+    ],
+    "unsure": [
+      "popularity"
+    ],
+    "priceAmd": 48000,
+    "priceAmdMax": 48000,
+    "variants": [
+      {
+        "ram": null,
+        "storage": null,
+        "priceAmd": 48000
       }
     ]
   },

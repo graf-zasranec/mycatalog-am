@@ -406,7 +406,7 @@ function airpodsMaxId(text) {
 }
 // A shop's edition word that the matched product lacks means a different product: Zigzag's
 // "Kindle Paperwhite Kids ... Starfish" landed on the plain Paperwhite (owner, 28 Nov).
-const EDITION_WORDS = ['kids', 'signature', 'colorsoft', 'scribe', 'essentials'];
+const EDITION_WORDS = ['kids', 'signature', 'colorsoft', 'scribe', 'essentials', 'ceramic'];   // ceramic: SmartBox's Band 10 / 10 Pro Ceramic Edition sat on the plain bands (owner, 5 Dec)
 // Nothing prints a model code on every product (B186 Headphone (a), B175 CMF Headphone Pro, D398
 // CMF Watch Pro 2) and the shops copy it. RedStore titles the Headphone (a) "Nothing CMF Headphones
 // Pro Over-Ear Headphones B186", which read as the CMF Headphone Pro at twice its price (owner,
