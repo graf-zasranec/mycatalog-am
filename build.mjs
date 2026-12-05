@@ -991,7 +991,7 @@ const BUY = { hy: n => ` ${n} գնել Երևանում, gin Yerevan։`, ru: n =
 // and plus"): series short names (GTA, FIFA, CoD, RDR...), Roman numerals as digits, "+" said as "Plus",
 // Galaxy without the word, and on the Armenian and Russian pages the name as typed in their own letters
 // (այֆոն 17 պրո մաքս). They go into the page's description, its structured data (alternateName) and a
-// plain "also known as" line, so Google can match them; the app's search reads the same spellings.
+// folded "also known as" line (owner 5 Dec: "can this exist, but hide?"), so Google can match them; the app's search reads the same spellings.
 const ALT_SERIES = [[/^Grand Theft Auto\b/, 'GTA'], [/^Call of Duty:?/, 'CoD'], [/^Red Dead Redemption\b/, 'RDR'],
   [/^The Last of Us\b/, 'TLOU'], [/^Need for Speed:?/, 'NFS'], [/^Mortal Kombat\b/, 'MK'], [/^God of War\b/, 'GoW'],
   [/^Assassin['’]s Creed:?/, 'AC'], [/^Resident Evil\b/, 'RE'], [/^The Legend of Zelda:?/, 'Zelda'], [/^EA Sports FC\b/, 'FIFA'],
@@ -1407,7 +1407,7 @@ for (const lang of LANGS) {
     // The app redraws #main with #/ links, which Google does not follow, so every product page was a
     // dead end for the crawler (2026-10-18: product pages "Discovered - currently not indexed").
     // These plain links sit in the footer, outside what the app redraws.
-    const relLinks = `${alts.length ? `<p style="margin:0 0 12px;font-size:.85em;opacity:.75">${AKA[lang]}: ${esc(alts.join(' · '))}</p>` : ''}<span class="ft-links">${catUrl ? `<a href="/${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a>` : ''}${near.length ? `<span>${simLabel}:</span>${near.map(q => `<a href="/${pre}p/${q.id}/">${esc(nameOf(q))}</a>`).join('')}` : ''}</span>`;
+    const relLinks = `${alts.length ? `<details style="margin:0 0 12px;font-size:.85em;opacity:.75"><summary style="cursor:pointer;width:max-content">${AKA[lang]}</summary><p style="margin:6px 0 0">${esc(alts.join(' · '))}</p></details>` : ''}<span class="ft-links">${catUrl ? `<a href="/${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a>` : ''}${near.length ? `<span>${simLabel}:</span>${near.map(q => `<a href="/${pre}p/${q.id}/">${esc(nameOf(q))}</a>`).join('')}` : ''}</span>`;
     const ld = [
       { '@context': 'https://schema.org', '@type': 'Product', name: n, ...(alts.length ? { alternateName: alts } : {}), brand: { '@type': 'Brand', name: p.brand },
         category: cat, ...(hero ? { image: SITE + hero } : {}), description: DESC(p, lang), url, offers: offerOf(p) },
