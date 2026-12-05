@@ -4334,6 +4334,10 @@ function navFxRun(from, to) {
   // where it is now over what is left, under a scrim already part-faded.
   const off = navFling ? Math.min(innerHeight, Math.max(0, new DOMMatrix(getComputedStyle(main).transform).m42)) : 0, left = 1 - off / innerHeight;
   const g = ghost(60), html = document.documentElement, dark = html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  // after a swipe the product already sits low: the copy's own page-coloured box (from the top of the
+  // screen) hid the page above it while it fell - a blank band under the banner (owner 5 Dec, iPhone).
+  // The product carries its own background (.navin), so the box needs none.
+  if (off) g.style.background = 'none';
   const ms = navFling ? Math.min(320, Math.max(90, Math.round((innerHeight - off) / navV))) : 320;   // at the finger's speed
   return () => { navDone = finish;
     done([scrim(59, (dark ? .3 : .45) * left, 0, ms),
