@@ -1899,6 +1899,8 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 /* product open/back motion (navFx in _app.js, owner 5 Dec): a fixed copy of the old view and a scrim */
 .navghost{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:var(--bg);contain:layout paint}
 .navscrim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
+html.navfx,html.navfx *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+@media (hover:none) and (pointer:coarse){.pname .pn{-webkit-user-select:auto;user-select:auto}}
 html.navfx .topnav,html.navfx .topnav *{transition:none!important}
 /* a product opened before its details downloaded: name and photo first, the rest fades in */
 #main.pdp-wait .product-page .pside,#main.pdp-wait .product-page>.pstage~*{visibility:hidden}

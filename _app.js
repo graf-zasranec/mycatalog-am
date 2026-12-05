@@ -4410,7 +4410,10 @@ function navHold(on) {
       if (Math.abs(ddy) < 8 && Math.abs(ddx) < 8) return;
       on = ddy > 0 && ddy > Math.abs(ddx) * 1.2 && scrollY <= 0; if (!on) return;
       y0 = t.clientY; main().style.willChange = 'transform';   // its own layer: the drag moves it, never repaints it
+      getSelection()?.removeAllRanges();   // a touch on the name selected it: a blue box on iPhone (owner 5 Dec)
       navUnderShow(main()); navHold(true);
+      // a page opened from Google has no catalogue yet: fetch it now and put it behind as soon as it lands
+      if (!navUnder && !catalogueReady()) ensureCatalogue().then(() => { if (on === true && !navUnder) navUnderShow(main()); }).catch(() => {});
     }
     e.preventDefault();
     dy = Math.max(0, t.clientY - y0);
@@ -4439,6 +4442,11 @@ function navHold(on) {
   };
   document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
 })();
+// A product page opened from Google or a link loads without the catalogue, so going back - by the
+// button or a swipe down - stopped on "Loading" (owner 5 Dec). Once the page has settled, fetch it quietly.
+{ const warm = () => setTimeout(() => { if (!catalogueReady() && (/^#\/p\//.test(location.hash) || /^\/(?:ru\/|en\/)?p\//.test(location.pathname)))
+  (typeof requestIdleCallback === 'function' ? requestIdleCallback : f => f())(() => ensureCatalogue().catch(() => {})); }, 2500);
+  if (document.readyState === 'complete') warm(); else if (typeof addEventListener === 'function') addEventListener('load', warm, { once: true }); }   // this script may arrive after load
 // A card opens its product on the colour the card was showing (owner 4 Dec 2026).
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.pcard a[href^="#/p/"], .pcard a[data-route^="#/p/"]');
   const img = a && a.closest('.pcard').querySelector('.pimg');
