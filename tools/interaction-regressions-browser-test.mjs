@@ -46,7 +46,8 @@ try{for(const width of [390,1440])for(const lang of ['en','ru','hy'])for(const s
   const q=p.locator('#q');await q.fill('honor x8d');await p.locator('#sugg').waitFor({state:'visible'});await q.press('ArrowDown');
   const active=await q.getAttribute('aria-activedescendant');assert.ok(active,'ArrowDown activates a suggestion');
   assert.equal(await p.locator('#'+active).getAttribute('aria-selected'),'true');
-  await q.press('Enter');await p.waitForURL(/#\/p\/honor-x8d$/);await p.waitForSelector('#hpShot');checks+=3;
+  await q.press('Enter');await p.waitForURL(/#\/p\/honor-x8d(\?[^#]*)?$/);   // the address may carry the chosen colour/memory (share links, 5 Dec)
+  await p.waitForSelector('#hpShot');checks+=3;
   if(width<801){await p.evaluate(()=>{location.hash='#/'});await p.waitForTimeout(150);if(await p.locator('#msrchBtn').isVisible()&&!(await q.isVisible()))await p.locator('#msrchBtn').click();await q.waitFor({state:'visible'});}
   await q.fill('iphone');await p.locator('#sugg').waitFor({state:'visible'});await q.press('ArrowUp');assert.ok(await q.getAttribute('aria-activedescendant'));
   await q.press('Escape');assert.equal(await q.getAttribute('aria-expanded'),'false');assert.equal(await q.getAttribute('aria-activedescendant'),null);checks+=3;assert.equal(await q.inputValue(),'iphone','Escape dismisses suggestions without erasing the query');checks++;
