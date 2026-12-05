@@ -1899,6 +1899,9 @@ h1,h2,h3,h4{min-width:0;overflow-wrap:break-word}
 /* product open/back motion (navFx in _app.js, owner 5 Dec): a fixed copy of the old view and a scrim */
 .navghost{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:var(--bg);contain:layout paint}
 .navscrim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
+html.navfx .topnav,html.navfx .topnav *{transition:none!important}
+/* a product opened before its details downloaded: name and photo first, the rest fades in */
+#main.pdp-wait .product-page .pside,#main.pdp-wait .product-page>.pstage~*{visibility:hidden}
 #main.navin{position:relative;z-index:32;background:var(--bg);will-change:transform}
 /* home deal tile swap */
 .bx-grid{position:relative}

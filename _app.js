@@ -3608,11 +3608,25 @@ function render(keepScroll) {
   const routeProduct = routeMatch && byId(routeMatch[1]);
   const routeDetails = h === '/compare' ? st.cmp.map(byId).filter(Boolean) : routeProduct ? [routeProduct] : [];
   const pendingDetails = routeDetails.filter(p => !detailReady(p));
+  main.classList.remove('pdp-wait');
   if(pendingDetails.length) {
-    document.documentElement.classList.add('route-pending');
-    main.dataset.loading=({hy:'Բեռնվում է…',ru:'Загрузка…',en:'Loading…'})[st.lang];
-    Promise.all(pendingDetails.map(ensureDetail)).then(()=>{if(location.hash.replace(/^#/,'')===h)render(keepScroll)}).catch(()=>{
-      if(location.hash.replace(/^#/,'')!==h)return;
+    // Opening a product from inside the site: its page slides up at once with the name and photo
+    // while the details download, and the rest fades in when they land (owner 5 Dec: the open
+    // "lugged" - a frozen list, then a Loading page, then the slide). A deep link still says Loading.
+    const oc=openColor, oldShot=()=>$('#hpShot');
+    let quick=!!(m&&routeProduct&&painted&&pendingDetails.length===1);
+    if(quick)try{main.innerHTML=detailView(routeProduct);main.classList.add('pdp-wait');$('#masthero').hidden=true;
+      document.documentElement.classList.remove('route-pending');document.title=fullName(routeProduct)+' | Better.am';window.scrollTo(0,0);}catch(e){quick=false;}
+    if(!quick){document.documentElement.classList.add('route-pending');
+      main.dataset.loading=({hy:'Բեռնվում է…',ru:'Загрузка…',en:'Loading…'})[st.lang];}
+    Promise.all(pendingDetails.map(ensureDetail)).then(()=>{if(location.hash.replace(/^#/,'')!==h)return;
+      if(!quick){render(keepScroll);return;}
+      const bg=oldShot()?.style.background;SEL={id:null};openColor=oc;render(true);
+      // the first page's photo may still be the card's stand-in; the new copy keeps it until the big one loads
+      const hi=oldShot();if(bg&&hi&&!(hi.complete&&hi.naturalWidth)){hi.style.background=bg;hi.addEventListener('load',()=>{hi.style.background='';},{once:true});}
+      for(const el of main.querySelectorAll('.product-page .pside,.product-page>.pstage~*'))el.animate([{opacity:0},{opacity:1}],{duration:240,easing:'cubic-bezier(.2,0,0,1)'});
+    }).catch(()=>{
+      if(location.hash.replace(/^#/,'')!==h)return;main.classList.remove('pdp-wait');
       document.documentElement.classList.remove('route-pending');
       main.innerHTML=`<div class="shell empty"><h1>${esc(({hy:'Տվյալները չբեռնվեցին',ru:'Не удалось загрузить данные',en:'Could not load product data'})[st.lang])}</h1><button class="btn" data-detail-retry>${esc(({hy:'Կրկին փորձել',ru:'Повторить',en:'Retry'})[st.lang])}</button></div>`;
     });
@@ -4209,6 +4223,9 @@ function navFxRun(from, to) {
   const main = $('#main'), parts = [];
   const finish = () => { for (const f of parts.splice(0)) f(); main.classList.remove('navin'); main.getAnimations().forEach(a => a.cancel()); };
   navLast = finish;
+  // The header shrinks/grows with a transition when the page scrolls (body.scrolled). The route change
+  // jumps the scroll, and that transition re-laid out the whole page on every frame of the slide.
+  document.documentElement.classList.add('navfx'); parts.push(() => document.documentElement.classList.remove('navfx'));
   const done = all => Promise.all(all).catch(() => {}).then(() => { if (navDone === finish) { navDone = null; finish(); } });
   const ghost = z => { const g = navGhost(z); parts.push(() => g.remove()); return g; };
   const scrim = (z, a, b, ms) => { const s = document.createElement('div'); s.className = 'navscrim'; s.style.zIndex = z; document.body.append(s); parts.push(() => s.remove());
@@ -4233,21 +4250,21 @@ function navFxRun(from, to) {
       done([g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: soft, fill: 'forwards' }).finished,
         main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 460, delay: 60, easing: soft, fill: 'backwards' }).finished]); };
   }
-  if (open) {                    // C up: ~380 ms, the catalogue stays put underneath
+  if (open) {                    // C up: ~480 ms (380 until owner 5 Dec: "make lil slower"), the catalogue stays put underneath
     ghost(30);
     return () => { navDone = finish; main.classList.add('navin'); standIn();
       // dark pages need less dimming, or the catalogue behind the sheet reads as black
       const html = document.documentElement, dark = html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
       const d = Math.max(200, innerHeight - main.getBoundingClientRect().top);
-      done([scrim(31, 0, dark ? .3 : .45, 380), main.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.32,.72,0,1)' }).finished]); };
+      done([scrim(31, 0, dark ? .3 : .45, 480), main.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.32,.72,0,1)' }).finished]); };
   }
-  // C down: ~260 ms, eases in. After a swipe-down the page is already moving: it carries on at speed
+  // C down: ~320 ms, eases in. After a swipe-down the page is already moving: it carries on at speed
   // from where the finger let go, under a scrim already part-faded.
   const g = ghost(60), html = document.documentElement, dark = html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
   const flung = navFling;
   return () => { navDone = finish;
-    done([scrim(59, (dark ? .3 : .45) * (1 - Math.min(1, flung / innerHeight)), 0, 260),
-      g.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: flung ? 220 : 260, easing: flung ? 'cubic-bezier(.3,.5,.6,1)' : 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished]); };
+    done([scrim(59, (dark ? .3 : .45) * (1 - Math.min(1, flung / innerHeight)), 0, flung ? 260 : 320),
+      g.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: flung ? 260 : 320, easing: flung ? 'cubic-bezier(.3,.5,.6,1)' : 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished]); };
 }
 // Phones: on a product page scrolled to the very top, pulling down drops it back to the list it was
 // opened from (owner 5 Dec: "swipe down gesture to return, but only when on top"). Holding the pull
