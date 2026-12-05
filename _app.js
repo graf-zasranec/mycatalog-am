@@ -3722,7 +3722,9 @@ function render(keepScroll) {
   if (!initialHome) mh.innerHTML = home ? mastHero() : '';
   if (home) requestAnimationFrame(dealEdges);
   bxScheduleRotation(home);
-  if (restoreY !== null) window.scrollTo(0, restoreY);
+  // the header is shorter once scrolled; give it that height first, or the list landed ~10 px off where
+  // it was left and moved again when the scroll event caught up (owner 5 Dec: "it still bumps")
+  if (restoreY !== null) { document.body.classList.toggle('scrolled', restoreY > 90); window.scrollTo(0, restoreY); }
   paintHist();
   canonicalLinks();
   moneyFx();
@@ -4197,6 +4199,7 @@ window.addEventListener('hashchange', e => {
   const fx = navFx(from, to); navFling = 0;
   const mn = $('#main'); mn.style.transform = mn.style.willChange = ''; mn.getAnimations().forEach(a => a.cancel());   // a swipe-down left the page moving; the ghost copy carries it on from there
   render(false);
+  if (navUnder) { navUnder.g.remove(); navUnder = null; mn.classList.remove('navin'); }   // render took the list back out of it
   fx?.();
 });
 // Opening a product and going back (owner picked these in the animation lab, 4-5 Dec 2026).
@@ -4249,7 +4252,7 @@ function navFxRun(from, to) {
   const done = all => Promise.all(all).catch(() => {}).then(() => { if (navDone === finish) { navDone = null; finish(); } });
   const ghost = z => { const g = navGhost(z); parts.push(() => g.remove());
     // the catalogue's own nodes now sit in the copy; keep them for the way back
-    const m = open && [...g.children].find(c => c.id === 'main'); if (m) navKeep = { hash: from, sig: navSig(), nodes: [...m.childNodes] };
+    const m = open && [...g.children].find(c => c.id === 'main'); if (m) navKeep = { hash: from, sig: navSig(), nodes: [...m.childNodes], top: parseFloat(m.style.top) };
     return g; };
   const scrim = (z, a, b, ms) => { const s = document.createElement('div'); s.className = 'navscrim'; s.style.zIndex = z; document.body.append(s); parts.push(() => s.remove());
     return s.animate([{ opacity: a }, { opacity: b }], { duration: ms, easing: b ? 'cubic-bezier(.2,0,0,1)' : 'cubic-bezier(.4,0,1,1)', fill: 'both' }).finished; };
@@ -4293,7 +4296,23 @@ function navFxRun(from, to) {
 // Phones: on a product page scrolled to the very top, pulling down drops it back to the list it was
 // opened from (owner 5 Dec: "swipe down gesture to return, but only when on top"). Holding the pull
 // also keeps the browser's own pull-to-refresh from reloading the page under it.
-let pdpFrom = null, navFling = 0, navV = 1.6;
+let pdpFrom = null, navFling = 0, navV = 1.6, navUnder = null;
+// While the page is pulled down, the list it came from shows behind it, dimmed, where you left it -
+// the same nodes the way back puts in place (navKeep), so letting go simply uncovers them
+// (owner 5 Dec: the pull showed an empty dark gap). Not on the front page: its hero is not kept.
+function navUnderShow(m) {
+  const k = navKeep; if (!k || k.hash === '/' || k.hash !== pdpFrom?.hash) return;
+  const html = document.documentElement, dark = html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  const g = document.createElement('div'); g.className = 'navghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true; g.style.zIndex = 31;
+  const c = m.cloneNode(false); c.removeAttribute('tabindex'); c.classList.remove('navin', 'pdp-wait'); c.style.cssText = '';
+  Object.assign(c.style, { position: 'absolute', left: 0, top: k.top + 'px', width: '100%', margin: 0, boxSizing: 'border-box' });
+  c.append(...k.nodes);
+  const sc = document.createElement('div'); sc.className = 'navscrim'; sc.style.cssText = `position:absolute;inset:0;opacity:${dark ? .3 : .45}`;
+  g.append(c, sc); document.body.append(g); m.classList.add('navin');
+  navUnder = { g, sc, a: dark ? .3 : .45 };
+}
+function navUnderDrop() { if (!navUnder) return; navUnder.g.remove(); navUnder = null; $('#main').classList.remove('navin'); }
+
 (() => {
   const touch = matchMedia('(hover:none) and (pointer:coarse)'), main = () => $('#main');
   let on = false, y0 = 0, x0 = 0, dy = 0, py = 0, pt = 0, v = 0;
@@ -4311,11 +4330,13 @@ let pdpFrom = null, navFling = 0, navV = 1.6;
       if (Math.abs(ddy) < 8 && Math.abs(ddx) < 8) return;
       on = ddy > 0 && ddy > Math.abs(ddx) * 1.2 && scrollY <= 0; if (!on) return;
       y0 = t.clientY; main().style.willChange = 'transform';   // its own layer: the drag moves it, never repaints it
+      navUnderShow(main());
     }
     e.preventDefault();
     dy = Math.max(0, t.clientY - y0);
     if (e.timeStamp > pt) { v = (t.clientY - py) / (e.timeStamp - pt); py = t.clientY; pt = e.timeStamp; }
     main().style.transform = dy ? `translateY(${dy}px)` : '';
+    if (navUnder) navUnder.sc.style.opacity = navUnder.a * (1 - Math.min(1, dy / innerHeight));
   }, { passive: false });
   const end = () => {
     if (!on) { on = false; return; } on = false;
@@ -4327,13 +4348,14 @@ let pdpFrom = null, navFling = 0, navV = 1.6;
       const sp = navV = Math.max(1.6, v), to = innerHeight;
       m.style.transform = '';
       const a = m.animate([{ transform: `translateY(${dy}px)` }, { transform: `translateY(${to}px)` }], { duration: Math.max(120, (to - dy) / sp), easing: 'linear', fill: 'forwards' });
-      const at = location.hash; setTimeout(() => { if (location.hash === at) { a.cancel(); m.style.willChange = ''; navFling = 0; } }, 1500);   // the way back never came
+      if (navUnder) navUnder.sc.animate([{ opacity: navUnder.sc.style.opacity }, { opacity: 0 }], { duration: Math.max(120, (to - dy) / sp), fill: 'forwards' });
+      const at = location.hash; setTimeout(() => { if (location.hash === at) { a.cancel(); m.style.willChange = ''; navFling = 0; navUnderDrop(); } }, 1500);   // the way back never came
       if (pdpFrom && history.length === pdpFrom.len) history.back(); else location.hash = '#' + (pdpFrom?.hash || '/');
       return;
     }
     m.style.transform = '';
-    if (dy) m.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished.then(() => { m.style.willChange = ''; }, () => {});
-    else m.style.willChange = '';
+    if (dy) m.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished.then(() => { m.style.willChange = ''; navUnderDrop(); }, () => {});
+    else { m.style.willChange = ''; navUnderDrop(); }
   };
   document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
 })();
