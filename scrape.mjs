@@ -3919,7 +3919,7 @@ for (const k of names) shops[k] = { name: SHOPS[k].name, site: SHOPS[k].site, no
 // Without an entry here the offer row would print the raw key - "miarmenia" rather than "Mi Armenia".
 const HAND = {
   miarmenia: { name: 'Mi Armenia', site: 'https://miarmenia.am', note: 'Xiaomi brand store' },
-  mtech: { name: 'MTech', site: 'https://www.mtech.am/en_us', note: 'electronics retailer' },
+  // mtech removed from better.am (owner, 5 Dec 2026)
   zigzag: { name: 'Zigzag', site: 'https://www.zigzag.am', note: 'electronics retailer' },
   // Viva's own shop, added 2026-09-20 from an export the owner took that day. Its robots.txt is
   // "Allow: /" with a sitemap and its product pages carry ld+json prices, so this is a shop that
