@@ -823,12 +823,25 @@ const screensWords = p => { const z = !SCREEN_CATS.has(p.category) ? [] : [...ne
   return (z.length ? ' ' + z.map(v => `${v} ${v}"`).join(' ') : '') + (p.category === 'tv' ? ' tv телевизор հեռուստացույց' : p.category === 'monitor' ? ' monitor монитор մոնիտոր' : ''); };
 const SCREEN_CATS = new Set(['tv', 'monitor', 'tablet', 'laptop']);
 const screenNums = p => !SCREEN_CATS.has(p.category) ? '' : ' ' + [...new Set([p.display?.size, ...(p.variants || []).map(v => v.size)].filter(v => v != null))].join(' ');   // a number typed may be a screen size the product comes in
+// Games are asked for by short names and plain numbers: "gta 6" for Grand Theft Auto VI, cod, rdr 2,
+// tlou, pokemon, spiderman (owner 5 Dec: "why games are unsearchable - gta"). A game gets the initials
+// of its title, its Roman numerals as digits, and its name without accents or punctuation; a console
+// bundle ("PS5 Pro + GTA VI") gets the digits.
+const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
+const gameWords = p => {
+  const game = p.category === 'game'; if (!game && p.category !== 'console') return '';
+  const n = String(p.name || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), ws = n.match(/[\p{L}\d]+/gu) || [];
+  const nums = ws.filter(w => ROMAN[w] && (game || w.length > 1)).map(w => ROMAN[w]);
+  if (!game) return nums.length ? ' ' + nums.join(' ') : '';
+  const lead = []; for (const w of n.split(':')[0].replace(/'s\b/g, '').match(/[\p{L}\d]+/gu) || []) { if (lead.length && (/^\d/.test(w) || ROMAN[w] || w === 'part')) break; lead.push(w[0]); }
+  return ' ' + [lead.length > 1 ? lead.join('') : '', ...nums, ws.join(''), ws.join(' ')].join(' ');
+};
 const hay = p => { let h = HAY.get(p);
   // The brand also goes in squashed ("De'Longhi" -> delonghi: nobody types the apostrophe) and the
   // product type in words, so "air fryer" or "nespresso" find the machines (owner, 2026-11-11).
   // only home appliances: a graphics tablet's "pen tablet" type must not answer a search for tablets
   const type = p.appliance?.type && /^(coffee|kitchen|vacuum|largeappliance|climate|haircare|grooming|appliance|purifier)$/.test(p.category) ? ' ' + p.appliance.type.replace(/_/g, ' ') + (p.appliance.type === 'capsule_coffee' ? ' nespresso' : '') : '';
-  if (h === undefined) HAY.set(p, h = (p.brand + ' ' + String(p.brand).replace(/[^\p{L}\d]+/gu, '') + ' ' + fullName(p) + ' ' + (p.chipset?.name || '') + (p.category === 'laptop' ? ' laptop' : p.category === 'tablet' ? ' tablet' : '') + type + screensWords(p)).toLowerCase());
+  if (h === undefined) HAY.set(p, h = (p.brand + ' ' + String(p.brand).replace(/[^\p{L}\d]+/gu, '') + ' ' + fullName(p) + ' ' + (p.chipset?.name || '') + (p.category === 'laptop' ? ' laptop' : p.category === 'tablet' ? ' tablet' : '') + type + screensWords(p) + gameWords(p)).toLowerCase());
   return h; };
 const SEARCH_CACHE = new Map();
 // Local brand names are aliases of the same query, never of a model number.
@@ -845,7 +858,7 @@ const SEARCH_ALIASES = new Map([
   ['айпад','ipad'],['այպադ','ipad'],['макбук','macbook'],['մակբուք','macbook'],['эйрподс','airpods'],['էյրփոդս','airpods'],['эирподс','airpods'],
   ['сяоми','xiaomi'],['ксиоми','xiaomi'],['ксяоми','xiaomi'],['շաոմի','xiaomi'],['քսիաոմի','xiaomi'],['пиксель','pixel'],['պիքսել','pixel'],
   ['галакси','galaxy'],['գալաքսի','galaxy'],['плейстейшн','playstation'],['փլեյսթեյշն','playstation'],['дайсон','dyson'],['դայսոն','dyson'],
-  ['сони','sony'],['սոնի','sony'],['леново','lenovo'],['լենովո','lenovo'],['асус','asus'],['ասուս','asus']
+  ['сони','sony'],['fifa','fc'],['սոնի','sony'],['леново','lenovo'],['լենովո','lenovo'],['асус','asus'],['ասուս','asus']
 ]);
 const canonicalSearch = q => String(q || '').normalize('NFKC').toLowerCase().slice(0,120).replace(/[\p{L}]+/gu, word => {
   if (SEARCH_ALIASES.has(word)) return SEARCH_ALIASES.get(word);
@@ -878,7 +891,7 @@ function searchMatches(q) {
     .map(match => new RegExp(searchWords(match[0]).join('[\\s._-]*'), 'u'));
   const exactWord = (w, text, tokens) => /^\d+$/.test(w) ? tokens.includes(w) : text.includes(w);
   for (const p of pool) {
-    const text = hay(p), modelTokens = searchWords(fullName(p) + screenNums(p));
+    const text = hay(p), modelTokens = searchWords(fullName(p) + screenNums(p) + gameWords(p));
     if (!codes.every(pattern => pattern.test(text))) continue;
     if (words.every(w => exactWord(w, text, modelTokens))) hits.set(p.id, 0);
   }
@@ -886,7 +899,7 @@ function searchMatches(q) {
   if (!hits.size && words.length && words.length <= 8) {
     fuzzy = true;
     for (const p of pool) {
-      const text = hay(p), tokens = searchWords(text), modelTokens = searchWords(fullName(p) + screenNums(p)); let score = 0;
+      const text = hay(p), tokens = searchWords(text), modelTokens = searchWords(fullName(p) + screenNums(p) + gameWords(p)); let score = 0;
       if (!codes.every(pattern => pattern.test(text))) continue;
       for (const w of words) {
         if (exactWord(w, text, modelTokens)) continue;
@@ -3680,7 +3693,11 @@ function render(keepScroll) {
     window.scrollTo(0, keepScroll ? window.scrollY : 0);
   }
   else {
-    if (!initialHome) { main.innerHTML = catalogView(); refresh(); }
+    // Back from a product: the catalogue it was opened from is put back as it was, not rebuilt -
+    // rebuilding froze the page ~80 ms before the product could start dropping (owner 5 Dec).
+    const k = navKeep; navKeep = null;
+    if (k && k.hash === h && k.sig === navSig()) main.replaceChildren(...k.nodes);
+    else if (!initialHome) { main.innerHTML = catalogView(); refresh(); }
     // the section row scrolls sideways; the one you are in may sit past the edge or under "More"
     const on = $('.ctabs .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 14;
     document.title = (h === '/deals' ? (DEALS_L[st.lang] || DEALS_L.en) : st.cat ? ((X[st.lang].cats || {})[st.cat] || st.cat) :
@@ -4178,7 +4195,7 @@ window.addEventListener('hashchange', e => {
   // Owner 5 Dec: the animation lab's picks go live instead - see navFx below.
   if (NAV_LIST(from) && /^\/p\//.test(to)) pdpFrom = { hash: from, len: history.length };
   const fx = navFx(from, to); navFling = 0;
-  $('#main').style.transform = '';   // a swipe-down left the page where the finger let go; the ghost copy carries it now
+  const mn = $('#main'); mn.style.transform = mn.style.willChange = ''; mn.getAnimations().forEach(a => a.cancel());   // a swipe-down left the page moving; the ghost copy carries it on from there
   render(false);
   fx?.();
 });
@@ -4188,7 +4205,9 @@ window.addEventListener('hashchange', e => {
 // pc" after the photo flight was removed); under Reduce Motion both get a calm crossfade.
 // render() rebuilds #main, so the old view is kept for the motion as a sharp DOM copy fixed in
 // place (.navghost, inert, appended last so getElementById still finds the live page first).
-let navDone = null;
+let navDone = null, navKeep = null;
+// what the catalogue's cards are built from: if any of it changed while a product was open, rebuild
+const navSig = () => JSON.stringify([st, catalogueReady(), lazyDone, DATA.length, location.search]);
 const NAV_LIST = h => remembers(h) || ['/deals', '/search', '/catalog'].includes(h) || h.startsWith('/gifts');
 function navGhost(z) {
   const g = document.createElement('div'); g.className = 'navghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true; g.style.zIndex = z;
@@ -4228,7 +4247,10 @@ function navFxRun(from, to) {
   // jumps the scroll, and that transition re-laid out the whole page on every frame of the slide.
   document.documentElement.classList.add('navfx'); parts.push(() => document.documentElement.classList.remove('navfx'));
   const done = all => Promise.all(all).catch(() => {}).then(() => { if (navDone === finish) { navDone = null; finish(); } });
-  const ghost = z => { const g = navGhost(z); parts.push(() => g.remove()); return g; };
+  const ghost = z => { const g = navGhost(z); parts.push(() => g.remove());
+    // the catalogue's own nodes now sit in the copy; keep them for the way back
+    const m = open && [...g.children].find(c => c.id === 'main'); if (m) navKeep = { hash: from, sig: navSig(), nodes: [...m.childNodes] };
+    return g; };
   const scrim = (z, a, b, ms) => { const s = document.createElement('div'); s.className = 'navscrim'; s.style.zIndex = z; document.body.append(s); parts.push(() => s.remove());
     return s.animate([{ opacity: a }, { opacity: b }], { duration: ms, easing: b ? 'cubic-bezier(.2,0,0,1)' : 'cubic-bezier(.4,0,1,1)', fill: 'both' }).finished; };
   // First open of a product: its big photo is not downloaded yet, and the sheet slid up with an
@@ -4259,18 +4281,19 @@ function navFxRun(from, to) {
       const d = Math.max(200, innerHeight - main.getBoundingClientRect().top);
       done([scrim(31, 0, dark ? .3 : .45, 480), main.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.32,.72,0,1)' }).finished]); };
   }
-  // C down: ~320 ms, eases in. After a swipe-down the page is already moving: it carries on at speed
-  // from where the finger let go, under a scrim already part-faded.
+  // C down: ~320 ms, eases in. After a swipe-down the page is already mid-fling: it carries on from
+  // where it is now over what is left, under a scrim already part-faded.
+  const off = navFling ? Math.min(innerHeight, Math.max(0, new DOMMatrix(getComputedStyle(main).transform).m42)) : 0, left = 1 - off / innerHeight;
   const g = ghost(60), html = document.documentElement, dark = html.dataset.theme ? html.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
-  const flung = navFling;
+  const ms = navFling ? Math.min(320, Math.max(90, Math.round((innerHeight - off) / navV))) : 320;   // at the finger's speed
   return () => { navDone = finish;
-    done([scrim(59, (dark ? .3 : .45) * (1 - Math.min(1, flung / innerHeight)), 0, flung ? 260 : 320),
-      g.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: flung ? 260 : 320, easing: flung ? 'cubic-bezier(.3,.5,.6,1)' : 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished]); };
+    done([scrim(59, (dark ? .3 : .45) * left, 0, ms),
+      g.animate([{ transform: 'none' }, { transform: `translateY(${innerHeight - off}px)` }], { duration: ms, easing: off ? 'linear' : 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished]); };
 }
 // Phones: on a product page scrolled to the very top, pulling down drops it back to the list it was
 // opened from (owner 5 Dec: "swipe down gesture to return, but only when on top"). Holding the pull
 // also keeps the browser's own pull-to-refresh from reloading the page under it.
-let pdpFrom = null, navFling = 0;
+let pdpFrom = null, navFling = 0, navV = 1.6;
 (() => {
   const touch = matchMedia('(hover:none) and (pointer:coarse)'), main = () => $('#main');
   let on = false, y0 = 0, x0 = 0, dy = 0, py = 0, pt = 0, v = 0;
@@ -4287,7 +4310,7 @@ let pdpFrom = null, navFling = 0;
       const ddy = t.clientY - y0, ddx = t.clientX - x0;
       if (Math.abs(ddy) < 8 && Math.abs(ddx) < 8) return;
       on = ddy > 0 && ddy > Math.abs(ddx) * 1.2 && scrollY <= 0; if (!on) return;
-      y0 = t.clientY;
+      y0 = t.clientY; main().style.willChange = 'transform';   // its own layer: the drag moves it, never repaints it
     }
     e.preventDefault();
     dy = Math.max(0, t.clientY - y0);
@@ -4299,11 +4322,18 @@ let pdpFrom = null, navFling = 0;
     const m = main();
     if (dy > Math.min(140, innerHeight * .18) || (dy > 40 && v > .45)) {
       navFling = dy;
+      // keep it moving at the finger's speed at once: going back takes a moment to arrive, and the page
+      // used to stop dead where the finger let go until it did (owner 5 Dec: "much more smoother")
+      const sp = navV = Math.max(1.6, v), to = innerHeight;
+      m.style.transform = '';
+      const a = m.animate([{ transform: `translateY(${dy}px)` }, { transform: `translateY(${to}px)` }], { duration: Math.max(120, (to - dy) / sp), easing: 'linear', fill: 'forwards' });
+      const at = location.hash; setTimeout(() => { if (location.hash === at) { a.cancel(); m.style.willChange = ''; navFling = 0; } }, 1500);   // the way back never came
       if (pdpFrom && history.length === pdpFrom.len) history.back(); else location.hash = '#' + (pdpFrom?.hash || '/');
       return;
     }
     m.style.transform = '';
-    if (dy) m.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,0,0,1)' });
+    if (dy) m.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished.then(() => { m.style.willChange = ''; }, () => {});
+    else m.style.willChange = '';
   };
   document.addEventListener('touchend', end); document.addEventListener('touchcancel', end);
 })();
