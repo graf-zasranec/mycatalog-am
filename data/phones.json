@@ -106030,6 +106030,70 @@
     ]
   },
   {
+    "id": "microsoft-surface-laptop-8-13",
+    "category": "laptop",
+    "brand": "Microsoft",
+    "name": "Surface Laptop 8 13.8\"",
+    "aliases": [
+      "Microsoft Surface Laptop 8 13.8",
+      "Surface Laptop 8 13.8",
+      "Surface Laptop (8th Edition) 13.8",
+      "Microsoft Surface Laptop 13.8"
+    ],
+    "tier": "upper-mid",
+    "released": "2026",
+    "popularity": 40,
+    "accent": "#3C4652",
+    "display": {
+      "size": 13.8,
+      "type": "PixelSense Flow",
+      "resolution": "2304x1536",
+      "refresh": 120,
+      "touch": true
+    },
+    "chipset": {
+      "name": "Snapdragon X2 Plus / X2 Elite"
+    },
+    "graphics": {
+      "name": "Qualcomm Adreno",
+      "type": "integrated"
+    },
+    "battery": {
+      "life": "20 h"
+    },
+    "os": "Windows 11",
+    "connectivity": {
+      "wifi": "Wi-Fi 7"
+    },
+    "colors": [
+      "Black",
+      "Dune",
+      "Jade",
+      "Platinum"
+    ],
+    "summaryEn": "Microsoft's 13.8-inch Arm laptop on the Snapdragon X2 series, with a 120 Hz touchscreen.",
+    "sources": [
+      "https://www.microsoft.com/en-us/surface/devices/surface-laptop",
+      "https://www.yerevanmobile.am/en/microsoft-surface-laptop-8.html"
+    ],
+    "unsure": [
+      "popularity",
+      "chipset"
+    ],
+    "priceAmd": 799000,
+    "priceAmdMax": 799000,
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 799000
+      }
+    ],
+    "body": {
+      "weight": 1342
+    }
+  },
+  {
     "id": "microsoft-surface-laptop-8-15",
     "category": "laptop",
     "brand": "Microsoft",

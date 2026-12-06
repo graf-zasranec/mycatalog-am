@@ -1578,10 +1578,12 @@ ${seo ? `<h2>${FAQ_W[lang]}</h2>\n${seo.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\
       .sort((a, b) => (b.popularity || 0) - (a.popularity || 0) || bestOf(a) - bestOf(b));
     if (!list.length) continue;   // a new section has no prices until its first nightly crawl
     const label = catLabel(c, lang);
-    const byBrand = Object.entries(Object.groupBy(list, p => p.brand)).filter(([, l]) => l.length >= 3)
+    // 4+ products: a 3-model brand page was thin and kept out of Google anyway (audit, 6 Dec); its old
+    // url now forwards to the category through the gone-brand redirects below
+    const byBrand = Object.entries(Object.groupBy(list, p => p.brand)).filter(([, l]) => l.length >= 4)
       .sort((x, y) => y[1].length - x[1].length);
     for (const [brand, l] of byBrand)
-      listPage({ list: l, path: `c/${c}/${slug(brand)}/`, label: `${brand} — ${label}`, trail: [[label, `c/${c}/`]], appHash: `c/${c}`, thin: l.length <= 3, brand,
+      listPage({ list: l, path: `c/${c}/${slug(brand)}/`, label: `${brand} — ${label}`, trail: [[label, `c/${c}/`]], appHash: `c/${c}`, brand,
         others: byBrand.filter(([b]) => b !== brand).map(([b]) => [b, `c/${c}/${slug(b)}/`]) });
     // Sub-sections by product type (fridges, washing machines, capsule coffee machines...): a big
     // category is one long list otherwise (owner, 2026-11-11: "make a lot new sections").
@@ -1862,7 +1864,7 @@ for (const [id, k] of Object.entries(KNOWN)) {
   gone++;
 }
 if (gone) console.log(`${gone} redirect(s) for products no longer on the site`);
-// GSC 3 Dec: brand pages (c/<cat>/<brand>/, 3+ products) vanish when a brand drops below three;
+// GSC 3 Dec: brand pages (c/<cat>/<brand>/, 4+ products) vanish when a brand drops below four;
 // Google kept requesting them as 404s. Point each at its category instead.
 let goneBrands = 0;
 { const bslug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
