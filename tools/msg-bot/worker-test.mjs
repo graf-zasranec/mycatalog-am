@@ -110,6 +110,13 @@ assert(!agrees('Galaxy Watch 8', 'Galaxy Watch 8 Classic', 'watch'));
 r = await run('samsung qx sarnaran ka?', { items: [I('Samsung', 'qx')] });   // vague, no model number: silent
 assert(!r.reply, JSON.stringify(r));
 
+assert.equal(scriptLang('skolko stoit iphone 17', 'hy-latn'), 'ru');
+assert(!agrees('PS5 Slim Digital', 'PS5 Slim', 'console'));
+assert(agrees('PS5 Slim Digital', 'PS5 Slim Digital Edition', 'console'));
+assert(agrees('PS5 Slim Disk Version', 'PS5 Slim', 'console'));
+r = await run('Barev, ogtagorcvac iphone 15 ka?', { items: [I('Apple', 'iPhone 17 Pro')] });
+assert(!r.reply, JSON.stringify(r));
+
 // no reply ever names a shop or quotes a price
 for (const l of Object.values(T)) for (const s of Object.values(l)) if (typeof s === 'string') assert(!/֏|AMD|драм|\d{3}[ ,.]?\d{3}/.test(s), s);
 console.log('MSG_BOT_PASS');
