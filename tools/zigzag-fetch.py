@@ -21,6 +21,7 @@ import re
 import sys
 import time
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 from scrapling.fetchers import Fetcher
@@ -128,7 +129,7 @@ def main():
             # Zigzag uses out_stock / in_stock on its own availability element.
             # Related cards must not override the main product's stock status.
             'inStock': stock,
-            'checked': datetime.now(timezone.utc).date().isoformat(),
+            'checked': datetime.now(ZoneInfo('Asia/Yerevan')).date().isoformat(),  # Yerevan day, not UTC (6 Dec)
             'checkedAt': datetime.now(timezone.utc).isoformat(),
             'image': UNCACHE.sub('/', og.group(1)) if og else None,
         }

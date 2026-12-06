@@ -99,7 +99,7 @@ run(process.execPath, ['build.mjs'], true);
 for (const tool of ['recheck', 'health', 'wrong-links', 'variant-audit']) run(process.execPath, ['tools/' + tool + '.mjs']);
 if (process.argv.includes('--plan')) process.exit(0);
 const prices = JSON.parse(fs.readFileSync('data/prices.json', 'utf8'));
-const today = new Date().toISOString().slice(0, 10), summary = {};
+const today = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Yerevan'}), summary = {};
 for (const list of Object.values(prices.offers || {})) for (const o of list) {
   const row = summary[o.shop] ||= { total: 0, checkedToday: 0, oldest: today };
   row.total++; if (o.seen === today) row.checkedToday++;

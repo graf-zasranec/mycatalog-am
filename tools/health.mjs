@@ -47,7 +47,7 @@ console.log(`  ${unseen.length} nobody has confirmed` + (unseen.length
 if (dead) console.log(`  ${dead} product(s) nothing sells - hidden from the catalogue, page still served`);
 
 const {priceFreshness} = await import('./price-freshness.mjs');
-const freshness = priceFreshness(P, new Date().toISOString().slice(0,10));
+const freshness = priceFreshness(P, new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Yerevan'}));
 console.log('\nPer-shop price freshness (UTC dates; older = before yesterday):');
 console.table(freshness);
 const stale = freshness.filter(r => r.older);

@@ -3498,7 +3498,7 @@ function restoreOfferIdentity(buckets, products, match) {
   return result;
 }
 
-const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Yerevan'});   // Yerevan day, not UTC: a read at 00:00-04:00 was stamped yesterday (6 Dec)
 const PRICES_FILE = 'data/prices.json';
 let prev = { shops: {}, offers: {} };
 if (fs.existsSync(PRICES_FILE)) {
@@ -4516,7 +4516,7 @@ fs.writeFileSync('data/prices.json', JSON.stringify({
 const HIST = 'data/history.json';
 const hist = fs.existsSync(HIST) ? JSON.parse(fs.readFileSync(HIST, 'utf8')) : { points: {} };
 hist.points ||= {};
-const day = new Date().toISOString().slice(0, 10);
+const day = TODAY;
 let hadded = 0;
 for (const [id, all] of Object.entries(offers)) {
   // Only offers a buyer can take today: an out-of-stock 128 GB iPhone 16 Pro at 295 000 set the

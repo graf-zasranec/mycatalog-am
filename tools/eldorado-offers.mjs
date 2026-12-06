@@ -15,7 +15,7 @@ export function mergeEldoradoEvidence(current, incoming) {
 
 export function eldoradoCheckedDay(row) {
   const time = Date.parse(row.checkedAt);
-  return Number.isFinite(time) ? new Date(time).toISOString().slice(0, 10) : row.checked;
+  return Number.isFinite(time) ? new Date(time).toLocaleDateString('en-CA', {timeZone: 'Asia/Yerevan'}) : row.checked;
 }
 
 export function exactEldoradoEvidence(rows) {

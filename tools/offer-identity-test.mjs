@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const source=fs.readFileSync('scrape.mjs','utf8');
-const code=source.slice(source.indexOf('function restoreOfferIdentity('),source.indexOf('const TODAY = new Date().toISOString().slice(0, 10);',source.indexOf('function restoreOfferIdentity(')));
+const code=source.slice(source.indexOf('function restoreOfferIdentity('),source.indexOf('const TODAY = ',source.indexOf('function restoreOfferIdentity(')));
 const restoreOfferIdentity=new Function(code+';return restoreOfferIdentity')();
 const products=[{id:'ninja-eg351'},{id:'ninja-ol750eu'}];
 const rows={'ninja-eg351':[{shop:'a',price:109900,url:'https://shop/eg351',seen:'2026-10-26'}],undefined:[{shop:'b',price:169900,title:'Ninja OL750EU',url:'https://shop/ol750eu',seen:'2026-10-25'}],removed:[{title:'unrelated',price:1000}]};

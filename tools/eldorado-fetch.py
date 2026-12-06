@@ -13,6 +13,8 @@ import csv
 import re
 import json
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+YEREVAN = ZoneInfo('Asia/Yerevan')  # a page's day is the Yerevan day it was read, not UTC (6 Dec)
 from urllib.parse import urlparse
 import sys
 import time
@@ -247,7 +249,7 @@ def main():
                     # A card may discover a product, but cannot override a known product's
                     # current purchase availability or newer exact-page verification.
                     if row['url'] not in known:
-                        checked = datetime.now(timezone.utc)
+                        checked = datetime.now(YEREVAN)
                         cached[row['url']] = dict(row, checked=checked.date().isoformat(), checkedAt=checked.isoformat())
                 print(f'{cat} p{page}: {found}', flush=True)
                 if not found:
@@ -294,7 +296,7 @@ def main():
                 current.pop('ram', None)
                 current.pop('storage', None)
             row = dict(old, **current)
-            checked = datetime.now(timezone.utc)
+            checked = datetime.now(YEREVAN)
             row['checked'] = checked.date().isoformat()
             row['checkedAt'] = checked.isoformat()
             cached[url] = row

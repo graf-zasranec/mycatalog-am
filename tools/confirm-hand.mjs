@@ -74,7 +74,7 @@ const CACHED = [['eldorado.am', 'data/eldorado.json'], ['zigzag.am', 'data/zigza
 const noFetch = u => CACHED.some(([host]) => u.includes(host));
 const tidy = u => String(u || '').trim().replace(/\/+$/, '').toLowerCase()
   .replace(/^(https?:\/\/[^/]+)\/(?:am|en|ru)(\/)/, '$1$2');
-const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY = new Date().toLocaleDateString('en-CA', {timeZone: 'Asia/Yerevan'});
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // Every shop here is Magento, WooCommerce or a bespoke store, and between them they state the

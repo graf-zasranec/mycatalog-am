@@ -6,8 +6,8 @@ name: Better — refresh prices
 on:
   schedule:
     # The Mac starts the nightly crawl itself once its shop reads are pushed (better-jobs/night-chain.sh,
-    # from 00:30, crawl usually ~03:15), so the crawl never meets a Mac push. Every price is in by 08:00
-    # (owner, 2026-12-04). This 04:30 Yerevan (UTC+4) run is only the fallback for a night the Mac is off:
+    # from 00:05, crawl once ZigZag, iStore and AllSell/Pixel are in), so the crawl never meets a Mac push. Every price is read today, before 09:00
+    # (owner, 2026-12-06). This 04:30 Yerevan (UTC+4) run is only the fallback for a night the Mac is off:
     # the gate below skips it when a crawl already started in the last 5 hours.
     - cron: '30 0 * * *'
   workflow_dispatch:

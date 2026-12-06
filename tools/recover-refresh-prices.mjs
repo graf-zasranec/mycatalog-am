@@ -12,7 +12,7 @@ const key=o=>JSON.stringify([o.shop,o.url,...axes.map(k=>o[k]??null)]),stamp=o=>
 const report={updated:0,priceOrStockChanged:0,preserved:0,ambiguous:0,checkpointGenerated:incoming.generated,changes:[]};
 for(const [id,list]of Object.entries(current.offers)){
  const candidates=new Map();
- for(const o of incoming.offers[id]||[]){const at=Date.parse(o.checkedAt);if(!Number.isFinite(at)||at>now||now-at>maxAge||o.seen!==new Date(at).toISOString().slice(0,10)||!Number.isFinite(o.price)||o.price<5000||typeof o.inStock!=='boolean')continue;const k=key(o),old=candidates.get(k);if(!old||at>stamp(old))candidates.set(k,o);else if(at===stamp(old)&&(o.price!==old.price||o.inStock!==old.inStock))candidates.set(k,{...old,ambiguous:true});}
+ for(const o of incoming.offers[id]||[]){const at=Date.parse(o.checkedAt);if(!Number.isFinite(at)||at>now||now-at>maxAge||o.seen!==new Date(at).toLocaleDateString('en-CA',{timeZone:'Asia/Yerevan'})||!Number.isFinite(o.price)||o.price<5000||typeof o.inStock!=='boolean')continue;const k=key(o),old=candidates.get(k);if(!old||at>stamp(old))candidates.set(k,o);else if(at===stamp(old)&&(o.price!==old.price||o.inStock!==old.inStock))candidates.set(k,{...old,ambiguous:true});}
  for(const o of list){const fresh=candidates.get(key(o));if(!fresh||fresh.ambiguous||stamp(fresh)<=stamp(o)){report.preserved++;if(fresh?.ambiguous)report.ambiguous++;continue;}
   const changed=o.price!==fresh.price||o.inStock!==fresh.inStock;report.updated++;if(changed)report.priceOrStockChanged++;
   report.changes.push({id,shop:o.shop,url:o.url,beforePrice:o.price,price:fresh.price,beforeStock:o.inStock,inStock:fresh.inStock,beforeCheckedAt:o.checkedAt,checkedAt:fresh.checkedAt});
