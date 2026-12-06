@@ -878,10 +878,34 @@ function typoDistance(a, b, limit) {
   }
   return prev[b.length];
 }
+// People type a brand stuck to its model and the memory as a shop writes it: "SamsungA57/8/256G"
+// (owner 6 Dec). The brand is split off ("samsung a57"), and 8/256, 256GB or 1TB become a filter on
+// the variants instead of words that no product name contains. 4G/5G stay words: they are networks.
+let GLUE_WORDS;
+const unglue = w => {
+  GLUE_WORDS ||= [...new Set([...BRANDS.map(b => String(b).toLowerCase().replace(/[^\p{L}\d]+/gu, '')), 'galaxy', 'iphone', 'redmi', 'pixel', 'macbook', 'ipad'])].filter(b => b.length > 2 && !/\d/.test(b)).sort((a, b) => b.length - a.length);
+  const b = GLUE_WORDS.find(b => w.length > b.length && w.startsWith(b));
+  return b ? b + ' ' + unglue(w.slice(b.length)) : w;
+};
+const capOf = (n, unit) => /^[tтտ]/.test(unit || '') ? n * 1024 : n;
+function takeSpecs(q) {
+  const specs = [];
+  q = q.replace(/[\p{L}]+(?=\d)/gu, unglue)
+    .replace(/(?<![\p{L}\d])(\d+)\s*(?:gb|g|гб|գբ)?\s*\/\s*(\d+)\s*(gb|g|tb|t|гб|тб|գբ|տբ)?(?![\p{L}\d])/gu, (_, ram, storage, unit) => { specs.push([+ram, capOf(+storage, unit)]); return ' '; })
+    .replace(/(?<![\p{L}\d])(\d+)\s*(gb|g|tb|t|гб|тб|գբ|տբ)(?![\p{L}\d])/gu, (all, n, unit) => {
+      if (/^g$/.test(unit) && +n < 8) return all;
+      specs.push([capOf(+n, unit)]); return ' '; })
+    // a bare 128/256/512... after a model ("iphone 17 512") is storage: no model is called that
+    .replace(/(?<=[\p{L}\d]\s+)(64|128|256|512|1024|2048)(?![\p{L}\d])/gu, n => { specs.push([+n]); return ' '; });
+  return { q: q.replace(/\s+/g, ' ').trim(), specs };
+}
+// A product without variant data cannot be checked, so it is not dropped for it.
+const fitsSpecs = (p, specs) => specs.every(([a, b]) => { const vs = (p.variants || []).filter(v => v.storage || v.ram);
+  return !vs.length || vs.some(v => b === undefined ? v.storage === a || v.ram === a : v.ram === a && v.storage === b); });
 function searchMatches(q) {
-  const key = canonicalSearch(q).trim();
-  if (SEARCH_CACHE.has(key)) return SEARCH_CACHE.get(key);
-  const words = searchWords(key), pool = DATA.filter(hasReal), hits = new Map();
+  const { q: key, specs } = takeSpecs(canonicalSearch(q).trim()), cacheKey = key + '|' + JSON.stringify(specs);
+  if (SEARCH_CACHE.has(cacheKey)) return SEARCH_CACHE.get(cacheKey);
+  const words = searchWords(key), pool = DATA.filter(p => hasReal(p) && fitsSpecs(p, specs)), hits = new Map();
   // Keep typed model codes together: the c in Qualcomm is not the c in X8c.
   // Word/number spacing remains flexible (iphone18 still finds iPhone 18).
   const codes = [...key.matchAll(/[\p{L}]+\d+[\p{L}\d]*|\d+[\p{L}]+[\p{L}\d]*/gu)]
@@ -912,7 +936,7 @@ function searchMatches(q) {
   }
   const answer = {hits, fuzzy};
   if (SEARCH_CACHE.size >= 8) SEARCH_CACHE.delete(SEARCH_CACHE.keys().next().value);
-  SEARCH_CACHE.set(key, answer);
+  SEARCH_CACHE.set(cacheKey, answer);
   return answer;
 }
 const didYouMean = () => ({hy:'Գուցե նկատի ունեիք՝',ru:'Возможно, вы имели в виду:',en:'Did you mean:'})[st.lang] || 'Did you mean:';
