@@ -191868,5 +191868,754 @@
       "Black Steel",
       "Silver Steel"
     ]
+  },
+  {
+    "id": "acer-aspire-14-ai-a14-52m-75a3",
+    "category": "laptop",
+    "brand": "Acer",
+    "name": "Aspire 14 AI A14-52M-75A3",
+    "aliases": [
+      "Acer Aspire 14 AI A14-52M-75A3"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 629900,
+    "priceAmdMax": 629900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 629900
+      }
+    ],
+    "display": {
+      "size": 14,
+      "type": "OLED",
+      "resolution": "1920x1200"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 7 256V"
+    },
+    "summaryEn": "Acer Aspire 14 AI A14-52M-75A3: 14-inch laptop with Intel Core Ultra 7 256V, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-acer-aspire-14-ai-a14-52m-75a3-u7-256v-14-oled-16gb-512gb-w11h-steel-gray-nxjfver001.html"
+    ],
+    "colors": [
+      "Steel Gray"
+    ],
+    "os": "Windows 11 Home"
+  },
+  {
+    "id": "acer-nitro-16s-ai-an16s-61-r7lv",
+    "category": "laptop",
+    "brand": "Acer",
+    "name": "Nitro 16S AI AN16S-61-R7LV",
+    "aliases": [
+      "Acer Nitro 16S AI AN16S-61-R7LV"
+    ],
+    "tier": "flagship",
+    "priceAmd": 999000,
+    "priceAmdMax": 999000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 1024,
+        "priceAmd": 999000
+      }
+    ],
+    "display": {
+      "size": 16,
+      "refresh": 180,
+      "resolution": "2560x1600"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "AMD Ryzen AI 7 350"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5070",
+      "type": "dedicated"
+    },
+    "summaryEn": "Acer Nitro 16S AI AN16S-61-R7LV: 16-inch laptop with AMD Ryzen AI 7 350, RTX 5070, 16 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-acer-nitro-16s-ai-an16s-61-r7lv-ryzen-ai-7-350-16-180hz-16gb-1tb-rtx5070-8gb-obsidian-black-nhqxker001.html"
+    ],
+    "colors": [
+      "Obsidian Black"
+    ]
+  },
+  {
+    "id": "acer-nitro-18-ai-an18-61-r5av",
+    "category": "laptop",
+    "brand": "Acer",
+    "name": "Nitro 18 AI AN18-61-R5AV",
+    "aliases": [
+      "Acer Nitro 18 AI AN18-61-R5AV"
+    ],
+    "tier": "flagship",
+    "priceAmd": 1349900,
+    "priceAmdMax": 1349900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 32,
+        "storage": 2048,
+        "priceAmd": 1349900
+      }
+    ],
+    "display": {
+      "size": 18,
+      "refresh": 165,
+      "resolution": "2560x1600"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "AMD Ryzen AI 9 365"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5070",
+      "type": "dedicated"
+    },
+    "summaryEn": "Acer Nitro 18 AI AN18-61-R5AV: 18-inch laptop with AMD Ryzen AI 9 365, RTX 5070, 32 GB RAM and a 2 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-acer-nitro-18-ai-an18-61-r5av-ryzen-ai-9-36518-165hz-32gb-2tb-rtx5070-8gb-obsidian-black-nhqyjer001.html"
+    ],
+    "colors": [
+      "Obsidian Black"
+    ]
+  },
+  {
+    "id": "acer-nitro-v16-ai-anv16-42-r7pg",
+    "category": "laptop",
+    "brand": "Acer",
+    "name": "Nitro V16 AI ANV16-42-R7PG",
+    "aliases": [
+      "Acer Nitro V16 AI ANV16-42-R7PG"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 819900,
+    "priceAmdMax": 819900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 1024,
+        "priceAmd": 819900
+      }
+    ],
+    "display": {
+      "size": 16,
+      "refresh": 180,
+      "resolution": "1920x1200"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "AMD Ryzen 7 260"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5070",
+      "type": "dedicated"
+    },
+    "summaryEn": "Acer Nitro V16 AI ANV16-42-R7PG: 16-inch laptop with AMD Ryzen 7 260, RTX 5070, 16 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-acer-nitro-v16-ai-anv16-42-r7pg-ryzen-7-26016-180hz-16gb-1tb-rtx5070-8gb-shale-black-nhu1fer002.html"
+    ],
+    "colors": [
+      "Shale Black"
+    ]
+  },
+  {
+    "id": "acer-predator-helios-neo-14-ai-phn14-71-74nm",
+    "category": "laptop",
+    "brand": "Acer",
+    "name": "Predator Helios Neo 14 AI PHN14-71-74NM",
+    "aliases": [
+      "Acer Predator Helios Neo 14AI PHN14-71-74NM"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 899900,
+    "priceAmdMax": 899900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 1024,
+        "priceAmd": 899900
+      }
+    ],
+    "display": {
+      "size": 14.5,
+      "refresh": 165,
+      "resolution": "2880x1800"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 7 255H"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5060",
+      "type": "dedicated"
+    },
+    "summaryEn": "Acer Predator Helios Neo 14 AI PHN14-71-74NM: 14.5-inch laptop with Intel Core Ultra 7 255H, RTX 5060, 16 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-acer-predator-helios-neo-14ai-phn14-71-74nm-u7-255h145-165hz-16gb-1tb-rtx5060-8gb-abyssal-black-nhqv0er001.html"
+    ],
+    "colors": [
+      "Abyssal Black"
+    ]
+  },
+  {
+    "id": "hp-15-fd1129ci",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "Laptop 15 Core 5 120U (15-FD1129ci)",
+    "aliases": [
+      "HP Laptop 15-FD1129ci",
+      "HP Laptop 15-FD1131ci"
+    ],
+    "tier": "mid",
+    "priceAmd": 369900,
+    "priceAmdMax": 369900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 8,
+        "storage": 512,
+        "priceAmd": 369900
+      }
+    ],
+    "display": {
+      "size": 15.6,
+      "resolution": "1920x1080"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core 5 120U"
+    },
+    "summaryEn": "HP Laptop 15 Core 5 120U (15-FD1129ci): 15.6-inch laptop with Intel Core 5 120U, 8 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-hp-laptop-15-fd1129ci-core-5-120u-156-8gb-512gb-moonlight-blue-cl6v3ea.html",
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-hp-laptop-15-fd1131ci-core-5-120u-156-8gb-512gb-natural-silver-cl6v5ea.html"
+    ],
+    "colors": [
+      "Moonlight Blue",
+      "Natural Silver"
+    ]
+  },
+  {
+    "id": "hp-omen-16-am0039ci",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "OMEN 16 i9-14900HX RTX 5070 (16-AM0039CI)",
+    "aliases": [
+      "HP OMEN Gaming 16-AM0039CI"
+    ],
+    "tier": "flagship",
+    "priceAmd": 1199000,
+    "priceAmdMax": 1199000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 1024,
+        "priceAmd": 1199000
+      }
+    ],
+    "display": {
+      "size": 16,
+      "refresh": 144,
+      "resolution": "2560x1440"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core i9-14900HX"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5070",
+      "type": "dedicated"
+    },
+    "summaryEn": "HP OMEN 16 i9-14900HX RTX 5070 (16-AM0039CI): 16-inch laptop with Intel Core i9-14900HX, RTX 5070, 16 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-hp-omen-gaming-16-am0039ci-i9-14900hx-16-2k-144hz-16gb-1tb-rtx5070-8gb-black-c0bn4ea.html"
+    ],
+    "colors": [
+      "Black"
+    ]
+  },
+  {
+    "id": "hp-omen-16-am1000ci",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "OMEN 16 i9-14900HX RTX 5070 Ti (16-AM1000CI)",
+    "aliases": [
+      "HP OMEN Gaming 16-AM1000CI"
+    ],
+    "tier": "flagship",
+    "priceAmd": 1699000,
+    "priceAmdMax": 1699000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 32,
+        "storage": 1024,
+        "priceAmd": 1699000
+      }
+    ],
+    "display": {
+      "size": 16,
+      "refresh": 240,
+      "resolution": "2560x1600"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core i9-14900HX"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "type": "dedicated"
+    },
+    "summaryEn": "HP OMEN 16 i9-14900HX RTX 5070 Ti (16-AM1000CI): 16-inch laptop with Intel Core i9-14900HX, RTX 5070 Ti, 32 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-hp-omen-gaming-16-am1000ci-i9-14900hx-16-2k-240hz-32gb-1tb-rtx5070ti-12gb-shadow-black-d2gt5ea.html"
+    ],
+    "colors": [
+      "Shadow Black"
+    ]
+  },
+  {
+    "id": "hp-omen-slim-16-an0001ci",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "OMEN Slim 16 Ultra 9 285H RTX 5070 (16-AN0001CI)",
+    "aliases": [
+      "HP OMEN Slim Gaming 16-AN0001CI"
+    ],
+    "tier": "flagship",
+    "priceAmd": 1299000,
+    "priceAmdMax": 1299000,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 32,
+        "storage": 1024,
+        "priceAmd": 1299000
+      }
+    ],
+    "display": {
+      "size": 16,
+      "refresh": 144,
+      "resolution": "2560x1440"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 9 285H"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5070",
+      "type": "dedicated"
+    },
+    "summaryEn": "HP OMEN Slim 16 Ultra 9 285H RTX 5070 (16-AN0001CI): 16-inch laptop with Intel Core Ultra 9 285H, RTX 5070, 32 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-hp-omen-slim-gaming-16-an0001ci-ultra-9-285h-16-2k-144hz-32gb-1tb-rtx5070-8gb-black-c1un9ea.html"
+    ],
+    "colors": [
+      "Black"
+    ]
+  },
+  {
+    "id": "hp-probook-4-g2i-dn6l0et",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "ProBook 4 G2i 16 Ultra 5 322 12GB (DN6L0ET)",
+    "aliases": [
+      "HP ProBook 4 G2i DN6L0ET"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 629900,
+    "priceAmdMax": 629900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 12,
+        "storage": 512,
+        "priceAmd": 629900
+      }
+    ],
+    "display": {
+      "size": 16,
+      "resolution": "1920x1200"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 5 322"
+    },
+    "summaryEn": "HP ProBook 4 G2i 16 Ultra 5 322 12GB (DN6L0ET): 16-inch laptop with Intel Core Ultra 5 322, 12 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-hp-probook-4-g2i-ultra-5-322-16-12gb-512gb-pike-silver-dn6l0et.html"
+    ],
+    "colors": [
+      "Pike Silver"
+    ]
+  },
+  {
+    "id": "hp-probook-4-g2i-dn6k9et",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "ProBook 4 G2i 16 Ultra 5 322 16GB (DN6K9ET)",
+    "aliases": [
+      "HP ProBook 4 G2i DN6K9ET"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 659900,
+    "priceAmdMax": 659900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 659900
+      }
+    ],
+    "display": {
+      "size": 16,
+      "resolution": "1920x1200"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 5 322"
+    },
+    "summaryEn": "HP ProBook 4 G2i 16 Ultra 5 322 16GB (DN6K9ET): 16-inch laptop with Intel Core Ultra 5 322, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-hp-probook-4-g2i-ultra-5-322-16-16gb-512gb-pike-silver-dn6k9et.html"
+    ],
+    "colors": [
+      "Pike Silver"
+    ]
+  },
+  {
+    "id": "hp-victus-15-fa2029ci",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "Victus 15 i5-14450HX RTX 4050 (15-FA2029CI)",
+    "aliases": [
+      "HP Victus 15-FA2029CI"
+    ],
+    "tier": "upper-mid",
+    "priceAmd": 819900,
+    "priceAmdMax": 819900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 819900
+      }
+    ],
+    "display": {
+      "size": 15.6,
+      "refresh": 144,
+      "resolution": "1920x1080"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core i5-14450HX"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 4050",
+      "type": "dedicated"
+    },
+    "summaryEn": "HP Victus 15 i5-14450HX RTX 4050 (15-FA2029CI): 15.6-inch laptop with Intel Core i5-14450HX, RTX 4050, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-hp-victus-15-fa2029ci-i5-14450hx-156-144hz-16gb-512gb-rtx4050-6gb-mica-silver-d15zfea.html"
+    ],
+    "colors": [
+      "Mica Silver"
+    ]
+  },
+  {
+    "id": "hp-victus-15-fa2061ci",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "Victus 15 Core 5 210H RTX 5050 (15-FA2061CI)",
+    "aliases": [
+      "HP Victus 15-FA2061CI"
+    ],
+    "tier": "flagship",
+    "priceAmd": 929900,
+    "priceAmdMax": 929900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 929900
+      }
+    ],
+    "display": {
+      "size": 15.6,
+      "refresh": 144,
+      "resolution": "1920x1080"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core 5 210H"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5050",
+      "type": "dedicated"
+    },
+    "summaryEn": "HP Victus 15 Core 5 210H RTX 5050 (15-FA2061CI): 15.6-inch laptop with Intel Core 5 210H, RTX 5050, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-hp-victus-15-fa2061ci-core-5-210h-156-144hz-16gb-512gb-rtx5050-6gb-performance-blue-bz2x3ea.html"
+    ],
+    "colors": [
+      "Performance Blue"
+    ]
+  },
+  {
+    "id": "lenovo-ideapad-slim-5-16imh10-83v7000prk",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "IdeaPad Slim 5 16IMH10 Ultra 5 135H (83V7000PRK)",
+    "aliases": [
+      "Lenovo IdeaPad Slim 5 16IMH10 83V7000PRK"
+    ],
+    "tier": "mid",
+    "priceAmd": 499900,
+    "priceAmdMax": 499900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 499900
+      }
+    ],
+    "display": {
+      "size": 16,
+      "type": "OLED",
+      "resolution": "1920x1200"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 5 135H"
+    },
+    "summaryEn": "Lenovo IdeaPad Slim 5 16IMH10 Ultra 5 135H (83V7000PRK): 16-inch laptop with Intel Core Ultra 5 135H, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity",
+      "variants.storage"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-lenovo-ideapad-slim-5-16imh10-u5-135h-16-oled-16gb-1tb-cosmic-blue-83v7000prk.html"
+    ],
+    "colors": [
+      "Cosmic Blue"
+    ]
+  },
+  {
+    "id": "lenovo-thinkbook-16-g9-ipl-21ur0066fw",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "ThinkBook 16 G9 IPL Ultra 5 325 (21UR0066FW)",
+    "aliases": [
+      "Lenovo ThinkBook 16 G9 IPL 21UR0066FW"
+    ],
+    "tier": "mid",
+    "priceAmd": 499900,
+    "priceAmdMax": 499900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 16,
+        "storage": 512,
+        "priceAmd": 499900
+      }
+    ],
+    "display": {
+      "size": 16,
+      "resolution": "1920x1200"
+    },
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 5 325"
+    },
+    "summaryEn": "Lenovo ThinkBook 16 G9 IPL Ultra 5 325 (21UR0066FW): 16-inch laptop with Intel Core Ultra 5 325, 16 GB RAM and a 512 GB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/notebooks/notebook-lenovo-thinkbook-16-g9-ipl-ultra-5-325-16-16gb-512gb-arctic-grey-21ur0066fw.html"
+    ],
+    "colors": [
+      "Arctic Grey"
+    ]
+  },
+  {
+    "id": "lenovo-legion-t5-30agb10-90yj0056kz",
+    "category": "desktop",
+    "brand": "Lenovo",
+    "name": "Legion Tower 5 Ryzen 7 7800X3D RTX 5070 (90YJ0056KZ)",
+    "aliases": [
+      "Lenovo Legion T5 30AGB10 90YJ0056KZ"
+    ],
+    "tier": "flagship",
+    "priceAmd": 1299900,
+    "priceAmdMax": 1299900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 32,
+        "storage": 1024,
+        "priceAmd": 1299900
+      }
+    ],
+    "battery": {},
+    "chipset": {
+      "name": "AMD Ryzen 7 7800X3D"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5070",
+      "type": "dedicated"
+    },
+    "summaryEn": "Lenovo Legion Tower 5 Ryzen 7 7800X3D RTX 5070 (90YJ0056KZ): desktop PC with AMD Ryzen 7 7800X3D, RTX 5070, 32 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/computers/comp-lenovo-legion-t5-30agb10-r7-7800x3d-32gb-1tb-rtx5070-12gb-eclipse-black-90yj0056kz.html"
+    ],
+    "colors": [
+      "Eclipse Black"
+    ]
+  },
+  {
+    "id": "lenovo-legion-t5-30ias10-90ya001fkz",
+    "category": "desktop",
+    "brand": "Lenovo",
+    "name": "Legion Tower 5 Ultra 7 265F RTX 5070 (90YA001FKZ)",
+    "aliases": [
+      "Lenovo Legion T5 30IAS10 90YA001FKZ"
+    ],
+    "tier": "flagship",
+    "priceAmd": 1359900,
+    "priceAmdMax": 1359900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 32,
+        "storage": 1024,
+        "priceAmd": 1359900
+      }
+    ],
+    "battery": {},
+    "chipset": {
+      "name": "Intel Core Ultra 7 265F"
+    },
+    "graphics": {
+      "name": "NVIDIA GeForce RTX 5070",
+      "type": "dedicated"
+    },
+    "summaryEn": "Lenovo Legion Tower 5 Ultra 7 265F RTX 5070 (90YA001FKZ): desktop PC with Intel Core Ultra 7 265F, RTX 5070, 32 GB RAM and a 1 TB SSD.",
+    "unsure": [
+      "popularity",
+      "body.weight",
+      "battery.capacity"
+    ],
+    "sources": [
+      "https://vega.am/home-appliances/computers-and-accessories/computers/comp-lenovo-legion-t5-30ias10-ultra-7-265f-32gb-1tb-rtx5070-12gb-eclipse-black-90ya001fkz.html"
+    ],
+    "colors": [
+      "Eclipse Black"
+    ]
   }
 ]
