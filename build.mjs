@@ -1758,7 +1758,7 @@ ${pages > 1 ? `<nav class="nl-pg" aria-label="${PG_W}">${page > 1 ? `<a href="${
     if (items.length) ld.push({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: items.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${pre}p/${id}/` })) });
     writePage(`${pre}b/${a.id}/index.html`, HEAD({ title: `${A.title} | Better.am`, desc: A.lead, url, img: articleImage && ON_R2.test(articleImage) && IMG_HOST ? pub(articleImage) : SITE + (articleImage || SEO.img), ld, lang, path: `b/${a.id}/` }) + `
 ${TOP(lang, `b/${a.id}/`)}
-<nav class="bc" aria-label="Breadcrumb"><a href="${R2}${app}">Better.am</a> › <a href="../">${t.blog}</a> › <span>${esc(A.title)}</span></nav>
+<nav class="bc" aria-label="Breadcrumb"><a href="${R2}${app}">Better.am</a> › <a href="../">${t.blog}</a></nav>
 <main>
 <h1>${esc(A.title)}</h1>
 <p class="lead">${LIVE(esc(A.lead))}</p>
