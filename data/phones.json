@@ -191652,5 +191652,221 @@
     "sources": [
       "https://www.logitechg.com/en-us/products/driving/driving-force-racing-wheel-xbox-pc.html"
     ]
+  },
+  {
+    "id": "xiaomi-poco-x8-5g",
+    "category": "phone",
+    "brand": "Xiaomi",
+    "name": "POCO X8 5G",
+    "aliases": [
+      "POCO X8 5G",
+      "Xiaomi POCO X8 5G",
+      "Xiaomi Poco X8"
+    ],
+    "tier": "mid",
+    "priceAmd": 146900,
+    "priceAmdMax": 146900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 8,
+        "storage": 256,
+        "priceAmd": 146900
+      }
+    ],
+    "display": {
+      "size": 6.83,
+      "resolution": "1280x2772",
+      "refresh": 120,
+      "ppi": 447,
+      "brightness": 3500,
+      "type": "AMOLED"
+    },
+    "battery": {
+      "capacity": 8340
+    },
+    "summaryEn": "Xiaomi POCO X8 5G.",
+    "unsure": [
+      "popularity",
+      "battery"
+    ],
+    "os": "Android 16, HyperOS 4",
+    "chipset": {
+      "name": "Qualcomm Snapdragon 6s Gen 4",
+      "process": "4 nm",
+      "gpu": "Adreno 710",
+      "cpu": "Octa-core (4x2.4 GHz Cortex-A78 & 4x1.8 GHz Cortex-A55)"
+    },
+    "body": {
+      "weight": 223,
+      "height": 163.5,
+      "width": 78.3,
+      "thickness": 8.6,
+      "materials": "Glass front (Gorilla Glass Victus 2), plastic back, plastic frame",
+      "ip": "IP68/IP69K"
+    },
+    "connectivity": {
+      "network": "5G",
+      "bluetooth": "5.1",
+      "wifi": "Wi-Fi 5",
+      "nfc": true,
+      "sim": "Dual SIM"
+    },
+    "cardSlot": false,
+    "camera": {
+      "modules": 2,
+      "main": "50 MP, f/1.8, OIS",
+      "front": "16 MP",
+      "video": "1080p"
+    },
+    "released": "2026-09",
+    "sources": [
+      "https://www.gsmarena.com/xiaomi_poco_x8_5g-14911.php"
+    ],
+    "colors": [
+      "Black",
+      "Frost White",
+      "Fiery Orange"
+    ]
+  },
+  {
+    "id": "honor-magic-8-lite",
+    "category": "phone",
+    "brand": "Honor",
+    "name": "Magic 8 Lite",
+    "aliases": [
+      "Honor Magic 8 Lite",
+      "Honor Magic8 Lite",
+      "Magic8 Lite"
+    ],
+    "tier": "mid",
+    "priceAmd": null,
+    "priceAmdMax": null,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": 8,
+        "storage": 512,
+        "priceAmd": null
+      }
+    ],
+    "display": {
+      "size": 6.79,
+      "resolution": "1200x2640",
+      "refresh": 120,
+      "brightness": 6000,
+      "type": "AMOLED"
+    },
+    "battery": {
+      "capacity": 7500
+    },
+    "summaryEn": "Honor Magic 8 Lite.",
+    "unsure": [
+      "popularity"
+    ],
+    "os": "Android 15, MagicOS 9",
+    "chipset": {
+      "name": "Qualcomm Snapdragon 6 Gen 4",
+      "gpu": "Adreno 810",
+      "cpu": "Octa-core (1x2.3 GHz Cortex-A720 & 3x2.2 GHz Cortex-A720 & 4x1.8 GHz Cortex-A520)"
+    },
+    "body": {
+      "weight": 189,
+      "height": 161.9,
+      "width": 76.1,
+      "thickness": 7.8,
+      "materials": "Glass front, plastic frame, plastic back",
+      "ip": "IP68/IP69K"
+    },
+    "connectivity": {
+      "network": "5G",
+      "bluetooth": "5.2",
+      "wifi": "Wi-Fi 6",
+      "nfc": true,
+      "sim": "Dual SIM + eSIM"
+    },
+    "cardSlot": false,
+    "camera": {
+      "modules": 2,
+      "main": "108 MP, f/1.8, OIS",
+      "ultrawide": "5 MP, f/2.2",
+      "front": "16 MP",
+      "video": "4K"
+    },
+    "released": "2025-12",
+    "sources": [
+      "https://www.gsmarena.com/honor_magic8_lite_5g-14341.php"
+    ],
+    "colors": [
+      "Midnight Black",
+      "Forest Green",
+      "Reddish Brown"
+    ]
+  },
+  {
+    "id": "oneplus-watch-3-43mm",
+    "category": "watch",
+    "brand": "OnePlus",
+    "name": "Watch 3 43mm",
+    "aliases": [
+      "OnePlus Watch 3 43mm",
+      "ONEPLUS Watch 3 43mm",
+      "OPWE242"
+    ],
+    "tier": "mid",
+    "priceAmd": 139900,
+    "priceAmdMax": 139900,
+    "popularity": 40,
+    "accent": "#5C6470",
+    "variants": [
+      {
+        "ram": null,
+        "storage": 43,
+        "priceAmd": 139900
+      }
+    ],
+    "variantUnit": "mm",
+    "display": {
+      "size": 1.32,
+      "resolution": "466x466",
+      "type": "AMOLED",
+      "brightness": 1000
+    },
+    "battery": {
+      "capacity": 354
+    },
+    "summaryEn": "OnePlus Watch 3 43mm.",
+    "unsure": [
+      "popularity"
+    ],
+    "os": "Wear OS",
+    "year": 2025,
+    "chipset": {
+      "name": "Qualcomm Snapdragon W5 Gen 1",
+      "process": "4 nm"
+    },
+    "body": {
+      "weight": 37.8,
+      "height": 43.2,
+      "width": 43.2,
+      "thickness": 11,
+      "materials": "Stainless steel frame, plastic back",
+      "ip": "IP68, 5ATM"
+    },
+    "connectivity": {
+      "bluetooth": "5.2",
+      "wifi": "Wi-Fi 4",
+      "nfc": true
+    },
+    "released": "2025-07",
+    "sources": [
+      "https://www.gsmarena.com/oneplus_watch_3_43mm-13957.php"
+    ],
+    "colors": [
+      "Black Steel",
+      "Silver Steel"
+    ]
   }
 ]
