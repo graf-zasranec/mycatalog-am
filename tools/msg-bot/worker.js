@@ -37,6 +37,8 @@ export const T = {
     warranty: 'Երաշխիքը կախված է այն խանութից, որտեղից գնում եք։',
     stock: 'Ինֆորմացիան ավտոմատ թարմացվում է հենց խանութների կայքերից․ եթե մեզ մոտ տեսնում եք, ապա առկա է նաև իրենց մոտ։',
     official: 'Այո, բոլորը պաշտոնական խանութներում են վաճառվում։',
+    none: 'Բարև Ձեզ, այս մոդելը այս պահին մեր կայքում չկա։',
+    noneOf: 'այս պահին մեր կայքում չկա',
     units: ['ԳԲ', 'ՏԲ'],
   },
   'hy-latn': {
@@ -49,6 +51,8 @@ export const T = {
     warranty: 'Erashxiqy kaxvac e ayn xanutic, ortexic gnum eq.',
     stock: 'Informaciayi avtomat tarmacvum e hents xanutneri kayqeric, ete mez mot tesnum eq, apa arka e naev irenc mot.',
     official: 'Ayo, bolory pashtonakan xanutnerum en vacharvum.',
+    none: 'Barev Dzez, ays modely ays pahin mer kayqum chka.',
+    noneOf: 'ays pahin mer kayqum chka',
     units: ['GB', 'TB'],
   },
   ru: {
@@ -61,6 +65,8 @@ export const T = {
     warranty: 'Гарантия зависит от магазина, в котором вы покупаете.',
     stock: 'Информация обновляется автоматически с сайтов магазинов: если товар есть у нас, он есть и у них.',
     official: 'Да, всё продаётся в официальных магазинах.',
+    none: 'Здравствуйте, этой модели сейчас нет на нашем сайте.',
+    noneOf: 'сейчас нет на нашем сайте',
     units: ['ГБ', 'ТБ'],
   },
   en: {
@@ -73,17 +79,20 @@ export const T = {
     warranty: 'The warranty depends on the shop you buy from.',
     stock: 'Prices update automatically from the shops’ own sites: if you see it on Better.am, they have it too.',
     official: 'Yes, everything is sold in official shops.',
+    none: "Hello, this model isn't on our site right now.",
+    noneOf: "isn't on our site right now",
     units: ['GB', 'TB'],
   },
 };
-const TOPICS = ['shop', 'buy', 'loan', 'warranty', 'stock', 'official'];
+// no 'stock' line: the owner removed it (12-06)
+const TOPICS = ['shop', 'buy', 'loan', 'warranty', 'official'];
 
 const READ_PROMPT = `You read one message a customer sent to Better.am. Better.am is an Armenian WEBSITE that compares electronics prices across shops; it is not a shop itself. Reply with JSON only:
 {"lang":"hy"|"hy-latn"|"ru"|"en","items":[{"brand":string,"model":string,"storage_gb":number|null,"ram_gb":number|null,"color":string|null,"esim":true|null}],"refine":{"storage_gb":number|null,"ram_gb":number|null,"color":string|null,"esim":true|null}|null,"topics":[...],"other":true|false}
 lang: "hy" = Armenian script; "hy-latn" = Armenian written in Latin letters (barev, inch arje, kaseq, knsheq, spitak, sev, guyn, chunenq, mersi, xndrum em...); "ru" = Russian; "en" = English.
 items: each specific device model the customer asks about (price, availability, link), at most 3. brand = manufacturer in Latin letters. model = the official model name without the brand, in Latin letters, exactly as specific as the customer was: never add Pro/Max/Ultra/Plus or a generation the customer did not write. "m3/m4/m5 air" = three items (MacBook Air M3, MacBook Air M4, MacBook Air M5). 8/256 means ram_gb 8, storage_gb 256; 1TB = 1024. color: the colour in English (spitak/սպիտակ = white, sev/սև = black, kapuyt = blue). esim true only if the customer asks for eSIM.
 refine: when the message names NO model but only a colour, memory or eSIM (a follow-up like "spitak guyn 256 gb"), put those here; else null.
-topics, any of: "shop" (asks for an address, a phone number, a visit, delivery, how to order, or whether we sell), "buy" (ONLY when the customer asks WHERE or from WHICH shop to buy, or for "the buying options"; a plain price question like "inch arje", "ինչ արժե", "сколько стоит" is NOT "buy"), "loan" (loan, credit, installments, ապառիկ, aparik, rassrochka), "warranty", "stock" (is it in stock / available now), "official" (is it new, original, official).
+topics, any of: "shop" (asks for an address, a phone number, a visit, delivery, how to order, whether we sell, or whether we are an official dealer, representative or partner of a brand), "buy" (ONLY when the customer asks WHERE or from WHICH shop to buy, or for "the buying options"; a plain price question like "inch arje", "ինչ արժե", "сколько стоит" is NOT "buy"), "loan" (loan, credit, installments, ապառիկ, aparik, rassrochka), "warranty", "stock" (is it in stock / available now), "official" (whether the DEVICE is new, original or official; never a question about who we are).
 other: true when the message is not about buying electronics from us at all (an advertisement, a cooperation or partnership offer, spam, a complaint, a reply to an ad, small talk only).
 A greeting alone ("barev dzez", "Բարև") gives items [], topics [], other false.`;
 
@@ -113,10 +122,16 @@ const OPTIONAL = new Set(['galaxy', '5g', '4g', 'lte', 'wifi', 'wi', 'fi', 'cell
 // ("air m3"); when the same model comes in 13 and 15 inch, both agree and the pick below must choose.
 const SIZED = new Set(['laptop', 'tablet', 'monitor', 'graphicstablet']);
 export function agrees(query, name, cat) {
-  const q = new Set(toks(query)), qn = nums(query);
-  const loose = t => SIZED.has(cat) && /^(1[0-7]|2[0-9]|3[0-4])$/.test(t) && !qn.has(t);
+  const q = new Set(toks(query));
+  const size = t => SIZED.has(cat) && /^(1[0-7]|2[0-9]|3[0-4])$/.test(t);
+  // a size the customer wrote counts only when the catalogue name carries a size ("MacBook Pro M5" has none)
+  const nameSized = [...nums(name)].some(size);
+  const qn = new Set([...nums(query)].filter(t => nameSized || !size(t)));
+  const loose = t => size(t) && !qn.has(t);
   const nn = new Set([...nums(name)].filter(t => !loose(t)));
-  return toks(name).every(t => OPTIONAL.has(t) || q.has(t) || loose(t)) && same(qn, nn) && same(tiers(query), tiers(name));
+  // variant words counted, not just present: "MacBook Pro M5" has one "pro", "MacBook Pro M5 Pro" two
+  const tierList = s => toks(s).filter(t => TIER.has(t)).sort().join(' ');
+  return toks(name).every(t => OPTIONAL.has(t) || q.has(t) || loose(t)) && same(qn, nn) && tierList(query) === tierList(name);
 }
 
 export function candidates(list, query) {
@@ -132,8 +147,10 @@ export function candidates(list, query) {
 export function scriptLang(text, aiLang) {
   if (/[Ա-֏]/.test(text)) return 'hy';
   if (/[Ѐ-ӿ]/.test(text)) return 'ru';
-  if (/\b(barev|barew|dzez|dzer|inch|inchqan|arje|arji|arjeq|kaseq|knsheq|kgreq|chka|chunenq|mersi|merci|xndrum|khndrum|shat|guyn|spitak|sev|kapuyt|ktaq|kayqi|gin|gnel|unenq|uneq)\b/i.test(text)) return 'hy-latn';
-  return aiLang === 'hy-latn' ? 'hy-latn' : 'en';
+  if (/\b(barev|barew|dzez|dzer|inch|inchqan|arje|arji|arjeq|kaseq|knsheq|kgreq|ka|chka|kan|chunenq|mersi|merci|xndrum|khndrum|shat|qani|nor|e|en|spitak|sev|kapuyt|ktaq|kayqi|gin|gnel|unenq|uneq|dyuym|hat)\b|guyn\b/i.test(text)) return 'hy-latn';
+  // only a real English sentence gets English; a bare model name ("pixel 10 pro xl") from an Armenian page reads as Latin Armenian
+  if (/\b(how|much|price|what|do|does|you|have|is|are|the|hello|hi|please|can|where|cost|available|thanks|thank|need|want|buy|any)\b/i.test(text)) return 'en';
+  return 'hy-latn';
 }
 
 const colourSlug = c => String(c).toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
@@ -173,10 +190,17 @@ async function resolve(env, item, deps, index) {
   if (!item?.brand || !item?.model) return null;
   let slug = norm(item.brand).replace(/ /g, '-'), model = item.model;
   if (!index[slug] && SUB_BRANDS[slug]) { model = `${item.brand} ${model}`; slug = SUB_BRANDS[slug]; }
-  if (!index[slug]) return null;
+  // owner 12-06: a model we don't list gets "we don't have it"; a name that fits several of ours stays silent
+  if (!index[slug]) return { missing: true };
   const list = deps.list ? deps.list(slug) : await getJSON(`${SITE}data/bot/${slug}.json`);
   const cands = candidates(list || [], model).filter(r => agrees(model, r[1], r[5]) || r[2].some(a => agrees(model, a, r[5])));
-  if (!cands.length) return null;
+  if (!cands.length) {
+    // "we don't have it" only when no catalogue name even contains the words written ("V15", "S99");
+    // "iPhone" or "LG C5 55" (inside "OLED55C5RLA") is too vague or written differently: silent
+    const words = toks(model).filter(t => !OPTIONAL.has(t)), compact = s => norm(s).replace(/ /g, '');
+    const near = (list || []).some(r => { const all = compact([r[1], ...r[2]].join(' ')); return words.every(w => all.includes(w)); });
+    return near ? null : { missing: true };
+  }
   if (cands.length === 1) return { row: cands[0], slug };
   const lines = cands.map((r, i) => `${i + 1}. ${index[slug]} ${r[1]}`).join('\n');
   const pick = deps.pick ? await deps.pick(model, lines) : await ai(env, PICK_PROMPT, `Customer wrote: ${index[slug]} ${model}\n\n${lines}`);
@@ -190,7 +214,8 @@ export async function answer(env, text, deps = {}, last = null) {
   const read = deps.read ? await deps.read(text) : await ai(env, READ_PROMPT, text.slice(0, 600));
   if (!read) return { skip: 'unreadable' };
   if (read.other) return { skip: 'not for the bot', read };
-  const lang = scriptLang(text, read.lang), L = T[lang];
+  // owner 12-06: Armenian in Latin letters is answered in Armenian script
+  const seen = scriptLang(text, read.lang), lang = seen === 'hy-latn' ? 'hy' : seen, L = T[lang];
   const index = deps.brands || (await getJSON(SITE + 'data/bot/brands.json'))?.brands || {};
   const items = (read.items || []).slice(0, 3);
   // the AI must not drop a variant word the customer wrote ("pro maxn" read as "Pro" would link the wrong phone)
@@ -199,21 +224,30 @@ export async function answer(env, text, deps = {}, last = null) {
     if ([...asked].some(t => !kept.has(t))) return { skip: 'variant word lost', read };
   }
   const found = [];
-  for (const item of items) { const hit = await resolve(env, item, deps, index); if (hit) found.push({ ...hit, want: item }); }
+  const missing = [];
+  for (const item of items) {
+    const hit = await resolve(env, item, deps, index);
+    if (hit?.missing) missing.push(item); else if (hit) found.push({ ...hit, want: item });
+  }
   // a model was asked for but not every one could be pinned down exactly: the owner answers
-  if (items.length && found.length < items.length) return { skip: 'model not pinned down', read };
+  if (items.length && found.length + missing.length < items.length) return { skip: 'model not pinned down', read };
   // a follow-up with no model: the last model sent, with the new choices
   if (!items.length && last && (read.refine || read.topics?.includes('buy'))) {
     const list = deps.list ? deps.list(last.slug) : await getJSON(`${SITE}data/bot/${last.slug}.json`);
     const row = (list || []).find(r => r[0] === last.id);
     if (row) found.push({ row, slug: last.slug, want: { ...(last.want || {}), ...Object.fromEntries(Object.entries(read.refine || {}).filter(([, v]) => v)) } });
   }
-  const topics = TOPICS.filter(t => read.topics?.includes(t));
-  if (!found.length && !topics.length) return { skip: 'nothing to answer', read };
+  let topics = TOPICS.filter(t => read.topics?.includes(t));
+  // "are you Samsung's official representative?" is about us, not the device: we are a website, not a dealer
+  if (/ներկայացուցիչ|դիլեր|գործընկեր|nerkayacucich|diler|представител|дилер|партн[её]р|representative|dealer|partner|distributor/i.test(text))
+    topics = [...new Set(topics.map(t => t === 'official' ? 'shop' : t).concat('shop'))].filter(t => TOPICS.includes(t));
+  if (!found.length && !missing.length && !topics.length) return { skip: 'nothing to answer', read };
   const lines = [];
   if (found.length === 1) lines.push(L.link, linkFor(found[0].row, found[0].want, lang));
   else if (found.length) lines.push(L.links, ...found.map(f => `${f.row[1]}: ${linkFor(f.row, f.want, lang)}`));
+  else if (missing.length) lines.push(L.none);
   else lines.push(L.hi + (lang === 'hy' ? '։' : ','));
+  if (found.length) for (const m of missing) lines.push(`${m.brand} ${m.model}: ${L.noneOf}`);
   for (const t of topics) lines.push(L[t]);
   const reply = lines.join('\n');
   const keep = found.length ? { id: found[found.length - 1].row[0], slug: found[found.length - 1].slug, want: found[found.length - 1].want } : null;

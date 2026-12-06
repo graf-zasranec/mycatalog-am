@@ -24,6 +24,15 @@ assert.equal(scriptLang('Ինչ արժե iPhone 17pro', 'en'), 'hy');
 assert.equal(scriptLang('сколько стоит айфон', 'hy'), 'ru');
 assert.equal(scriptLang('barew dzez inch arje iPhone 17 pron?', 'en'), 'hy-latn');
 assert.equal(scriptLang('how much is the iPhone 17 Pro', 'en'), 'en');
+assert.equal(scriptLang('iphone 16 128 vardaguyn', 'en'), 'hy-latn');
+assert.equal(scriptLang('Galaxy Z Fold 7 ka?', 'en'), 'hy-latn');
+assert.equal(scriptLang('iPhone 15 Pro original e? nor e?', 'en'), 'hy-latn');
+assert.equal(scriptLang('pixel 10 pro xl', 'en'), 'hy-latn');
+assert.equal(scriptLang('hello do you have a store in yerevan?', 'hy-latn'), 'en');
+// "pro" counted: the plain M5 is not the M5 Pro
+assert(agrees('MacBook Pro 14 M5', 'MacBook Pro M5', 'laptop'));
+assert(!agrees('MacBook Pro 14 M5', 'MacBook Pro M5 Pro', 'laptop'));
+assert(agrees('MacBook Pro M5 Pro', 'MacBook Pro M5 Pro', 'laptop'));
 
 // "Կնշեք iPhone 18 pro eSIM ը ինչ արժի սևը" -> black, eSIM chosen on the page
 let r = await run('Կնշեք iPhone 18 pro eSIM ը ինչ արժի սևը', { lang: 'hy', items: [I('Apple', 'iPhone 18 Pro', { color: 'black', esim: true })] });
@@ -31,7 +40,7 @@ assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/apple-iphone-18-pro/?co
 
 // Latin Armenian in, Latin Armenian out; white is not a colour of this model, so no colour is forced
 r = await run('barew dzez inch arje iPhone 17 pron? spitak guyn 256 gb', { lang: 'hy-latn', items: [I('Apple', 'iPhone 17 Pro', { storage_gb: 256, color: 'white' })] });
-assert.match(r.reply || '', /^Barev Dzez, arka tarberaknery karox eq stugel mer kayqum:\nhttps:\/\/better\.am\/p\/apple-iphone-17-pro\/\?storage=256$/, JSON.stringify(r));
+assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/apple-iphone-17-pro/?storage=256`, JSON.stringify(r));
 
 // Russian, memory written as 8/256
 r = await run('сколько стоит самсунг а57 8/256', { lang: 'ru', items: [I('Samsung', 'A57', { storage_gb: 256, ram_gb: 8 })] });
@@ -39,11 +48,11 @@ assert.match(r.reply || '', /^Здравствуйте, все варианты 
 
 // a storage the model isn't sold in: link the model, no variant
 r = await run('Galaxy S26 Ultra 64', { lang: 'en', items: [I('Samsung', 'Galaxy S26 Ultra', { storage_gb: 64 })] });
-assert.equal(r.reply, `${T.en.link}\nhttps://better.am/en/p/samsung-galaxy-s26-ultra/`);
+assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/samsung-galaxy-s26-ultra/`);
 
 // several models in one question get one line each
 r = await run('Barev dzez m3/m4/m5 air arjeq knsheq 16/512', { lang: 'hy-latn', items: ['M3', 'M4', 'M5'].map(m => I('Apple', `MacBook Air ${m}`, { storage_gb: 512, ram_gb: 16 })) });
-assert.equal(r.reply.split('\n').length, 4, JSON.stringify(r)); assert(r.reply.startsWith(T['hy-latn'].links));
+assert.equal(r.reply.split('\n').length, 4, JSON.stringify(r)); assert(r.reply.startsWith(T.hy.links));
 assert(r.reply.includes('apple-macbook-air-13-m4/?ram=16&storage=512'), r.reply);
 assert(!agrees('MacBook Air M3', 'MacBook Air 13 M4', 'laptop'));
 assert(!agrees('iPhone 13', 'iPhone 13 Pro', 'phone'));
@@ -52,7 +61,7 @@ assert(!agrees('iPhone 13', 'iPhone 13 Pro', 'phone'));
 r = await run('Բարև ձեզ։Հասցե և հեռախոսահամար կտրամադրեք?', { lang: 'hy', topics: ['shop'] });
 assert.equal(r.reply, `Բարև Ձեզ։\n${T.hy.shop}`);
 r = await run('Barev dzez, hasce kgreq?', { lang: 'hy-latn', topics: ['shop'] });
-assert.equal(r.reply, `Barev Dzez,\n${T['hy-latn'].shop}`);
+assert.equal(r.reply, `${T.hy.hi}։\n${T.hy.shop}`);
 // loan + a model: the link and the loan answer together
 r = await run('iPhone 17 Pro-ն ապառիկով 9 ամսով որքան կլինի', { lang: 'hy', items: [I('Apple', 'iPhone 17 Pro')], topics: ['loan'] });
 assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/apple-iphone-17-pro/\n${T.hy.loan}`, JSON.stringify(r));
@@ -63,7 +72,7 @@ assert.equal(r.reply, `Բարև Ձեզ։\n${T.hy.warranty}`);
 // follow-ups refer to the last model sent
 const last = { id: 'apple-iphone-17-pro', slug: 'apple', want: I('Apple', 'iPhone 17 Pro') };
 r = await run('spitak guyn 256 gb', { lang: 'hy-latn', refine: { storage_gb: 256, color: null } }, last);
-assert.equal(r.reply, `${T['hy-latn'].link}\nhttps://better.am/p/apple-iphone-17-pro/?storage=256`, JSON.stringify(r));
+assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/apple-iphone-17-pro/?storage=256`, JSON.stringify(r));
 r = await run('Գնելու տարբերակները նշեք խնդրեմ', { lang: 'hy', topics: ['buy'] }, last);
 assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/apple-iphone-17-pro/\n${T.hy.buy}`, JSON.stringify(r));
 
@@ -71,7 +80,7 @@ assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/apple-iphone-17-pro/\n$
 r = await run('Barev dzez, kaseq inch arje iphone 18 pro maxn?', { lang: 'hy-latn', items: [I('Apple', 'iPhone 18 Pro')] });
 assert(!r.reply, JSON.stringify(r));
 r = await run('Barev dzez, kaseq inch arje iphone 18 pro maxn?', { lang: 'hy-latn', items: [I('Apple', 'iPhone 18 Pro Max')] });
-assert.equal(r.reply, `${T['hy-latn'].link}\nhttps://better.am/p/apple-iphone-18-pro-max/`, JSON.stringify(r));
+assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/apple-iphone-18-pro-max/`, JSON.stringify(r));
 r = await run('barew dzez inch arje iPhone 17 pron?', { items: [I('Apple', 'iPhone 17 Pro')] });
 assert(r.reply, JSON.stringify(r));
 
@@ -79,12 +88,20 @@ assert(r.reply, JSON.stringify(r));
 for (const [text, read] of [
   ['Barev dzez', { lang: 'hy-latn' }],                                        // greeting only
   ['Հրավիրում ենք փրփրուն գինիների համտեսի', { other: true }],               // an ad / offer
-  ['inch arje nokia 3310', { items: [I('Nokia', '3310')] }],                   // brand not on the site
-  ['Galaxy S99 Ultra', { items: [I('Samsung', 'Galaxy S99 Ultra')] }],         // no such model
   ['inch arje iphone', { items: [I('Apple', 'iPhone')] }],                     // too vague
-  ['s26 ev s99', { items: [I('Samsung', 'Galaxy S26'), I('Samsung', 'Galaxy S99')] }], // one of two unknown
   ['spitak guyn', { refine: { color: 'white' } }],                             // follow-up with no earlier model
 ]) { r = await run(text, read); assert(!r.reply, text + ' ' + JSON.stringify(r)); }
+
+// a model we don't list: "we don't have it" (owner 12-06), in the customer's language
+r = await run('inch arje nokia 3310', { items: [I('Nokia', '3310')] });          // brand not on the site
+assert.equal(r.reply, T.hy.none, JSON.stringify(r));
+r = await run('Здравствуйте, есть Galaxy S99 Ultra?', { items: [I('Samsung', 'Galaxy S99 Ultra')] });
+assert.equal(r.reply, T.ru.none, JSON.stringify(r));
+r = await run('s26 ultra ev s99', { items: [I('Samsung', 'Galaxy S26 Ultra'), I('Samsung', 'Galaxy S99')] });
+assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/samsung-galaxy-s26-ultra/\nSamsung Galaxy S99: ${T.hy.noneOf}`, JSON.stringify(r));
+
+r = await run('Կներեք, դուք Սամսունգի պաշտոնական ներկայացուցիչ եք?', { topics: ['official'] });
+assert.equal(r.reply, `${T.hy.hi}։\n${T.hy.shop}`, JSON.stringify(r));
 
 // no reply ever names a shop or quotes a price
 for (const l of Object.values(T)) for (const s of Object.values(l)) if (typeof s === 'string') assert(!/֏|AMD|драм|\d{3}[ ,.]?\d{3}/.test(s), s);
