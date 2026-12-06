@@ -1289,7 +1289,14 @@ const cardImg = p => {
 // path: the page's place under the site root ('p/apple-iphone-17/'), the same in every language
 const alts = path => LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${PRE[l]}${path}">`).join('\n')
   + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${path}">`;
+// Google shows about 160 characters of a description (audit 6 Dec: 5625 pages longer). Keep whole
+// sentences; a single sentence that is itself too long ends on a word with an ellipsis.
+const fitDesc = d => { const c = [...(d || '')]; if (c.length <= 160) return d;
+  const head = c.slice(0, 160).join(''), end = Math.max(...['։', '. ', '! ', '? '].map(m => head.lastIndexOf(m)));
+  return end >= 60 ? head.slice(0, end + 1).trim() : head.slice(0, head.lastIndexOf(' ', 157)).trim() + '…'; };
 const HEAD = ({ title, desc, url, img, ld, lang = 'hy', path, robots }) => {
+  desc = fitDesc(desc);
+  if ([...title].length > 60) title = title.replace(/ \| Better\.am$/, '');   // the words people search for outrank the brand suffix
   // general pages share the plain logo card (owner, 2026-10-10)
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8">
@@ -1468,6 +1475,8 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
   // Price-led title, a factual intro and an FAQ for the head categories (audit 2026-11-28: shops and
   // aggregators that answer "how much" outrank a bare list). Every sentence is computed from today's
   // prices; no shop counts, no claims we cannot check.
+  // Google cuts titles near 60 characters: the model count goes first, then the price (audit 6 Dec: 1196 long titles)
+  const fit60 = (...opts) => opts.find(o => [...o].length <= 60) ?? opts.at(-1);
   const catSeo = (c, list) => {
     const N = CAT_NOUN[c]; if (!N) return null;
     // "coffee machine price" must not be answered with a grinder (2026-12-04)
@@ -1475,21 +1484,21 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
     const top = list.slice(0, 3), n = list.length, f = t.from, nm = nameOf;
     const topTxt = top.map(p => `${nm(p)} (${f(amd(bestOf(p)))})`).join(', ');
     const C = { hy: {
-      title: `${N.hy} գներ Հայաստանում՝ ${amd(bestOf(lo))}-ից, ${n} մոդել | Better.am`,
+      title: fit60(`${N.hy} գներ Հայաստանում՝ ${amd(bestOf(lo))}-ից, ${n} մոդել | Better.am`, `${N.hy} գներ Հայաստանում՝ ${amd(bestOf(lo))}-ից | Better.am`, `${N.hy} գներ Հայաստանում | Better.am`),
       desc: `${N.hy} գները Հայաստանում՝ ${amd(bestOf(lo))}-ից ${amd(hiP)}, ${n} մոդել։ Ամենամատչելին՝ ${nm(lo)}։ Գները թարմացվում են ամեն օր։`,
       intro: `Better.am-ում այսօր ${n} մոդել է՝ ${amd(bestOf(lo))}-ից մինչև ${amd(hiP)}։ Ամենամատչելին՝ ${nm(lo)}՝ ${amd(bestOf(lo))}։ Ամենահայտնիները՝ ${topTxt}։ Գները թարմացվում են ամեն օր, համեմատվում է նույն տարբերակի գինը։`,
       faq: [[`Որքա՞ն արժե ամենամատչելի մոդելը։`, `Այսօր ամենամատչելին ${nm(lo)}-ն է՝ ${amd(bestOf(lo))}։`],
         [`Ինչ գներով են վաճառվում Հայաստանում։`, `${n} մոդելի գները՝ ${amd(bestOf(lo))}-ից մինչև ${amd(hiP)}։`],
         [`Որ մոդելներն են ամենահայտնին։`, `Better.am-ում ամենահայտնիները՝ ${topTxt}։`]] },
     ru: {
-      title: `${N.ru} в Армении: цены от ${amd(bestOf(lo))}, ${SECTION_N.ru(n)} | Better.am`,
+      title: fit60(`${N.ru} в Армении: цены от ${amd(bestOf(lo))}, ${SECTION_N.ru(n)} | Better.am`, `${N.ru} в Армении: цены от ${amd(bestOf(lo))} | Better.am`, `${N.ru} в Армении: цены | Better.am`),
       desc: `${N.ru} в Армении: цены от ${amd(bestOf(lo))} до ${amd(hiP)}, ${SECTION_N.ru(n)}. Дешевле всего — ${nm(lo)}. Цены обновляются ежедневно.`,
       intro: `Сегодня на Better.am ${SECTION_N.ru(n)} — от ${amd(bestOf(lo))} до ${amd(hiP)}. Дешевле всего — ${nm(lo)}, ${amd(bestOf(lo))}. Популярные: ${topTxt}. Цены обновляются каждый день, сравнивается одна и та же конфигурация.`,
       faq: [[`Сколько стоит самая доступная модель?`, `Сегодня дешевле всего ${nm(lo)} — ${amd(bestOf(lo))}.`],
         [`Какие цены в Армении?`, `${SECTION_N.ru(n)}, цены от ${amd(bestOf(lo))} до ${amd(hiP)}.`],
         [`Какие модели самые популярные?`, `Самые популярные на Better.am: ${topTxt}.`]] },
     en: {
-      title: `${N.en} prices in Armenia: from ${amd(bestOf(lo))}, ${n} models | Better.am`,
+      title: fit60(`${N.en} prices in Armenia: from ${amd(bestOf(lo))}, ${n} models | Better.am`, `${N.en} prices in Armenia: from ${amd(bestOf(lo))} | Better.am`, `${N.en} prices in Armenia | Better.am`),
       desc: `${N.en} prices in Armenia from ${amd(bestOf(lo))} to ${amd(hiP)}, ${n} models. Cheapest: ${nm(lo)}. Prices updated daily.`,
       intro: `Better.am lists ${n} models today, from ${amd(bestOf(lo))} to ${amd(hiP)}. The cheapest is ${nm(lo)} at ${amd(bestOf(lo))}. Most popular: ${topTxt}. Prices are updated every day and compared for the same configuration.`,
       faq: [[`How much is the cheapest model?`, `Today the cheapest is ${nm(lo)} at ${amd(bestOf(lo))}.`],
@@ -1504,12 +1513,12 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
     }
     // "kindle price" typed in Latin letters finds the Armenian page at #4-5 with 0 clicks in 4 weeks
     // (Search Console, Nov 2026): the Armenian title carries the Latin words people actually typed
-    if (c === 'ereader' && lang === 'hy') { C.title = `Kindle գին Հայաստանում (Kindle price)՝ ${amd(bestOf(lo))}-ից, ${n} մոդել | Better.am`; C.desc = `Kindle price in Armenia — ${C.desc}`; }
+    if (c === 'ereader' && lang === 'hy') { C.title = fit60(`Kindle գին Հայաստանում (Kindle price)՝ ${amd(bestOf(lo))}-ից, ${n} մոդել | Better.am`, `Kindle գին Հայաստանում (Kindle price)՝ ${amd(bestOf(lo))}-ից | Better.am`); C.desc = `Kindle price in Armenia — ${C.desc}`; }
     // "kindle price" 201 impressions at #9, 0 clicks on the English page (Search Console, 6 Dec)
-    if (c === 'ereader' && lang === 'en') C.title = `Kindle price in Armenia: e-readers from ${amd(bestOf(lo))}, ${n} models | Better.am`;
+    if (c === 'ereader' && lang === 'en') C.title = fit60(`Kindle price in Armenia: e-readers from ${amd(bestOf(lo))}, ${n} models | Better.am`, `Kindle price in Armenia: e-readers from ${amd(bestOf(lo))} | Better.am`);
     if (c === 'ereader' && lang === 'ru') C.title = `Kindle цена в Армении: электронные книги от ${amd(bestOf(lo))} | Better.am`;
     // the section holds grinders too; "coffee grinder" finds it with 0 clicks (6 Dec)
-    if (c === 'coffee') C.title = C.title.replace(N[lang], { hy: 'Սուրճի մեքենաների և սրճաղացների', ru: 'Кофемашины и кофемолки', en: 'Coffee machine and grinder' }[lang]);
+    if (c === 'coffee') C.title = fit60(C.title.replace(N[lang], { hy: 'Սուրճի մեքենաների և սրճաղացների', ru: 'Кофемашины и кофемолки', en: 'Coffee machine and grinder' }[lang]), { hy: `Սուրճի մեքենաների և սրճաղացների գներ | Better.am`, ru: `Кофемашины и кофемолки: цены | Better.am`, en: `Coffee machine and grinder prices | Better.am` }[lang]);
     return C;
   };
   // thin: a brand or type sub-section of 3 products or fewer - reachable, not indexed (audit 2026-11-28)
@@ -1522,7 +1531,8 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
     const en = N.en.replace(/^(?!TV|Kindle)./, ch => ch.toLowerCase()), hy = N.hy.replace(/^(?!Kindle)./, ch => ch.toLowerCase());
     const h1 = { hy: `${brand} ${hy} գներ Հայաստանում`, ru: `${N.ru} ${brand} в Армении: цены`, en: `${brand} ${en} prices in Armenia` }[lang];
     const tail = { hy: `՝ ${lo}-ից, ${n} մոդել`, ru: ` от ${lo}, ${SECTION_N.ru(n)}`, en: `: from ${lo}, ${n} models` }[lang];
-    return { h1, title: `${h1}${tail} | Better.am`, lead: `${h1}${tail}${lang === "hy" ? "։" : "."}` };
+    const short = { hy: `՝ ${lo}-ից`, ru: ` от ${lo}`, en: `: from ${lo}` }[lang];
+    return { h1, title: fit60(`${h1}${tail} | Better.am`, `${h1}${short} | Better.am`, `${h1} | Better.am`), lead: `${h1}${tail}${lang === "hy" ? "։" : "."}` };
   };
   const listPage = ({ list, path, label, trail, appHash, brands = [], others = [], sections = [], thin = false, brand = '' }) => {
     // one sentence of facts only this list has, so a brand page is more than a list of links
@@ -1538,7 +1548,7 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
     const desc = seo ? seo.desc : bseo ? `${bseo.lead} ${factsOf(list)}` : (sub ? `${sub.h1}${sub.tail}${lang === 'hy' ? '։' : '.'} ${factsOf(list)} ${{ hy: 'Գնիր ամենամատչելին Հայաստանում (gin, gnel)։', ru: 'Купите дешевле в Армении.', en: 'Buy for less in Armenia.' }[lang]}` : label + '. ' + t.cdesc(n, lo));
     const faqLd = seo ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seo.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [];
     // people search "Kindle price", not "e-reader": 36 impressions a month at position 5 (Search Console, Nov 2026)
-    const page = HEAD({ title: seo ? seo.title : bseo ? bseo.title : sub ? `${sub.h1}${sub.tail} | Better.am` : t.ctitle(path === 'c/ereader/' ? `Kindle, ${label}` : label), desc, url, img: SITE + SEO.img,
+    const page = HEAD({ title: seo ? seo.title : bseo ? bseo.title : sub ? fit60(`${sub.h1}${sub.tail} | Better.am`, `${sub.h1}${{ hy: `՝ ${lo}-ից`, ru: ` от ${lo}`, en: ` from ${lo}` }[lang]} | Better.am`, `${sub.h1} | Better.am`) : t.ctitle(path === 'c/ereader/' ? `Kindle, ${label}` : label), desc, url, img: SITE + SEO.img,
       ld: [crumbs([['Better.am', SITE + app], ...trail.map(([n, u]) => [n, home + u]), [label, url]]), ...faqLd], lang, path, robots: thin ? 'noindex,follow' : '' }) + `
 ${TOP(lang, path)}
 <nav class="bc" aria-label="Breadcrumb"><a href="${R}${app}">Better.am</a> › ${trail.map(([n, u]) => `<a href="${R}${pre}${u}">${esc(n)}</a> › `).join('')}<span>${esc(label)}</span></nav>
