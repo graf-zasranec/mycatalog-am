@@ -1348,6 +1348,37 @@ const productCSSLink = `<link rel="stylesheet" href="/${productCSSFile}?v=${prod
 // Reopening Home reuses the same content-hashed stylesheet as product pages.
 const sharedHome=interactiveHome.replace(/<style>[\s\S]*?<\/style>/g,'').replace('</head>',productCSSLink+'</head>');
 
+// Home is the landing page: paint it from the rules its own markup can match, inlined, and load the
+// full sheet at the end of <body> (it no longer blocks the first paint; deferred scripts still wait
+// for it, so app-rendered views never show unstyled). Selectors are matched by their class/id
+// tokens only, so a kept rule may not apply but a needed one is never dropped.
+function criticalCSS(css, html) {
+  const have = new Set();
+  for (const m of html.matchAll(/\sclass="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) c && have.add('.' + c);
+  for (const m of html.matchAll(/\sid="([^"]*)"/g)) have.add('#' + m[1]);
+  for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) for (const w of m[1].matchAll(/[\w-]+/g)) have.add('.' + w[0]);
+  const may = sel => sel.split(',').some(s => {
+    let t = s, prev;
+    do { prev = t; t = t.replace(/:(?:not|is|where|has|nth-[\w-]+)\((?:[^()]|\([^()]*\))*\)/g, ''); } while (t !== prev);
+    return (t.replace(/\[[^\]]*\]/g, '').match(/[.#](?:\\.|[\w-])+/g) || []).every(tok => have.has(tok.replace(/\\/g, '')));
+  });
+  const walk = src => {
+    let res = '', k = 0;
+    while (k < src.length) {
+      const open = src.indexOf('{', k); if (open < 0) break;
+      const head = src.slice(k, open).trim();
+      let d = 0, j = open; for (; j < src.length; j++) { if (src[j] === '{') d++; else if (src[j] === '}' && --d === 0) break; }
+      const body = src.slice(open + 1, j);
+      if (/^@(media|supports|container)/.test(head)) { const inner = walk(body); if (inner) res += head + '{' + inner + '}'; }
+      else if (head.startsWith('@') || may(head)) res += head + '{' + body + '}';
+      k = j + 1;
+    }
+    return res;
+  };
+  return walk(css.replace(/\/\*[\s\S]*?\*\//g, ''));
+}
+const inlineCritical = html => html.replace(productCSSLink, () => `<style>${criticalCSS(productCSS, html)}</style>`).replace(/<\/body>(?![\s\S]*<\/body>)/, () => productCSSLink + '</body>');
+
 function interactiveProduct(page, lang, product, relLinks = '', priceGuide = '') {
   const rendered = renderProduct(product, lang);
   const image = rendered.main.match(/<img[^>]*id="hpShot"[^>]*>/)?.[0];
@@ -1908,7 +1939,7 @@ a{display:inline-block;background:#6E2433;color:#fff;text-decoration:none;paddin
 </div></body></html>
 `);
 
-writePage('index.html', sharedHome);
+writePage('index.html', inlineCritical(sharedHome));
 for (const lang of ['ru','en']) {
   const pre=PRE[lang],url=SITE+pre,title=lang==='ru'?'Сравнение цен на электронику в Армении | Better.am':'Compare electronics prices in Armenia | Better.am';
   const rendered=renderProduct(null,lang);
@@ -1923,7 +1954,7 @@ for (const lang of ['ru','en']) {
     .replace(/(<span class="langs" id="langs">)[\s\S]*?<\/span>/,'$1'+rendered.langs+'</span>')
     .replace('<footer class="ft">', `${lang === 'ru' ? `<nav class="shell tn" aria-label="Цены Apple">${ruAppleLinks()}</nav>` : ''}<footer class="ft">`)
     .replace(/(<div class="shell" id="foot">)[\s\S]*?<\/div><\/footer>/,'$1'+links(rendered.foot)+'</div></footer>');
-  writePage(pre+'index.html',head+'</head>'+body);sitemapRows.push([url,lastMoved(phones),1]);
+  writePage(pre+'index.html',inlineCritical(head+'</head>'+body));sitemapRows.push([url,lastMoved(phones),1]);
 }
 // Only generated index files inside the known publication trees are removed. Keep
 // unrelated files, and keep every translated merged-product redirect.
