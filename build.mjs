@@ -958,7 +958,7 @@ const L = {
     specs: 'Հիմնական բնութագրեր', sk: ['Էկրան', 'Պրոցեսոր', 'Մարտկոց', 'Քաշ', 'Թողարկում'], hz: 'Հց', mah: 'մԱժ', g: 'գ',
     checked: 'Գները ստուգվել են՝ ',
     ctitle: c => `${c}: գները Հայաստանի խանութներում | Better.am`,
-    cdesc: (k, a) => `${k} մոդել, ${a}-ից։ Համեմատիր գները Հայաստանի խանութներում Better.am-ում։`,
+    cdesc: (k, a) => `${k} մոդել, ${a}-ից։ Համեմատիր գները և գնիր ամենամատչելին Հայաստանի խանութներում (gin, gnel)։`,
     cgo: 'Զտել և համեմատել Better.am-ում', models: 'Մոդելներ և գներ',
     facts: (c, cp, w, k, lo, hi, s) => `Ամենամատչելին՝ ${c}՝ ${cp}։ Ամենաշատ խանութներում՝ ${w} (${k} խանութ)։ Գները՝ ${lo}–${hi}, ${s} խանութ։`, others: 'Այլ ապրանքանիշեր՝ ',
     blog: 'Նորություններ', bdesc: 'Տեխնիկայի նորություններ, գների ուղեցույցներ և գնման խորհուրդներ Հայաստանում։', read: 'Կարդալ Better.am-ում', sources: 'Աղբյուրներ՝ ' },
@@ -970,7 +970,7 @@ const L = {
     specs: 'Основные характеристики', sk: ['Экран', 'Процессор', 'Аккумулятор', 'Вес', 'Выход'], hz: 'Гц', mah: 'мА·ч', g: 'г',
     checked: 'Цены проверены: ',
     ctitle: c => `${c}: цены в магазинах Армении | Better.am`,
-    cdesc: (k, a) => `Моделей: ${k}, от ${a}. Сравните цены в магазинах Армении на Better.am.`,
+    cdesc: (k, a) => `Моделей: ${k}, от ${a}. Сравните цены и купите дешевле в магазинах Армении.`,
     cgo: 'Фильтровать и сравнивать на Better.am', models: 'Модели и цены',
     facts: (c, cp, w, k, lo, hi, s) => `Дешевле всего — ${c}, ${cp}. Больше всего предложений у ${w} (${k} ${ruShops(k)}). Цены: ${lo}–${hi}, магазинов: ${s}.`, others: 'Другие бренды: ',
     blog: 'Новости', bdesc: 'Новости техники, гиды по ценам и советы по покупке в Армении.', read: 'Читать на Better.am', sources: 'Источники: ' },
@@ -982,13 +982,17 @@ const L = {
     specs: 'Key specs', sk: ['Display', 'Chip', 'Battery', 'Weight', 'Released'], hz: 'Hz', mah: 'mAh', g: 'g',
     checked: 'Prices checked: ',
     ctitle: c => `${c}: prices in Armenian shops | Better.am`,
-    cdesc: (k, a) => `${k} models, from ${a}. Compare prices in Armenian shops on Better.am.`,
+    cdesc: (k, a) => `${k} models, from ${a}. Compare prices and buy cheaper in Armenian shops.`,
     cgo: 'Filter and compare on Better.am', models: 'Models and prices',
     facts: (c, cp, w, k, lo, hi, s) => `Cheapest: ${c} at ${cp}. Most widely sold: ${w} (${k} shop${k === 1 ? '' : 's'}). Prices ${lo}–${hi} across ${s} shop${s === 1 ? '' : 's'}.`, others: 'Other brands: ',
     blog: 'News', bdesc: 'Tech news, price guides and buying tips in Armenia.', read: 'Read on Better.am', sources: 'Sources: ' },
 };
 // GSC 2 Dec: buyers search "<model> գնել" / "купить" / "buy ... in Armenia"
-const BUY = { hy: n => ` ${n} գնել Երևանում, gin Yerevan։`, ru: n => ` Где купить ${n} в Ереване.`, en: n => ` Where to buy ${n} in Armenia.` };
+const BUY = { hy: n => ` ${n} գնել Հայաստանում, Երևանում (gin, gnel)։`, ru: n => ` Где купить ${n} в Ереване, Армения.`, en: n => ` Where to buy ${n} in Armenia (gin, gnel).` };
+// Owner 6 Dec: "<product> in Armenia (3 languages), <product> gnel (Armenian and Latin)". Listed in the folded
+// line under the product (visible on a tap, never hidden text: Google treats hidden keywords as spam).
+const SEARCHES = { hy: n => [`${n} գին`, `${n} գնել`, `${n} Հայաստանում`, `${n} gin`, `${n} gnel`],
+  ru: n => [`${n} цена в Армении`, `купить ${n} в Ереване`], en: n => [`${n} price in Armenia`, `buy ${n} in Yerevan`, `${n} gin`, `${n} gnel`] };
 // Other names people search a product by (owner 5 Dec: "GTA and grand theft auto, fifa, Samsung Galaxy +
 // and plus"): series short names (GTA, FIFA, CoD, RDR...), Roman numerals as digits, "+" said as "Plus",
 // Galaxy without the word, and on the Armenian and Russian pages the name as typed in their own letters
@@ -1041,7 +1045,7 @@ const gameTitle = (p, n, lang) => {
   const f = a && fitTitle(t.title(`${n} (${a})`), `${n} (${a})`, lang);
   return f && f.length <= 65 ? f : fitTitle(t.title(n), n, lang);
 };
-const AKA = { hy: 'Նաև', ru: 'Также ищут', en: 'Also known as' };
+const AKA = { hy: 'Նաև փնտրում են', ru: 'Также ищут', en: 'People also search' };
 const DESC = (p, l = 'hy') => { const a = altNames(p, l, true).slice(0, 2); return nameOf(p) + (a.length ? ` (${a.join(', ')})` : '') + '. ' + L[l].desc(amd(bestOf(p)), shopsOf(p)) + (shopsOf(p) ? BUY[l](nameOf(p)) : ''); };
 const homeListLD = lang => ({ ...SEO.ld, itemListElement: SEO.ld.itemListElement.map(entry => {
   const p = phones.find(p => entry.item.url === SITE + 'p/' + p.id + '/');
@@ -1416,7 +1420,8 @@ for (const lang of LANGS) {
     // The app redraws #main with #/ links, which Google does not follow, so every product page was a
     // dead end for the crawler (2026-10-18: product pages "Discovered - currently not indexed").
     // These plain links sit in the footer, outside what the app redraws.
-    const relLinks = `${alts.length ? `<details style="margin:0 0 12px;font-size:.85em;opacity:.75"><summary style="cursor:pointer;width:max-content">${AKA[lang]}</summary><p style="margin:6px 0 0">${esc(alts.join(' · '))}</p></details>` : ''}<span class="ft-links">${catUrl ? `<a href="/${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a>` : ''}${near.length ? `<span>${simLabel}:</span>${near.map(q => `<a href="/${pre}p/${q.id}/">${esc(nameOf(q))}</a>`).join('')}` : ''}</span>`;
+    const searched = [...alts, ...(shopsOf(p) ? SEARCHES[lang](n) : [])];
+    const relLinks = `${searched.length ? `<details style="margin:0 0 12px;font-size:.85em;opacity:.75"><summary style="cursor:pointer;width:max-content">${AKA[lang]}</summary><p style="margin:6px 0 0">${esc(searched.join(' · '))}</p></details>` : ''}<span class="ft-links">${catUrl ? `<a href="/${pre}c/${cat}/">${esc(catLabel(cat, lang))}</a>` : ''}${near.length ? `<span>${simLabel}:</span>${near.map(q => `<a href="/${pre}p/${q.id}/">${esc(nameOf(q))}</a>`).join('')}` : ''}</span>`;
     const ld = [
       { '@context': 'https://schema.org', '@type': 'Product', name: n, ...(alts.length ? { alternateName: alts } : {}), brand: { '@type': 'Brand', name: p.brand },
         category: cat, ...(hero ? { image: SITE + hero } : {}), description: DESC(p, lang), url, offers: offerOf(p) },
@@ -1500,6 +1505,11 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
     // "kindle price" typed in Latin letters finds the Armenian page at #4-5 with 0 clicks in 4 weeks
     // (Search Console, Nov 2026): the Armenian title carries the Latin words people actually typed
     if (c === 'ereader' && lang === 'hy') { C.title = `Kindle գին Հայաստանում (Kindle price)՝ ${amd(bestOf(lo))}-ից, ${n} մոդել | Better.am`; C.desc = `Kindle price in Armenia — ${C.desc}`; }
+    // "kindle price" 201 impressions at #9, 0 clicks on the English page (Search Console, 6 Dec)
+    if (c === 'ereader' && lang === 'en') C.title = `Kindle price in Armenia: e-readers from ${amd(bestOf(lo))}, ${n} models | Better.am`;
+    if (c === 'ereader' && lang === 'ru') C.title = `Kindle цена в Армении: электронные книги от ${amd(bestOf(lo))} | Better.am`;
+    // the section holds grinders too; "coffee grinder" finds it with 0 clicks (6 Dec)
+    if (c === 'coffee') C.title = C.title.replace(N[lang], { hy: 'Սուրճի մեքենաների և սրճաղացների', ru: 'Кофемашины и кофемолки', en: 'Coffee machine and grinder' }[lang]);
     return C;
   };
   // thin: a brand or type sub-section of 3 products or fewer - reachable, not indexed (audit 2026-11-28)
@@ -1520,15 +1530,20 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
       return t.facts(nameOf(c[0]), amd(bestOf(c[0])), nameOf(w), shopsOf(w), amd(bestOf(c[0])), amd(Math.max(...l.map(p => offersOf(p).at(-1).price))), new Set(l.flatMap(p => offersOf(p).map(o => o.shop))).size); };
     const R = '../'.repeat(path.split('/').length - 1 + (pre ? 1 : 0)), url = home + path;
     const seo = !trail.length ? catSeo(path.split('/')[1], list) : null, bseo = brandSeo(path.split('/')[1], brand, list);
-    const desc = seo ? seo.desc : bseo ? `${bseo.lead} ${factsOf(list)}` : label + '. ' + t.cdesc(list.length, amd(Math.min(...list.map(bestOf))));
+    // type sub-sections say what buyers type, like head and brand pages: "coffee grinder" from Armenia sat at
+    // position 3.5, 177 impressions, 0 clicks under "Coffee grinders: prices in Armenian shops" (6 Dec)
+    const lo = amd(Math.min(...list.map(bestOf))), n = list.length;
+    const sub = !seo && !bseo && trail.length ? { h1: { hy: /եր$/.test(label) ? `${label}ի գներ Հայաստանում` : `${label}՝ գներ Հայաստանում`, ru: `${label} в Армении: цены`, en: `${label}: prices in Armenia` }[lang],   // Armenian genitive plural: -ների
+      tail: { hy: `՝ ${lo}-ից, ${n} մոդել`, ru: ` от ${lo}, ${SECTION_N.ru(n)}`, en: ` from ${lo}, ${n} models` }[lang] } : null;
+    const desc = seo ? seo.desc : bseo ? `${bseo.lead} ${factsOf(list)}` : (sub ? `${sub.h1}${sub.tail}${lang === 'hy' ? '։' : '.'} ${factsOf(list)} ${{ hy: 'Գնիր ամենամատչելին Հայաստանում (gin, gnel)։', ru: 'Купите дешевле в Армении.', en: 'Buy for less in Armenia.' }[lang]}` : label + '. ' + t.cdesc(n, lo));
     const faqLd = seo ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seo.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [];
     // people search "Kindle price", not "e-reader": 36 impressions a month at position 5 (Search Console, Nov 2026)
-    const page = HEAD({ title: seo ? seo.title : bseo ? bseo.title : t.ctitle(path === 'c/ereader/' ? `Kindle, ${label}` : label), desc, url, img: SITE + SEO.img,
+    const page = HEAD({ title: seo ? seo.title : bseo ? bseo.title : sub ? `${sub.h1}${sub.tail} | Better.am` : t.ctitle(path === 'c/ereader/' ? `Kindle, ${label}` : label), desc, url, img: SITE + SEO.img,
       ld: [crumbs([['Better.am', SITE + app], ...trail.map(([n, u]) => [n, home + u]), [label, url]]), ...faqLd], lang, path, robots: thin ? 'noindex,follow' : '' }) + `
 ${TOP(lang, path)}
 <nav class="bc" aria-label="Breadcrumb"><a href="${R}${app}">Better.am</a> › ${trail.map(([n, u]) => `<a href="${R}${pre}${u}">${esc(n)}</a> › `).join('')}<span>${esc(label)}</span></nav>
 <main>
-<h1>${esc(seo?.h1 || bseo?.h1 || label)}</h1>
+<h1>${esc(seo?.h1 || bseo?.h1 || sub?.h1 || label)}</h1>
 <p class="lead">${esc(seo ? seo.intro : desc)}</p>
 ${!trail.length && lang === 'ru' && ruAppleLinks(path.split('/')[1]) ? `<nav class="tn" aria-label="Цены Apple">${ruAppleLinks(path.split('/')[1])}</nav>` : ''}
 <a class="go" href="${R}${app}#/${appHash}">${t.cgo}</a>
