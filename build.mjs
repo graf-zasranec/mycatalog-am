@@ -947,44 +947,42 @@ const homeContent = (lang, interactive = false, images = {}) => {
   }).join('')}</div>` : `<ul class="pl">${products.map(p => `<li><a href="${pre}p/${p.id}/">${esc(nameOf(p))}</a><span>${L[lang].from(amd(bestOf(p)))}</span></li>`).join('')}</ul>`;
   return `<div class="shell${interactive ? ' boot-catalog' : ''}"><h1>${esc(title)}</h1><p class="boot-method">${esc(method)}</p><nav class="boot-categories" aria-label="Categories">${cats.map(c => `<a href="${pre}c/${c}/">${esc(catLabel(c, lang))}</a>`).join(interactive ? '' : ' · ')}</nav>${cards}<p><a href="${pre}b/">${esc(L[lang].blog)}</a></p></div>`;
 };
-// Armenian plural is the bare noun after any number, so one form is correct for all of them.
-const ruShops = n => n % 10 === 1 && n % 100 !== 11 ? 'магазине' : 'магазинах';
 const L = {
   hy: { locale: 'hy_AM', from: a => `${a}-ից`,
-    desc: (a, n) => n ? `Գինը՝ ${a}-ից, ${n} խանութի գների համեմատություն Better.am-ում։` : 'Այս պահին հայկական խանութներում առկա չէ։',
+    desc: (a, n) => n ? `Գինը՝ ${a}-ից, գների համեմատություն Better.am-ում։` : 'Այս պահին հայկական խանութներում առկա չէ։',
     title: n => `${n} գին Երևանում | Better.am`,   // 2 Dec keyword research: people search "<model> gin" / "<model> yerevan"
-    lead: (n, lo, k, hi, low) => `${n}-ի գինը Հայաստանում՝ ${lo}-ից, ${k} խանութում։${hi ? ` Ամենաթանկ առաջարկը՝ ${hi}։` : ''}${low ? ` Վերջին 30 օրվա ամենացածր գինը՝ ${low}։` : ''}`,
+    lead: (n, lo, k, hi, low) => `${n}-ի գինը Հայաստանում՝ ${lo}-ից։${hi ? ` Ամենաթանկ առաջարկը՝ ${hi}։` : ''}${low ? ` Վերջին 30 օրվա ամենացածր գինը՝ ${low}։` : ''}`,
     go: 'Համեմատել Better.am-ում', prices: 'Գները խանութներում', th: ['Խանութ', 'Տարբերակ', 'Գին'], gb: 'ԳԲ', tb: 'ՏԲ',
     specs: 'Հիմնական բնութագրեր', sk: ['Էկրան', 'Պրոցեսոր', 'Մարտկոց', 'Քաշ', 'Թողարկում'], hz: 'Հց', mah: 'մԱժ', g: 'գ',
     checked: 'Գները ստուգվել են՝ ',
     ctitle: c => `${c}: գները Հայաստանի խանութներում | Better.am`,
     cdesc: (k, a) => `${k} մոդել, ${a}-ից։ Համեմատիր գները և գնիր ամենամատչելին Հայաստանի խանութներում (gin, gnel)։`,
     cgo: 'Զտել և համեմատել Better.am-ում', models: 'Մոդելներ և գներ',
-    facts: (c, cp, w, k, lo, hi, s) => `Ամենամատչելին՝ ${c}՝ ${cp}։ Ամենաշատ խանութներում՝ ${w} (${k} խանութ)։ Գները՝ ${lo}–${hi}, ${s} խանութ։`, others: 'Այլ ապրանքանիշեր՝ ',
+    facts: (c, cp, w, k, lo, hi, s) => `Ամենամատչելին՝ ${c}՝ ${cp}։ Ամենատարածվածը՝ ${w}։ Գները՝ ${lo}–${hi}։`, others: 'Այլ ապրանքանիշեր՝ ',
     blog: 'Նորություններ', bdesc: 'Տեխնիկայի նորություններ, գների ուղեցույցներ և գնման խորհուրդներ Հայաստանում։', read: 'Կարդալ Better.am-ում', sources: 'Աղբյուրներ՝ ' },
   ru: { locale: 'ru_RU', from: a => `от ${a}`,
-    desc: (a, n) => n ? `Цена от ${a}, сравнение цен в ${n} ${ruShops(n)} на Better.am.` : 'Сейчас нет в продаже в магазинах Армении.',
+    desc: (a, n) => n ? `Цена от ${a}, сравнение цен на Better.am.` : 'Сейчас нет в продаже в магазинах Армении.',
     title: n => `${n}: цена в Ереване | Better.am`,
-    lead: (n, lo, k, hi, low) => `Цена ${n} в Армении — от ${lo} в ${k} ${ruShops(k)}.${hi ? ` Самое дорогое предложение — ${hi}.` : ''}${low ? ` Самая низкая цена за 30 дней — ${low}.` : ''}`,
+    lead: (n, lo, k, hi, low) => `Цена ${n} в Армении — от ${lo}.${hi ? ` Самое дорогое предложение — ${hi}.` : ''}${low ? ` Самая низкая цена за 30 дней — ${low}.` : ''}`,
     go: 'Сравнить на Better.am', prices: 'Цены в магазинах', th: ['Магазин', 'Вариант', 'Цена'], gb: 'ГБ', tb: 'ТБ',
     specs: 'Основные характеристики', sk: ['Экран', 'Процессор', 'Аккумулятор', 'Вес', 'Выход'], hz: 'Гц', mah: 'мА·ч', g: 'г',
     checked: 'Цены проверены: ',
     ctitle: c => `${c}: цены в магазинах Армении | Better.am`,
     cdesc: (k, a) => `Моделей: ${k}, от ${a}. Сравните цены и купите дешевле в магазинах Армении.`,
     cgo: 'Фильтровать и сравнивать на Better.am', models: 'Модели и цены',
-    facts: (c, cp, w, k, lo, hi, s) => `Дешевле всего — ${c}, ${cp}. Больше всего предложений у ${w} (${k} ${ruShops(k)}). Цены: ${lo}–${hi}, магазинов: ${s}.`, others: 'Другие бренды: ',
+    facts: (c, cp, w, k, lo, hi, s) => `Дешевле всего — ${c}, ${cp}. Больше всего предложений у ${w}. Цены: ${lo}–${hi}.`, others: 'Другие бренды: ',
     blog: 'Новости', bdesc: 'Новости техники, гиды по ценам и советы по покупке в Армении.', read: 'Читать на Better.am', sources: 'Источники: ' },
   en: { locale: 'en_US', from: a => `from ${a}`,
-    desc: (a, n) => n ? `From ${a}, prices compared across ${n} shop${n === 1 ? '' : 's'} on Better.am.` : 'Not currently sold in Armenian shops.',
+    desc: (a, n) => n ? `From ${a}, prices compared on Better.am.` : 'Not currently sold in Armenian shops.',
     title: n => `${n} price in Armenia, Yerevan | Better.am`,
-    lead: (n, lo, k, hi, low) => `${n} price in Armenia: from ${lo} at ${k} shop${k === 1 ? '' : 's'}.${hi ? ` The most expensive offer is ${hi}.` : ''}${low ? ` Lowest price in the last 30 days: ${low}.` : ''}`,
+    lead: (n, lo, k, hi, low) => `${n} price in Armenia: from ${lo}.${hi ? ` The most expensive offer is ${hi}.` : ''}${low ? ` Lowest price in the last 30 days: ${low}.` : ''}`,
     go: 'Compare on Better.am', prices: 'Prices in shops', th: ['Shop', 'Version', 'Price'], gb: 'GB', tb: 'TB',
     specs: 'Key specs', sk: ['Display', 'Chip', 'Battery', 'Weight', 'Released'], hz: 'Hz', mah: 'mAh', g: 'g',
     checked: 'Prices checked: ',
     ctitle: c => `${c}: prices in Armenian shops | Better.am`,
     cdesc: (k, a) => `${k} models, from ${a}. Compare prices and buy cheaper in Armenian shops.`,
     cgo: 'Filter and compare on Better.am', models: 'Models and prices',
-    facts: (c, cp, w, k, lo, hi, s) => `Cheapest: ${c} at ${cp}. Most widely sold: ${w} (${k} shop${k === 1 ? '' : 's'}). Prices ${lo}–${hi} across ${s} shop${s === 1 ? '' : 's'}.`, others: 'Other brands: ',
+    facts: (c, cp, w, k, lo, hi, s) => `Cheapest: ${c} at ${cp}. Most widely sold: ${w}. Prices ${lo}–${hi}.`, others: 'Other brands: ',
     blog: 'News', bdesc: 'Tech news, price guides and buying tips in Armenia.', read: 'Read on Better.am', sources: 'Sources: ' },
 };
 // GSC 2 Dec: buyers search "<model> գնել" / "купить" / "buy ... in Armenia"
@@ -1604,12 +1602,11 @@ const LIVE = s => s.replace(/\{\{price:([\w-]+)\}\}/g, (m, id) => livePrice(id) 
   .replace(/\{\{diff:([\w-]+)\|([\w-]+)\}\}/g, (m, a, b) =>
     livePrice(a) != null && livePrice(b) != null ? amd(Math.abs(livePrice(b) - livePrice(a))) : '—');
 // "## " starts a heading, "- " a list item (consecutive ones form one list), anything else a paragraph
-const SHOPS_W = { hy: n => `${n} խանութ`, ru: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'магазин' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'магазина' : 'магазинов'}`, en: n => `${n} shop${n === 1 ? '' : 's'}` };
 const FROM_W = { hy: 'սկսած', ru: 'от', en: 'from' };
 // "!items:<id>,..." (resolved from !list above) as the same cards as the price-drops page
 const itemsHTML = (ids, lang, root, giftGuide) => {
   const ps = ids.split(',').map(id => phones.find(p => p.id === id)).filter(p => p && offersOf(p).length);
-  return ps.length ? `<ul class="pg">${ps.map(p => `<li><a class="cd" href="${root}${PRE[lang]}p/${p.id}/">${cardImg(p)}<b>${esc(nameOf(p))}</b><span class="pr">${FROM_W[lang]} ${amd(giftGuide ? lowNow(p.id, true) : offersOf(p)[0].price)}</span>${giftGuide ? '' : `<span class="sh">${SHOPS_W[lang](new Set(offersOf(p).map(o => o.shop)).size)}</span>`}</a></li>`).join('\n')}</ul>\n` : '';
+  return ps.length ? `<ul class="pg">${ps.map(p => `<li><a class="cd" href="${root}${PRE[lang]}p/${p.id}/">${cardImg(p)}<b>${esc(nameOf(p))}</b><span class="pr">${FROM_W[lang]} ${amd(giftGuide ? lowNow(p.id, true) : offersOf(p)[0].price)}</span></a></li>`).join('\n')}</ul>\n` : '';
 };
 const bodyHTML = (list, lang = 'hy', root = '../../', giftGuide = false) => {
   let html = '', inList = false;
@@ -1662,13 +1659,13 @@ ${TOP(lang, 'deals/')}
 // "Cheapest in Yerevan today" pages (owner 2 Dec): one page per popular model + storage, built from
 // tonight's prices, for searches like "iphone 17 pro 256 gin" / "цена ... Ереван" / "... price Armenia".
 const GIN_T = {
-  hy: { h1: (n, g) => `${n}${g} գինը Երևանում`, title: (n, g, lo) => `${n}${g} գին Երևանում՝ ${lo}-ից`, lead: (lo, sh, k, d) => `Այսօր ամենամատչելի գինը ${lo} է (${sh})։ Համեմատել ենք ${k} խանութ, թարմացվել է ${d}։`,
+  hy: { h1: (n, g) => `${n}${g} գինը Երևանում`, title: (n, g, lo) => `${n}${g} գին Երևանում՝ ${lo}-ից`, lead: (lo, sh, k, d) => `Այսօր ամենամատչելի գինը ${lo} է (${sh})։ Թարմացվել է ${d}։`,
     th: ['Խանութ', 'Գին'], hist: (mn, mx) => `Վերջին 30 օրում՝ ${mn} – ${mx}։`, more: 'Բոլոր տարբերակները և գնի պատմությունը',
     faq: [['Որտե՞ղ է ամենամատչելին', (sh, lo) => `Այսօր՝ ${sh}-ում, ${lo}։`], ['Գինը ճի՞շտ է', () => 'Գները ամեն գիշեր կարդում ենք խանութների կայքերից։ Գնելուց առաջ ստուգեք խանութի էջում։']] },
-  ru: { h1: (n, g) => `${n}${g}: цена в Ереване`, title: (n, g, lo) => `${n}${g} цена в Ереване от ${lo}`, lead: (lo, sh, k, d) => `Сегодня самая низкая цена ${lo} (${sh}). Сравнили ${k} магазинов, обновлено ${d}.`,
+  ru: { h1: (n, g) => `${n}${g}: цена в Ереване`, title: (n, g, lo) => `${n}${g} цена в Ереване от ${lo}`, lead: (lo, sh, k, d) => `Сегодня самая низкая цена ${lo} (${sh}). Обновлено ${d}.`,
     th: ['Магазин', 'Цена'], hist: (mn, mx) => `За 30 дней: ${mn} – ${mx}.`, more: 'Все варианты и история цены',
     faq: [['Где дешевле всего?', (sh, lo) => `Сегодня в ${sh}: ${lo}.`], ['Цена точная?', () => 'Цены читаем с сайтов магазинов каждую ночь. Перед покупкой проверьте на сайте магазина.']] },
-  en: { h1: (n, g) => `${n}${g} price in Yerevan`, title: (n, g, lo) => `${n}${g} price in Yerevan from ${lo}`, lead: (lo, sh, k, d) => `Lowest price today: ${lo} at ${sh}. ${k} shops compared, updated ${d}.`,
+  en: { h1: (n, g) => `${n}${g} price in Yerevan`, title: (n, g, lo) => `${n}${g} price in Yerevan from ${lo}`, lead: (lo, sh, k, d) => `Lowest price today: ${lo} at ${sh}. Updated ${d}.`,
     th: ['Shop', 'Price'], hist: (mn, mx) => `Last 30 days: ${mn} – ${mx}.`, more: 'All versions and price history',
     faq: [['Where is it cheapest?', (sh, lo) => `Today at ${sh}: ${lo}.`], ['Is the price accurate?', () => 'We read prices from shop websites every night. Check the shop page before you buy.']] },
 };

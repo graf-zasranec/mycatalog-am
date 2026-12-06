@@ -107,11 +107,11 @@ const X = {
     heroCta: 'Որտեղ է ամենաշահավետը', heroCta2: 'Դիտել կատալոգը',
     tbNote: 'Գները դրամով · ցուցադրական տվյալներ', best: 'լավագույնը',
     footNote: 'Ցուցադրական նախագիծ։ Գները ուղղորդիչ են և չեն թարմացվում խանութներից։',
-    emptyT: 'Ոչինչ չի գտնվել', seeAll: 'Տեսնել բոլորը', filtersShow: 'Բոլոր զտիչները', filtersHide: 'Թաքցնել զտիչները', handSeen: 'չստուգված', handTip: 'Այս գինը գրանցվել է ձեռքով և այսօր չի ստուգվել խանութի կայքում', stockUnknown: 'առկայությունը հայտնի չէ', seenTip: 'Այս գինը վերջին անգամ ստուգվել է այս օրը', seenOn: 'ստուգված՝ {d}', allOffersN: 'Բոլոր {n} առաջարկները {from}', searchShort: 'Փնտրել ապրանք', navCmpShort: 'Համեմատել', catAll: 'Բոլորը', applyF: 'Կիրառել', clearF: 'Մաքրել', catsMore: 'Այլ բաժիններ', catsFewer: 'Ավելի քիչ', panelF: 'Էկրանի տեսակ', yearF: 'Թողարկման տարի', osF: 'Օպերացիոն համակարգ', cats: { phone: 'Հեռախոսներ', tablet: 'Պլանշետներ', watch: 'Խելացի ժամացույցներ', earbuds: 'Ականջակալներ', headphones: 'Ականջակալներ', speaker: 'Բարձրախոսներ', console: 'Խաղային կոնսոլներ', laptop: 'Նոութբուքեր', desktop: 'Համակարգիչներ', appliance: 'Կենցաղային տեխնիկա', ereader: 'Էլ. ընթերցիչներ', monitor: 'Մոնիտորներ', component: 'Մասնագործեր', tv: 'Հեռուստացույցներ', drone: 'Դրոններ և նկարահանում', network: 'Ինտերնետ և ցանց', streamer: 'Մեդիա նվագարկիչներ', smartglasses: 'Խելացի ակնոցներ', vacuum: 'Փոշեկուլներ', coffee: 'Սուրճի սարքեր', haircare: 'Մազերի խնամք', grooming: 'Անձնական խնամք', largeappliance: 'Խոշոր կենցաղային տեխնիկա', kitchen: 'Խոհանոցային տեխնիկա', projector: 'Պրոյեկտորներ', purifier: 'Օդի մաքրիչներ', climate: 'Կլիմայական տեխնիկա', graphicstablet: 'Գրաֆիկական պլանշետներ', accessory: 'Apple աքսեսուարներ', camera: 'Ֆոտոխցիկներ', powerbank: 'Արտաքին մարտկոցներ', game: 'Վիդեոխաղեր' }, emptyS: 'Փորձի՛ր փոխել զտիչները։',
+    emptyT: 'Ոչինչ չի գտնվել', seeAll: 'Տեսնել բոլորը', filtersShow: 'Բոլոր զտիչները', filtersHide: 'Թաքցնել զտիչները', handSeen: 'չստուգված', handTip: 'Այս գինը գրանցվել է ձեռքով և այսօր չի ստուգվել խանութի կայքում', stockUnknown: 'առկայությունը հայտնի չէ', seenTip: 'Այս գինը վերջին անգամ ստուգվել է այս օրը', seenOn: 'ստուգված՝ {d}', allOffersN: 'Բոլոր {n} առաջարկները', searchShort: 'Փնտրել ապրանք', navCmpShort: 'Համեմատել', catAll: 'Բոլորը', applyF: 'Կիրառել', clearF: 'Մաքրել', catsMore: 'Այլ բաժիններ', catsFewer: 'Ավելի քիչ', panelF: 'Էկրանի տեսակ', yearF: 'Թողարկման տարի', osF: 'Օպերացիոն համակարգ', cats: { phone: 'Հեռախոսներ', tablet: 'Պլանշետներ', watch: 'Խելացի ժամացույցներ', earbuds: 'Ականջակալներ', headphones: 'Ականջակալներ', speaker: 'Բարձրախոսներ', console: 'Խաղային կոնսոլներ', laptop: 'Նոութբուքեր', desktop: 'Համակարգիչներ', appliance: 'Կենցաղային տեխնիկա', ereader: 'Էլ. ընթերցիչներ', monitor: 'Մոնիտորներ', component: 'Մասնագործեր', tv: 'Հեռուստացույցներ', drone: 'Դրոններ և նկարահանում', network: 'Ինտերնետ և ցանց', streamer: 'Մեդիա նվագարկիչներ', smartglasses: 'Խելացի ակնոցներ', vacuum: 'Փոշեկուլներ', coffee: 'Սուրճի սարքեր', haircare: 'Մազերի խնամք', grooming: 'Անձնական խնամք', largeappliance: 'Խոշոր կենցաղային տեխնիկա', kitchen: 'Խոհանոցային տեխնիկա', projector: 'Պրոյեկտորներ', purifier: 'Օդի մաքրիչներ', climate: 'Կլիմայական տեխնիկա', graphicstablet: 'Գրաֆիկական պլանշետներ', accessory: 'Apple աքսեսուարներ', camera: 'Ֆոտոխցիկներ', powerbank: 'Արտաքին մարտկոցներ', game: 'Վիդեոխաղեր' }, emptyS: 'Փորձի՛ր փոխել զտիչները։',
     shops: 'խանութ', offersTitle: 'Գներ Հայաստանի խանութներում', bestPrice: 'Լավագույն գին', bestShort: 'Լավագույն', checkPrices: 'Ստուգել գները', cwTitle: 'Համեմատել՝', cwNewer: 'Նոր մոդել', cwOlder: 'Նախորդ մոդել', cwStronger: 'Ավելի հզոր', cwAlt: 'Այլընտրանք', nfT: 'Ապրանքը չի գտնվել', nfS: 'Հղումը հին է կամ սխալ։ Փորձի՛ր որոնումը կամ նայի՛ր այս ապրանքները։', nfCats: 'Բաժիններ', cmpPrice: 'Գինը', cwCheaper: 'Ավելի ցածր գին', cwStepup: 'Ավելի բարձր դաս', cwBigger: 'Ավելի մեծ էկրան', cwSmaller: 'Ավելի փոքր էկրան',  pgPrev: 'Նախորդ էջ', pgNext: 'Հաջորդ էջ', 
     goShop: 'Դեպի խանութ', noOffers: 'Առցանց առաջարկներ չեն գտնվել', estimated: 'Գնահատված գին', notSold: 'Հասանելի չէ',
     checkColorHint: 'Խանութը այս գույնի համար առանձին էջ չունի. հղումը տանում է նույն մոդելին', updated: 'Թարմացվել է', priceSrc: 'Գները վերցված են խանութների կայքերից', disclaim: 'Մենք միայն ցույց ենք տալիս խանութների էջերը. վաճառող չենք և պատասխանատվություն չենք կրում', from: '-ից',
-    sorts: { drop: 'Ամենամեծ զեղչը', brand: 'Ապրանքանիշ (Ա–Ֆ)', battery: 'Մարտկոց', screen: 'Էկրանի չափ', savings: 'Խնայողություն', shops: 'Խանութների քանակ', ram: 'Օպերատիվ հիշողություն', storage: 'Հիշողություն' },
+    sorts: { drop: 'Ամենամեծ զեղչը', brand: 'Ապրանքանիշ (Ա–Ֆ)', battery: 'Մարտկոց', screen: 'Էկրանի չափ', savings: 'Խնայողություն', shops: 'Ամենաշատ առաջարկ', ram: 'Օպերատիվ հիշողություն', storage: 'Հիշողություն' },
     variantUnknown: 'տարբերակը նշված չէ', pickCapacity: 'Ընտրի՛ր ծավալը՝ խնայողությունը տեսնելու համար', inStock: 'Առկա է', outOfStock: 'Առկա չէ', allOffers: 'Բոլոր առաջարկները', shopLbl: 'Խանութ', histT: 'Գնի պատմություն', trackSince: 'Հետևում ենք', noHist: 'Դեռ մեկ չափում կա. գրաֆիկը կհայտնվի մի քանի օրից', savingsT: 'Ամենամեծ խնայողությունը', models: 'մոդել', offersLbl: 'առաջարկ', country: 'Հայաստան', saveUpTo: 'Խնայում ես մինչև', diffs: 'տարբերություն', same: 'նույնը', pickVariant: 'Ընտրի՛ր տարբերակը', preorder: 'Նախապատվեր', soonT: 'Շուտով'
   },
   ru: {
@@ -145,11 +145,11 @@ const X = {
     heroCta: 'Где выгоднее всего', heroCta2: 'Открыть каталог',
     tbNote: 'Цены в драмах · демо-данные', best: 'лучшее',
     footNote: 'Демо-проект. Цены ориентировочные и не обновляются из магазинов.',
-    emptyT: 'Ничего не найдено', seeAll: 'Показать все результаты', filtersShow: 'Все фильтры', filtersHide: 'Скрыть фильтры', handSeen: 'не проверено', handTip: 'Цена записана вручную и сегодня на сайте магазина не проверялась', stockUnknown: 'наличие неизвестно', seenTip: 'Эта цена в последний раз проверялась в этот день', seenOn: 'проверено {d}', allOffersN: 'Все {N} {from}', searchShort: 'Поиск товара', catAll: 'Все', applyF: 'Применить', clearF: 'Сбросить', catsMore: 'Другие разделы', catsFewer: 'Свернуть', panelF: 'Тип экрана', yearF: 'Год выпуска', osF: 'Операционная система', cats: { phone: 'Смартфоны', tablet: 'Планшеты', watch: 'Смарт-часы', earbuds: 'Наушники', headphones: 'Наушники', speaker: 'Колонки', console: 'Игровые консоли', laptop: 'Ноутбуки', desktop: 'Компьютеры', appliance: 'Бытовая техника', ereader: 'Электронные книги', monitor: 'Мониторы', component: 'Комплектующие', tv: 'Телевизоры', drone: 'Дроны и съёмка', network: 'Интернет и сети', streamer: 'Медиаплееры', smartglasses: 'Умные очки', vacuum: 'Пылесосы', coffee: 'Техника для кофе', haircare: 'Уход за волосами', grooming: 'Личный уход', largeappliance: 'Крупная бытовая техника', kitchen: 'Кухонная техника', projector: 'Проекторы', purifier: 'Очистители воздуха', climate: 'Климатическая техника', graphicstablet: 'Графические планшеты', accessory: 'Аксессуары Apple', camera: 'Фотоаппараты', powerbank: 'Пауэрбанки', game: 'Видеоигры' }, emptyS: 'Попробуйте изменить фильтры.',
+    emptyT: 'Ничего не найдено', seeAll: 'Показать все результаты', filtersShow: 'Все фильтры', filtersHide: 'Скрыть фильтры', handSeen: 'не проверено', handTip: 'Цена записана вручную и сегодня на сайте магазина не проверялась', stockUnknown: 'наличие неизвестно', seenTip: 'Эта цена в последний раз проверялась в этот день', seenOn: 'проверено {d}', allOffersN: 'Все {N}', searchShort: 'Поиск товара', catAll: 'Все', applyF: 'Применить', clearF: 'Сбросить', catsMore: 'Другие разделы', catsFewer: 'Свернуть', panelF: 'Тип экрана', yearF: 'Год выпуска', osF: 'Операционная система', cats: { phone: 'Смартфоны', tablet: 'Планшеты', watch: 'Смарт-часы', earbuds: 'Наушники', headphones: 'Наушники', speaker: 'Колонки', console: 'Игровые консоли', laptop: 'Ноутбуки', desktop: 'Компьютеры', appliance: 'Бытовая техника', ereader: 'Электронные книги', monitor: 'Мониторы', component: 'Комплектующие', tv: 'Телевизоры', drone: 'Дроны и съёмка', network: 'Интернет и сети', streamer: 'Медиаплееры', smartglasses: 'Умные очки', vacuum: 'Пылесосы', coffee: 'Техника для кофе', haircare: 'Уход за волосами', grooming: 'Личный уход', largeappliance: 'Крупная бытовая техника', kitchen: 'Кухонная техника', projector: 'Проекторы', purifier: 'Очистители воздуха', climate: 'Климатическая техника', graphicstablet: 'Графические планшеты', accessory: 'Аксессуары Apple', camera: 'Фотоаппараты', powerbank: 'Пауэрбанки', game: 'Видеоигры' }, emptyS: 'Попробуйте изменить фильтры.',
     shops: 'магазина', offersTitle: 'Цены в магазинах Армении', bestPrice: 'Лучшая цена', bestShort: 'Лучшая', checkPrices: 'Проверить цены', cwTitle: 'Сравнить с', cwNewer: 'Новая модель', cwOlder: 'Предыдущая модель', cwStronger: 'Мощнее', cwAlt: 'Альтернатива', nfT: 'Товар не найден', nfS: 'Ссылка устарела или неверна. Попробуйте поиск или посмотрите эти товары.', nfCats: 'Разделы', cmpPrice: 'Цена', cwCheaper: 'Дешевле', cwStepup: 'Классом выше', cwBigger: 'Экран больше', cwSmaller: 'Экран меньше',  pgPrev: 'Предыдущая страница', pgNext: 'Следующая страница', 
     goShop: 'В магазин', noOffers: 'Онлайн-предложений не найдено', estimated: 'Оценочная цена', notSold: 'Недоступно',
     checkColorHint: 'У магазина нет отдельной страницы для этого цвета: ссылка ведёт на ту же модель', updated: 'Обновлено', priceSrc: 'Цены взяты с сайтов магазинов', disclaim: 'Мы лишь показываем страницы магазинов: не продавец и ответственности не несём', from: 'от ',
-    sorts: { drop: 'Наибольшая скидка', brand: 'Бренд (А–Я)', battery: 'Батарея', screen: 'Диагональ', savings: 'Экономия', shops: 'Число магазинов', ram: 'Оперативная память', storage: 'Память' },
+    sorts: { drop: 'Наибольшая скидка', brand: 'Бренд (А–Я)', battery: 'Батарея', screen: 'Диагональ', savings: 'Экономия', shops: 'Больше предложений', ram: 'Оперативная память', storage: 'Память' },
     variantUnknown: 'версия не указана', pickCapacity: 'Выберите объём, чтобы увидеть выгоду', inStock: 'В наличии', outOfStock: 'Нет в наличии', allOffers: 'Все предложения', shopLbl: 'Магазин', histT: 'История цены', trackSince: 'Отслеживаем с', noHist: 'Пока одно измерение. График появится через несколько дней', savingsT: 'Наибольшая выгода', models: 'моделей', offersLbl: 'предложений', country: 'Армения', saveUpTo: 'Экономия до', diffs: 'отличий', same: 'одинаково', pickVariant: 'Выберите версию', preorder: 'Предзаказ', soonT: 'Скоро'
   },
   en: {
@@ -180,11 +180,11 @@ const X = {
     heroCta: 'Where you save most', heroCta2: 'Browse the catalogue',
     tbNote: 'Prices in dram · demo data', best: 'best',
     footNote: 'Demo project. Prices are indicative and are not a live shop feed.',
-    emptyT: 'No results', seeAll: 'See all results', filtersShow: 'All filters', filtersHide: 'Hide filters', handSeen: 'not checked', handTip: 'Recorded by hand and not verified on the shop’s site today', stockUnknown: 'stock not known', seenTip: 'The day this price was last read from the shop', seenOn: 'checked {d}', allOffersN: 'All {N} {from}', searchShort: 'Search products', catAll: 'All', applyF: 'Apply', clearF: 'Clear', catsMore: 'More sections', catsFewer: 'Fewer', panelF: 'Screen type', yearF: 'Year', osF: 'Operating system', cats: { phone: 'Phones', tablet: 'Tablets', watch: 'Smartwatches', earbuds: 'Earbuds', headphones: 'Headphones', speaker: 'Speakers', console: 'Consoles', laptop: 'Laptops', desktop: 'Desktops', appliance: 'Home appliances', ereader: 'E-readers', monitor: 'Monitors', component: 'Components', tv: 'TVs', drone: 'Drones & filming', network: 'Internet & networking', streamer: 'Streaming players', smartglasses: 'Smart glasses', vacuum: 'Vacuum cleaners', coffee: 'Coffee equipment', haircare: 'Hair care', grooming: 'Personal care', largeappliance: 'Large appliances', kitchen: 'Kitchen', projector: 'Projectors', purifier: 'Air purifiers', climate: 'Climate', graphicstablet: 'Graphics tablets', accessory: 'Apple accessories', camera: 'Cameras', powerbank: 'Power banks', game: 'Video games' }, emptyS: 'Try changing the filters.',
+    emptyT: 'No results', seeAll: 'See all results', filtersShow: 'All filters', filtersHide: 'Hide filters', handSeen: 'not checked', handTip: 'Recorded by hand and not verified on the shop’s site today', stockUnknown: 'stock not known', seenTip: 'The day this price was last read from the shop', seenOn: 'checked {d}', allOffersN: 'All {N}', searchShort: 'Search products', catAll: 'All', applyF: 'Apply', clearF: 'Clear', catsMore: 'More sections', catsFewer: 'Fewer', panelF: 'Screen type', yearF: 'Year', osF: 'Operating system', cats: { phone: 'Phones', tablet: 'Tablets', watch: 'Smartwatches', earbuds: 'Earbuds', headphones: 'Headphones', speaker: 'Speakers', console: 'Consoles', laptop: 'Laptops', desktop: 'Desktops', appliance: 'Home appliances', ereader: 'E-readers', monitor: 'Monitors', component: 'Components', tv: 'TVs', drone: 'Drones & filming', network: 'Internet & networking', streamer: 'Streaming players', smartglasses: 'Smart glasses', vacuum: 'Vacuum cleaners', coffee: 'Coffee equipment', haircare: 'Hair care', grooming: 'Personal care', largeappliance: 'Large appliances', kitchen: 'Kitchen', projector: 'Projectors', purifier: 'Air purifiers', climate: 'Climate', graphicstablet: 'Graphics tablets', accessory: 'Apple accessories', camera: 'Cameras', powerbank: 'Power banks', game: 'Video games' }, emptyS: 'Try changing the filters.',
     shops: 'shops', offersTitle: 'Prices in Armenian shops', bestPrice: 'Best price', bestShort: 'Best', checkPrices: 'Check prices', cwTitle: 'Compare with', cwNewer: 'Newer model', cwOlder: 'Previous model', cwStronger: 'More powerful', cwAlt: 'Alternative', nfT: 'Product not found', nfS: 'The link is old or wrong. Try the search, or look at these instead.', nfCats: 'Sections', cmpPrice: 'Price', cwCheaper: 'Cheaper', cwStepup: 'Step up', cwBigger: 'Bigger screen', cwSmaller: 'Smaller screen',  pgPrev: 'Previous page', pgNext: 'Next page', 
     goShop: 'Go to shop', noOffers: 'No online offers found', estimated: 'Estimated price', notSold: 'Not available',
     checkColorHint: 'The shop publishes no page for this colour: the link goes to the same model', updated: 'Updated', priceSrc: 'Prices taken from the shops’ own sites', disclaim: 'We only show the shops’ own pages: not a seller, and no responsibility taken', from: 'from ',
-    sorts: { drop: 'Biggest drop', brand: 'Brand (A–Z)', battery: 'Battery', screen: 'Screen size', savings: 'Biggest saving', shops: 'Most shops', ram: 'RAM', storage: 'Storage' },
+    sorts: { drop: 'Biggest drop', brand: 'Brand (A–Z)', battery: 'Battery', screen: 'Screen size', savings: 'Biggest saving', shops: 'Most offers', ram: 'RAM', storage: 'Storage' },
     variantUnknown: 'variant not stated', pickCapacity: 'Pick a capacity to see the saving', inStock: 'In stock', outOfStock: 'Out of stock', allOffers: 'All offers', shopLbl: 'Shop', histT: 'Price history', trackSince: 'Tracking since', noHist: 'Only one reading so far. The chart appears after a few days', savingsT: 'Where you save most', models: 'models', offersLbl: 'offers', country: 'Armenia', saveUpTo: 'Save up to', diffs: 'differences', same: 'identical', pickVariant: 'Pick a variant', preorder: 'Pre-order', soonT: 'Coming soon'
   }
 };
@@ -302,10 +302,6 @@ const plw = (n, k) => {
   return f[a === 1 && b !== 11 ? 0 : a > 1 && a < 5 && (b < 12 || b > 14) ? 1 : 2];
 };
 const nx = (n, k) => n + ' ' + plw(n, k);
-// "from 14 shops" inside a sentence: Russian needs the genitive after "из" ("из 21 магазина"),
-// Armenian the ablative after the number ("14 խանութից")
-const fromShops = n => st.lang === 'hy' ? n + ' խանութից'
-  : st.lang === 'ru' ? 'из ' + n + (n % 10 === 1 && n % 100 !== 11 ? ' магазина' : ' магазинов') : 'from ' + nx(n, 'shops');
 // The search hint is cut off on a phone, so phones get the short one.
 const PHONE = matchMedia('(max-width:640px)');
 const hint = () => (PHONE.matches && x('searchShort')) || t('nav.search_placeholder');
@@ -717,8 +713,7 @@ function histShow(i) {
   dt.setAttribute('cx', px); dt.setAttribute('cy', py); dt.setAttribute('visibility', 'visible');
   const prev = hIdx ? S[hIdx - 1].v : p.v, dv = p.v - prev;
   tip.innerHTML = `<span>${esc(dmy(p.d))}</span><b class="num">${amd(p.v)}</b>`
-    + (dv ? `<span class="${dv < 0 ? 'dn' : 'up'}">${dv < 0 ? '↓' : '↑'} ${money(Math.abs(dv))}</span>` : '')
-    + (p.s ? `<span>${esc(nx(p.s, 'shops'))}</span>` : '');
+    + (dv ? `<span class="${dv < 0 ? 'dn' : 'up'}">${dv < 0 ? '↓' : '↑'} ${money(Math.abs(dv))}</span>` : '');
   tip.hidden = false;
   tip.style.left = Math.max(64, Math.min(W - 64, px)) + 'px';
   tip.style.top = py + 'px';
@@ -2028,7 +2023,6 @@ function card(p, giftGuide, eager) {
   const giftOffer = giftGuide === true ? offersFor(p).find(o => !o.preorder && o.inStock !== false) : null;
   const rows = giftOffer ? [[giftOffer.shop, giftOffer.price]] : shopRows(p, 3);
   const rest = rows.slice(1);
-  const more = shopCount(catalogOffers(p)) - rows.length;
   // show the configuration the displayed price actually belongs to, not simply the first variant
   const cheapest = giftOffer || catalogOffers(p)[0];
   const v = cheapest ? offerConfig(p, cheapest) : catalogVariants(p)[0] || {};
@@ -2052,8 +2046,7 @@ function card(p, giftGuide, eager) {
         <span class="price-shop">${rows.length ? esc(shopName(rows[0][0])) : esc(x('estimated'))}</span></span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></div>
       ${rest.length ? `<ul class="poffers">${rest.map(([sh, pr]) =>
-        `<li><span>${esc(shopName(sh))}</span><b class="num">${money(pr)} ֏</b></li>`).join('')}${
-        more > 0 ? `<li class="mo">+${esc(nx(more, 'shops'))}</li>` : ''}</ul>` : ''}
+        `<li><span>${esc(shopName(sh))}</span><b class="num">${money(pr)} ֏</b></li>`).join('')}</ul>` : ''}
     </div>
   </article>`;
 }
@@ -2146,7 +2139,7 @@ function dealCard(d, isSpot) {
     <small>${esc(cfg)}</small>
     <span class="dl-n">${cardNameHTML(p)}${nameTag(p)}</span>
     <span class="dl-p num">${amd(d.lo)}</span>
-    <span class="dl-at">${esc(shopName(d.loShop))} · ${esc(nx(d.shops || shopCount(offersFor(p)), 'shops'))}</span>
+    <span class="dl-at">${esc(shopName(d.loShop))}</span>
     ${tail}</a>`;
 }
 // The right half of the hero was empty once the carousel went. It holds the one saving worth
@@ -2163,14 +2156,13 @@ function spotHTML(d) {
   const p = d.p, pct = Math.round(d.below / d.mid * 100);
   const cfg = [d.size ? inch(d.size) : '', d.storage ? gb(d.storage, p.variantUnit) : '', d.ram ? gb(d.ram) : '', simLbl(d.esim)].filter(Boolean).join(' · ');
   const eb = `<span class="spot-e">${esc(x('spotT'))} · ${esc(updatedOn().slice(0, 5))}</span>`;
-  const n = nx(d.shops, 'shops');
   return `<a class="spot spot-c" href="#/p/${esc(p.id)}" aria-labelledby="spotT">
       ${eb}
       <img src="${THUMB(p.id)}" ${thumbSet(p.id, '(max-width:999px) 104px, 170px')} alt="" width="480" height="480" fetchpriority="high" loading="eager" decoding="async">
       <span class="spot-pct num">−${pct}%<small>${esc(x('dealUsual').replace('{n}', money(d.below)))}</small></span>
       <span class="spot-bot" data-nosnippet><b class="spot-n" id="spotT">${esc(fullName(p))}${nameTag(p)}</b>${cfg ? `<small>${esc(cfg)}</small>` : ''}
         <b class="spot-p num">${amd(d.lo)}</b>
-        <span class="spot-at">${esc(shopName(d.loShop))} · ${esc(n)}</span></span>
+        <span class="spot-at">${esc(shopName(d.loShop))}</span></span>
     </a>`;
 }
 // The front page opens on things, not a slogan (owner, 2026-10-25: the headline "is obvious that it's
@@ -2188,7 +2180,7 @@ function bnDeal(d) {
     <span class="bn-db" data-nosnippet>
       <b class="bn-dn">${esc(fullName(p))}${nameTag(p)}</b>${cfg ? `<small>${esc(cfg)}</small>` : ''}
       <b class="bn-dp num">${amd(d.lo)}</b>
-      <span class="bn-da">${esc(shopName(d.loShop))} · ${esc(nx(d.shops || shopCount(offersFor(p)), 'shops'))}${!d.drop && d.below ? ' · ' + esc(x('dealUsual').replace('{n}', money(d.below))) : ''}</span>
+      <span class="bn-da">${esc(shopName(d.loShop))}${!d.drop && d.below ? ' · ' + esc(x('dealUsual').replace('{n}', money(d.below))) : ''}</span>
     </span>
   </a>`;
 }
@@ -2944,9 +2936,9 @@ function detailView(p) {
     </ol>
     `
       : ''}
-    </div>${PDP2 && rows.length ? `<a class="p2-more p2-shops" href="#/offers/${esc(p.id)}">${esc(x('allOffers'))}<span>${shopCount(offersFor(p))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
+    </div>${PDP2 && rows.length ? `<a class="p2-more p2-shops" href="#/offers/${esc(p.id)}">${esc(x('allOffers'))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
     ${offs.length ? `<p class="note pmeta">${rows.length > OFFER_PEEK || offersFor(p).length > rows.length ? `<a class="allofflink" href="#/offers/${esc(p.id)}">${esc(x('allOffersN')
-      .replace('{n}', offersFor(p).length).replace('{N}', nx(offersFor(p).length, 'offersLbl')).replace('{from}', fromShops(shopCount(offersFor(p)))))} →</a>` : ''}<span>${esc(x('priceSrc'))} · <span style="white-space:nowrap">${esc(x('updated'))} ${esc(updatedOn())}</span></span><span class="how-links"><a href="#/how">${esc((HOW_T[st.lang] || HOW_T.en)[0])}</a> · <a href="${esc(reportHref(fullName(p)))}">${esc((HOW_T[st.lang] || HOW_T.en)[5])}</a></span></p>` : ''}
+      .replace('{n}', offersFor(p).length).replace('{N}', nx(offersFor(p).length, 'offersLbl')))} →</a>` : ''}<span>${esc(x('priceSrc'))} · <span style="white-space:nowrap">${esc(x('updated'))} ${esc(updatedOn())}</span></span><span class="how-links"><a href="#/how">${esc((HOW_T[st.lang] || HOW_T.en)[0])}</a> · <a href="${esc(reportHref(fullName(p)))}">${esc((HOW_T[st.lang] || HOW_T.en)[5])}</a></span></p>` : ''}
 
 
     ${historyHTML(p)}
@@ -3372,7 +3364,7 @@ function offersView(p) {
       <span class="t"><img src="${esc(colorPhoto(p, OSEL.color, OSEL.storage || null) || THUMB(p.id))}" alt="" loading="lazy"></span>
       <div>
         <h1>${esc(fullName(p))}${nameTag(p)}</h1>
-        <p class="ofsub">${esc(nx(all.length, 'offersLbl') + ' ' + fromShops(shopCount(all)))}</p>
+        <p class="ofsub">${esc(nx(all.length, 'offersLbl'))}</p>
       </div>
     </div>
     <div class="offilters">
@@ -3481,7 +3473,7 @@ function compareView() {
       + ps.map((p, i) => {
         const o = chosenOffers[i][0];
         return `<div data-cmp-value="${esc(p.id)}:price" class="c cprice${best[i] != null && best[i] === lo && new Set(ok).size > 1 ? ' best' : ''}">${o
-          ? `<b class="num">${amd(o.price)}</b><span>${esc(shopName(o.shop))} · ${esc(nx(shopCount(chosenOffers[i]), 'shops'))}</span>
+          ? `<b class="num">${amd(o.price)}</b><span>${esc(shopName(o.shop))}</span>
             <a class="cpgo" data-cmp-open="${esc(p.id)}" href="#/offers/${esc(p.id)}">${esc(x('checkPrices'))}</a>`
           : '—'}</div>`;
       }).join('') + (slot ? '<div class="c" data-cmp-row="empty:price"></div>' : '');
