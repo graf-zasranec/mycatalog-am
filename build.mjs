@@ -956,7 +956,7 @@ const L = {
     specs: 'Հիմնական բնութագրեր', sk: ['Էկրան', 'Պրոցեսոր', 'Մարտկոց', 'Քաշ', 'Թողարկում'], hz: 'Հց', mah: 'մԱժ', g: 'գ',
     checked: 'Գները ստուգվել են՝ ',
     ctitle: c => `${c}: գները Հայաստանի խանութներում | Better.am`,
-    cdesc: (k, a) => `${k} մոդել, ${a}-ից։ Համեմատիր գները և գնիր ամենամատչելին Հայաստանի խանութներում (gin, gnel)։`,
+    cdesc: (k, a) => `${k} մոդել, ${a}-ից։ Համեմատեք գները և գնեք ամենամատչելին Հայաստանի խանութներում (gin, gnel)։`,
     cgo: 'Զտել և համեմատել Better.am-ում', models: 'Մոդելներ և գներ',
     facts: (c, cp, w, k, lo, hi, s) => `Ամենամատչելին՝ ${c}՝ ${cp}։ Ամենատարածվածը՝ ${w}։ Գները՝ ${lo}–${hi}։`, others: 'Այլ ապրանքանիշեր՝ ',
     blog: 'Նորություններ', bdesc: 'Տեխնիկայի նորություններ, գների ուղեցույցներ և գնման խորհուրդներ Հայաստանում։', read: 'Կարդալ Better.am-ում', sources: 'Աղբյուրներ՝ ' },
@@ -1196,7 +1196,7 @@ const CAT_NOUN = {
   vacuum: { hy: "Փոշեկուլների", ru: "Пылесосы", en: "Vacuum cleaner" },
   kitchen: { hy: "Խոհանոցային տեխնիկայի", ru: "Кухонная техника", en: "Kitchen appliance" },
   console: { hy: "Խաղային կոնսոլների", ru: "Игровые приставки", en: "Game console" },
-  game: { hy: "Վիդեոխաղերի", ru: "Видеоигры", en: "Video game" },
+  game: { hy: "Տեսախաղերի", ru: "Видеоигры", en: "Video game" },
   monitor: { hy: "Մոնիտորների", ru: "Мониторы", en: "Monitor" },
   camera: { hy: "Ֆոտոխցիկների", ru: "Фотоаппараты", en: "Camera" },
   speaker: { hy: "Բարձրախոսների", ru: "Колонки", en: "Speaker" },
@@ -1211,7 +1211,7 @@ const CAT_NOUN = {
 };
 const CAT_GUIDE = {
   headphones: {
-    hy: "Աղմկոտ միջավայրի համար համեմատեք ակտիվ աղմկամարումը, իսկ երկար օգտագործման համար՝ հարմարավետությունն ու մարտկոցի աշխատանքը։",
+    hy: "Աղմկոտ միջավայրի համար համեմատեք աղմուկի ակտիվ նվազեցումը, իսկ երկար օգտագործման համար՝ հարմարավետությունն ու մարտկոցի աշխատանքը։",
     ru: "Для шумных мест сравните активное шумоподавление, а для долгого ношения — удобство посадки и автономность.",
     en: "Compare active noise cancellation for noisy places, and check fit and battery life for longer listening.",
   },
@@ -1231,17 +1231,17 @@ const CAT_GUIDE = {
     en: "Compare capacity, counter space and which parts come off for cleaning.",
   },
   console: {
-    hy: "Եթե սկավառակներով խաղեր ունեք, ստուգեք սկավառակակրի առկայությունը։ Համեմատեք նաև հիշողությունն ու փաթեթի պարունակությունը։",
+    hy: "Եթե սկավառակներով խաղեր ունեք, ստուգեք սկավառակի ընթերցիչի առկայությունը։ Համեմատեք նաև հիշողությունն ու փաթեթի պարունակությունը։",
     ru: "Если у вас игры на дисках, проверьте наличие дисковода. Сравните объём памяти и комплектацию.",
     en: "Check for a disc drive if you own physical games. Compare storage and what comes in the box.",
   },
   game: {
-    hy: "Ստուգեք հարթակը․ PS5-ի սկավառակը չի աշխատում Xbox-ում կամ Switch-ում, իսկ Digital Edition կոնսոլը սկավառակակիր չունի։",
+    hy: "Ստուգեք հարթակը․ PS5-ի սկավառակը չի աշխատում Xbox-ում կամ Switch-ում, իսկ Digital Edition կոնսոլը սկավառակի ընթերցիչ չունի։",
     ru: "Проверьте платформу: диск для PS5 не работает на Xbox или Switch, а у консоли Digital Edition нет дисковода.",
     en: "Check the platform: a PS5 disc does not play on Xbox or Switch, and a Digital Edition console has no disc drive.",
   },
   monitor: {
-    hy: "Համեմատեք անկյունագիծը, լուծաչափը և թարմացման հաճախականությունը։ Ստուգեք՝ ձեր սարքն ինչ միացքով է ապահովում ցանկալի ռեժիմը։",
+    hy: "Համեմատեք անկյունագիծը, լուծաչափը և թարմացման հաճախականությունը։ Ստուգեք՝ ձեր սարքն ինչ պորտով է ապահովում ցանկալի ռեժիմը։",
     ru: "Сравните диагональ, разрешение и частоту обновления. Проверьте, какой разъём вашего устройства поддерживает нужный режим.",
     en: "Compare screen size, resolution and refresh rate, then check which port on your device supports that combination.",
   },
@@ -1486,8 +1486,8 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
       desc: `${N.hy} գները Հայաստանում՝ ${amd(bestOf(lo))}-ից ${amd(hiP)}, ${n} մոդել։ Ամենամատչելին՝ ${nm(lo)}։ Գները թարմացվում են ամեն օր։`,
       intro: `Better.am-ում այսօր ${n} մոդել է՝ ${amd(bestOf(lo))}-ից մինչև ${amd(hiP)}։ Ամենամատչելին՝ ${nm(lo)}՝ ${amd(bestOf(lo))}։ Ամենահայտնիները՝ ${topTxt}։ Գները թարմացվում են ամեն օր, համեմատվում է նույն տարբերակի գինը։`,
       faq: [[`Որքա՞ն արժե ամենամատչելի մոդելը։`, `Այսօր ամենամատչելին ${nm(lo)}-ն է՝ ${amd(bestOf(lo))}։`],
-        [`Ինչ գներով են վաճառվում Հայաստանում։`, `${n} մոդելի գները՝ ${amd(bestOf(lo))}-ից մինչև ${amd(hiP)}։`],
-        [`Որ մոդելներն են ամենահայտնին։`, `Better.am-ում ամենահայտնիները՝ ${topTxt}։`]] },
+        [`Ի՞նչ գներով են վաճառվում Հայաստանում։`, `${n} մոդելի գները՝ ${amd(bestOf(lo))}-ից մինչև ${amd(hiP)}։`],
+        [`Ո՞ր մոդելներն են ամենահայտնին։`, `Better.am-ում ամենահայտնիները՝ ${topTxt}։`]] },
     ru: {
       title: fit60(`${N.ru} в Армении: цены от ${amd(bestOf(lo))}, ${SECTION_N.ru(n)} | Better.am`, `${N.ru} в Армении: цены от ${amd(bestOf(lo))} | Better.am`, `${N.ru} в Армении: цены | Better.am`),
       desc: `${N.ru} в Армении: цены от ${amd(bestOf(lo))} до ${amd(hiP)}, ${SECTION_N.ru(n)}. Дешевле всего — ${nm(lo)}. Цены обновляются ежедневно.`,
@@ -1543,7 +1543,7 @@ ${seen ? `<p class="upd">${t.checked}${seen.split('-').reverse().join('.')}</p>`
     const lo = amd(Math.min(...list.map(bestOf))), n = list.length;
     const sub = !seo && !bseo && trail.length ? { h1: { hy: /եր$/.test(label) ? `${label}ի գներ Հայաստանում` : `${label}՝ գներ Հայաստանում`, ru: `${label} в Армении: цены`, en: `${label}: prices in Armenia` }[lang],   // Armenian genitive plural: -ների
       tail: { hy: `՝ ${lo}-ից, ${n} մոդել`, ru: ` от ${lo}, ${SECTION_N.ru(n)}`, en: ` from ${lo}, ${n} models` }[lang] } : null;
-    const desc = seo ? seo.desc : bseo ? `${bseo.lead} ${factsOf(list)}` : (sub ? `${sub.h1}${sub.tail}${lang === 'hy' ? '։' : '.'} ${factsOf(list)} ${{ hy: 'Գնիր ամենամատչելին Հայաստանում (gin, gnel)։', ru: 'Купите дешевле в Армении.', en: 'Buy for less in Armenia.' }[lang]}` : label + '. ' + t.cdesc(n, lo));
+    const desc = seo ? seo.desc : bseo ? `${bseo.lead} ${factsOf(list)}` : (sub ? `${sub.h1}${sub.tail}${lang === 'hy' ? '։' : '.'} ${factsOf(list)} ${{ hy: 'Գնեք ամենամատչելին Հայաստանում (gin, gnel)։', ru: 'Купите дешевле в Армении.', en: 'Buy for less in Armenia.' }[lang]}` : label + '. ' + t.cdesc(n, lo));
     const faqLd = seo ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seo.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [];
     // people search "Kindle price", not "e-reader": 36 impressions a month at position 5 (Search Console, Nov 2026)
     const page = HEAD({ title: seo ? seo.title : bseo ? bseo.title : sub ? fit60(`${sub.h1}${sub.tail} | Better.am`, `${sub.h1}${{ hy: `՝ ${lo}-ից`, ru: ` от ${lo}`, en: ` from ${lo}` }[lang]} | Better.am`, `${sub.h1} | Better.am`) : t.ctitle(path === 'c/ereader/' ? `Kindle, ${label}` : label), desc, url, img: SITE + SEO.img,
