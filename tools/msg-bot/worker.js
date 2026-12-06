@@ -117,7 +117,8 @@ const same = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
 // variant word. This is the guard that keeps a wrong AI pick from ever being sent.
 // Every word of the catalogue name must be in what the customer wrote too ("iPhone" alone never
 // becomes "iPhone Duo"), except series filler a customer leaves out ("S26 Ultra" = "Galaxy S26 Ultra").
-const OPTIONAL = new Set(['galaxy', '5g', '4g', 'lte', 'wifi', 'wi', 'fi', 'cellular', 'gps']);
+// + generation and category filler a catalogue name carries ("Watch SE Gen.3", "V12 Detect Slim Cordless Vacuum Cleaner")
+const OPTIONAL = new Set(['galaxy', '5g', '4g', 'lte', 'wifi', 'wi', 'fi', 'cellular', 'gps', 'gen', 'generation', 'cordless', 'vacuum', 'cleaner', 'wireless', 'bluetooth', 'headphones', 'earbuds', 'speaker', 'portable', 'smartphone', 'fridge', 'refrigerator']);
 // A screen size in a laptop/tablet/monitor name ("MacBook Air 13 M3") may be left out by the customer
 // ("air m3"); when the same model comes in 13 and 15 inch, both agree and the pick below must choose.
 const SIZED = new Set(['laptop', 'tablet', 'monitor', 'graphicstablet']);
@@ -193,11 +194,14 @@ async function resolve(env, item, deps, index) {
   // owner 12-06: a model we don't list gets "we don't have it"; a name that fits several of ours stays silent
   if (!index[slug]) return { missing: true };
   const list = deps.list ? deps.list(slug) : await getJSON(`${SITE}data/bot/${slug}.json`);
-  const cands = candidates(list || [], model).filter(r => agrees(model, r[1], r[5]) || r[2].some(a => agrees(model, a, r[5])));
+  // aliases often start with the brand ("Samsung Galaxy Watch 8 Classic"), so the brand may be in front of the model too
+  const cands = candidates(list || [], model).filter(r => [r[1], ...r[2]].some(x => [model, `${index[slug]} ${model}`].some(m => agrees(m, x, r[5]))));
   if (!cands.length) {
     // "we don't have it" only when no catalogue name even contains the words written ("V15", "S99");
     // "iPhone" or "LG C5 55" (inside "OLED55C5RLA") is too vague or written differently: silent
-    const words = toks(model).filter(t => !OPTIONAL.has(t)), compact = s => norm(s).replace(/ /g, '');
+    // only a written model number ("V15", "S99", "105") can be missing; "qx sarnaran" is just vague
+    if (!/\d/.test(model)) return null;
+    const words = toks(model).filter(t => !OPTIONAL.has(t) && !/^\d+(mm|gb|tb|гб|тб|w|mah|hz|inch|in)$/.test(t)), compact = s => norm(s).replace(/ /g, '');
     const near = (list || []).some(r => { const all = compact([r[1], ...r[2]].join(' ')); return words.every(w => all.includes(w)); });
     return near ? null : { missing: true };
   }

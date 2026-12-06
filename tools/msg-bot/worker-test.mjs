@@ -103,6 +103,13 @@ assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/samsung-galaxy-s26-ultr
 r = await run('Կներեք, դուք Սամսունգի պաշտոնական ներկայացուցիչ եք?', { topics: ['official'] });
 assert.equal(r.reply, `${T.hy.hi}։\n${T.hy.shop}`, JSON.stringify(r));
 
+assert(agrees('Apple Watch SE 3 40mm', 'Apple Watch SE 3', 'watch'));
+assert(agrees('Samsung Galaxy Watch 8 Classic', 'Samsung Galaxy Watch 8 Classic', 'watch'));
+assert(agrees('V12 Detect Slim', 'V12 Detect Slim Cordless Vacuum Cleaner', 'vacuum'));
+assert(!agrees('Galaxy Watch 8', 'Galaxy Watch 8 Classic', 'watch'));
+r = await run('samsung qx sarnaran ka?', { items: [I('Samsung', 'qx')] });   // vague, no model number: silent
+assert(!r.reply, JSON.stringify(r));
+
 // no reply ever names a shop or quotes a price
 for (const l of Object.values(T)) for (const s of Object.values(l)) if (typeof s === 'string') assert(!/֏|AMD|драм|\d{3}[ ,.]?\d{3}/.test(s), s);
 console.log('MSG_BOT_PASS');
