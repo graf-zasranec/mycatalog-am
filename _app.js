@@ -218,7 +218,8 @@ if (!st.cmpConfigs || typeof st.cmpConfigs !== 'object' || Array.isArray(st.cmpC
 // Direct canonical product links hydrate the same interactive view as catalogue clicks.
 { const direct = (location.pathname || '').match(/^\/(?:(en|ru)\/)?p\/([^/]+)\/?$/);
   if (direct) { st.lang = direct[1] || 'hy';
-    if (!location.hash) history.replaceState(null, '', location.pathname + location.search + '#/p/' + direct[2]);
+    // a link's choices may sit in the query (/p/<id>/?storage=512, sent by the Messenger bot): render() reads them from the hash
+    if (!location.hash) history.replaceState(null, '', location.pathname + location.search + '#/p/' + direct[2] + location.search);
   }
 }
 if (!['hy', 'ru', 'en'].includes(st.lang)) st.lang = D.lang;

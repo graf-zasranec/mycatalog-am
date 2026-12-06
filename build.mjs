@@ -2034,6 +2034,24 @@ fs.writeFileSync('sitemap.xml', sitemapIndex);
 // still one command away for anyone who wants a self-contained copy to mail or to paste:
 //
 //   node build.mjs --all
+// Messenger/Instagram reply bot (tools/msg-bot/worker.js): a small per-brand index of the models on sale, so the
+// Worker reads a few KB per question instead of parsing the 4 MB catalogue on its 10 ms CPU budget.
+{
+  const bslug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const groups = Object.groupBy(phones.filter(p => p.brand && offersOf(p).length), p => bslug(p.brand));
+  fs.rmSync('data/bot', { recursive: true, force: true });
+  fs.mkdirSync('data/bot', { recursive: true });
+  const brands = {};
+  for (const [b, list] of Object.entries(groups)) {
+    if (!b) continue;
+    brands[b] = list[0].brand;
+    const vals = (l, k) => [...new Set((l.variants || []).map(v => v[k]).filter(Boolean))].sort((x, y) => x - y);
+    // [id, name, aliases, storages, rams, category, colours, sold both as eSIM and as nano-SIM]
+    const simSplit = p => { const o = offersOf(p); return o.some(x => x.esim === true) && o.some(x => x.esim === false); };
+    fs.writeFileSync(`data/bot/${b}.json`, JSON.stringify(list.map(p => [p.id, p.name, p.aliases || [], vals(p, 'storage'), vals(p, 'ram'), catOf(p), p.colors || [], simSplit(p) ? 1 : 0])));
+  }
+  fs.writeFileSync('data/bot/brands.json', JSON.stringify({ built: today, brands }));
+}
 const written = ['index.html'];
 if (process.argv.includes('--all')) {
   fs.writeFileSync('index.embedded.html', build({ inline: true, standalone: true }));
