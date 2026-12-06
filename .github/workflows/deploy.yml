@@ -8,7 +8,7 @@ on:
     # The Mac starts the nightly crawl itself once its shop reads are pushed (better-jobs/night-chain.sh,
     # from 00:05, crawl once ZigZag, iStore and AllSell/Pixel are in), so the crawl never meets a Mac push. Every price is read today, before 09:00
     # (owner, 2026-12-06). This 04:30 Yerevan (UTC+4) run is only the fallback for a night the Mac is off:
-    # the gate below skips it when a crawl already started in the last 5 hours.
+    # the gate below skips it when a crawl already started in the last 5 hours, or when GitHub starts it after 07:00.
     - cron: '30 0 * * *'
   workflow_dispatch:
     inputs:
@@ -50,6 +50,9 @@ jobs:
           if [ "$EVENT" = schedule ] && [ -n "$MAC_AT" ] && [ $(( $(date +%s) - MAC_AT )) -lt 21600 ]; then skip=true; fi
           # the Mac's night chain already started tonight's crawl
           if [ "$EVENT" = schedule ] && [ "$(gh run list -R "$GITHUB_REPOSITORY" --workflow deploy.yml -L 5 --json databaseId,createdAt -q "[.[]|select(.databaseId != ${{ github.run_id }} and (now - (.createdAt|fromdateiso8601)) < 18000)]|length")" != 0 ]; then skip=true; fi
+          # GitHub may start a scheduled run hours late (6 Dec 2026: the 04:30 run began at 12:01 and held every
+          # Mac price push until afternoon). Past 07:00 Yerevan it cannot finish before 09:00, so stand aside.
+          if [ "$EVENT" = schedule ] && [ "$(date -u +%-H)" -ge 3 ]; then echo "schedule started late ($(date -u +%H:%M) UTC); skipping"; skip=true; fi
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
 
   refresh:
