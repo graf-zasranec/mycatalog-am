@@ -2046,10 +2046,17 @@ fs.writeFileSync('sitemap.xml', sitemapIndex);
     if (!b) continue;
     brands[b] = list[0].brand;
     const vals = (l, k) => [...new Set((l.variants || []).map(v => v[k]).filter(Boolean))].sort((x, y) => x - y);
-    // [id, name, aliases, storages, rams, category, colours, sold both as eSIM and as nano-SIM]
+    // [id, name, aliases, storages, rams, category, colours, sold both as eSIM and as nano-SIM, lowest price (sorting only, never sent)]
     const simSplit = p => { const o = offersOf(p); return o.some(x => x.esim === true) && o.some(x => x.esim === false); };
-    fs.writeFileSync(`data/bot/${b}.json`, JSON.stringify(list.map(p => [p.id, p.name, p.aliases || [], vals(p, 'storage'), vals(p, 'ram'), catOf(p), p.colors || [], simSplit(p) ? 1 : 0])));
+    fs.writeFileSync(`data/bot/${b}.json`, JSON.stringify(list.map(p => [p.id, p.name, p.aliases || [], vals(p, 'storage'), vals(p, 'ram'), catOf(p), p.colors || [], simSplit(p) ? 1 : 0, offersOf(p)[0].price])));
   }
+  // the cheapest model of each category across all brands, for "what is your cheapest phone?"
+  const cheap = {};
+  for (const p of phones.filter(p => p.brand && bslug(p.brand) && offersOf(p).length)) {
+    const c = catOf(p), lo = offersOf(p)[0].price;
+    if (!cheap[c] || lo < cheap[c][3]) cheap[c] = [p.id, bslug(p.brand), p.name, lo];
+  }
+  fs.writeFileSync('data/bot/cheap.json', JSON.stringify(cheap));
   fs.writeFileSync('data/bot/brands.json', JSON.stringify({ built: today, brands }));
 }
 const written = ['index.html'];

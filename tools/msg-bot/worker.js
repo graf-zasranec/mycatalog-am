@@ -38,6 +38,8 @@ export const T = {
     stock: 'Ինֆորմացիան ավտոմատ թարմացվում է հենց խանութների կայքերից․ եթե մեզ մոտ տեսնում եք, ապա առկա է նաև իրենց մոտ։',
     official: 'Այո, բոլորը պաշտոնական խանութներում են վաճառվում։',
     none: 'Բարև Ձեզ, այս մոդելը այս պահին մեր կայքում չկա։',
+    cheap: 'Բարև Ձեզ, մեր կայքում ամենամատչելի տարբերակը՝',
+    newonly: 'Մենք չենք վաճառում, բայց մեր կայքում բոլոր սարքերը նոր են։',
     noneOf: 'այս պահին մեր կայքում չկա',
     units: ['ԳԲ', 'ՏԲ'],
   },
@@ -52,6 +54,8 @@ export const T = {
     stock: 'Informaciayi avtomat tarmacvum e hents xanutneri kayqeric, ete mez mot tesnum eq, apa arka e naev irenc mot.',
     official: 'Ayo, bolory pashtonakan xanutnerum en vacharvum.',
     none: 'Barev Dzez, ays modely ays pahin mer kayqum chka.',
+    cheap: 'Barev Dzez, mer kayqum amenamatcheli tarberaky:',
+    newonly: 'Menq chenq vacharum, bayc mer kayqum bolor sarqery nor en.',
     noneOf: 'ays pahin mer kayqum chka',
     units: ['GB', 'TB'],
   },
@@ -66,6 +70,8 @@ export const T = {
     stock: 'Информация обновляется автоматически с сайтов магазинов: если товар есть у нас, он есть и у них.',
     official: 'Да, всё продаётся в официальных магазинах.',
     none: 'Здравствуйте, этой модели сейчас нет на нашем сайте.',
+    cheap: 'Здравствуйте, самый доступный вариант на нашем сайте:',
+    newonly: 'Мы не продаём, но на нашем сайте все устройства новые.',
     noneOf: 'сейчас нет на нашем сайте',
     units: ['ГБ', 'ТБ'],
   },
@@ -80,17 +86,20 @@ export const T = {
     stock: 'Prices update automatically from the shops’ own sites: if you see it on Better.am, they have it too.',
     official: 'Yes, everything is sold in official shops.',
     none: "Hello, this model isn't on our site right now.",
+    cheap: 'Hello, the most affordable option on our site:',
+    newonly: "We don't sell, but every device on our website is new.",
     noneOf: "isn't on our site right now",
     units: ['GB', 'TB'],
   },
 };
 // no 'stock' line: the owner removed it (12-06)
-const TOPICS = ['shop', 'buy', 'loan', 'warranty', 'official'];
+const TOPICS = ['shop', 'buy', 'loan', 'warranty', 'official', 'newonly'];
 
 const READ_PROMPT = `You read one message a customer sent to Better.am. Better.am is an Armenian WEBSITE that compares electronics prices across shops; it is not a shop itself. Reply with JSON only:
-{"lang":"hy"|"hy-latn"|"ru"|"en","items":[{"brand":string,"model":string,"storage_gb":number|null,"ram_gb":number|null,"color":string|null,"esim":true|null}],"refine":{"storage_gb":number|null,"ram_gb":number|null,"color":string|null,"esim":true|null}|null,"topics":[...],"other":true|false}
+{"lang":"hy"|"hy-latn"|"ru"|"en","items":[{"brand":string,"model":string,"storage_gb":number|null,"ram_gb":number|null,"color":string|null,"esim":true|false|null}],"refine":{"storage_gb":number|null,"ram_gb":number|null,"color":string|null,"esim":true|false|null}|null,"cheapest":{"brand":string|null,"series":string|null,"category":string|null}|null,"topics":[...],"other":true|false}
 lang: "hy" = Armenian script; "hy-latn" = Armenian written in Latin letters (barev, inch arje, kaseq, knsheq, spitak, sev, guyn, chunenq, mersi, xndrum em...); "ru" = Russian; "en" = English.
-items: each specific device model the customer asks about (price, availability, link), at most 5. A name you do not know is still a model: new devices come out all the time ("MacBook Neo", "iPhone 17e"), so put it in items as written. brand = manufacturer in Latin letters. model = the official model name without the brand, in Latin letters, exactly as specific as the customer was: never add Pro/Max/Ultra/Plus or a generation the customer did not write. "m3/m4/m5 air" = three items (MacBook Air M3, MacBook Air M4, MacBook Air M5). 8/256 means ram_gb 8, storage_gb 256; 1TB = 1024. color: the colour in English (spitak/սպիտակ = white, sev/սև = black, kapuyt = blue). esim true only if the customer asks for eSIM.
+items: each specific device model the customer asks about (price, availability, link), at most 5. A name you do not know is still a model: new devices come out all the time ("MacBook Neo", "iPhone 17e"), so put it in items as written. brand = manufacturer in Latin letters. model = the official model name without the brand, in Latin letters, exactly as specific as the customer was: never add Pro/Max/Ultra/Plus or a generation the customer did not write. "m3/m4/m5 air" = three items (MacBook Air M3, MacBook Air M4, MacBook Air M5). 8/256 means ram_gb 8, storage_gb 256; 1TB = 1024. color: the colour in English (spitak/սպիտակ = white, sev/սև = black, kapuyt = blue). esim true only if the customer asks for eSIM; false only if they want a physical / nano SIM or say \"not eSIM\" (\"esim chi\", \"sim-ov\", \"не eSIM\"); else null.
+cheapest: when the customer asks for the cheapest / most affordable device of a kind without naming one model (\"amenaejan iphone@\", \"ամենամատչելի սմարթֆոնը\", \"самый дешевый ноутбук\"): brand if named, series = the product family if named (\"iPhone\", \"Galaxy A\", \"MacBook\"), category = one of phone, laptop, tablet, watch, headphones, speaker, tv, console, monitor, camera, vacuum; else null. Then items is [].
 refine: when the message names NO model but only a colour, memory or eSIM (a follow-up like "spitak guyn 256 gb"), put those here; else null.
 topics, any of: "shop" (asks for an address, a phone number, a visit, delivery, how to order, whether we sell, or whether we are an official dealer, representative or partner of a brand), "buy" (ONLY when the customer asks WHERE or from WHICH shop to buy, or for "the buying options", e.g. "vortex gnem", "որտեղի՞ց գնեմ", "где купить": these are never "other"; a plain price question like "inch arje", "ինչ արժե", "сколько стоит" is NOT "buy"), "loan" (loan, credit, installments, ապառիկ, aparik, rassrochka), "warranty", "stock" (is it in stock / available now), "official" (whether the DEVICE is new, original or official; never a question about who we are).
 other: true when the message is not about buying electronics from us at all (an advertisement, a cooperation or partnership offer, spam, a complaint, a reply to an ad, small talk only).
@@ -159,10 +168,25 @@ export function scriptLang(text, aiLang) {
 const colourSlug = c => String(c).toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 // a colour only when exactly one of the model's colours carries the customer's word ("black" -> "Black";
 // "white" never becomes "Silver"); otherwise the page opens on its default colour
+// owner 12-06: a colour the model doesn't come in is matched by logic: black -> the darkest one
+// ("Deep Blue" on a phone with no black), white -> the lightest, other colours -> their family
+const SHADE = [[/black|onyx|obsidian|jet|phantom|carbon|midnight/, 0], [/graphite|charcoal|space|dark|deep|navy|slate|gunmetal|shadow/, 2],
+  [/white|ivory|snow|pearl/, 10], [/silver|starlight|cream|beige|natural|light|cloud|mist/, 9], [/pink|gold|sky|mint|lavender|yellow|sand|desert/, 7]];
+const shade = c => { for (const [re, v] of SHADE) if (re.test(norm(c))) return v; return 5; };
+const FAMILY = { blue: /blue|navy|ultramarine|teal|cobalt|denim|ocean|sky/, green: /green|mint|sage|olive|jade|emerald|teal/, pink: /pink|rose|blush/,
+  purple: /purple|violet|lavender|lilac|plum|orchid/, gold: /gold|champagne|desert|sand|amber/, red: /red|crimson|burgundy|coral/,
+  orange: /orange|copper|coral|amber/, yellow: /yellow|lemon/, gray: /gray|grey|graphite|titanium|slate|space|shadow/ };
 export function colourOf(row, want) {
   if (!want) return null;
-  const w = norm(want), hits = (row[6] || []).filter(c => norm(c) === w || toks(c).includes(w));
-  return hits.length === 1 ? colourSlug(hits[0]) : null;
+  const cs = row[6] || [], w = norm(want), hits = cs.filter(c => norm(c) === w || toks(c).includes(w));
+  if (hits.length === 1) return colourSlug(hits[0]);
+  if (hits.length > 1 || !cs.length) return null;
+  const ws = shade(want), by = [...cs].sort((a, b) => shade(a) - shade(b));
+  if (ws <= 1) return shade(by[0]) <= 3 ? colourSlug(by[0]) : null;                       // black -> darkest
+  if (ws === 10) return shade(by.at(-1)) >= 8 ? colourSlug(by.at(-1)) : null;            // white -> lightest
+  const fam = Object.entries(FAMILY).find(([k]) => w.includes(k))?.[1] || Object.values(FAMILY).find(re => re.test(w));
+  const kin = fam ? cs.filter(c => fam.test(norm(c))) : [];
+  return kin.length ? colourSlug(kin[0]) : null;
 }
 
 // the exact link: /p/<id>/ in the customer's site language, with the choices they named
@@ -174,7 +198,7 @@ export function linkFor(row, want, lang) {
     if (want.ram_gb && rams.includes(want.ram_gb)) q.set('ram', want.ram_gb);
     q.set('storage', want.storage_gb);
   }
-  if (want.esim && row[7]) q.set('esim', '1');
+  if (want.esim != null && row[7]) q.set('esim', want.esim ? '1' : '0');   // nano-SIM opens on the cheapest SIM offer
   const pre = lang === 'ru' ? 'ru/' : lang === 'en' ? 'en/' : '';
   return `${SITE}${pre}p/${id}/${q.size ? '?' + q : ''}`;
 }
@@ -214,14 +238,32 @@ async function resolve(env, item, deps, index) {
   return row ? { row, slug } : null;
 }
 
+// the cheapest model of a brand / family / category; never a guess: a brand alone ("cheapest Samsung?") is too vague
+const CATS = new Set(['phone', 'laptop', 'tablet', 'watch', 'headphones', 'speaker', 'tv', 'console', 'monitor', 'camera', 'vacuum']);
+async function cheapestOf(c, deps, index) {
+  const compact = x => norm(x).replace(/ /g, ''), series = compact(c.series || ''), cat = CATS.has(c.category) ? c.category : null;
+  let slug = c.brand ? norm(c.brand).replace(/ /g, '-') : null;
+  if (slug && !index[slug] && SUB_BRANDS[slug]) slug = SUB_BRANDS[slug];
+  if (!slug && series) slug = Object.entries(SUB_BRANDS).find(([k]) => series.startsWith(k))?.[1] || null;
+  if (!series && !cat) return null;
+  if (!slug) {
+    const ch = cat && ((deps.cheap || await getJSON(`${SITE}data/bot/cheap.json`)) || {})[cat];
+    return ch ? { row: [ch[0], ch[2], [], [], [], cat, [], 0, ch[3]], slug: ch[1] } : null;
+  }
+  if (!index[slug]) return null;
+  const list = (deps.list ? deps.list(slug) : await getJSON(`${SITE}data/bot/${slug}.json`)) || [];
+  const fit = list.filter(r => r[8] && (!cat || r[5] === cat) && (!series || [r[1], ...r[2]].some(n => compact(n).includes(series))));
+  return fit.length ? { row: fit.reduce((a, b) => (b[8] < a[8] ? b : a)), slug } : null;
+}
+
 // text (+ the last model sent to this person) -> { reply, ids } or { skip: reason }.
 // No side effects; /try uses it as a dry run.
 export async function answer(env, text, deps = {}, last = null) {
   const read = deps.read ? await deps.read(text) : await ai(env, READ_PROMPT, text.slice(0, 600));
   if (!read) return { skip: 'unreadable' };
   if (read.other) return { skip: 'not for the bot', read };
-  // used / second-hand: we list new devices only; the owner answers
-  if (/ogtagorc|օգտագործ|б\/у|\bбу\b|подержан|\bused\b|second.?hand|refurb/i.test(text)) return { skip: 'used device', read };
+  // owner 12-06: used / second-hand -> "we don't sell, but everything on the site is new"
+  const used = /ogtagorc|օգտագործ|б\/у|подержан|\bused\b|second.?hand|refurb/i.test(text);
   // owner 12-06: Armenian in Latin letters is answered in Armenian script
   const seen = scriptLang(text, read.lang), lang = seen === 'hy-latn' ? 'hy' : seen, L = T[lang];
   const index = deps.brands || (await getJSON(SITE + 'data/bot/brands.json'))?.brands || {};
@@ -243,15 +285,22 @@ export async function answer(env, text, deps = {}, last = null) {
   if (!items.length && last && (read.refine || read.topics?.includes('buy'))) {
     const list = deps.list ? deps.list(last.slug) : await getJSON(`${SITE}data/bot/${last.slug}.json`);
     const row = (list || []).find(r => r[0] === last.id);
-    if (row) found.push({ row, slug: last.slug, want: { ...(last.want || {}), ...Object.fromEntries(Object.entries(read.refine || {}).filter(([, v]) => v)) } });
+    if (row) found.push({ row, slug: last.slug, want: { ...(last.want || {}), ...Object.fromEntries(Object.entries(read.refine || {}).filter(([, v]) => v != null)) } });
+  }
+  // owner 12-06: "what is your cheapest iPhone?" -> the cheapest model of that kind
+  let cheapest = false;
+  if (!items.length && !found.length && read.cheapest) {
+    const hit = await cheapestOf(read.cheapest, deps, index);
+    if (hit) { found.push({ ...hit, want: {} }); cheapest = true; }
   }
   let topics = TOPICS.filter(t => read.topics?.includes(t));
   // "are you Samsung's official representative?" is about us, not the device: we are a website, not a dealer
   if (/ներկայացուցիչ|դիլեր|գործընկեր|nerkayacucich|diler|представител|дилер|партн[её]р|representative|dealer|partner|distributor/i.test(text))
     topics = [...new Set(topics.map(t => t === 'official' ? 'shop' : t).concat('shop'))].filter(t => TOPICS.includes(t));
+  if (used) topics = topics.filter(t => t !== 'shop' && t !== 'official').concat('newonly');
   if (!found.length && !missing.length && !topics.length) return { skip: 'nothing to answer', read };
   const lines = [];
-  if (found.length === 1) lines.push(L.link, linkFor(found[0].row, found[0].want, lang));
+  if (found.length === 1) lines.push(cheapest ? L.cheap : L.link, linkFor(found[0].row, found[0].want, lang));
   else if (found.length) lines.push(L.links, ...found.map(f => `${f.row[1]}: ${linkFor(f.row, f.want, lang)}`));
   else if (missing.length) lines.push(L.none);
   else lines.push(L.hi + (lang === 'hy' ? '։' : ','));

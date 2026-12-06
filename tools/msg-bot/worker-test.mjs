@@ -6,10 +6,11 @@ import assert from 'node:assert';
 import { answer, agrees, scriptLang, T } from './worker.js';
 
 const brands = JSON.parse(fs.readFileSync('data/bot/brands.json', 'utf8')).brands;
+const cheap = JSON.parse(fs.readFileSync('data/bot/cheap.json', 'utf8'));
 const list = slug => JSON.parse(fs.readFileSync(`data/bot/${slug}.json`, 'utf8'));
 // the AI pick is stubbed to the only exact-name line, or null: the guard must still hold
 const pick = (model, lines) => { const hit = lines.split('\n').filter(l => l.toLowerCase().endsWith(' ' + model.toLowerCase())); return { pick: hit.length === 1 ? +hit[0].split('.')[0] : null }; };
-const run = (text, read, last = null) => answer({}, text, { read: async () => ({ items: [], topics: [], refine: null, other: false, ...read }), brands, list, pick }, last);
+const run = (text, read, last = null) => answer({}, text, { read: async () => ({ items: [], topics: [], refine: null, other: false, ...read }), brands, list, pick, cheap }, last);
 const I = (brand, model, extra = {}) => ({ brand, model, storage_gb: null, ram_gb: null, color: null, esim: null, ...extra });
 
 assert(agrees('Galaxy S26 Ultra', 'Galaxy S26 Ultra'));
@@ -40,7 +41,7 @@ assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/apple-iphone-18-pro/?co
 
 // Latin Armenian in, Latin Armenian out; white is not a colour of this model, so no colour is forced
 r = await run('barew dzez inch arje iPhone 17 pron? spitak guyn 256 gb', { lang: 'hy-latn', items: [I('Apple', 'iPhone 17 Pro', { storage_gb: 256, color: 'white' })] });
-assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/apple-iphone-17-pro/?storage=256`, JSON.stringify(r));
+assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/apple-iphone-17-pro/?color=silver&storage=256`, JSON.stringify(r));
 
 // Russian, memory written as 8/256
 r = await run('сколько стоит самсунг а57 8/256', { lang: 'ru', items: [I('Samsung', 'A57', { storage_gb: 256, ram_gb: 8 })] });
@@ -114,7 +115,24 @@ assert.equal(scriptLang('skolko stoit iphone 17', 'hy-latn'), 'ru');
 assert(!agrees('PS5 Slim Digital', 'PS5 Slim', 'console'));
 assert(agrees('PS5 Slim Digital', 'PS5 Slim Digital Edition', 'console'));
 assert(agrees('PS5 Slim Disk Version', 'PS5 Slim', 'console'));
-r = await run('Barev, ogtagorcvac iphone 15 ka?', { items: [I('Apple', 'iPhone 17 Pro')] });
+// owner 12-06: used -> "we don't sell, but everything on the site is new" (+ the new model's link)
+r = await run('Barev, ogtagorcvac iphone 17 pro ka?', { items: [I('Apple', 'iPhone 17 Pro')], topics: ['shop'] });
+assert.equal(r.reply, `${T.hy.link}\nhttps://better.am/p/apple-iphone-17-pro/\n${T.hy.newonly}`, JSON.stringify(r));
+r = await run('Վաճառում եք նոր թե օգտագործված?', { topics: ['shop'] });
+assert.equal(r.reply, `${T.hy.hi}։\n${T.hy.newonly}`, JSON.stringify(r));
+// owner 12-06: a colour the model doesn't have -> black = darkest (Deep Blue), white = lightest
+r = await run('17 pro max sev', { items: [I('Apple', 'iPhone 17 Pro Max', { color: 'black' })] });
+assert.match(r.reply, /apple-iphone-17-pro-max\/\?color=deep-blue$/, JSON.stringify(r));
+// not eSIM -> nano-SIM, which opens on the cheapest SIM offer
+r = await run('17 pro max 256 esim chi', { items: [I('Apple', 'iPhone 17 Pro Max', { storage_gb: 256, esim: false })] });
+assert.match(r.reply, /storage=256&esim=0$/, JSON.stringify(r));
+// owner 12-06: "cheapest iPhone / smartphone" -> the cheapest one
+const lo = (slug, f) => list(slug).filter(f).reduce((a, b) => (b[8] < a[8] ? b : a));
+r = await run('amenaejan iphone@ vorna?', { cheapest: { brand: null, series: 'iPhone', category: null } });
+assert.equal(r.reply, `${T.hy.cheap}\nhttps://better.am/p/${lo('apple', x => /iphone/i.test(x[1]))[0]}/`, JSON.stringify(r));
+r = await run('Ամենամատչելի սմարթֆոնը որն է', { cheapest: { brand: null, series: null, category: 'phone' } });
+assert.equal(r.reply, `${T.hy.cheap}\nhttps://better.am/p/${cheap.phone[0]}/`, JSON.stringify(r));
+r = await run('amenaejan samsung@?', { cheapest: { brand: 'Samsung', series: null, category: null } });   // brand alone: too vague
 assert(!r.reply, JSON.stringify(r));
 
 // no reply ever names a shop or quotes a price
