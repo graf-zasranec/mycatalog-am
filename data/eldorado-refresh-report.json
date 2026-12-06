@@ -1,8 +1,13 @@
 {
-  "started": "2026-12-06T09:02:32.200806+00:00",
+  "started": "2026-12-06T09:27:47.773017+00:00",
   "checked": [],
   "changed": [],
   "unavailable": [],
-  "failed": [],
-  "finished": "2026-12-06T09:02:32.327748+00:00"
+  "failed": [
+    {
+      "url": "https://eldorado.am/en/sale/black-friday",
+      "reason": "Category request failed; retained cache"
+    }
+  ],
+  "finished": "2026-12-06T10:13:41.535733+00:00"
 }
