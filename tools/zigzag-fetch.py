@@ -107,7 +107,10 @@ def main():
     dates = {canonical(o['url']): o.get('seen') for offers in json.loads((ROOT/'data/prices.json').read_text(encoding='utf-8')).get('offers', {}).values() for o in offers if o.get('shop') == 'zigzag'}
     rows = {canonical(r['url']): dict(r, checked=r.get('checked') or dates.get(canonical(r['url']))) for r in previous if r.get('url')}
     gone, checked = 0, 0
+    today = datetime.now(ZoneInfo('Asia/Yerevan')).date().isoformat()
     for i, u in enumerate(urls, 1):
+        if rows.get(canonical(u), {}).get('checked') == today:
+            continue  # read earlier today: a restarted run resumes instead of starting over (6 Dec)
         html = get(u)
         time.sleep(DELAY)
         price = price_of(html) if html else None
